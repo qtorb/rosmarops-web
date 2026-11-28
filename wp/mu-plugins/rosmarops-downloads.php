@@ -7,6 +7,12 @@
  *
  * GTM-200 (ordered by Albert 23-11 17:53): people who download. A counted click also adds one to `people` in its own row (day, source, language, os) when the visitor's fingerprint of the day (GTM-125, the same HMAC and key) already has a visit counted today and has no click counted today. The download fingerprints live in their own table, one column, only today's, emptied at the same day change and with the same key as the visit fingerprints. Prefetch and prerender clicks are not counted at all. Nothing else is stored: no IP, user agent or referrer. Public in the `people` field of each row at /wp-json/rosmarops/v1/downloads (0 for the days before).
  *
+ * GTM-240 (signed by Albert with block 246): a download click counts only when the request says it is a navigation
+ * (Sec-Fetch-Mode: navigate); the redirect is the same either way. What is not counted for being a robot, coming from
+ * another origin, an automated browser (visits.js, navigator.webdriver) or a click that is not a navigation, adds one to a
+ * total per UTC day, kind (visit or download) and reason, in a table of its own with nothing about the person. Public
+ * in the `discarded` field of /wp-json/rosmarops/v1/visits and /downloads: one object per day with a count per reason.
+ *
  * GTM-186 (signed by Albert 19-11 12:26): hourly totals. Each visit and each download click that is counted also adds one to (UTC hour, kind), kind visit or download, in a separate table with no other column: no page, language, referrer kind, system or anything about the person. Rows older than 48 hours are deleted in the same write and when the totals are read. Public read-only totals of the last 48 hours at /wp-json/rosmarops/v1/hours, with Cache-Control: max-age=60.
  */
 
@@ -101,6 +107,11 @@ function rosmarops_is_bot($server) {
 function rosmarops_is_prefetch($server) {
 	$purpose = strtolower(($server['HTTP_SEC_PURPOSE'] ?? '') . ' ' . ($server['HTTP_PURPOSE'] ?? '') . ' ' . ($server['HTTP_X_MOZ'] ?? ''));
 	return strpos($purpose, 'prefetch') !== false || strpos($purpose, 'prerender') !== false;
+}
+
+/** GTM-240: whether the browser says this request is a navigation (a person following a link). Looked at, never kept. */
+function rosmarops_is_navigation($server) {
+	return strtolower(trim((string) ($server['HTTP_SEC_FETCH_MODE'] ?? ''))) === 'navigate';
 }
 
 /** Redirect target for an os key. */
@@ -220,11 +231,21 @@ function rosmarops_dl_people($server, $src, $lang, $os, $day) {
 }
 
 /**
- * Counts a click on a download route, unless it comes from the team, a robot or a prefetch (GTM-200), and then the
+ * Counts a click on a download route, unless it comes from the team, a robot or a prefetch (GTM-200), or is not a
+ * navigation (GTM-240), and then the
  * person, by rosmarops_dl_people. Returns whether the click was counted. The redirect is the same either way.
  */
 function rosmarops_dl_handle($method, $get, $server, $cookies, $lang) {
-	if ($method !== 'GET' || rosmarops_is_team($cookies) || rosmarops_is_bot($server) || rosmarops_is_prefetch($server)) {
+	if ($method !== 'GET' || rosmarops_is_team($cookies) || rosmarops_is_prefetch($server)) {
+		return false;
+	}
+	// GTM-240: what is not counted for these two reasons is counted apart, as a total per day.
+	if (rosmarops_is_bot($server)) {
+		rosmarops_discard('download', 'robots');
+		return false;
+	}
+	if (!rosmarops_is_navigation($server)) {
+		rosmarops_discard('download', 'not_navigate');
 		return false;
 	}
 	$src = rosmarops_dl_source($get['from'] ?? null);
@@ -262,6 +283,7 @@ add_action('rest_api_init', function () {
 			$res = new WP_REST_Response([
 				'generated_at' => gmdate('Y-m-d\TH:i:s\Z'),
 				'rows'         => rosmarops_dl_rows(),
+				'discarded'    => rosmarops_discards_rows('download'),  // GTM-240
 			]);
 			$res->header('Cache-Control', 'public, max-age=3600');
 			return $res;
@@ -280,6 +302,88 @@ add_action('rest_api_init', function () {
 	]);
 });
 
+
+// --------------------------------------------------------------------------------------- what is not counted (GTM-240)
+
+/*
+ * GTM-240 (signed by Albert with block 246): what the counters leave out, counted apart. One total per UTC day, kind and
+ * reason, and nothing else: no page, IP, fingerprint, user agent or anything about the person. Reasons:
+ * - visit: origin (the POST does not come from rosmarops.com), robots (no user agent, or one on the robots list) and
+ *   webdriver (an automated browser: visits.js sends this note instead of a visit);
+ * - download: robots, and not_navigate (the request is not a navigation: no Sec-Fetch-Mode: navigate).
+ * The team and prefetches are left out as before and are not counted here. Kept like the other counts, read for the
+ * last ROSMAROPS_DL_DAYS days.
+ */
+const ROSMAROPS_DISCARD_REASONS = [
+	'visit'    => ['origin', 'robots', 'webdriver'],
+	'download' => ['robots', 'not_navigate'],
+];
+
+function rosmarops_discards_table() {
+	global $wpdb;
+	return $wpdb->base_prefix . 'rosmarops_discards';
+}
+
+function rosmarops_discards_create_table() {
+	global $wpdb;
+	$t = rosmarops_discards_table();
+	$wpdb->query(
+		"CREATE TABLE IF NOT EXISTS `$t` (
+			day DATE NOT NULL,
+			kind VARCHAR(8) NOT NULL,
+			reason VARCHAR(16) NOT NULL,
+			count INT UNSIGNED NOT NULL DEFAULT 0,
+			PRIMARY KEY (day, kind, reason)
+		) " . $wpdb->get_charset_collate()
+	);
+}
+
+/** Adds one to (UTC day, kind, reason). Only reasons of the closed list; nothing else is written. */
+function rosmarops_discard($kind, $reason, $day = null) {
+	if (!in_array($reason, ROSMAROPS_DISCARD_REASONS[$kind] ?? [], true)) {
+		return false;
+	}
+	global $wpdb;
+	$t   = rosmarops_discards_table();
+	$sql = $wpdb->prepare(
+		"INSERT INTO `$t` (day, kind, reason, count) VALUES (%s, %s, %s, 1) ON DUPLICATE KEY UPDATE count = count + 1",
+		$day ?? rosmarops_visits_today(),
+		$kind,
+		$reason
+	);
+	$suppress = $wpdb->suppress_errors(true);
+	$ok       = $wpdb->query($sql);
+	if ($ok === false) {
+		rosmarops_discards_create_table();
+		$ok = $wpdb->query($sql);
+	}
+	$wpdb->suppress_errors($suppress);
+	return $ok !== false;
+}
+
+/**
+ * The public totals of one kind: one object per UTC day that has any, oldest first, with every reason of that kind
+ * (0 when none): [{"day": "2026-11-29", "robots": 3, "not_navigate": 12}, …]. A read never creates the table.
+ */
+function rosmarops_discards_rows($kind, $today = null) {
+	global $wpdb;
+	$t     = rosmarops_discards_table();
+	$today = $today ?? gmdate('Y-m-d');
+	$since = gmdate('Y-m-d', strtotime($today . ' UTC') - (ROSMAROPS_DL_DAYS - 1) * 86400);
+	$suppress = $wpdb->suppress_errors(true);
+	$res      = $wpdb->get_results($wpdb->prepare("SELECT day, reason, count FROM `$t` WHERE kind = %s AND day >= %s ORDER BY day, reason", $kind, $since), ARRAY_A);
+	$wpdb->suppress_errors($suppress);
+	$days = [];
+	foreach ((array) $res as $r) {
+		if (!isset($days[$r['day']])) {
+			$days[$r['day']] = ['day' => $r['day']] + array_fill_keys(ROSMAROPS_DISCARD_REASONS[$kind], 0);
+		}
+		if (isset($days[$r['day']][$r['reason']])) {
+			$days[$r['day']][$r['reason']] = (int) $r['count'];
+		}
+	}
+	return array_values($days);
+}
 
 // --------------------------------------------------------------------------------------- hourly totals (GTM-186)
 
@@ -544,16 +648,21 @@ function rosmarops_visits_via($raw) {
 
 /** Whether a POST counts: from our own pages, not a prefetch, not a bot, not the team. Headers are looked at, never kept. */
 function rosmarops_visits_accept($server, $cookies) {
+	return rosmarops_visits_refusal($server, $cookies) === null;
+}
+
+/** Why a POST does not count (origin, prefetch, robots, team), or null when it does. Checked in this order. */
+function rosmarops_visits_refusal($server, $cookies) {
 	if (($server['HTTP_ORIGIN'] ?? '') !== ROSMAROPS_VISITS_ORIGIN) {
-		return false;
+		return 'origin';
 	}
 	if (rosmarops_is_prefetch($server)) {
-		return false;
+		return 'prefetch';
 	}
 	if (rosmarops_is_bot($server)) {
-		return false;
+		return 'robots';
 	}
-	return !rosmarops_is_team($cookies);
+	return rosmarops_is_team($cookies) ? 'team' : null;
 }
 
 /** Adds one to (UTC day, page, language, referrer kind, channel). Only this table is written. */
@@ -579,12 +688,27 @@ function rosmarops_visits_count($page, $lang, $ref, $day = null, $via = '') {
 	return $ok !== false;
 }
 
-/** Counts a POST body {"p": path, "r": referrer domain, "v": channel}, if the request is accepted. */
+/**
+ * Counts a POST body {"p": path, "r": referrer domain, "v": channel}, if the request is accepted. GTM-240: a refusal for
+ * its origin or for being a robot, and the note an automated browser sends instead of a visit ({"d": "webdriver"}),
+ * add one to that reason's total of the day; nothing else of the request is kept.
+ */
 function rosmarops_visits_handle($body, $server, $cookies) {
-	if (!rosmarops_visits_accept($server, $cookies) || !is_string($body) || strlen($body) > ROSMAROPS_VISITS_MAX_BODY) {
+	if (!is_string($body) || strlen($body) > ROSMAROPS_VISITS_MAX_BODY) {
+		return false;
+	}
+	$refusal = rosmarops_visits_refusal($server, $cookies);
+	if ($refusal !== null) {
+		if ($refusal === 'origin' || $refusal === 'robots') {
+			rosmarops_discard('visit', $refusal);
+		}
 		return false;
 	}
 	$in = json_decode($body, true);
+	if (is_array($in) && ($in['d'] ?? null) === 'webdriver') {
+		rosmarops_discard('visit', 'webdriver');
+		return false;
+	}
 	if (!is_array($in) || !array_key_exists('p', $in)) {
 		return false;
 	}
@@ -800,6 +924,7 @@ if (ROSMAROPS_VISITS_ON) {
 					'generated_at' => gmdate('Y-m-d\TH:i:s\Z'),
 					'rows'         => rosmarops_visits_rows(),
 					'people'       => rosmarops_people_rows(),
+					'discarded'    => rosmarops_discards_rows('visit'),  // GTM-240
 				]);
 				$res->header('Cache-Control', 'public, max-age=3600');
 				return $res;
@@ -828,6 +953,6 @@ if (ROSMAROPS_VISITS_ON) {
 	});
 	// WordPress pages (blogs, privacy, about): the same script as the static pages.
 	add_action('wp_enqueue_scripts', function () {
-		wp_enqueue_script('rosmarops-visits', ROSMAROPS_VISITS_ORIGIN . '/assets/visits/visits.js', [], '4', true);
+		wp_enqueue_script('rosmarops-visits', ROSMAROPS_VISITS_ORIGIN . '/assets/visits/visits.js', [], '5', true);
 	});
 }

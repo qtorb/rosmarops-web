@@ -482,7 +482,7 @@ def page(lang, t, *, path, title, description, alternates, jsonld, body, og_type
     tail = [
         '<script src="/assets/consent/cookieconsent.umd.js?v=3.1.0" defer></script>',
         '<script src="/assets/consent/consent.js?v=5" defer></script>',
-        '<script src="/assets/visits/visits.js?v=4" defer></script>',  # GTM-111
+        '<script src="/assets/visits/visits.js?v=5" defer></script>',  # GTM-111
         "</body>",
         "</html>",
         "",
@@ -1217,7 +1217,7 @@ def build_static_about():
 <nav>{nav}{switch}{extra}</nav>
 </div></footer>
 <script src="/assets/consent/cookieconsent.umd.js?v=3.1.0" defer></script>
-<script src="/assets/consent/consent.js?v=5" defer></script><script src="/assets/visits/visits.js?v=4" defer></script>
+<script src="/assets/consent/consent.js?v=5" defer></script><script src="/assets/visits/visits.js?v=5" defer></script>
 </body>
 </html>
 """

@@ -64,7 +64,7 @@ class DownloadPeople(unittest.TestCase):
         self.srv.req("/wp-json/rosmarops/v1/visits", "POST", json.dumps({"p": "/", "r": ""}), h)
 
     def click(self, ua=UA, headers=None, path="/download?from=home&os=windows"):
-        h = {"User-Agent": ua}
+        h = {"User-Agent": ua, "Sec-Fetch-Mode": "navigate"}  # GTM-240: a click is a navigation
         h.update(headers or {})
         r = urllib.request.Request(f"http://127.0.0.1:{self.srv.port}{path}", headers=h)
         try:
@@ -136,7 +136,7 @@ class DownloadPeople(unittest.TestCase):
         self.click(ua=UA2)
         with urllib.request.urlopen(f"http://127.0.0.1:{self.srv.port}/wp-json/rosmarops/v1/downloads", timeout=5) as res:
             d = json.loads(res.read().decode())
-        self.assertEqual(set(d), {"generated_at", "rows"})
+        self.assertEqual(set(d), {"generated_at", "rows", "discarded"})  # GTM-240 adds discarded
         self.assertEqual(d["rows"], [{"day": "2026-11-23", "from": "home", "lang": "en", "os": "windows", "count": 2,
                                       "people": 1}])
 
