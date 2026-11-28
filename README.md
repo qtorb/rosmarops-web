@@ -2,6 +2,27 @@
 
 Static pages of rosmarops.com that live outside WordPress: the English home (`/`), the Spanish home (`/es/`) and `llms.txt`.
 
+## What answer engines read: `llms.txt`, `llms-full.txt` and structured data (GTM-238)
+
+- **`llms.txt`:** edit `observatory/data/llms.txt`, never `site/llms.txt`. The source keeps the generators' markers (`<!-- agents:scored -->` for the agent lists, rewritten by `observatory/agent_lists.py render`, and `<!-- observatory agents:start -->`, rewritten by the build). The build writes `site/llms.txt` from it without the markers, because a reader of the served text would see them as text. A test fails if the served file contains `<!--`.
+  - **To add or remove a line by hand:** edit the source outside the markers and run `python3 observatory/site_check.py --stage`.
+  - Lines inside the markers come from the data: the agent files, the standing pages, the templates and the public videos.
+- **`llms-full.txt`:** the main pages in one file, in English. Built at the end of `observatory/build.py` by `observatory/llms_full.py`, from the pages already built.
+  - Order: home, methodology, FAQ, agent map, Control Baseline, the two family pages, each published result, the three question pages, Academy and the two lessons.
+  - Each section has the page's `h1`, `Source:`, `Updated:` when the page has a date (its `dateModified` or `article:modified_time`), and its main text without header, menu, footer or scripts.
+  - Elements that sit side by side on the page (buttons, links of the same row, the cells of a table row) are on lines of their own (GTM-238 §8).
+  - The only text of its own is the header (vigil `docs/research/2026-11-28-geo-arreglos-web.md` §2).
+  - A result that is not published yet has no page, so it is not in the file.
+  - The deploy uploads it and sends it to IndexNow with the rest.
+- **Structured data:**
+  - The agent map, the Control Baseline page, each family page and each result page carry a schema.org `Dataset`, with the RosmarOps Organization as creator and CC BY 4.0 (the licence the Observatory already declares for its data).
+  - The map's and the Control Baseline page's `dateModified` is the date the page shows. A family page shows no date, so it has none.
+  - The `distribution` of the Control Baseline page and the families lists each published result's `latest.json`; a result page links its own JSON.
+  - Academy carries a `Course` with its published lessons.
+  - The homes' `SoftwareApplication` gets `softwareVersion` from the version the release workflow copies into `observatory/data/map/` (`rosmarops_version`), and the Microsoft Store and Homebrew addresses in `sameAs`.
+  - The homes' `Organization` has the YouTube channel (`https://www.youtube.com/@RosmarOps`) in `sameAs` (block 237).
+- **Tests:** `observatory/tests/test_geo.py`.
+
 - Edit files under `site/`. A push to `main` starts the deploy workflow, which waits for Albert's approval in the `production` environment and then uploads only those three files to OVH over SFTP. Nothing else on the server is changed or deleted.
 - Every public sentence is verified by the product advisor before it lands here.
 - The blogs (`/blog/`, `/es/blog/`) are WordPress and are not managed from this repo.
@@ -14,6 +35,7 @@ What the server keeps, with no IP address, cookie, browser data or identifier (t
   - **People who download (GTM-200):** each row also has `people`. A counted click adds one to it when the visitor's fingerprint of the day (the same one as the visit counter) already has a visit counted today and no click counted today. A click with no visit before it counts as a click, not a person. The fingerprints of today's clicks are kept in `rosmarops_download_prints` (one column), which is emptied at the same day change as the visit fingerprints. The days before the change carry `people: 0`.
 - **Visits:** one count per UTC day, page, language, kind of referrer and channel (`rosmarops_visits`), and different people per UTC day, language, kind of referrer and channel (`rosmarops_people`, from a fingerprint that only exists that day). Kept with no time limit. Public at `/wp-json/rosmarops/v1/visits` (last 400 days).
   - **Channel, `via` (GTM-220):** which channel a shared link came through, when the link says so. Add `?via=` to a page address you share: `li` (LinkedIn), `x`, `yt` (YouTube), `mail`, `wa` (WhatsApp), `hn` (Hacker News), `reddit`, `lobsters`, `awesome` (an awesome list) or `qtorb` (qtorb.com), for example `https://rosmarops.com/?via=hn`. Without `via`, the page reads `utm_source=` instead, with the same values. Upper case is fine. Any other value is kept as `other`, and an address with neither as an empty `via`. It is a column of its own: the kind of referrer is kept as before. A person counts with the channel of their first visit of the day. Rows and people from before the change have `via` empty; the first visit or read after the change adds the column to the two tables. Download clicks do not keep the channel: see vigil `docs/research/2026-11-26-gtm-captacion-propuesta.md` and the GTM-220 PR.
+  - **AI assistants (GTM-238, block 235):** the kinds of referrer include `chatgpt`, `perplexity`, `claude`, `gemini`, `deepseek` (chat.deepseek.com), `kimi` (kimi.com, kimi.moonshot.cn), `doubao` (doubao.com), `qwen` (chat.qwen.ai, tongyi.aliyun.com) and `copilot` (copilot.microsoft.com). The channels include `chatgpt` and `perplexity`: `utm_source=chatgpt.com` and `utm_source=perplexity.ai`, which those assistants add to their links, are kept under those names. Only the kind or the channel's name is kept, never a domain. The privacy texts list no values and did not change.
 - **Hourly totals (GTM-186):** one total per UTC hour for visits and one for download clicks (`rosmarops_hourly`: the hour, `visit` or `download`, and the count; no page, language, referrer, system or anything about the person). Every visit and click counted above also adds one here. Rows older than 48 hours are deleted when a count is written and when the totals are read; there is no scheduled job for it. Public at `/wp-json/rosmarops/v1/hours`: the last 48 hours, oldest first, `[{"hour": "2026-11-19T10:00:00Z", "visits": n, "downloads": n}, …]`, with an hour at 0 when nothing was counted, and `Cache-Control: max-age=60`.
 
 Tests: `wp/tests/test_downloads.py`, `test_visits.py`, `test_hourly.py` and `test_download_people.py` (see `wp/tests/README.md`).

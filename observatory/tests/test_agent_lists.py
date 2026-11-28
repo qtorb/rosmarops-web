@@ -157,17 +157,17 @@ class Checks(unittest.TestCase):
                                              "<!-- /agents:scored -->.").replace(
                 'content="Today it evaluates <!-- agents:scored -->Claude Code, Cursor and Hermes Agent<!-- /agents:scored -->."',
                 'content="Today it evaluates Claude Code, Cursor and Hermes Agent."'),
-            "site/llms.txt": "- [RosmarOps 0.3.0](x): detects Codex and Cline\n",
+            "observatory/data/llms.txt": "- [RosmarOps 0.3.0](x): detects Codex and Cline\n",
         })
-        excl = [{"page": "site/llms.txt", "contains": "[RosmarOps 0.3.0](", "reason": "post title"}]
+        excl = [{"page": "observatory/data/llms.txt", "contains": "[RosmarOps 0.3.0](", "reason": "post title"}]
         self.assertEqual(al.check_pages(AGENTS, excl, self.tmp), [])
 
     def test_d_list_outside_markers_fails(self):
         self.pages({"site/es/index.html": "<html><body><p>Hoy evalúa Claude Code y Cursor.</p>"
                                           "<div class=\"row\"><span class=\"chip\">Cline</span><span class=\"chip\">Codex</span></div></body></html>",
-                    "site/llms.txt": "- [RosmarOps 0.3.0](x): detects Codex and Cline\n"})
+                    "observatory/data/llms.txt": "- [RosmarOps 0.3.0](x): detects Codex and Cline\n"})
         errs = al.check_pages(AGENTS, [], self.tmp)
-        self.assertEqual([e.split(":")[0] for e in errs], ["site/es/index.html", "site/es/index.html", "site/llms.txt"], errs)
+        self.assertEqual([e.split(":")[0] for e in errs], ["site/es/index.html", "site/es/index.html", "observatory/data/llms.txt"], errs)
 
     def test_d_same_list_without_markers_fails_in_the_body(self):
         # Even the right list counts: visible lists live between markers, only the meta and JSON-LD hold copies.

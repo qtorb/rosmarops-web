@@ -32,12 +32,12 @@ SAMPLE = ROOT / "site" / "sample-report"
 REPO = "qtorb/rosmarops"
 API = "https://api.github.com/repos/" + REPO
 
-# The 13 pages with the agent lists, and their language.
+# The 13 pages with the agent lists, and their language (llms.txt by its source, GTM-238).
 PAGES = {
     "site/index.html": "en", "site/es/index.html": "es", "site/ca/index.html": "ca",
     "site/methodology/index.html": "en", "site/es/metodologia/index.html": "es", "site/ca/metodologia/index.html": "ca",
     "site/faq/index.html": "en", "site/es/preguntas-frecuentes/index.html": "es", "site/ca/preguntes-frequents/index.html": "ca",
-    "site/llms.txt": "en",
+    "observatory/data/llms.txt": "en",  # GTM-238: the source of site/llms.txt, which is served without the markers
     "wp/pages/about-en.html": "en", "wp/pages/que-es-rosmarops-es.html": "es", "wp/pages/que-es-rosmarops-ca.html": "ca",
 }
 # GTM-137 (12-11) left the homes' «RosmarOps checks these nine: …» sentence by hand; GTM-153 (13-11) generates it

@@ -184,6 +184,10 @@ class Visits(unittest.TestCase):
                 "www.google.es": "google", "www.google.co.uk": "google", "www.bing.com": "bing", "github.com": "github",
                 "lnkd.in": "linkedin", "t.co": "x", "old.reddit.com": "reddit", "chatgpt.com": "chatgpt",
                 "www.perplexity.ai": "perplexity", "claude.ai": "claude", "evil.example": "other",
+                # GTM-238 §5
+                "chat.deepseek.com": "deepseek", "kimi.com": "kimi", "kimi.moonshot.cn": "kimi", "doubao.com": "doubao",
+                "www.doubao.com": "doubao", "chat.qwen.ai": "qwen", "tongyi.aliyun.com": "qwen",
+                "copilot.microsoft.com": "copilot", "deepseek.com": "other", "qwen.ai": "other",
                 "google.evil.example": "other", "bad host!": "other", "GITHUB.COM": "github"}
         for r in refs:
             self.visit("/methodology/", r)
@@ -394,7 +398,7 @@ class People(unittest.TestCase):
         self.assertEqual(d["people"], [{"day": "2026-11-09", "lang": "en", "ref": "google", "via": "", "count": 1}])
 
 
-VIAS = ["li", "x", "yt", "mail", "wa", "hn", "reddit", "lobsters", "awesome", "qtorb"]
+VIAS = ["li", "x", "yt", "mail", "wa", "hn", "reddit", "lobsters", "awesome", "qtorb", "chatgpt", "perplexity"]
 
 
 @unittest.skipUnless(db_available(), "no MySQL/MariaDB reachable")
@@ -435,6 +439,16 @@ class Via(unittest.TestCase):
         for v in ["facebook", "hn2", "../hn", "li x", "\u00e9", "a" * 40]:
             self.visit({"p": "/methodology/", "r": "", "v": v})
         self.assertEqual(self.vias(), {"other": 6})
+
+    def test_assistants_utm_source_is_their_name_not_a_domain(self):
+        """GTM-238 §5: utm_source=chatgpt.com and utm_source=perplexity.ai (what these assistants put in their links)
+        are kept as chatgpt and perplexity; no domain is stored anywhere."""
+        for v in ["chatgpt.com", "ChatGPT.com", "perplexity.ai", "openai.com", "chatgpt.com.evil.example"]:
+            self.visit({"p": "/methodology/", "r": "", "v": v})
+        self.assertEqual(self.vias(), {"chatgpt": 2, "perplexity": 1, "other": 2})
+        dump = mysql(f"SELECT * FROM {TABLE}") + mysql(f"SELECT * FROM {PEOPLE}")
+        for domain in ("chatgpt.com", "perplexity.ai", "openai.com", "evil.example"):
+            self.assertNotIn(domain, dump)
 
     def test_uppercase_from_an_old_page_is_lowercased(self):
         self.visit({"p": "/methodology/", "r": "", "v": "HN"})
