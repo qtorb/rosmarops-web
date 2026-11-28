@@ -157,13 +157,16 @@ class Pages(unittest.TestCase):
                     self.assertIn(f'<link rel="alternate" hreflang="{l2}" href="https://rosmarops.com{p}">', s)
 
     def test_not_in_the_sitemap_or_llms(self):
-        """Never in llms.txt. In sitemap-pages.xml only while Academy is open; never in another sitemap."""
+        """The lessons are never in llms.txt; the Academy page is, once open (GTM-238 §1, its EN address). In
+        sitemap-pages.xml only while Academy is open; never in another sitemap."""
         open_ = academy.is_open(ENTRY)
         for f in list(SITE.glob("sitemap*.xml")) + [SITE / "llms.txt"]:
             if f.exists():
                 s = f.read_text(encoding="utf-8")
                 for p in COURSE_PATHS:
-                    if open_ and f.name == "sitemap-pages.xml":
+                    if f.name == "llms.txt" and p == ENTRY["path"]["en"]:
+                        self.assertEqual(f"rosmarops.com{p})" in s, open_)
+                    elif open_ and f.name == "sitemap-pages.xml":
                         self.assertIn(f"<loc>https://rosmarops.com{p}</loc>", s, f.name)
                     else:
                         self.assertNotIn(f"rosmarops.com{p}", s, f.name)

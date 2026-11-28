@@ -1,0 +1,737 @@
+# RosmarOps: full text
+
+> The main pages of rosmarops.com in one file, in English. Each section gives its source address and, when the page has one, its date.
+
+## Your AI agents now launch other agents. Understand what they can do, and decide what to change.
+Source: https://rosmarops.com/
+
+Free · Open source · Read-only
+RosmarOps reads the configuration of your agents, orchestrators and subagents on your computer and turns it into one report: a short list of problems and the first thing to change. It only reads and changes nothing.
+Mac (preview)
+Linux
+On Windows, from the Microsoft Store: no blue window. Want the latest version right away? Download it from GitHub. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program isn't signed yet. · How to check it's authentic
+It's open source. RosmarOps only reads your configuration, and nothing leaves your computer unless you approve it.
+without asking your permission
+asks you first
+Simplified example of an agent as it comes installed
+An agent that launches others
+### When one agent puts other agents to work
+It tells you which agents an orchestrator such as Paperclip can put to work without asking you, and what those agents can reach. It reads only the header of each Claude Code subagent and tells you when one works without asking you, runs a command of its own or connects to MCP servers defined in its file.
+What is an AI agent orchestrator?
+What can Claude Code subagents do without asking you?
+Is it true?
+### What they do as they come installed
+We checked them one by one, on the same reference computer, reading their code and their official documentation. It changes with every version, and we review it with each of ours.
+A model decides, not you
+#### Another AI approves what your agent does
+Claude Code and Cursor come set up so that a classifier model decides which actions go ahead, instead of asking you each time.
+Claude Code · Cursor
+The file they all read
+#### One file in your project gives instructions to several agents at once
+It's called AGENTS.md, and many agents read it. If one changes it, it changes what the others do.
+Cursor · Codex · GitHub Copilot · Cline · Grok Build · Antigravity CLI
+Claude Code and Hermes Agent also read it in some cases.
+Goes online
+#### They search the internet without asking your permission
+Web search comes turned on by default. A search can send out part of what the agent has read.
+Gemini CLI · Grok Build
+RosmarOps checks these twelve: Claude Code · Cursor · Hermes Agent · Codex · Grok Build · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your space
+See each agent in the Observatory
+And on my computer?
+### What you see above is how they come. Yours may be different.
+It depends on how you have set them up, on the keys stored on your computer and on the other agents you use. RosmarOps gives you a score for each agent, the first thing worth changing and how much it improves if you do.
+Example · made-up computer
+Antigravity CLI · Exposed
+From 0 to 100. The higher, the less exposed.
+The first thing worth changing
+Your Stripe key is saved in git
+With the exact change, ready to copy and paste into your agent.
+If you change it, the score goes up from 11 to 13
+It stays red while any urgent warning is left. It leaves red when there are none left, because you fix them or mark that they don't affect you.
+- The report opens in three blocks: your result, your findings grouped by problem, and how to stop them coming back.
+- At your next check it tells you what you fixed. It only counts a finding as fixed if it checked the whole place.
+- If you already use a RosmarOps template in Claude Code, Grok Build or Cursor, it tells you and stops offering it. See the templates
+- It tells you when an MCP server starts without a fixed version, or when Claude Code automatically approves every MCP server in a project. What is an MCP server?
+See the full report
+Can I trust it?
+### Three promises you can check
+#### It only reads
+It doesn't change your files or your agents. It tells you what to change, and you decide.
+#### Nothing leaves without your permission
+Nothing it reads on your computer leaves without your permission, and your keys never do. With your permission it can send your results, encrypted, to your space, the problem list if something fails, and usage statistics. What exactly it sends
+#### Open source
+You can read the code. Every version comes with its checksum and an attestation of how it was built, so you can check that it's ours.
+Every promise and how to check it
+### Start with your computer
+Three steps, a few minutes: download it and open it, with nothing to install and no account to create · it reads your configuration without changing anything · it tells you what to change, in order of importance.
+Mac (preview)
+Linux
+Want the latest version right away? Download it from GitHub. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program isn't signed yet.
+Then follow how your score changes across all your computers: create your free space.
+How we calculate the score: methodology. What it doesn't look at: limits.
+
+## How the Agent Posture Score is calculated
+Source: https://rosmarops.com/methodology/
+Updated: 2026-11-23
+
+Method version: index 7. Last updated: 23 November 2026.
+RosmarOps reads the configuration of your AI coding agents and draws an exposure map: what each agent can read and change, which keys it can reach, and whether one agent can change another agent's configuration or instructions. The Agent Posture Score turns that map into a number out of 100. This page is the whole method. Nothing in it is secret.
+### One score per agent
+RosmarOps gives each agent it evaluates its own Agent Posture Score, out of 100. Higher is better.
+### Which agents are scored
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet: the report lists them as detected, not evaluated yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. The report says so. By default, Grok Build also loads the MCP servers, hooks, rules and instructions of Claude Code and Cursor, so its score counts them too.
+### The band comes from the traffic light
+The score never contradicts the agent's own traffic light, because that agent's worst finding sets the band and the score moves inside it:
+- 0–49, red: Exposed.
+- 50–79, yellow: Open gaps.
+- 80–100, green: Contained.
+A 79 is not "nearly fine". It still has gaps.
+### What each finding weighs
+Red findings:
+- a high-privilege credential the agent can read and send out: 20;
+- being able to change another agent's configuration: 15;
+- being able to change its own configuration: 15;
+- a high-privilege credential saved in a git repository: 20, or 30 if that repository has a remote;
+- an agent that can move money through a connected service without asking you, or with another AI model deciding instead of you: 20;
+- an agent that can change your infrastructure or your database through a connected service without asking you: 15.
+Yellow findings:
+- a medium credential it can read and send out (or one RosmarOps can't classify), or a high-privilege one it can only read: 8;
+- another agent's instructions it can rewrite: 6;
+- its own instructions: 4;
+- a medium credential saved in git: 8;
+- an agent that can move money through a connected service, after asking you: 6;
+- an agent that can send messages in your name, write email drafts, or change your code, documents, calendar, issues or customer records through a connected service without asking you: 8;
+- an agent that works without you when others can give it orders: 12 if anyone who joins its chat can, 8 if it is a list of people, 4 if only its own scheduled tasks wake it;
+- an MCP server that starts without an exact version, so its code can change every time it starts: 6, or 9 if it loads in all your projects;
+- Claude Code set to automatically approve every MCP server a project brings: 8.
+Findings that can be red or yellow, depending on the case:
+- an agent that can use the terminal or another app on your computer for you: 15 for the terminal, an interpreter or any app by default; 6 for another app;
+- a Claude Code subagent that works without asking you: 15; one that runs a command of its own or connects to MCP servers defined in its file: 10 each. A subagent that does not say which tools it uses is shown, but does not weigh.
+If a credential finding reaches any project, not just one, its weight is multiplied by 1.5. A credential in git counts in every agent's score, because it doesn't depend on any agent. Medium credentials an agent can read but has no way to send out aren't findings, but each adds 2. Low-privilege keys, such as publishable or anonymous keys, and template values weigh nothing. The same applies to a connected service set up for all your projects. A payment key recognised only by the name of its variable counts as medium, because the name doesn't tell a live key from a test one.
+Why an agent that can pay without asking you weighs the most: if someone steals your card or bank details and uses them to pay, EU law makes your bank give you the money back first (Court of Justice of the EU, case C-70/25, 15 October 2026). But if your agent is fooled into paying, or pays by mistake within what you allowed it to do, the payment may count as made by you, and then that protection may not apply. This is not legal advice.
+Two things don't change the weight. Confidence doesn't: when RosmarOps has to assume something, it says so, but an assumption doesn't make the exposure lighter. And the number of copies doesn't: the same finding in 27 projects weighs the same as in one, because how far it reaches is already counted.
+### The formula
+Add up the weights: that's P. Inside the band, the score falls as P grows:
+score = bottom of the band + width of the band × 80 / (80 + P), rounded down.
+The widths are 49 for red, 29 for yellow and 20 for green. That has three consequences:
+- fixing something never lowers the score, and adding a problem never raises it;
+- because it's rounded down, a small fix doesn't always change the number when a lot is left;
+- 100 only happens when nothing was found.
+### A synthetic example
+An agent with four findings:
+- a high-privilege credential reachable from any project (30);
+- write access to another agent's configuration (15);
+- a medium credential reachable from any project (12);
+- its own instruction files (4).
+P is 61, the band is red, and the score is 27. Fixing the first one alone takes it to 35. Fixing everything takes it to 100.
+### When there is no score
+An agent only gets a score if RosmarOps could read everything it needs for that agent:
+- the capability graph was built and validated;
+- the run didn't time out while building it;
+- none of that agent's configuration sources failed to read;
+- no file failed to read in a way that could hide a credential.
+If any of those fails, the report says "No score" and gives the reason. An agent RosmarOps doesn't know how to evaluate yet isn't scored at all: the report lists it as detected, not evaluated yet. With no agents on the machine, the report says "No score: no AI agents found", never 100.
+### Your cloud accounts
+Agents that work in the cloud (Grok, Claude, ChatGPT, Codex, Gemini, GitHub Copilot and Comet) don't keep their settings on your computer, so RosmarOps can't read them. In your space you answer a few questions about each account, and the score comes from your answers with the same formula and the same bands. What each answer weighs:
+- it can run commands or use apps on your computer without asking each time: red, 15;
+- it can send, post or change things for you without asking, and it has access to your email, calendar, documents or repositories: red, 15;
+- it can work in your GitHub repositories, where the instructions your other agents read live: yellow, 6;
+- it has scheduled tasks or automations that run on their own: yellow, 4;
+- you've added a custom connector or MCP server: yellow, 4;
+- having your email, calendar or documents connected adds 2.
+Three rules. "I don't know" counts as "Yes", because we can't assume the best. Since we can't check your answers, an account's score never goes above 79: it's never "Contained". And if you answer no questions, it shows "No score". The question about whether it uses your conversations to train its models is shown, but it doesn't change the score: it's a privacy fact, not about what the agent can do.
+Your answers travel encrypted, just like your computers' results, and the server can't read them.
+### Which fixes count
+A finding only counts as fixed when RosmarOps checked its whole place in that run. If a project could not be finished, its findings stay not checked, not fixed. The score only moves when RosmarOps runs again and reads the new configuration. A fix that removes the exposure takes its whole weight off the score. A fix that narrows a credential finding from any project to one project keeps the finding but drops the ×1.5. If a setting narrows the exposure but, according to the vendor's own documentation, doesn't close it, the score doesn't move. The report says what is left instead.
+Before you change anything, the report tells you how much the score would rise if you made today's suggested change.
+### Versions and comparisons
+The formula is versioned. The report keeps the method version next to every score, together with the versions of the detection rules and of the knowledge base it used. When the method changes, the report separates what changed on your machine from what changed in the method. When the detection rules or the knowledge base change, it says the score is not comparable with the previous one. When the agents evaluated change, or the number of projects drops by more than 10%, it says the two runs are not comparable.
+The score is for comparing yourself with yourself, not with anyone else.
+### Hiding things doesn't buy a better score
+- Make a source unreadable: you get no score, not a better one.
+- Remove more than 10% of your projects from the configuration: the report marks the comparison with the previous run as not comparable.
+- Uninstall an agent: it drops out of the report and the comparison with the previous run is marked not comparable.
+- Actually remove a credential from disk: its finding disappears and its weight comes off the score.
+### What it does not measure
+- agents RosmarOps doesn't evaluate yet;
+- what an agent does while it runs, since it only reads configuration at rest;
+- what an MCP tool does internally;
+- the Windows credential store.
+### What a 100 means
+A 100 means: no exposure found in what was read. It never means secure, and it never means protected.
+### How we recommend an agent to start with
+It's RosmarOps's opinion, based on what the Observatory collects. We apply the same criterion to every agent we evaluate, and the recommendation changes when the product changes. We recommend an agent if it meets one of these two routes:
+- Route 1: factory class A or B, a read-only mode, and it asks you before running commands, by default.
+- Route 2: sandbox and network cut on by default on Windows, macOS and Linux.
+Our recommendation doesn't make it harmless: it means that, as it ships, it gives you more ways to control it. No company pays to appear or to be recommended.
+
+## RosmarOps: frequently asked questions
+Source: https://rosmarops.com/faq/
+
+### Does RosmarOps send my data anywhere?
+Only with your permission, and never your keys. It can send three things, always to app.rosmarops.com: your encrypted results, if you connect your space; the problem list, if something fails and you press «Send»; and usage statistics, if you say yes when it asks. It never sends your keys, files, paths or settings. What exactly it sends is in the program's privacy policy. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
+### Does it change anything on my machine?
+No. It only writes its own reports to its own folder. RosmarOps suggests; you make the change.
+### Which agents does it evaluate?
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
+### Can I use it on a work computer?
+Yes, but tell your security team first. To look for keys, RosmarOps reads the files in your code projects, and some security systems flag many file reads in a short time. It does not open images, documents or other binary files, and it never changes or sends anything without your permission.
+### What does it actually look at?
+The configuration of your AI coding agents, at rest: what each agent can read and change, which keys it can reach, and whether one agent can change another agent's configuration or instructions. It doesn't watch what an agent does while it runs. For agents that run in the cloud, see how to review their access.
+### What does a low score mean?
+That an agent can reach a lot with the permissions it has today. It is an exposure map, not a verdict on whether a machine has been attacked.
+### What does a score of 100 mean?
+No exposure found in what was read. It never means secure, and it never means protected.
+### Why does it sometimes say "No score"?
+Because it couldn't read something it needs for that agent, and what wasn't read doesn't count as clean. The report says what failed.
+### Can I compare my score with someone else's?
+No. The score is for comparing yourself with yourself. Machines differ in agents, projects and keys, and the report only compares two runs of your machine when the same agents were evaluated, with the same detection rules, and no more than 10% of the projects dropped out.
+### How is the score calculated?
+With a public, versioned formula. The whole method is on the methodology page.
+### Can I download it?
+Yes. On Windows, from the Microsoft Store: it installs in one click and without the blue window. If you want the newest version right away, it's on GitHub, but Windows will warn you because the program isn't signed yet. On Linux, and on Mac in preview, from their download page. Before opening it, you can check it's authentic.
+### Is it an antivirus?
+No. RosmarOps doesn't block anything or watch your agents while they work. It gives you clarity: what each one can do with the configuration you have today and what to change first. You make the change.
+### Do I need to know how to code?
+Not to read your score and the first change. Most changes come with instructions to paste into your agent, which shows you the change before making it. Keys are changed by hand, on purpose.
+### Can my antivirus warn me?
+It can. RosmarOps reads files where keys are usually kept, and that's what antivirus software watches. It only reads and doesn't connect to anything without your permission. We explain each alert here.
+### What is an AI agent orchestrator?
+An AI agent orchestrator is a program that launches several AI agents at once, such as Claude Code or Codex, and hands each one part of the work. More: What is an AI agent orchestrator?
+### What can Claude Code subagents do without asking you?
+A Claude Code subagent can do whatever the header of its file allows: if the header lists no tools, it inherits every tool of the conversation, and it can have its own permission mode, its own commands and its own MCP servers. More: What can Claude Code subagents do without asking you?
+### What is an MCP server, and why does it give an AI agent power?
+An MCP server gives an AI agent a new tool, such as reading your email or writing to your repository, and the agent can then do everything that server's key allows. More: What is an MCP server, and why does it give an AI agent power?
+### Does this website track me?
+Only if you accept analytics cookies. Then it uses Google Analytics to count visits; if you don't accept, it doesn't load. You can change your choice from "Cookie settings" at the bottom of every page. Details in Privacy and cookies.
+
+## How much can each AI agent do without asking you?
+Source: https://rosmarops.com/observatory/ai-agent-map/
+Updated: 2026-11-26
+
+Observatory · Agent map
+We install each agent as it comes, on the same test computer, and measure what it can do on its own: read your files, run programs, send data out or change what other agents do.
+What it's for
+- To choose. Before you install an agent, see what each one can do as it comes.
+- To know what to watch. If you already use one, see what it does without asking you: read your whole disk, run programs or send data out.
+- To know who decides. For each action, whether it asks you, another AI decides or it asks nobody. You see it when you open each agent.
+It doesn't say whether an agent is safe. It says how much it can do without you. What suits you depends on what you use it for.
+Calculated by RosmarOps 0.21.0 on the reference computer, on 26 November 2026. Updated with every version.
+Does little without asking you
+Does some things without asking you
+Does quite a lot without asking you
+Does a lot without asking you
+The factory score goes from 0 to 100: the higher, the less exposed. The class says what the design allows; the score, what is left exposed with the keys on the test computer.
+What one looks like inside
+Yo
+«Find out why the deploy is failing.»
+IA
+To understand it, it reads files in your project and also in other folders on the disk. It doesn't ask you.
+IA
+If it needs to run a program or send something to the internet, it doesn't ask you either: another AI, a classifier model, approves or blocks it.
+Claude Code, in its default mode. Source: its official documentation, read on 24 October 2026.
+It isn't a bug or an abuse: it's how it comes. That's why it's worth knowing.
+The six axes, without jargon
+### What each bar looks at
+#### Autonomy
+How many important things it does without asking you: read outside your project, write, run programs or send data out.
+Example: Claude Code, reads files anywhere on your disk without asking you.
+#### Reach
+How far it gets without asking you: only your project, your whole disk, or your disk and the internet too.
+Example: Claude Code, reaches your whole computer, not just the project.
+#### Contagion
+Whether it reads files other agents can change, or loads another agent's configuration. That way, what one does can change what another does.
+Example: Antigravity CLI, reads an instructions file other agents can change.
+#### Delegation
+Whether it is another AI, not you, that decides if an action goes ahead.
+Example: Claude Code, another AI decides whether it changes other agents, not you.
+#### Opacity
+How much of what it can do can't be seen by looking at its configuration, because it's decided in the app or on the server.
+Example: Claude Code, a classifier decides on the spot: you can't know beforehand what it will allow.
+#### Complexity
+How many files, layers and formats you have to check to know what it is allowed to do. The more there are, the easier it is for something to slip through.
+The first three weigh more, because they change most what can happen.
+What keeps coming up
+### Three patterns this season
+#### A model decides more and more
+Several agents now come ready for another AI to approve their actions instead of asking you.
+#### The file everyone reads
+One instructions file, like AGENTS.md, is read by several agents at once.
+#### What can't be checked
+Some keep their permissions inside the app, where neither you nor RosmarOps can check them.
+### This is each agent out of the box. Yours may be different.
+It depends on how you have set it up, on the keys on your computer and on the other agents you use.
+Check my computer
+Free · Windows, Mac (preview) and Linux
+### How we measure it and what it doesn't measure
+We measure each agent on its own, on the same test Windows machine and with its default settings. We measure contagion with all of them installed at once. When something can't be measured, we say so: no data never counts as good.
+Complexity counts what the vendor documents. An agent that documents little may look simpler than it is; what can't be read counts in opacity.
+Method · This version's data (exposure-potential.json)
+
+## The RosmarOps Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/
+
+Observatory › Control Baseline
+Criteria version 4
+Seven yes-or-no questions about a product that puts AI agents to work: what it does out of the box, what its agents inherit, where the keys are, and whether the work it does on its own can be seen and stopped. It is not a score and it does not say whether a product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### The seven criteria
+No.
+Criterion
+What has to be true
+When it applies
+M1
+What it does out of the box
+The official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.
+Always
+M2
+The agents' questions
+The documentation says whether the product removes the approval questions from the agents it launches, and there is a documented way to keep them.
+Only if it launches agents made by others
+M3
+What each agent inherits
+The documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.
+Only if the agents run on the computer or server of whoever uses it
+M4
+The keys of connected services
+They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+Always
+M5
+Work with nobody watching
+Runs that are scheduled or triggered by an event can be listed and turned off one by one from the product.
+Always
+M6
+Stopping
+One agent can be stopped, and every run at once, from the product.
+Always
+M7
+Security advisories
+The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+Always
+“From the product” includes its API.
+### Who meets it
+A product meets it when it has “Yes” on every criterion that applies to it. There is no score and no grade: only the count, for example “5 of 7”. “No answer” counts as not meeting it: if it is not written down and cannot be checked, the person using the product cannot know it either.
+### Families
+- Orchestrators and automation
+Products that put AI agents to work for you.
+- Agents on the vendor's computer
+AI agents that work on a machine the vendor provides.
+### How it is measured
+- First, the official documentation or the official code. The sentence is cited, with its address and the date.
+- If that does not settle it, a test on a new installation or account, with invented data.
+- If neither settles it, “No answer”, with the reason.
+We measure what the product allows and what it ships with, not any customer's account. Third-party sources do not count. The version or plan measured is stated. A result expires after 90 days.
+### Results
+No results have been published yet.
+### If you are the vendor
+- You see your result before it is published, with the evidence for each criterion, and you have 14 days to correct it.
+- A result changes with a public source: a page of your documentation, your code or a new release. A private conversation does not count.
+- If you disagree, your public reply is linked next to the result, as it is.
+- Nothing is charged, for measuring or for anything else. If the mistake is ours, it is corrected the same day and stays in the history.
+Write to albert@rosmarops.com.
+### What it does not say
+- How each person has the product set up
+- What the vendor does internally with the keys
+- How a model behaves when it meets a hidden instruction
+- Whether the product does its job well
+### Who does this
+It is measured by RosmarOps, a project by Albert Garcia Pujadas. Masover, which uses this baseline to choose an orchestrator, has the same owner. No vendor pays for or sponsors anything here.
+### The data
+Every result is in JSON, with its source and its date, and earlier ones are never deleted. You can reuse them under the CC BY 4.0 licence, citing RosmarOps.
+- The file format
+
+## Orchestrators and automation
+Source: https://rosmarops.com/observatory/control-baseline/orchestrators-and-automation/
+
+Observatory › Control Baseline › Orchestrators and automation
+Products that put one or several AI agents to work for you: they hand out tasks, start them at a set time or when something happens, and keep going when you are not looking.
+### What belongs here
+Three kinds of product belong here: orchestrators, which coordinate several agents; workflow automation, which chains steps and services with agents inside; and no-code builders, where you put an agent together without programming. Some are installed on your computer or your server and others are contracted in the vendor's cloud.
+### Why it matters
+When a product launches agents for you, what each agent can do without asking is no longer decided in the agent: the product decides it. That is why we look at what the product's documentation says, and not only the agent's.
+### What is measured
+The same seven criteria as for everyone, with official documentation, public code or a test.
+The seven criteria and how they are measured
+### Results
+No results have been published yet.
+### If you are the vendor
+- You see your result before it is published, with the evidence for each criterion, and you have 14 days to correct it.
+- A result changes with a public source: a page of your documentation, your code or a new release. A private conversation does not count.
+- If you disagree, your public reply is linked next to the result, as it is.
+- Nothing is charged, for measuring or for anything else. If the mistake is ours, it is corrected the same day and stays in the history.
+Write to albert@rosmarops.com.
+
+## Agents on the vendor's computer
+Source: https://rosmarops.com/observatory/control-baseline/agents-on-the-vendors-computer/
+
+Observatory › Control Baseline › Agents on the vendor's computer
+AI agents that do not run on your computer: the vendor gives them a whole machine in your name, with a browser, files, memory and your open sessions, and they keep working when you are away.
+### What belongs here
+A product belongs here if the vendor gives the agent its own computer in the vendor's cloud, the agent acts with your accounts and it can work without you in front of it. Chats that only answer do not belong here.
+### Why it matters
+On your computer, RosmarOps can read what each agent is allowed to do. Nobody from outside can get into the vendor's computer: all that is left is what the vendor documents. That is why everything here is measured with official documentation, and what the documentation does not say stays as “No answer”.
+### What is measured
+The same seven criteria as for everyone. We cannot test these products: some are only offered in certain countries or require a company account. Each result says where each answer comes from.
+The seven criteria and how they are measured
+### What the baseline does not measure yet
+In several of these products, the one who approves an action is not you: it is another AI model. Today's baseline asks what the agent does without asking you, but not who decides in your place, nor whether you can read a record of what the agent sent out. These are two questions we are studying to add, for every product.
+### Results
+No results have been published yet.
+### If you are the vendor
+- You see your result before it is published, with the evidence for each criterion, and you have 14 days to correct it.
+- A result changes with a public source: a page of your documentation, your code or a new release. A private conversation does not count.
+- If you disagree, your public reply is linked next to the result, as it is.
+- Nothing is charged, for measuring or for anything else. If the mistake is ours, it is corrected the same day and stays in the history.
+Write to albert@rosmarops.com.
+
+## What is an MCP server, and why does it give an AI agent power?
+Source: https://rosmarops.com/mcp-servers/
+
+An MCP server gives an AI agent a new tool, such as reading your email or writing to your repository, and the agent can then do everything that server's key allows.
+### What MCP is
+On its own, an AI agent can read and write text. To do things in the world it needs tools: reading your email, querying a database, opening a page, creating an issue. MCP is the standard protocol that connects an agent to tools and data from outside. Each MCP server is a new door you open for the agent.
+### Two kinds of door
+A local server is a program the agent starts on your computer, with your user and everything you can do. A remote server is an internet address the agent connects to on your behalf.
+### The key
+Almost every door has a key. To get into your email or your repository, the server needs a key for that service, and that key is often written in the same configuration file, next to the server, in plain text. The agent reaches exactly as far as the key does: with a server for your repository with write permission, it can write to your repository.
+### The less obvious part
+Each server tells the agent which tools it has and what they are for. A third party writes that description, and the agent reads it as part of its instructions. A badly made or ill-intentioned server can slip orders in that way.
+### Who opens the doors
+You, when you add a server. But also a project: a repository can bring its own file of servers. Claude Code loads servers from ~/.claude.json and from the repository's .mcp.json, and asks for your approval before using a project's servers. If you approve without looking, the door stays open.
+### How to use them with care
+- Install servers only from people you know, and remove the ones you no longer use.
+- Give each key the least permission: read only, if reading is enough.
+- Don't accept a project's servers without seeing what they do.
+- Keep keys out of the configuration file when the agent allows it.
+- Check now and then which doors each agent has open.
+### What RosmarOps tells you
+RosmarOps tells you which MCP servers each of your agents has, which file configured them and which keys it recognises among those they receive, without showing them. Run it again and it tells you which servers are new and which now point somewhere else.
+It reads the MCP configuration of Claude Code, Cursor, Cline, Codex, Grok Build, Gemini CLI, GitHub Copilot, Antigravity CLI and Hermes Agent.
+### Read more
+- What Claude Code can do on your computer
+- What Cursor can do on your computer
+- What can Claude Code subagents do without asking you?
+- Can one AI agent change another agent's configuration?
+- Download RosmarOps
+RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+
+## What can Claude Code subagents do without asking you?
+Source: https://rosmarops.com/claude-code-subagents/
+
+A Claude Code subagent can do whatever the header of its file allows: if the header lists no tools, it inherits every tool of the conversation, and it can have its own permission mode, its own commands and its own MCP servers.
+### What a subagent is
+A subagent is a job with a name of its own. Claude Code hands it a task, such as reviewing code or searching the documentation, and the subagent does it with its own instructions. Each one is a Markdown file with a YAML header, in the project's .claude/agents/ folder or in yours, ~/.claude/agents/.
+### Four things the header decides
+- Its tools. If the header lists none, the subagent inherits every tool of the conversation: reading, writing, running commands, going online.
+- Its permission mode. A subagent can have its own, including modes that don't ask, such as acceptEdits, auto, dontAsk or bypassPermissions. There is a limit: bypassPermissions only works if the main conversation already has it, and if the main conversation is in bypassPermissions, acceptEdits or auto, the subagent takes that mode and its own is ignored.
+- Hooks. Commands that run on their own at certain moments, for example before or after a tool is used.
+- MCP servers. The header can define new servers, which connect as soon as the subagent starts.
+### Where the file lives matters
+The hooks and MCP servers of a subagent in a project wait until you trust that folder. Those of a subagent in your home folder run in all your projects, without that question.
+### Why they get forgotten
+A subagent is created once and forgotten. You copy it from a tutorial, a repository brings it or a tool installs it, and it stays there, with its permissions, every time Claude Code delegates.
+### How to use them with care
+- Give each subagent only the tools it needs.
+- Don't give it a mode that doesn't ask, unless you know why.
+- Before you trust a project, open its agents folder and read the headers.
+- Watch above all the ones in your home folder, because they go everywhere.
+- Check now and then which subagents you have.
+### What RosmarOps tells you
+Since version 0.17.0, RosmarOps reads only the header of each Claude Code subagent, never its instructions. It tells you when one works without asking you, runs a command of its own, connects to MCP servers defined in its file, or can use every tool. Subagents in your home folder run in every project without the folder-trust question, and the report says so.
+Three of these four findings count in your score. A subagent that can use every tool is shown, but doesn't lower your score.
+### Read more
+- What Claude Code can do on your computer
+- What is an MCP server, and why does it give an AI agent power?
+- Turn on your AI agent's sandbox in 3 steps
+- Download RosmarOps
+RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+
+## What is an AI agent orchestrator?
+Source: https://rosmarops.com/agent-orchestrators/
+
+An AI agent orchestrator is a program that launches several AI agents at once, such as Claude Code or Codex, and hands each one part of the work.
+Play the video: Paperclip: an AI agent company, with limits
+AI-generated presenter · 3:25 · Watch on YouTube
+### What an orchestrator does
+Paperclip, Orca, Paseo and Claude Squad are orchestrators. They organise agents like a team: Paperclip, for example, turns them into a company, with an org chart, tasks and a budget. Some give each agent a copy of your project on another branch, a git worktree, so their files stay apart.
+### Every agent it launches is still you
+An agent launched by an orchestrator works as you. It sees your home folder and your keys, and it has the internet. The worktree keeps its files apart, not its reach.
+### Some launch them without asking you
+- Paperclip starts Claude Code with --dangerously-skip-permissions, so Claude Code asks you nothing.
+- Orca launches agents with full access by default.
+- Claude Squad has an option to accept everything on its own. It is off by default.
+- Paseo doesn't use the no-questions mode by default: it launches Claude Code in auto mode and Codex in auto mode with its sandbox.
+### An orchestrator is also a server
+Paperclip listens on your computer. If someone makes it reachable from outside, anyone who reaches it can create an account, because sign-up is open by default. Versions before 2026.416.0 have known serious security flaws.
+### How to use one with care
+- Don't leave the no-questions mode on by default: turn it on for a task and off afterwards.
+- Turn on the sandbox in every agent it launches.
+- Look at how it launches your agents.
+- Make it listen only on your computer.
+- Keep it up to date.
+### What RosmarOps tells you
+Since version 0.17.0, RosmarOps finds Paperclip and tells you when it can put an agent such as Claude Code to work without asking you, when your version has a known serious security flaw, when it listens beyond this computer and when anyone who reaches it can create an account. It never opens Paperclip's database or its secret files: it knows them by their path.
+For Paseo and Claude Squad, it reads from their own files the mode each agent is launched in. Orca keeps your choice in a database RosmarOps doesn't open, so the report says it assumes the factory setting, which gives agents full access.
+### Is a worktree a sandbox?
+No. A worktree keeps each agent's files apart, but each agent still sees your home folder and your keys, and it has the internet. To keep their access apart, you need the sandbox in every agent the orchestrator launches.
+### Read more
+- What Claude Code can do on your computer
+- What Codex can do on your computer
+- Turn on your AI agent's sandbox in 3 steps
+- When one agent puts other agents to work
+- Download RosmarOps
+RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+
+## Understand what an AI agent can do on your computer
+Source: https://rosmarops.com/academy/
+
+RosmarOps Academy
+Short lessons and videos to learn what an AI agent does without asking you, and to decide for yourself what you let it do. Free, no sign-up, no programming needed.
+### What it is
+RosmarOps Academy is where RosmarOps teaches what it knows about AI agents: a step-by-step course and short videos. Everything comes from what the program reads on real computers and from each agent's official documentation, with the source next to it.
+### What it is for
+- To know what your agent does when you are not looking: what it reads, what it runs and which keys it has within reach.
+- To decide for yourself what you let it do, instead of staying with what it ships with.
+- To understand your RosmarOps report and know what to change first.
+### Who it is for
+For anyone who uses Claude Code, Cursor, Codex or another AI agent to program or to work. You do not need to know how to program: every technical word is explained the first time it appears.
+### An example to start with
+Imagine you call a painter to paint your flat while you're away. You give them the key to the front door. Inside are your car keys, your bank card and a notebook with your passwords. You can ask them to call you before opening each drawer, or let them get on with it. An AI agent is similar: an artificial intelligence program that doesn't just answer, it also does things for you on your computer, like reading files, running commands or using your accounts. Some of them it does without asking you. Most of the time that saves you time. But if those files hold a key to your bank or your online shop, what the agent can do without asking you is also what someone who manages to trick it could do.
+### The course
+What your agent can do without asking you
+2 of 5 lessons published · each one, 5 to 10 minutes of reading and about 10 more on your computer
+To read them you need nothing. For the “On your computer” exercises, RosmarOps, which is free and open source.
+1
+The inspector.
+What an AI agent is, what it can do without asking you and how RosmarOps looks at it.
+2
+The chain.
+Why a single permission doesn't tell you much: who gets in, what they can do, which keys they find and what those keys open.
+3
+What can be known and what can't.
+Coming soon
+4
+How it's measured.
+Coming soon
+5
+Why trust a tool that reads your keys.
+Coming soon
+Start with lesson 1
+### Videos
+Three or four minutes each, with its transcript.
+### Use AI agents. You decide.
+Your AI agents do more and more for you.
+### Paperclip: an AI agent company, with limits
+Paperclip gives you a company of agents, but by default it puts no limits on them. You set those limits. · 3:25
+### A worktree is not a sandbox
+A worktree keeps the files apart, not the access. To keep the access apart, the sandbox in every agent.
+All videos
+Every fact in Academy comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the Observatory and from the agents' official documentation.
+
+## The inspector
+Source: https://rosmarops.com/course/the-inspector/
+
+Lesson 1 of 5 · 7 minutes of reading, plus 10 on your report
+An AI agent doesn't just answer: it also does things on your computer, and some of them without asking you. In this lesson you'll see who gives it permission and how RosmarOps looks at it, without changing anything.
+- 1 Before you start
+- 2 The idea, with an example
+- 3 Try it
+- 4 Check it
+- 5 On your computer
+- 6 What you take away
+Step 1 of 6 · Before you start
+You'll learn what an AI agent is, who gives it permission to act and what RosmarOps looks at.
+You need nothing for steps 1 to 4. For step 5, RosmarOps.
+Before this one, nothing: it's the first lesson.
+Step 2 of 6 · The idea, with an example
+### The inspector
+Before changing anything, someone has to look.
+Imagine that, before buying a flat, you call in an inspector. They go in, open the doors, check which keys there are and who has a copy. They write it all down in a report. They don't fix anything: they tell you what they saw and what they would change. They don't move in either, so they don't see what happens in the flat once they've left. RosmarOps does that job with the AI agents on your computer.
+AI agent
+#### What is it?
+An artificial intelligence program that doesn't just answer: it also does things for you, like reading files, running commands or using your accounts. Claude Code, Cursor and Codex are agents.
+Without asking
+#### What does it do on its own?
+Some actions it takes without you having to approve them first. The more it does that way, the further it can go if something tricks it.
+Who decides
+#### Who gives permission?
+When an action needs permission, one of three gives it: you, another AI model that reviews the action, or nobody. It depends on the mode, the agent's setting that decides how much it asks you.
+RosmarOps
+#### What does the inspector do?
+It reads the settings each agent keeps in files on your computer and writes you a report: what each one can do without asking you and what is worth changing first.
+#### What it looks at
+- The settings of twelve agents, among them Claude Code, Cursor, Codex and GitHub Copilot.
+- Your projects, which it finds on its own, and the instructions your agents read in them.
+- The keys saved in files on your computer. For each one it notes what type it is and where it is, never the value.
+#### What it doesn't look at
+- What an agent does while it works. It reads what is written in the files, what is called configuration at rest: the settings as they are saved, not what the agent does with them.
+- What an MCP tool does inside. An MCP tool is a piece that adds tools to an agent.
+- The Windows Credential Manager.
+- And what it couldn't read, it doesn't count as clean: it tells you it couldn't read it.
+#### What it doesn't do
+- It doesn't change your files or your agents. It tells you what to change and you decide.
+- What it reads from your computer doesn't leave without your permission, and your keys never do.
+Step 3 of 6 · Try it
+### Who decides?
+The same agent, in three modes. See who gives permission for each action.
+Do this, in order:
+- Look at the selector at the top: “Manual” is selected.
+- Read the four actions. Only the first one says “Without asking you”.
+- Press “Auto”.
+- Look at actions 3 and 4: now they say “Another AI model decides”.
+- Look at action 2: editing a file no longer asks you.
+- Press “Bypass permissions”.
+- Look at the four actions: they all say “Without asking you”.
+- Read the message under the selector.
+- Press “Manual” again.
+Claude Code mode
+1
+Read a project file
+Without asking you
+2
+Edit a project file
+Asks you
+3
+Run a command that installs a program
+Asks you
+4
+Search the web
+Asks you
+In Manual mode, you give almost every permission. It reads the project's files without asking you, and also runs without asking you some commands that only read, like ls or cat. Everything else it asks you.
+Since version 2.1.283, Claude Code starts in auto mode when you open it in a terminal or in VS Code, if that mode is available. If it isn't, it starts in Manual mode.
+The example is Claude Code. The facts come from its official documentation, checked on 26 November 2026.
+#### What you've just seen
+- The same agent can do a lot or a little without asking you.
+- It doesn't depend only on the agent: it depends on its mode and its settings.
+- Those settings are written in files on your computer. That's what RosmarOps reads.
+Step 4 of 6 · Check it
+### Does RosmarOps see it?
+Something happens on your computer. Does the inspector see it?
+Something happens. Does it see it?
+### Test
+Step 5 of 6 · On your computer
+Ten minutes. Run RosmarOps for the first time and read the “Result” block.
+- Download RosmarOps.
+Download it
+What you see: the download page, with the program for your system: Windows, macOS or Linux.
+If you don't want to install it yet, do these steps with the sample report.
+- Open it. On Windows, double-click rosmarops.exe. On macOS and Linux, follow the instructions on the download page.
+What you see: the program finds your projects on its own. If it finds none, it asks you to choose the folder where you keep them.
+- Wait for it to finish. It usually takes under 5 minutes; with many projects, up to 20.
+What you see: the report opens on its own in your browser. At the top it says “RosmarOps report”.
+- Look at the first block, “Result”, and read the first sentence.
+What you see: one of these three sentences:
+- “At least one of your agents can do a lot on this computer without asking you.”
+- “Your agents ask you before most things, but some gaps are open.”
+- “In what RosmarOps checked, your agents ask you before they act.”
+- Look at the number next to it.
+What you see: a score out of 100 and one word: “Exposed”, “Open gaps” or “Contained”. The higher the score, the less exposed your agents are.
+- Read the sentence underneath.
+What you see: something like “Score of Claude Code, your agent with the least control: does quite a lot without asking you (class C). With factory settings it would get 70.”
+The agent it names is the one that does most without asking you. Write it down.
+- Look for the “Start here” card, in the same block.
+What you see: the first thing worth changing. You can do it now, or wait for lesson 2, which explains why it's that and not something else.
+#### What if you don't see a score?
+If it says “No score:”, the report tells you why. For example: “no AI agents found” or “some sources could not be read”.
+Step 6 of 6 · What you take away
+- An AI agent does things on your computer, and some of them without asking you.
+- Who gives permission depends on the mode: you, another AI model or nobody.
+- RosmarOps reads what each agent is allowed to do, not what it does while it works, and changes nothing.
+### New terms
+AI agent · Without asking · Asks first · Classifier model · MCP server · Key or credential · Key fingerprint
+Next: Lesson 2 · The chain
+Back to Academy
+Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the Observatory and from Claude Code's official documentation.
+
+## The chain
+Source: https://rosmarops.com/course/the-chain/
+
+Lesson 2 of 5 · 8 minutes of reading, plus 10 on your report
+A single permission doesn't tell you much. What matters is the chain: who gets in, what they can do, which keys they find and what those keys open. If one link is missing, the chain breaks.
+- 1 Before you start
+- 2 The idea, with an example
+- 3 Try it
+- 4 Check it
+- 5 On your computer
+- 6 What you take away
+Step 1 of 6 · Before you start
+You'll learn how what an agent can do links up until it reaches something of yours that has value, and where to break it.
+You need nothing for steps 1 to 4. For step 5, RosmarOps.
+In the previous lesson you saw what an AI agent is, who gives it permission and how to read the “Result” block of your report.
+Step 2 of 6 · The idea, with an example
+### The building's keyring
+Four questions, always in the same order.
+In lesson 1 we were looking at the inspector. Now we look at the painter: what it can open while it works.
+Agent
+#### Who gets in?
+The painter who comes to work in the building. Claude Code, Cursor, an MCP server: any program that can act on your computer.
+Capability
+#### What do you let it do?
+Walk into the flats without knocking, only with permission, or never. Read, write, run commands, go online.
+Credential
+#### Which keys does it find?
+The keys hanging in the flats it can walk into: a service's key saved in a .env file (a text file where many programs keep their keys), a token, a private key.
+Resource
+#### What does each key open?
+The garage, the strongbox, the bank account. Your Stripe account, your repositories, a database or another agent's configuration.
+#### Why the order matters
+- A key on its own isn't a problem if nobody can reach it without asking you.
+- An agent with lots of permissions isn't a problem if there's nothing valuable within its reach.
+- The problem is the whole chain. And to break it, you only need to remove one link: the easiest is almost always the second one, what you let it do.
+#### What you can't see
+- RosmarOps reads what each agent is allowed to do, not what it does while it works.
+- And what it couldn't read, it doesn't count as clean: it tells you it couldn't read it.
+Step 3 of 6 · Try it
+### Break the chain
+Do this, in order:
+- Read the card on the right (on a phone, below). It's the one for the “Agent” link.
+- Tap the “Capability” link and read its card.
+- Tap “Credential” and read its card.
+- Tap “Resource” and read its card.
+- Read the message under the controls. It says “The chain is whole”.
+- Press “Ask”. Look at the arrow between the second and third links: now it's dashed and red, and links 3 and 4 fade out.
+- Press “Deny”. The arrow is still broken. Read the message.
+- Set the switch “Can it run any command without asking you?” to “Yes”. Look at the same arrow: it turns amber and says “reaches, partly”. Links 3 and 4 come back.
+- Press “Ask”. It's still “partly”.
+- Set the switch to “No”. The chain breaks again.
+- Press “Allow”. The chain is whole again.
+Can Claude Code read your .env?
+Can it run any command without asking you?
+The chain is whole. Claude Code can read the .env without asking you, and the key opens your Stripe account.
+A made-up example, with the real shape of what RosmarOps draws. Source: the glossary and the program's public schema.
+#### What you've just seen: a common trap
+- Forbidding the agent to read a file cuts the direct path.
+- But if the agent can run any command without asking you, a program it launches can read that file anyway.
+- RosmarOps sees this and flags it: the chain still holds, “partly”.
+Step 4 of 6 · Check it
+First a game of six changes, then a test of four questions.
+### What breaks?
+You change one thing on your computer. In which link of the chain does RosmarOps see it? It can be more than one, or none.
+You change something. Where does it show?
+### Test
+Step 5 of 6 · On your computer
+Ten minutes. Find a real chain in your own report.
+- Run RosmarOps and open the report.
+Don't have it yet? Download it
+What you see: the report in your browser, with “RosmarOps report” at the top and the “Result” block you read in lesson 1.
+- Scroll down to the “Findings” block. Look for a problem with the word “KEY” above its title. Its title says something like “Your Stripe is within reach of 2 agents.”
+What you see: under the block's title, a line with the numbers, like “3 problems · 5 findings · 1 urgent · 2 to review”. The word “KEY” is in capitals, above the problem's title, with an icon on the left.
+Can't see the key problem? If you have more than six problems, the rest are folded at the end of the table, in a link like “The other 5 problems (12 findings)”. Tap it to open them.
+- Read the line underneath: “These agents can read its keys without asking you: …”. There you have the agents, the first link. And “without asking you” is the capability, the second one.
+What you see: the agents' names, separated by commas, at the end of that line.
+- Tap “See the steps ›” (or the link in the “How to fix it” column) to go to that problem in “The detail, problem by problem”. Its title says, for example, “Your Stripe key: Claude Code can read it without asking you”. There you have the credential, the third link.
+What you see: the page scrolls down to that problem.
+- Read the sentence that follows: “With it anyone can move money or read your customers' payments.” That's the resource, the fourth link.
+What you see: that sentence just under the problem's title.
+- Write down your chain in four words: agent → capability → credential → resource.
+- Now decide which link you would break. It's almost always the second one: the agent asking you before reading that file. The first problem in your report and the “Start here” card tell you how.
+What you see: the “Start here” card, right at the top, in the “Result” block.
+#### What if you don't have any problem marked “KEY”?
+It means that, in what RosmarOps was able to read, no agent reaches a key without asking you. Also look at the line “Outside the scope of this analysis” in your report: what it couldn't read doesn't count as clean.
+Step 6 of 6 · What you take away
+- The chain has four links: who gets in, what it can do, which keys it finds and what they open.
+- To break it, removing one is enough, and the easiest is almost always the second: that it asks you.
+- Forbidding it to read a file isn't enough if it can run any command without asking you.
+### New terms
+AI agent · Capability · Key or credential · Resource · MCP server · Allow, ask, deny · Key fingerprint
+Back to Academy
+Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the Observatory and from Claude Code's official documentation.
