@@ -734,7 +734,8 @@ jobs:
           # Direct download (2026-10-29 decision): ?os=windows goes to the .exe of the latest release.
           h=$(curl -sI "https://rosmarops.com/download?from=home&os=windows" | tr -d '\r')
           echo "$h" | grep -q '^HTTP/[0-9.]* 302' && echo "$h" | grep -qi '^location: https://github.com/qtorb/rosmarops/releases/latest/download/rosmarops.exe$' && echo "$h" | grep -qi '^cache-control: no-store' && echo "/download?os=windows redirects to the .exe" || (echo "/download?os=windows does not redirect to the .exe"; exit 1)
-          curl -s "https://rosmarops.com/wp-json/rosmarops/v1/downloads?deploy=${GITHUB_SHA::7}" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert set(d)=={"generated_at","rows"} and isinstance(d["rows"],list); print("downloads endpoint ok,", len(d["rows"]), "rows")'
+          # GTM-240: the reading also carries «discarded», the daily totals of what is not counted.
+          curl -s "https://rosmarops.com/wp-json/rosmarops/v1/downloads?deploy=${GITHUB_SHA::7}" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert set(d)=={"generated_at","rows","discarded"} and isinstance(d["rows"],list) and isinstance(d["discarded"],list); print("downloads endpoint ok,", len(d["rows"]), "rows")'
           # Retired legacy posts (rosmarops-retired.php): 301 to /es/blog/; a product post stays 200.
           loc=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://rosmarops.com/es/blog/como-construir-un-ejercito-de-bots-para-manipulacion-de-seo-guia-tecnica/?deploy=${GITHUB_SHA::7}")
           [ "$loc" = "301 https://rosmarops.com/es/blog/" ] && echo "retired post redirects" || (echo "retired post: $loc"; exit 1)
