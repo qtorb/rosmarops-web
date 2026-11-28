@@ -108,6 +108,20 @@ class LlmsFull(unittest.TestCase):
         # the map shows its date and has it
         self.assertIn("Updated: " + map_page.load()[0]["generated_at"][:10], s)
 
+    def test_side_by_side_elements_are_lines_of_their_own(self):
+        """§8: buttons and links of the same row, with no text between them, are not glued together; words inside a
+        sentence stay on their line, and so do the cells of a table row."""
+        h1, text = llms_full.page_text('<main><h1>T</h1><p><a href="/m">Mac (preview)</a> <a href="/l">Linux</a></p>'
+                                       '<p>Read <a href="/x">the method</a> first.</p>'
+                                       '<table><tr><th>No.</th><td>What it does</td></tr></table>'
+                                       '<ul><li><h3>Only reads</h3><p>It changes nothing.</p></li></ul></main>')
+        self.assertEqual(text.split("\n"), ["Mac (preview)", "Linux", "Read the method first.", "No.", "What it does",
+                                            "#### Only reads", "It changes nothing."])
+        s = read("llms-full.txt")
+        self.assertIn("\nMac (preview)\nLinux\n", s)
+        self.assertNotIn("Mac (preview)Linux", s)
+        self.assertNotRegex(s, r"(?m)^-$")
+
     def test_published_results_only(self):
         tmp = Path(tempfile.mkdtemp())
         try:
@@ -266,7 +280,7 @@ class Home(unittest.TestCase):
 
 
 class ResultTable(unittest.TestCase):
-    """§6, like GTM-224's test of the criterion page: 22, 16, 18 and 44 % from 700 px (the colgroup, which the CSS
+    """§6, like GTM-224's test of the criterion page: 21, 15, 20 and 44 % from 700 px (§8) (the colgroup, which the CSS
     hides below 700 px)."""
 
     def test_widths(self):
@@ -276,7 +290,7 @@ class ResultTable(unittest.TestCase):
             for lang, p in CRIT.items():
                 s = read(p + "example-builder-cloud/index.html", tmp / "o")
                 crit = s.split('id="criteria-h"')[1].split("</section>")[0]
-                self.assertIn('<colgroup><col style="width:22%"><col style="width:16%"><col style="width:18%"><col style="width:44%"></colgroup>', crit)
+                self.assertIn('<colgroup><col style="width:21%"><col style="width:15%"><col style="width:20%"><col style="width:44%"></colgroup>', crit)
         finally:
             shutil.rmtree(tmp)
 

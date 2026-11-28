@@ -1516,7 +1516,7 @@ def build_min_result(lang, t, rid, history):
             ev = ev_link(c).strip()
         how = k("ev.na") if c["result"] == "not_applicable" else k(how_key[c["how"]])  # GTM-224 point 2
         rows.append([f'{c["id"]} · {k(c["id"] + ".name")}', f'<strong>{k(res_key[c["result"]])}</strong>', how, ev])
-    table = min_table(t.raw("minimum.t.th").split(" · "), rows, widths=(22, 16, 18, 44))  # GTM-238 §6: from 700 px
+    table = min_table(t.raw("minimum.t.th").split(" · "), rows, widths=(21, 15, 20, 44))  # GTM-238 §6 and §8: from 700 px
     v = r["vendor"]
     links = []
     if v.get("reply_url"):

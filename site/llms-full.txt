@@ -7,14 +7,18 @@ Source: https://rosmarops.com/
 
 Free · Open source · Read-only
 RosmarOps reads the configuration of your agents, orchestrators and subagents on your computer and turns it into one report: a short list of problems and the first thing to change. It only reads and changes nothing.
-Mac (preview)Linux
+Mac (preview)
+Linux
 On Windows, from the Microsoft Store: no blue window. Want the latest version right away? Download it from GitHub. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program isn't signed yet. · How to check it's authentic
 It's open source. RosmarOps only reads your configuration, and nothing leaves your computer unless you approve it.
-without asking your permission asks you first Simplified example of an agent as it comes installed
+without asking your permission
+asks you first
+Simplified example of an agent as it comes installed
 An agent that launches others
 ### When one agent puts other agents to work
 It tells you which agents an orchestrator such as Paperclip can put to work without asking you, and what those agents can reach. It reads only the header of each Claude Code subagent and tells you when one works without asking you, runs a command of its own or connects to MCP servers defined in its file.
-What is an AI agent orchestrator?What can Claude Code subagents do without asking you?
+What is an AI agent orchestrator?
+What can Claude Code subagents do without asking you?
 Is it true?
 ### What they do as they come installed
 We checked them one by one, on the same reference computer, reading their code and their official documentation. It changes with every version, and we review it with each of ours.
@@ -37,8 +41,13 @@ And on my computer?
 ### What you see above is how they come. Yours may be different.
 It depends on how you have set them up, on the keys stored on your computer and on the other agents you use. RosmarOps gives you a score for each agent, the first thing worth changing and how much it improves if you do.
 Example · made-up computer
-Antigravity CLI · Exposed From 0 to 100. The higher, the less exposed.
-The first thing worth changing Your Stripe key is saved in git With the exact change, ready to copy and paste into your agent. If you change it, the score goes up from 11 to 13 It stays red while any urgent warning is left. It leaves red when there are none left, because you fix them or mark that they don't affect you.
+Antigravity CLI · Exposed
+From 0 to 100. The higher, the less exposed.
+The first thing worth changing
+Your Stripe key is saved in git
+With the exact change, ready to copy and paste into your agent.
+If you change it, the score goes up from 11 to 13
+It stays red while any urgent warning is left. It leaves red when there are none left, because you fix them or mark that they don't affect you.
 - The report opens in three blocks: your result, your findings grouped by problem, and how to stop them coming back.
 - At your next check it tells you what you fixed. It only counts a finding as fixed if it checked the whole place.
 - If you already use a RosmarOps template in Claude Code, Grok Build or Cursor, it tells you and stops offering it. See the templates
@@ -46,19 +55,17 @@ The first thing worth changing Your Stripe key is saved in git With the exact ch
 See the full report
 Can I trust it?
 ### Three promises you can check
--
 #### It only reads
 It doesn't change your files or your agents. It tells you what to change, and you decide.
--
 #### Nothing leaves without your permission
 Nothing it reads on your computer leaves without your permission, and your keys never do. With your permission it can send your results, encrypted, to your space, the problem list if something fails, and usage statistics. What exactly it sends
--
 #### Open source
 You can read the code. Every version comes with its checksum and an attestation of how it was built, so you can check that it's ours.
 Every promise and how to check it
 ### Start with your computer
 Three steps, a few minutes: download it and open it, with nothing to install and no account to create · it reads your configuration without changing anything · it tells you what to change, in order of importance.
-Mac (preview)Linux
+Mac (preview)
+Linux
 Want the latest version right away? Download it from GitHub. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program isn't signed yet.
 Then follow how your score changes across all your computers: create your free space.
 How we calculate the score: methodology. What it doesn't look at: limits.
@@ -210,7 +217,10 @@ What it's for
 - To know who decides. For each action, whether it asks you, another AI decides or it asks nobody. You see it when you open each agent.
 It doesn't say whether an agent is safe. It says how much it can do without you. What suits you depends on what you use it for.
 Calculated by RosmarOps 0.21.0 on the reference computer, on 26 November 2026. Updated with every version.
-Does little without asking you Does some things without asking you Does quite a lot without asking you Does a lot without asking you
+Does little without asking you
+Does some things without asking you
+Does quite a lot without asking you
+Does a lot without asking you
 The factory score goes from 0 to 100: the higher, the less exposed. The class says what the design allows; the score, what is left exposed with the keys on the test computer.
 What one looks like inside
 Yo
@@ -251,7 +261,8 @@ One instructions file, like AGENTS.md, is read by several agents at once.
 Some keep their permissions inside the app, where neither you nor RosmarOps can check them.
 ### This is each agent out of the box. Yours may be different.
 It depends on how you have set it up, on the keys on your computer and on the other agents you use.
-Check my computer Free · Windows, Mac (preview) and Linux
+Check my computer
+Free · Windows, Mac (preview) and Linux
 ### How we measure it and what it doesn't measure
 We measure each agent on its own, on the same test Windows machine and with its default settings. We measure contagion with all of them installed at once. When something can't be measured, we say so: no data never counts as good.
 Complexity counts what the vendor documents. An agent that documents little may look simpler than it is; what can't be read counts in opacity.
@@ -264,20 +275,46 @@ Observatory › Control Baseline
 Criteria version 4
 Seven yes-or-no questions about a product that puts AI agents to work: what it does out of the box, what its agents inherit, where the keys are, and whether the work it does on its own can be seen and stopped. It is not a score and it does not say whether a product is good or bad. It says whether the minimum needed to control it exists and is written down.
 ### The seven criteria
-No.CriterionWhat has to be trueWhen it applies
-M1What it does out of the boxThe official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.Always
-M2The agents' questionsThe documentation says whether the product removes the approval questions from the agents it launches, and there is a documented way to keep them.Only if it launches agents made by others
-M3What each agent inheritsThe documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.Only if the agents run on the computer or server of whoever uses it
-M4The keys of connected servicesThey are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.Always
-M5Work with nobody watchingRuns that are scheduled or triggered by an event can be listed and turned off one by one from the product.Always
-M6StoppingOne agent can be stopped, and every run at once, from the product.Always
-M7Security advisoriesThe vendor publishes its security advisories in a fixed place and says how to report a flaw to it.Always
+No.
+Criterion
+What has to be true
+When it applies
+M1
+What it does out of the box
+The official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.
+Always
+M2
+The agents' questions
+The documentation says whether the product removes the approval questions from the agents it launches, and there is a documented way to keep them.
+Only if it launches agents made by others
+M3
+What each agent inherits
+The documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.
+Only if the agents run on the computer or server of whoever uses it
+M4
+The keys of connected services
+They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+Always
+M5
+Work with nobody watching
+Runs that are scheduled or triggered by an event can be listed and turned off one by one from the product.
+Always
+M6
+Stopping
+One agent can be stopped, and every run at once, from the product.
+Always
+M7
+Security advisories
+The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+Always
 “From the product” includes its API.
 ### Who meets it
 A product meets it when it has “Yes” on every criterion that applies to it. There is no score and no grade: only the count, for example “5 of 7”. “No answer” counts as not meeting it: if it is not written down and cannot be checked, the person using the product cannot know it either.
 ### Families
-- Orchestrators and automation Products that put AI agents to work for you.
-- Agents on the vendor's computer AI agents that work on a machine the vendor provides.
+- Orchestrators and automation
+Products that put AI agents to work for you.
+- Agents on the vendor's computer
+AI agents that work on a machine the vendor provides.
 ### How it is measured
 - First, the official documentation or the official code. The sentence is cited, with its address and the date.
 - If that does not settle it, a test on a new installation or account, with invented data.
@@ -463,20 +500,28 @@ Imagine you call a painter to paint your flat while you're away. You give them t
 What your agent can do without asking you
 2 of 5 lessons published · each one, 5 to 10 minutes of reading and about 10 more on your computer
 To read them you need nothing. For the “On your computer” exercises, RosmarOps, which is free and open source.
-1 The inspector.What an AI agent is, what it can do without asking you and how RosmarOps looks at it.2 The chain.Why a single permission doesn't tell you much: who gets in, what they can do, which keys they find and what those keys open.
-3 What can be known and what can't.Coming soon
-4 How it's measured.Coming soon
-5 Why trust a tool that reads your keys.Coming soon
+1
+The inspector.
+What an AI agent is, what it can do without asking you and how RosmarOps looks at it.
+2
+The chain.
+Why a single permission doesn't tell you much: who gets in, what they can do, which keys they find and what those keys open.
+3
+What can be known and what can't.
+Coming soon
+4
+How it's measured.
+Coming soon
+5
+Why trust a tool that reads your keys.
+Coming soon
 Start with lesson 1
 ### Videos
 Three or four minutes each, with its transcript.
--
 ### Use AI agents. You decide.
 Your AI agents do more and more for you.
--
 ### Paperclip: an AI agent company, with limits
 Paperclip gives you a company of agents, but by default it puts no limits on them. You set those limits. · 3:25
--
 ### A worktree is not a sandbox
 A worktree keeps the files apart, not the access. To keep the access apart, the sandbox in every agent.
 All videos
@@ -539,13 +584,17 @@ Do this, in order:
 - Read the message under the selector.
 - Press “Manual” again.
 Claude Code mode
-1 Read a project file
+1
+Read a project file
 Without asking you
-2 Edit a project file
+2
+Edit a project file
 Asks you
-3 Run a command that installs a program
+3
+Run a command that installs a program
 Asks you
-4 Search the web
+4
+Search the web
 Asks you
 In Manual mode, you give almost every permission. It reads the project's files without asking you, and also runs without asking you some commands that only read, like ls or cat. Everything else it asks you.
 Since version 2.1.283, Claude Code starts in auto mode when you open it in a terminal or in VS Code, if that mode is available. If it isn't, it starts in Manual mode.

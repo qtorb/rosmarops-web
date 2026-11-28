@@ -53,10 +53,11 @@ def paths(minimum_published=None):
 
 class _Text(HTMLParser):
     """The main text of a page: what is inside <main> (or <body> when there is none), without header, nav, footer,
-    scripts, styles, forms and anything hidden. Blocks become lines; list items start with «- »."""
+    scripts, styles, forms and anything hidden. Blocks become lines; list items start with «- ». Inline elements that
+    sit side by side with no text between them (buttons, links of the same row) become lines of their own (GTM-238 §8)."""
 
     SKIP = {"script", "style", "header", "nav", "footer", "noscript", "svg", "template", "button", "form", "aside"}
-    BLOCK = {"p", "div", "section", "article", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "dt", "dd", "br", "ul", "ol",
+    BLOCK = {"p", "div", "section", "article", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "th", "td", "dt", "dd", "br", "ul", "ol",
              "table", "figure", "figcaption", "blockquote", "pre", "details", "summary", "main", "dl"}
 
     def __init__(self, has_main):
@@ -66,6 +67,7 @@ class _Text(HTMLParser):
         self.lines, self.cur = [], []
         self.h1 = None
         self._in_h1 = False
+        self._after_inline = False  # the last thing seen was the end of an inline element (whitespace aside)
 
     INLINE = {"a", "span", "strong", "em", "b", "i", "code", "small", "label", "time", "abbr", "mark", "sup", "sub"}
     EDGE = "\x00"  # an inline element's edge: becomes a space only between two letters or digits
@@ -74,7 +76,12 @@ class _Text(HTMLParser):
         line = "".join(self.cur)
         line = re.sub(r"(?<=\w)%s+(?=\w)" % self.EDGE, " ", line).replace(self.EDGE, "")
         line = re.sub(r"\s+", " ", line).strip()
-        if line:
+        if line == "-":  # a list item whose content is in blocks of its own: the dash goes on its first line
+            self._dash = True
+        elif line:
+            if getattr(self, "_dash", False) and not line.startswith(("- ", "#")):  # a heading keeps its own mark
+                line = "- " + line
+            self._dash = False
             self.lines.append(line)
         self.cur = []
 
@@ -97,7 +104,10 @@ class _Text(HTMLParser):
         if tag in self.BLOCK:
             self._flush()
         elif tag in self.INLINE:
+            if self._after_inline:
+                self._flush()  # side by side with the element before it: a line of its own
             self.cur.append(self.EDGE)
+        self._after_inline = False
         if tag == "li":
             self.cur.append("- ")
         if tag in ("h2", "h3"):
@@ -117,14 +127,18 @@ class _Text(HTMLParser):
             self.h1 = re.sub(r"\s+", " ", "".join(self.h1_parts)).strip()
         if tag in self.BLOCK:
             self._flush()
+            self._after_inline = False
         elif tag in self.INLINE:
             self.cur.append(self.EDGE)
+            self._after_inline = True
         if tag == "main":
             self._flush()
             self.inside = False
 
     def handle_data(self, data):
         if self.inside and not self.skip:
+            if data.strip():
+                self._after_inline = False
             self.cur.append(data)
             if self._in_h1:
                 self.h1_parts.append(data)

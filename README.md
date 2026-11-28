@@ -10,6 +10,7 @@ Static pages of rosmarops.com that live outside WordPress: the English home (`/`
 - **`llms-full.txt`:** the main pages in one file, in English. Built at the end of `observatory/build.py` by `observatory/llms_full.py`, from the pages already built.
   - Order: home, methodology, FAQ, agent map, Control Baseline, the two family pages, each published result, the three question pages, Academy and the two lessons.
   - Each section has the page's `h1`, `Source:`, `Updated:` when the page has a date (its `dateModified` or `article:modified_time`), and its main text without header, menu, footer or scripts.
+  - Elements that sit side by side on the page (buttons, links of the same row, the cells of a table row) are on lines of their own (GTM-238 §8).
   - The only text of its own is the header (vigil `docs/research/2026-11-28-geo-arreglos-web.md` §2).
   - A result that is not published yet has no page, so it is not in the file.
   - The deploy uploads it and sends it to IndexNow with the rest.
