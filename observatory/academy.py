@@ -161,6 +161,19 @@ def lesson_cards(t, lesson_paths, lang):
     return "".join(out)
 
 
+def course_ld(lang, data, lessons):
+    """GTM-238 §3: the course as a schema.org Course, with its published lessons. Texts from academy.json and the
+    lessons' own titles; the Organization is the home's."""
+    import course_pages
+    t = data[lang]
+    return {"@context": "https://schema.org", "@type": "Course", "@id": BASE + data["path"][lang] + "#course",
+            "name": t["course.title"], "description": t["lead"],
+            "provider": {"@type": "Organization", "@id": "https://rosmarops.com/#org", "name": "RosmarOps", "url": "https://rosmarops.com/"},
+            "inLanguage": lang, "isAccessibleForFree": True,
+            "hasPart": [{"@type": "LearningResource", "name": lessons[n][lang]["title"], "url": BASE + lessons[n]["path"][lang]}
+                        for n in course_pages.LESSONS]}
+
+
 def page_html(lang, data, lessons, videos):
     """lessons: course_pages.load_all(); videos: videos_pages.load()."""
     import course_pages
@@ -170,7 +183,8 @@ def page_html(lang, data, lessons, videos):
     top, footer, scripts = course_pages.head(lang, paths, "RosmarOps Academy", t["lead"], noindex=False, raw_title=True)
     top = nav(top, lang, True, data, current=True)
     why = "".join(f"<li>{esc(t[k])}</li>" for k in ("why.1", "why.2", "why.3"))
-    return f"""{top.replace("</head>", f"<style>{CSS}\n{videos_pages.CSS}</style>\n</head>")}
+    ld = '<script type="application/ld+json">' + json.dumps(course_ld(lang, data, lessons), ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
+    return f"""{top.replace("</head>", f"{ld}<style>{CSS}\n{videos_pages.CSS}</style>\n</head>")}
 <main class="course"><div class="wrap"><div class="doc cs-entry">
 <p class="eyebrow">{esc(t["eyebrow"])}</p><h1>{esc(t["h1"])}</h1>
 <p class="lead">{esc(t["lead"])}</p>

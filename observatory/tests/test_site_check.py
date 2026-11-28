@@ -73,6 +73,7 @@ class SiteCheck(unittest.TestCase):
 
     def test_the_paths_are_the_ones_the_ci_checks(self):
         self.assertEqual(site_check.GENERATED, ["site", "wp/daily", "wp/pages", "wp/mu-plugins/rosmarops-downloads.php",
+                                                "observatory/data/llms.txt",  # GTM-238: the source of site/llms.txt
                                                 "wp/mu-plugins/rosmarops-menu10-academy.php"])  # GTM-230
 
 
