@@ -77,7 +77,9 @@ class Downloads(unittest.TestCase):
         mysql(f"DROP TABLE IF EXISTS {TABLE}")
 
     def get(self, path, method="GET", headers=None):
-        h = {"User-Agent": UA}  # a person's browser unless the test says otherwise (urllib's own agent is a robot)
+        # A person's browser following a link unless the test says otherwise (urllib's own agent is a robot; GTM-240:
+        # a click counts only as a navigation).
+        h = {"User-Agent": UA, "Sec-Fetch-Mode": "navigate"}
         h.update(headers or {})
         h = {k: v for k, v in h.items() if v is not None}
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", method=method, headers=h)
@@ -89,6 +91,49 @@ class Downloads(unittest.TestCase):
 
     def rows(self):
         return mysql(f"SELECT src, lang, os, count FROM {TABLE} ORDER BY src, lang, os").splitlines()
+
+    # GTM-240: a click counts only as a navigation; what is not counted for that or for being a robot adds one to that
+    # reason's total of the day. The redirect is the same in every case.
+    def discards(self):
+        t = PREFIX + "rosmarops_discards"
+        if mysql(f"SHOW TABLES LIKE '{t}'").strip() != t:
+            return {}
+        return {(k, r): int(n) for k, r, n in (l.split("\t") for l in mysql(f"SELECT kind, reason, count FROM {t} WHERE day = UTC_DATE()").splitlines())}
+
+    def test_navigation_counts(self):
+        mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
+        st, h, _ = self.get("/download?from=home&os=windows")
+        self.assertEqual((st, h["Location"]), (302, LATEST + "/download/rosmarops.exe"))
+        self.assertIn("home\ten\twindows\t1", self.rows())
+        self.assertEqual(self.discards(), {})
+
+    def test_without_navigate_not_counted_and_added_to_its_reason(self):
+        mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
+        try:
+            for mode in (None, "no-cors", "cors", "same-origin"):
+                st, h, _ = self.get("/download?from=home&os=windows", headers={"Sec-Fetch-Mode": mode})
+                self.assertEqual((st, h["Location"]), (302, LATEST + "/download/rosmarops.exe"))  # served the same
+            # the table from setUp, untouched: still the two counts from before (a counted click would add one)
+            self.assertEqual(mysql(f"SELECT SUM(count) FROM {TABLE}").strip(), "10")
+            self.assertEqual(self.discards(), {("download", "not_navigate"): 4})
+        finally:
+            mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
+
+    def test_robot_added_to_its_reason(self):
+        mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
+        try:
+            self.get("/download?from=home", headers={"User-Agent": "curl/8.5.0"})
+            self.get("/download?from=home", headers={"User-Agent": ""})
+            self.get("/download?from=home", headers={"Sec-Purpose": "prefetch"})  # left out, as before: not a reason
+            self.assertEqual(self.discards(), {("download", "robots"): 2})
+            dump = mysql(f"SELECT * FROM {PREFIX}rosmarops_discards")
+            self.assertNotIn("curl", dump)
+            _, _, body = self.get("/wp-json/rosmarops/v1/downloads")
+            d = json.loads(body)["discarded"]
+            self.assertEqual(len(d), 1)
+            self.assertEqual({k: v for k, v in d[0].items() if k != "day"}, {"robots": 2, "not_navigate": 0})
+        finally:
+            mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
 
     def test_targets(self):
         cases = {
@@ -200,7 +245,7 @@ class Downloads(unittest.TestCase):
         st, _, body = self.get("/wp-json/rosmarops/v1/downloads")
         self.assertEqual(st, 200)
         d = json.loads(body)
-        self.assertEqual(set(d), {"generated_at", "rows"})
+        self.assertEqual(set(d), {"generated_at", "rows", "discarded"})  # GTM-240 adds discarded
         self.assertEqual(sorted((r["from"], r["lang"], r["os"], r["count"]) for r in d["rows"]),
                          [("faq", "es", "", 3), ("home", "en", "", 7)])
         # GTM-200: every row adds people; the rows from before the change carry 0

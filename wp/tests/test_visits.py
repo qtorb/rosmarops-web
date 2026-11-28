@@ -206,6 +206,38 @@ class Visits(unittest.TestCase):
             self.assertEqual(st, 204)  # same answer either way
         self.assertEqual(self.rows(), [])
 
+    # GTM-240: what is not counted for its origin, for being a robot or for coming from an automated browser adds one to
+    # that reason's total of the day; nothing else of the request is kept.
+    def discards(self):
+        t = PREFIX + "rosmarops_discards"
+        if mysql(f"SHOW TABLES LIKE '{t}'").strip() != t:
+            return {}
+        return {(k, r): int(n) for k, r, n in (l.split("\t") for l in mysql(f"SELECT kind, reason, count FROM {t} WHERE day = UTC_DATE()").splitlines())}
+
+    def test_each_reason_of_a_visit_adds_one_to_its_total(self):
+        mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
+        try:
+            self.visit("/methodology/", "", headers={"Origin": "https://evil.example"})
+            self.visit("/methodology/", "", headers={"User-Agent": "Googlebot/2.1 (+http://www.google.com/bot.html)"})
+            self.visit("/methodology/", "", headers={"User-Agent": ""})
+            self.visit(None, body=json.dumps({"d": "webdriver"}))
+            self.visit("/methodology/", "", headers={"Sec-Purpose": "prefetch"})  # left out, as before: not a reason
+            self.visit("/methodology/", "", headers={"Cookie": "wordpress_logged_in_x=1"})  # the team: not a reason either
+            self.visit("/methodology/", "")  # a person: counted, not a discard
+            self.assertEqual(self.discards(), {("visit", "origin"): 1, ("visit", "robots"): 2, ("visit", "webdriver"): 1})
+            self.assertEqual(self.rows(), ["/methodology/\ten\tdirect\t1"])
+            # the webdriver note is not a visit and carries nothing else
+            dump = mysql(f"SELECT * FROM {PREFIX}rosmarops_discards")
+            for bad in ("methodology", "Googlebot", "evil", "127.0.0.1"):
+                self.assertNotIn(bad, dump)
+            _, _, body = self.srv.req("/wp-json/rosmarops/v1/visits", "GET")
+            d = json.loads(body)["discarded"]
+            self.assertEqual(len(d), 1)
+            self.assertEqual(set(d[0]), {"day", "origin", "robots", "webdriver"})
+            self.assertEqual((d[0]["origin"], d[0]["robots"], d[0]["webdriver"]), (1, 2, 1))
+        finally:
+            mysql(f"DROP TABLE IF EXISTS {PREFIX}rosmarops_discards")
+
     def test_prefetch_not_counted(self):
         for h in [{"Sec-Purpose": "prefetch"}, {"Sec-Purpose": "prefetch;prerender"}, {"Purpose": "prefetch"}, {"X-Moz": "prefetch"}]:
             self.visit("/methodology/", "", headers=h)
@@ -248,7 +280,7 @@ class Visits(unittest.TestCase):
         self.assertEqual(st, 200)
         self.assertEqual(h.get("Cache-Control"), "public, max-age=3600")
         d = json.loads(body)
-        self.assertEqual(set(d), {"generated_at", "rows", "people"})  # GTM-125 adds people; the rest is as before
+        self.assertEqual(set(d), {"generated_at", "rows", "people", "discarded"})  # GTM-125 adds people, GTM-240 discarded; the rest is as before
         self.assertEqual([(r["page"], r["lang"], r["ref"], r["count"]) for r in d["rows"]], [("/methodology/", "en", "github", 1)])
         self.assertEqual(set(d["rows"][0]), {"day", "page", "lang", "ref", "via", "count"})
         for m in ["PUT", "DELETE", "PATCH"]:
@@ -392,7 +424,7 @@ class People(unittest.TestCase):
         self.visit("/")
         st, h, body = self.srv.req("/wp-json/rosmarops/v1/visits")
         d = json.loads(body)
-        self.assertEqual(sorted(d), ["generated_at", "people", "rows"])
+        self.assertEqual(sorted(d), ["discarded", "generated_at", "people", "rows"])
         self.assertEqual(d["rows"], [{"day": "2026-11-09", "page": "/", "lang": "en", "ref": "direct", "via": "", "count": 1},
                                      {"day": "2026-11-09", "page": "/", "lang": "en", "ref": "google", "via": "", "count": 1}])
         self.assertEqual(d["people"], [{"day": "2026-11-09", "lang": "en", "ref": "google", "via": "", "count": 1}])
@@ -624,14 +656,22 @@ class Script(unittest.TestCase):
         r = self.run_js("visible", "", "/methodology/", search="?rosmarops_internal=0", stored="1")
         self.assertEqual(len(r["calls"]), 1)
 
-    def test_webdriver_sends_nothing(self):
+    def test_webdriver_sends_only_its_note(self):
         # GTM-178: a browser driven by automation (navigator.webdriver true) is not counted, with a normal user agent.
-        r = self.run_js("visible", "", "/methodology/", webdriver=True)
-        self.assertEqual((r["before"], r["calls"], r["touched"], r["reads"]), (0, [], [], []))
+        # GTM-240: it sends only {"d": "webdriver"}: no path, referrer or channel; nothing kept in the browser.
+        r = self.run_js("visible", "", "/methodology/", webdriver=True, search="?via=hn")
+        self.assertEqual([json.loads(c["opts"]["body"]) for c in r["calls"]], [{"d": "webdriver"}])
+        self.assertEqual(r["touched"], [])
 
-    def test_headless_chrome_sends_nothing(self):
+    def test_headless_chrome_sends_only_its_note(self):
         r = self.run_js("visible", "", "/methodology/", ua=HEADLESS)
-        self.assertEqual((r["before"], r["calls"], r["touched"], r["reads"]), (0, [], [], []))
+        self.assertEqual([json.loads(c["opts"]["body"]) for c in r["calls"]], [{"d": "webdriver"}])
+        self.assertEqual(r["touched"], [])
+
+    def test_internal_automated_browser_sends_nothing(self):
+        # ?rosmarops_internal=1 (GTM-126) still sends nothing at all, automated or not.
+        r = self.run_js("visible", "", "/methodology/", webdriver=True, search="?rosmarops_internal=1")
+        self.assertEqual(r["calls"], [])
 
     def test_normal_browser_counts_and_sends_nothing_about_it(self):
         r = self.run_js("visible", "", "/methodology/")
