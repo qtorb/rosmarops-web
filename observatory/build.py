@@ -1029,12 +1029,23 @@ def build_sitemap(agents):
 
 
 LLMS = "llms.txt"
+# GTM-238: the source keeps the generators' markers (agent_lists.py and build_llms below); site/llms.txt is served
+# without them, because a reader of the served text sees an HTML comment as text.
+LLMS_SOURCE = ROOT / "observatory" / "data" / "llms.txt"
 LL_START, LL_END = "<!-- observatory agents:start -->", "<!-- observatory agents:end -->"
 
 
-def build_llms(agents, t_en):
-    """Keep one llms.txt line per published agent page, between markers, after the observatory line."""
-    f = SITE / LLMS
+def llms_served(txt):
+    """The served llms.txt: the source without the generators' markers (their content stays)."""
+    import agent_lists
+    txt = re.sub(r"^(?:%s|%s)\n" % (re.escape(LL_START), re.escape(LL_END)), "", txt, flags=re.M)
+    return agent_lists.MARKER.sub(lambda m: m.group(3), txt)
+
+
+def build_llms(agents, t_en, save_source=True):
+    """Keep one llms.txt line per published agent page, between markers, after the observatory line, in the source;
+    then write the served copy without markers. A build into another folder (--out, tests) leaves the source alone."""
+    f = LLMS_SOURCE
     if not f.exists():
         return
     txt = f.read_text(encoding="utf-8")
@@ -1060,7 +1071,12 @@ def build_llms(agents, t_en):
         i = txt.index(anchor)
         j = txt.index("\n", i)
         txt = txt[: j + 1] + block + "\n" + txt[j + 1:]
-    f.write_text(txt, encoding="utf-8")
+    if save_source and f.read_text(encoding="utf-8") != txt:
+        f.write_text(txt, encoding="utf-8")
+    served = llms_served(txt)
+    out = SITE / LLMS
+    if not out.exists() or out.read_text(encoding="utf-8") != served:
+        out.write_text(served, encoding="utf-8")
 
 
 def build_daily_shells(cats):
@@ -1217,8 +1233,11 @@ def build_map(lang, t, agents):
     the home and the Observatory index. Data and texts in observatory/map_page.py."""
     import map_page
     T, body = map_page.body(lang, t, [a["agent"] for a in agents])
+    shown = map_page.load()[0]["generated_at"][:10]  # GTM-238 §4: the date the page shows («…on 26 November 2026»)
+    jsonld = [dataset_ld(T["b1.h1"], T["description"], BASE + map_page.MAP_PATH[lang], lang, date=shown,
+                         downloads=[BASE + JSON_BASE + "data.json"])]
     html_out = page(lang, t, path=map_page.MAP_PATH[lang], title=T["title"], description=T["description"],
-                    alternates=map_page.MAP_PATH, jsonld=[], body=body, noindex=False,
+                    alternates=map_page.MAP_PATH, jsonld=jsonld, body=body, noindex=False, modified=shown,
                     extra_head=[f"<style>{map_page.CSS}</style>"],
                     og_image=f"map-social-{lang}.png", og_image_alt=T["b1.h1"])  # GTM-152, made by observatory/map_social.py
     html_out = html_out.replace('<main><div class="wrap">\n' + body + '\n</div></main>', "<main>\n" + body + "\n</main>", 1)
@@ -1323,6 +1342,36 @@ def min_table(heads, rows, widths=None):
     return f'<div class="box tablebox"><table>{cols}\n<thead><tr>{th}</tr></thead>\n<tbody>{body}</tbody></table></div>'
 
 
+# GTM-238 §3: the Organization of the home, as the index Dataset already names it, and the Observatory data licence
+# the web already declares (the index Dataset and «The data is open»).
+ORG = {"@type": "Organization", "@id": "https://rosmarops.com/#org", "name": "RosmarOps", "url": "https://rosmarops.com/"}
+CC_BY = "https://creativecommons.org/licenses/by/4.0/"
+
+
+def dataset_ld(name, description, url, lang, date=None, downloads=(), about=None, licence=CC_BY):
+    """A schema.org Dataset (GTM-238 §3). date is the date the page shows (its dateModified, §4); downloads are the
+    addresses of its JSON files; about names the product a result is about."""
+    d = {"@context": "https://schema.org", "@type": "Dataset", "@id": url + "#dataset", "name": name}
+    if description:
+        d["description"] = description
+    d.update({"url": url, "inLanguage": lang, "creator": ORG})
+    if date:
+        d["dateModified"] = date
+    if licence:
+        d["license"] = licence
+    if about:
+        d["about"] = {"@type": "SoftwareApplication", "name": about}
+    if downloads:
+        d["distribution"] = [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": u} for u in downloads]
+    return d
+
+
+def min_latest_urls(latest):
+    """The latest.json of each published result, in the order of the results table (GTM-238 §3)."""
+    return [BASE + MIN_JSON + r["candidate"]["id"] + "/latest.json"
+            for r in sorted(latest, key=lambda r: (r["candidate"]["name"].lower(), r["candidate"]["id"]))]
+
+
 def min_breadcrumbs(lang, t, items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
@@ -1424,10 +1473,13 @@ def build_min_criterion(lang, t):
 </div>"""
     path = MIN_PATH[lang]
     h1 = t.text("minimum.h1")
-    jsonld = [min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
+    shown = max(r["measured_at"] for r in latest) if latest else None  # GTM-238 §4: «last measured: …»
+    desc = min_first_sentence(t.text("minimum.lead"))
+    jsonld = [dataset_ld(h1, desc, BASE + path, lang, date=shown, downloads=min_latest_urls(latest)),
+              min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
                                          (t.text("minimum.crumb"), path)])]
-    write(path, page(lang, t, path=path, title=min_title(t, h1), description=min_first_sentence(t.text("minimum.lead")), alternates=MIN_PATH,
-                     jsonld=jsonld, body=body, noindex=False))
+    write(path, page(lang, t, path=path, title=min_title(t, h1), description=desc, alternates=MIN_PATH,
+                     jsonld=jsonld, body=body, noindex=False, modified=shown))
 
 
 def build_min_result(lang, t, rid, history):
@@ -1464,7 +1516,7 @@ def build_min_result(lang, t, rid, history):
             ev = ev_link(c).strip()
         how = k("ev.na") if c["result"] == "not_applicable" else k(how_key[c["how"]])  # GTM-224 point 2
         rows.append([f'{c["id"]} · {k(c["id"] + ".name")}', f'<strong>{k(res_key[c["result"]])}</strong>', how, ev])
-    table = min_table(t.raw("minimum.t.th").split(" · "), rows)
+    table = min_table(t.raw("minimum.t.th").split(" · "), rows, widths=(22, 16, 18, 44))  # GTM-238 §6: from 700 px
     v = r["vendor"]
     links = []
     if v.get("reply_url"):
@@ -1516,7 +1568,8 @@ def build_min_result(lang, t, rid, history):
 </div>"""
     path = min_result_path(lang, rid)
     h1 = t.text("minimum.x.h1", producto=name)
-    jsonld = [min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
+    jsonld = [dataset_ld(h1, None, BASE + path, lang, date=r["measured_at"], downloads=[BASE + json_url], about=name),  # GTM-238 §3
+              min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
                                          (t.text("minimum.crumb"), MIN_PATH[lang])]
                             + ([(fam[lang]["h1"], fam["path"][lang])] if fam else []) + [(name, path)])]
     write(path, page(lang, t, path=path, title=min_title(t, h1), description=min_first_sentence(t.text("minimum.x.what")),
@@ -1556,7 +1609,9 @@ def build_min_family(lang, t, fam):
 </article>
 </div>"""
     path = fam["path"][lang]
-    jsonld = [min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
+    # GTM-238 §3: the page shows no date of its own, so its Dataset has no dateModified.
+    jsonld = [dataset_ld(F["h1"], F["lead"], BASE + path, lang, downloads=min_latest_urls(latest)),
+              min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
                                          (t.text("minimum.crumb"), MIN_PATH[lang]), (F["h1"], path)])]
     write(path, page(lang, t, path=path, title=F["h1"] + " · " + t.text("minimum.crumb"), description=F["lead"],
                      alternates=fam["path"], jsonld=jsonld, body=body))
@@ -1610,7 +1665,7 @@ def main():
     build_data(agents)
     build_min_data()  # GTM-223
     build_sitemap(agents)
-    build_llms(agents, T(cats["en"]))
+    build_llms(agents, T(cats["en"]), default_out)
     if default_out:
         build_daily_shells(cats)
         build_download_sources(agents)
@@ -1630,6 +1685,8 @@ def main():
         videos_pages.build(SITE)
         import academy  # GTM-230: /academy/, /es/academy/, /ca/academy/, only while its switch is open
         academy.build(SITE)
+        import llms_full  # GTM-238 §3: softwareVersion and sameAs of the homes' SoftwareApplication
+        llms_full.fix_homes(SITE)
     pages = 0
     for lang in LANGS:
         t = T(cats[lang])
@@ -1650,6 +1707,9 @@ def main():
             if has_page(a):
                 build_agent(lang, t, a)
                 pages += 1
+    build_llms(agents, T(cats["en"]), default_out)  # again, after agent_lists.render() above: the served copy follows the source
+    import llms_full  # GTM-238 §2: /llms-full.txt, from the pages just built; a result not published has no page
+    llms_full.build(SITE, MIN_PUBLISHED)
     print(f"observatory: {len(agents)} agents, {pages} pages, {len(agents) + 1} JSON files")
 
 

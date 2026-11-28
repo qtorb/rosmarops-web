@@ -1,10 +1,10 @@
 # RosmarOps
 
-> RosmarOps reads the configuration of the AI coding agents on your Windows, Linux and macOS (preview) computer (today <!-- agents:scored -->Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode<!-- /agents:scored -->) and draws an exposure map: what each agent can read and change, which keys it can reach, and whether one agent can change another agent's configuration or instructions.
+> RosmarOps reads the configuration of the AI coding agents on your Windows, Linux and macOS (preview) computer (today Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode) and draws an exposure map: what each agent can read and change, which keys it can reach, and whether one agent can change another agent's configuration or instructions.
 
 Everything is computed on your computer. It sends nothing unless you approve it first, and doesn't change anything on your machine: it only writes its own reports to its own folder. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
 
-It runs on Windows and Linux, and on macOS in preview. Today it evaluates <!-- agents:scored -->Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode<!-- /agents:scored -->. It detects <!-- agents:detected -->Antigravity and n8n<!-- /agents:detected -->, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. Download (Windows): https://github.com/qtorb/rosmarops/releases/latest. Download (Linux): https://rosmarops.com/linux/. Download (macOS, preview): https://rosmarops.com/macos/. How to check it's authentic: https://github.com/qtorb/rosmarops#check-the-download. Source code: https://github.com/qtorb/rosmarops (AGPL-3.0).
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. Download (Windows): https://github.com/qtorb/rosmarops/releases/latest. Download (Linux): https://rosmarops.com/linux/. Download (macOS, preview): https://rosmarops.com/macos/. How to check it's authentic: https://github.com/qtorb/rosmarops#check-the-download. Source code: https://github.com/qtorb/rosmarops (AGPL-3.0).
 
 - `brew install qtorb/rosmarops/rosmarops` (macOS and Linux, Homebrew)
 
@@ -27,7 +27,6 @@ Can I use it on a work computer? Yes, but tell your security team first. To look
 - [RosmarOps (català)](https://rosmarops.com/ca/), [metodologia](https://rosmarops.com/ca/metodologia/) and [preguntes freqüents](https://rosmarops.com/ca/preguntes-frequents/)
 - Observatory: what each AI coding agent can do on your computer, with dated, sourced data: https://rosmarops.com/observatory/
 - [Observatorio (español)](https://rosmarops.com/es/observatorio/) and [observatori (català)](https://rosmarops.com/ca/observatori/)
-<!-- observatory agents:start -->
 - [AI agent map: what each one can do without asking you](https://rosmarops.com/observatory/ai-agent-map/): each scored agent's default class from A to D, its six axes and its factory score, from the engine's data at each release
 - [Cline on Windows: what it can do on your computer](https://rosmarops.com/observatory/cline/): observatory page, with its data at https://rosmarops.com/observatory/cline.json
 - [Gemini CLI on Windows: what it can do on your computer](https://rosmarops.com/observatory/gemini-cli/): observatory page, with its data at https://rosmarops.com/observatory/gemini-cli.json
@@ -47,15 +46,17 @@ Can I use it on a work computer? Yes, but tell your security team first. To look
 - [Use AI agents. You decide.](https://rosmarops.com/blog/use-ai-agents-you-decide/): Your AI agents do more and more for you.
 - [Paperclip: an AI agent company, with limits](https://rosmarops.com/videos/paperclip-ai-agent-company/): Paperclip gives you a company of agents, but by default it puts no limits on them. You set those limits.
 - [A worktree is not a sandbox](https://rosmarops.com/videos/a-worktree-is-not-a-sandbox/): A worktree keeps the files apart, not the access. To keep the access apart, the sandbox in every agent.
-<!-- observatory agents:end -->
 - [About RosmarOps](https://rosmarops.com/blog/about/): where RosmarOps comes from and how to read its blog
 - [Qué es RosmarOps (español)](https://rosmarops.com/es/blog/que-es-rosmarops/): the same page in Spanish
 - [RosmarOps is out](https://rosmarops.com/blog/rosmarops-is-out/): the launch post
 - [My machine scored 18/100](https://rosmarops.com/blog/my-machine-scored-18-of-100/): first run of RosmarOps on the founder's machine
 - [How the Agent Posture Score works](https://rosmarops.com/blog/how-the-agent-posture-score-works/): the weights and formula, with a synthetic example
-- [RosmarOps 0.3.0](https://rosmarops.com/blog/rosmarops-0-3-0/): detects Codex, Antigravity, Hermes Agent and Claude Desktop, and the keys they keep in plain files
-- [RosmarOps 0.4.0](https://rosmarops.com/blog/rosmarops-0-4-0/): records where each MCP server sends data and warns when that changes
 - [Before you tell your agent "install X from this repo"](https://rosmarops.com/blog/before-you-tell-your-agent-to-install-it/): what an agent-installed tool leaves on your computer, with Kanvas as the example
 - [Observatory data (JSON)](https://rosmarops.com/observatory/data.json): every agent record, with its source and date
 - [RosmarOps program: privacy policy](https://rosmarops.com/privacy/app/): what the program reads, writes and sends (only with permission: results to your space, problem reports, usage statistics)
 - [Blog en català](https://rosmarops.com/ca/blog/) and [blog en español](https://rosmarops.com/es/blog/)
+- [Control Baseline](https://rosmarops.com/observatory/control-baseline/): seven yes-or-no questions about what AI agent products do out of the box, answered from official documentation, public code or a test; each vendor is told 14 days before publication; data under CC BY 4.0
+- [Orchestrators and automation](https://rosmarops.com/observatory/control-baseline/orchestrators-and-automation/): the Control Baseline family for products that launch AI agents for you
+- [Agents on the vendor's computer](https://rosmarops.com/observatory/control-baseline/agents-on-the-vendors-computer/): the Control Baseline family for AI agents that run on a machine the vendor provides
+- [RosmarOps Academy](https://rosmarops.com/academy/): short lessons and videos on what an AI agent can do on your computer without asking you
+- [Full text](https://rosmarops.com/llms-full.txt): the main pages of rosmarops.com in one file

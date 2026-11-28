@@ -405,11 +405,19 @@ const ROSMAROPS_VISITS_REFS      = [
 	['chatgpt', '/^(chatgpt\.com|chat\.openai\.com)$/'],
 	['perplexity', '/(^|\.)perplexity\.ai$/'],
 	['claude', '/^claude\.ai$/'],
+	// GTM-238 §5 (block 235): more AI assistants.
+	['deepseek', '/^chat\.deepseek\.com$/'],
+	['kimi', '/^(kimi\.com|kimi\.moonshot\.cn)$/'],
+	['doubao', '/^doubao\.com$/'],
+	['qwen', '/^(chat\.qwen\.ai|tongyi\.aliyun\.com)$/'],
+	['copilot', '/^copilot\.microsoft\.com$/'],
 ];
 // GTM-220: the channel a link was shared on, from ?via= (or ?utm_source=) in the address of the page. Closed list,
 // decided by Albert on 26-11 (block 201). Any other value is "other"; no parameter is ''. The referrer domain above is
 // kept as it was: via is a column of its own.
-const ROSMAROPS_VISITS_VIAS      = ['li', 'x', 'yt', 'mail', 'wa', 'hn', 'reddit', 'lobsters', 'awesome', 'qtorb'];
+const ROSMAROPS_VISITS_VIAS      = ['li', 'x', 'yt', 'mail', 'wa', 'hn', 'reddit', 'lobsters', 'awesome', 'qtorb', 'chatgpt', 'perplexity'];
+// GTM-238 §5 (block 235): the utm_source these assistants put in their links, kept as the channel's name, not as a domain.
+const ROSMAROPS_VISITS_VIA_ALIASES = ['chatgpt.com' => 'chatgpt', 'perplexity.ai' => 'perplexity'];
 // User agents that are not a person reading: looked at, never stored.
 const ROSMAROPS_VISITS_BOTS      = '/bot|crawl|spider|slurp|headless|lighthouse|preview|python|curl|wget|go-http|java\/|httpclient|okhttp|axios|node-fetch|scrapy|facebookexternalhit|embedly|monitor|uptime|phantom|selenium|playwright|puppeteer/i';
 
@@ -530,6 +538,7 @@ function rosmarops_visits_via($raw) {
 		return '';
 	}
 	$via = strtolower($raw);
+	$via = ROSMAROPS_VISITS_VIA_ALIASES[$via] ?? $via;
 	return in_array($via, ROSMAROPS_VISITS_VIAS, true) ? $via : 'other';
 }
 
