@@ -20,7 +20,7 @@ Static pages of rosmarops.com that live outside WordPress: the English home (`/`
   - The `distribution` of the Control Baseline page and the families lists each published result's `latest.json`; a result page links its own JSON.
   - Academy carries a `Course` with its published lessons.
   - The homes' `SoftwareApplication` gets `softwareVersion` from the version the release workflow copies into `observatory/data/map/` (`rosmarops_version`), and the Microsoft Store and Homebrew addresses in `sameAs`.
-  - The YouTube channel is not in `sameAs`: its address is not in the web's data.
+  - The homes' `Organization` has the YouTube channel (`https://www.youtube.com/@RosmarOps`) in `sameAs` (block 237).
 - **Tests:** `observatory/tests/test_geo.py`.
 
 - Edit files under `site/`. A push to `main` starts the deploy workflow, which waits for Albert's approval in the `production` environment and then uploads only those three files to OVH over SFTP. Nothing else on the server is changed or deleted.

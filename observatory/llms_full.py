@@ -28,6 +28,7 @@ HEADER = ("# RosmarOps: full text\n\n"
 
 HOMES = ("index.html", "es/index.html", "ca/index.html")
 SAME_AS = ["https://apps.microsoft.com/detail/9P5WDLVWLN8R", "https://github.com/qtorb/homebrew-rosmarops"]
+ORG_SAME_AS = ["https://www.youtube.com/@RosmarOps"]  # GTM-238, block 237: the channel's address, given by Albert
 
 
 def paths(minimum_published=None):
@@ -203,7 +204,8 @@ def software_version():
 
 
 def fix_homes(site=SITE, version=None):
-    """softwareVersion and the two sameAs of the SoftwareApplication in the homes' JSON-LD (GTM-238 §3). Idempotent."""
+    """softwareVersion and the two sameAs of the SoftwareApplication in the homes' JSON-LD (GTM-238 §3), and the YouTube
+    channel in the Organization's sameAs (block 237). Idempotent."""
     version = version or software_version()
     for rel in HOMES:
         f = Path(site) / rel
@@ -212,6 +214,9 @@ def fix_homes(site=SITE, version=None):
         def fix(m):
             d = json.loads(m.group(1))
             for n in d.get("@graph", []):
+                if n.get("@type") == "Organization":
+                    same = list(n.get("sameAs", []))
+                    n["sameAs"] = same + [u for u in ORG_SAME_AS if u not in same]
                 if n.get("@type") == "SoftwareApplication":
                     out = {}
                     for k, v in n.items():

@@ -264,6 +264,13 @@ class Home(unittest.TestCase):
                 self.assertIn(u, app["sameAs"])
             self.assertFalse(any("youtube.com" in u for u in app["sameAs"]))  # not in the web's data: left out
 
+    def test_youtube_channel_in_the_organization(self):
+        """Block 237: the channel goes in the Organization's sameAs, next to what was there."""
+        for rel in llms_full.HOMES:
+            (org,) = of_type(read(rel), "Organization")
+            self.assertEqual(org["sameAs"], ["https://github.com/qtorb/rosmarops", "https://x.com/RosmarOps",
+                                             "https://www.youtube.com/@RosmarOps"])
+
     def test_fix_homes_is_idempotent(self):
         tmp = Path(tempfile.mkdtemp())
         try:
