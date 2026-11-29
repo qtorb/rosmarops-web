@@ -142,3 +142,57 @@ class ShareImage(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ChangesOtherAgents(unittest.TestCase):
+    """GTM-247: the paragraph after b1.lead answers who can change other agents' settings or instructions, with the
+    rule of the «Who decides» card (decider() for changes_other_agents) and the Observatory's «a, b and c»."""
+    T = json.loads(mp.MAP_TEXTS.read_text(encoding="utf-8"))["texts"]
+    SEP = {"en": (", ", " and "), "es": (", ", " y "), "ca": (", ", " i ")}
+
+    def agent(self, product, contagion=(), delegation=()):
+        return {"product": product, "evaluated": True,
+                "axes": {"contagion": {"level": 1, "inputs": list(contagion)}, "delegation": {"level": 1, "inputs": list(delegation)}}}
+
+    def line(self, agents, lang="en"):
+        return mp.changes_line(agents, {a["product"]: a["product"].upper() for a in agents}, self.T[lang], *self.SEP[lang])
+
+    def test_two_or_more_nobody_then_model(self):
+        ags = [self.agent("a", ["C3:config"]), self.agent("b", ["C3:instructions"]), self.agent("c", ["C3:config"]),
+               self.agent("m", ["C3:config"], ["changes_other_agents:model"]), self.agent("y", ["C1:x"])]
+        for lang in ("en", "es", "ca"):
+            T, (sep, last) = self.T[lang], self.SEP[lang]
+            want = (T["b1.changes.nobody"].replace("{agents}", "A" + sep + "B" + last + "C") + " "
+                    + T["b1.changes.model"].replace("{agents}", "M"))
+            self.assertEqual(self.line(ags, lang), want)
+
+    def test_one_nobody_uses_the_singular_and_no_model_says_nothing(self):
+        ags = [self.agent("a", ["C3:instructions"]), self.agent("y")]
+        for lang in ("en", "es", "ca"):
+            self.assertEqual(self.line(ags, lang), self.T[lang]["b1.changes.nobody.one"].replace("{agent}", "A"))
+
+    def test_no_nobody_leaves_only_model_and_none_leaves_no_paragraph(self):
+        ags = [self.agent("m", delegation=["changes_other_agents:model"]), self.agent("n", ["C3:config"], ["changes_other_agents:model"])]
+        self.assertEqual(self.line(ags), self.T["en"]["b1.changes.model"].replace("{agents}", "M and N"))
+        self.assertIsNone(self.line([self.agent("y", ["C1:x"])]))
+
+    def test_same_as_each_card(self):
+        ep, fs, _ = mp.load()
+        act = next(a for a in mp.ACTIONS if a[0] == "changes_other_agents")
+        nobody, model = mp.changes_groups(ep["agents"])
+        self.assertTrue(all(mp.decider(a, act) == "nobody" for a in nobody))
+        self.assertTrue(all(mp.decider(a, act) == "model" for a in model))
+        self.assertEqual(len(nobody) + len(model), sum(mp.decider(a, act) != "you" for a in ep["agents"]))
+
+    def test_the_committed_page_has_it_after_the_lead(self):
+        for lang, f in PAGES.items():
+            s = f.read_text(encoding="utf-8")
+            self.assertRegex(s, r'<p class="m-lead">[^<]*</p>\n<p class="m-lead m-changes">[^<]+</p>\n</div>', lang)
+
+    def test_no_safe_in_the_notice(self):
+        words = re.compile(r"\b(safe|seguro|segura|segur|protege|protects|protegeix)\b", re.I)
+        for lang in ("en", "es", "ca"):
+            self.assertIsNone(words.search(self.T[lang]["b1.notice"]), lang)
+            self.assertIsNone(words.search(self.T[lang]["b2.agent2.i"]), lang)
+            draft = (ROOT / "wp" / "drafts" / f"mapa-agentes-{lang}.html").read_text(encoding="utf-8").split("\n")
+            self.assertEqual(draft[63], "<p>" + self.T[lang]["b1.notice"] + "</p>")

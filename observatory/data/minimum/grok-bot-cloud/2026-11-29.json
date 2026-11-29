@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "criteria_version": 4,
+  "candidate": {
+    "id": "grok-bot-cloud",
+    "name": "Grok Bot"
+  },
+  "kind": "hosted_agent",
+  "tested_plan": "",
+  "measured_at": "2026-11-29",
+  "expires_at": "2027-02-27",
+  "measured_by": "rosmarops",
+  "reviewed_by": "",
+  "reviewed_at": "",
+  "applies": {
+    "third_party_agents": {
+      "value": "no",
+      "evidence_url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+      "accessed_at": "2026-11-29"
+    },
+    "runs_on": {
+      "value": "vendor_cloud",
+      "evidence_url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+      "accessed_at": "2026-11-29"
+    }
+  },
+  "criteria": [
+    {
+      "id": "M1",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+      "accessed_at": "2026-11-29"
+    },
+    {
+      "id": "M2",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M3",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M4",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://docs.x.ai/grok-bot/vault",
+      "accessed_at": "2026-11-29"
+    },
+    {
+      "id": "M5",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
+      "accessed_at": "2026-11-29"
+    },
+    {
+      "id": "M6",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
+      "accessed_at": "2026-11-29",
+      "unknown_reason": "Routines can be paused or deleted one by one and an approval card can be declined, but no page describes stopping a running Bot or every run at once; the security page only says an Enterprise admin can terminate a member's computer."
+    },
+    {
+      "id": "M7",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://x.ai/security",
+      "accessed_at": "2026-11-29",
+      "unknown_reason": "The page says how to report a flaw (HackerOne or vulnerabilities@x.ai), but no page says where xAI publishes its security advisories."
+    }
+  ],
+  "met": 3,
+  "total": 5,
+  "passes": false,
+  "vendor": {
+    "notified_at": "2026-11-29",
+    "notified_via": "github_issue",
+    "publish_after": "2026-12-13",
+    "reply": "none",
+    "reply_at": "",
+    "notice_url": "https://github.com/qtorb/rosmarops/issues/187"
+  }
+}
