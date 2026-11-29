@@ -108,7 +108,7 @@ class Hourly(unittest.TestCase):
             mysql(f"DROP TABLE IF EXISTS {PREFIX}{t}")
 
     def req(self, path, method="GET", body=None, headers=None):
-        h = {"User-Agent": UA}
+        h = {"User-Agent": UA, "Sec-Fetch-Mode": "navigate"}  # GTM-240: a click counts only as a navigation
         h.update(headers or {})
         r = urllib.request.Request(f"http://127.0.0.1:{self.port}{path}", data=body.encode() if body else None,
                                    method=method, headers=h)
@@ -178,9 +178,9 @@ class Hourly(unittest.TestCase):
         self.assertEqual(sum(r["visits"] + r["downloads"] for r in d), 2)
         # the two routes of today keep their cache and shape
         st, h, body = self.req("/wp-json/rosmarops/v1/visits")
-        self.assertEqual((h.get("Cache-Control"), sorted(json.loads(body))), ("public, max-age=3600", ["generated_at", "people", "rows"]))
+        self.assertEqual((h.get("Cache-Control"), sorted(json.loads(body))), ("public, max-age=3600", ["discarded", "generated_at", "people", "rows"]))
         st, h, body = self.req("/wp-json/rosmarops/v1/downloads")
-        self.assertEqual((h.get("Cache-Control"), sorted(json.loads(body))), ("public, max-age=3600", ["generated_at", "rows"]))
+        self.assertEqual((h.get("Cache-Control"), sorted(json.loads(body))), ("public, max-age=3600", ["discarded", "generated_at", "rows"]))
         self.assertEqual(self.req("/wp-json/rosmarops/v1/hours", "POST")[0], 404)  # read only
 
     def test_empty_before_any_count(self):
