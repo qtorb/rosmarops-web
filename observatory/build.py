@@ -1390,6 +1390,37 @@ def min_results_html(lang, t, latest):
     return min_table([esc(x) for x in t.raw("minimum.r.th").split(" · ")], rows) + f'\n<p class="note">{k("r.note")}</p>'
 
 
+def min_upcoming_html(lang, t, pending):
+    """GTM-244: the results still waiting for their publication day, announced with the vendor, the plan, when the
+    vendor was told, the day it comes out and where the notice is. Nothing of the result itself (met, total, criteria,
+    answers) goes in."""
+    k = lambda key, **kw: t("minimum." + key, **kw)
+    items = []
+    for r in pending:
+        v = r["vendor"]
+        plan = r.get("tested_plan")
+        if v.get("notice_url"):
+            notice = Markup(f'<a href="{esc(v["notice_url"])}">{k("upcoming.notice.public")}</a>')
+        elif v.get("notified_via") == "email":
+            notice = Markup(k("upcoming.notice.email"))
+        else:
+            sys.exit(f"{r['candidate']['id']}: a pending result needs vendor.notice_url or vendor.notified_via email")
+        items.append(k("upcoming.item", candidate=r["candidate"]["name"],
+                       plan=Markup(k("upcoming.plan", plan=plan)) if plan else "",
+                       notified=t.date(v["notified_at"]), publish=t.date(v["publish_after"]), notice=notice))
+    first = min(r["vendor"]["publish_after"] for r in pending)
+    return (f'<p>{k("upcoming.intro", first=t.date(first))}</p>\n'
+            '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
+
+
+def min_criterion_results(lang, t, latest, pending):
+    """The «Results» section of the criterion page (GTM-244): the published table first, then the announcement of the
+    results still waiting; with nothing waiting, as before."""
+    if not pending:
+        return min_results_html(lang, t, latest)
+    return ((min_results_html(lang, t, latest) + "\n") if latest else "") + min_upcoming_html(lang, t, pending)
+
+
 def min_vendor_section(t):
     """«If you are the vendor», the same on the criterion page and on each family page (GTM-232 §2)."""
     k = lambda key, **kw: t("minimum." + key, **kw)
@@ -1416,7 +1447,7 @@ def build_min_criterion(lang, t):
         [[cid, k(cid + ".name"), k(cid + ".text"), k(when.get(cid, "when.always"))] for cid in minimum.IDS],
         widths=(8, 24, 44, 24),  # GTM-224 point 1, from 700 px
     )
-    results = min_results_html(lang, t, latest)
+    results = min_criterion_results(lang, t, latest, minimum.pending(minimum.load(MIN_DATA), BUILD_DAY))
     plain = lambda items: '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
     # GTM-232 §4: the family's name (link, bold) on one line and its fam.line on the next, 2 px below, in the block's text.
     fam_items = [f'<strong><a href="{f["path"][lang]}">{esc(f[lang]["h1"])}</a></strong><span class="fam-line">{esc(f[lang]["fam.line"])}</span>'
