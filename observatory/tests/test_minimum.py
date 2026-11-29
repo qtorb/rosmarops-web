@@ -140,22 +140,28 @@ class Published(unittest.TestCase):
         """GTM-225: the five results of 25-11 are in the data from 26-11, to be published on 10-12-2026.
         GTM-233: the two agents on the vendor's computer, measured on 27-11, are published on 11-12-2026.
         GTM-245: n8n installed was measured again on 29-11; that file supersedes the 25-11 one, which stays on disk,
-        so n8n has two files with the same publish_after."""
+        so n8n has two files with the same publish_after.
+        GTM-249: two more agents on the vendor's computer, Grok Bot and Instinct, measured and notified on 29-11, are
+        published on 13-12-2026."""
         res = minimum.load()
         first = ["dify-cloud", "gumloop", "n8n", "n8n-cloud", "paperclip"]
         second = ["copilot-autopilot", "meta-muse"]
-        self.assertEqual(sorted(r["candidate"]["id"] for _, r in res), sorted(first + second + ["n8n"]))
+        third = ["grok-bot-cloud", "instinct"]
+        self.assertEqual(sorted(r["candidate"]["id"] for _, r in res), sorted(first + second + third + ["n8n"]))
         n8n = sorted((r for _, r in res if r["candidate"]["id"] == "n8n"), key=lambda r: r["measured_at"])
         self.assertEqual([(r["measured_at"], r["supersedes"]) for r in n8n], [("2026-11-25", ""), ("2026-11-29", "2026-11-25")])
         self.assertEqual((n8n[-1]["met"], n8n[-1]["total"]), (5, 6))
         after = {r["candidate"]["id"]: r["vendor"]["publish_after"] for _, r in res}
         self.assertEqual({after[i] for i in first}, {"2026-12-10"})
         self.assertEqual({after[i] for i in second}, {"2026-12-11"})
+        self.assertEqual({after[i] for i in third}, {"2026-12-13"})
         self.assertEqual(minimum.published(res, "2026-12-09"), {})
         self.assertEqual(sorted(minimum.published(res, "2026-12-10")), first)
         self.assertEqual(sorted(minimum.published(res, "2026-12-11")), sorted(first + second))
+        self.assertEqual(sorted(minimum.published(res, "2026-12-12")), sorted(first + second))
+        self.assertEqual(sorted(minimum.published(res, "2026-12-13")), sorted(first + second + third))
         fam = {i: minimum.family_of(r, minimum.families())["id"] for i, r in ((r["candidate"]["id"], r) for _, r in res)}
-        self.assertEqual({fam[i] for i in second}, {"agents-on-the-vendors-computer"})
+        self.assertEqual({fam[i] for i in second + third}, {"agents-on-the-vendors-computer"})
         self.assertEqual({fam[i] for i in first}, {"orchestrators-and-automation"})
 
 
@@ -377,7 +383,7 @@ class Families(unittest.TestCase):
                 self.assertIn(html.escape(cat(lang)["minimum.r.empty"], quote=True), s)
                 self.assertNotIn('content="noindex"', s)
                 self.assertIn(f"<loc>https://rosmarops.com{f['path'][lang]}</loc>", sm)
-                for rid in ("paperclip", "n8n", "gumloop", "dify", "copilot", "muse"):
+                for rid in ("paperclip", "n8n", "gumloop", "dify", "copilot", "muse", "grok bot", "instinct"):
                     self.assertNotIn(rid, text(s).lower())
 
     def test_block_order_and_texts(self):
