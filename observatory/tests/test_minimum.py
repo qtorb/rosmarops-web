@@ -138,11 +138,16 @@ class Published(unittest.TestCase):
 
     def test_data_waits_for_publish_after(self):
         """GTM-225: the five results of 25-11 are in the data from 26-11, to be published on 10-12-2026.
-        GTM-233: the two agents on the vendor's computer, measured on 27-11, are published on 11-12-2026."""
+        GTM-233: the two agents on the vendor's computer, measured on 27-11, are published on 11-12-2026.
+        GTM-245: n8n installed was measured again on 29-11; that file supersedes the 25-11 one, which stays on disk,
+        so n8n has two files with the same publish_after."""
         res = minimum.load()
         first = ["dify-cloud", "gumloop", "n8n", "n8n-cloud", "paperclip"]
         second = ["copilot-autopilot", "meta-muse"]
-        self.assertEqual(sorted(r["candidate"]["id"] for _, r in res), sorted(first + second))
+        self.assertEqual(sorted(r["candidate"]["id"] for _, r in res), sorted(first + second + ["n8n"]))
+        n8n = sorted((r for _, r in res if r["candidate"]["id"] == "n8n"), key=lambda r: r["measured_at"])
+        self.assertEqual([(r["measured_at"], r["supersedes"]) for r in n8n], [("2026-11-25", ""), ("2026-11-29", "2026-11-25")])
+        self.assertEqual((n8n[-1]["met"], n8n[-1]["total"]), (5, 6))
         after = {r["candidate"]["id"]: r["vendor"]["publish_after"] for _, r in res}
         self.assertEqual({after[i] for i in first}, {"2026-12-10"})
         self.assertEqual({after[i] for i in second}, {"2026-12-11"})
