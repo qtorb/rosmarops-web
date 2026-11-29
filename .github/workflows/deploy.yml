@@ -46,6 +46,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm121-titulos.php
           php -l wp/mu-plugins/rosmarops-gtm195-voz.php
           php -l wp/mu-plugins/rosmarops-gtm246-n8n.php
+          php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
           php -l wp/mu-plugins/rosmarops-schedule-he-terminado.php
@@ -475,6 +476,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm121-titulos.php wp-content/mu-plugins/rosmarops-gtm121-titulos.php
           put wp/mu-plugins/rosmarops-gtm195-voz.php wp-content/mu-plugins/rosmarops-gtm195-voz.php
           put wp/mu-plugins/rosmarops-gtm246-n8n.php wp-content/mu-plugins/rosmarops-gtm246-n8n.php
+          put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
           put wp/mu-plugins/rosmarops-schedule-he-terminado.php wp-content/mu-plugins/rosmarops-schedule-he-terminado.php
@@ -1129,6 +1131,38 @@ jobs:
               "$SFTP_USER@$SFTP_HOST" && echo "GTM-246 plugin removed from the server" || echo "::warning::rosmarops-gtm246-n8n.php could not be removed from the server"
           else
             echo "::warning::rosmarops-gtm246-n8n.php left on the server: a site has not logged its run yet"
+          fi
+          # GTM-247 (signed by Albert 29-11 12:22): rosmarops-gtm247-mapa.php takes «safe» out of one paragraph of the
+          # published AI agent map posts (EN 1241, ES 1233, CA 85), only if that paragraph is there once, once per site.
+          # Once the three logs are read it is removed from the server.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm247=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/gtm247
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtm247-en.log /tmp/gtm247/\n-get gtm247-es.log /tmp/gtm247/\n-get gtm247-ca.log /tmp/gtm247/\n' "$SFTP_PATH" > /tmp/b247
+          sshpass -e sftp -o BatchMode=no -b /tmp/b247 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtm247-en gtm247-es gtm247-ca; do
+            if [ -f "/tmp/gtm247/$f.log" ]; then echo "--- $f.log"; cat "/tmp/gtm247/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/gtm247/*.log 2>/dev/null; then echo "::warning::GTM-247 left an AI agent map post alone; see the logs"; fi
+          if [ -f /tmp/gtm247/gtm247-en.log ] && [ -f /tmp/gtm247/gtm247-es.log ] && [ -f /tmp/gtm247/gtm247-ca.log ]; then
+            printf 'cd %s/wp-content/mu-plugins\n-rm rosmarops-gtm247-mapa.php\n' "$SFTP_PATH" > /tmp/b247rm
+            sshpass -e sftp -o BatchMode=no -b /tmp/b247rm \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              -o PreferredAuthentications=password,keyboard-interactive \
+              -o PubkeyAuthentication=no \
+              "$SFTP_USER@$SFTP_HOST" && echo "GTM-247 plugin removed from the server" || echo "::warning::rosmarops-gtm247-mapa.php could not be removed from the server"
+          else
+            echo "::warning::rosmarops-gtm247-mapa.php left on the server: a site has not logged its run yet"
           fi
           # rosmarops-gtm164-sin-version.php runs on the first request to each site after the upload; once done it never runs again.
           for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
