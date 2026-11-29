@@ -110,6 +110,38 @@ def decider(agent, action):
     return "you"
 
 
+def changes_groups(agents):
+    """Who can change other agents' settings or instructions (question 12 of the map reading, GTM-247): the agents
+    whose «Who decides» card says nobody, and those where it says another model, in the order given. The same rule
+    as the card: decider() for the changes_other_agents action of ACTIONS."""
+    act = next(a for a in ACTIONS if a[0] == "changes_other_agents")
+    by = {"nobody": [], "model": []}
+    for a in agents:
+        d = decider(a, act)
+        if d in by:
+            by[d].append(a)
+    return by["nobody"], by["model"]
+
+
+def join_names(items, sep, last):
+    """One name, or «a, b and c» with the Observatory's list separator and its «and» (common.list_sep, summary.list_and)."""
+    return items[0] if len(items) == 1 else sep.join(items[:-1]) + last + items[-1]
+
+
+def changes_line(agents, names, T, sep, last):
+    """The paragraph after b1.lead: b1.changes.nobody (two or more) or .one (one), then b1.changes.model (one or
+    more). A group with no agent says nothing; with both empty there is no paragraph (None)."""
+    nobody, model = changes_groups(agents)
+    out = []
+    if len(nobody) == 1:
+        out.append(T["b1.changes.nobody.one"].replace("{agent}", names[nobody[0]["product"]]))
+    elif nobody:
+        out.append(T["b1.changes.nobody"].replace("{agents}", join_names([names[a["product"]] for a in nobody], sep, last)))
+    if model:
+        out.append(T["b1.changes.model"].replace("{agents}", join_names([names[a["product"]] for a in model], sep, last)))
+    return " ".join(out) or None
+
+
 def agent_names(agents_files, lang):
     """Display names from the agent files, with the scored-list names of program-agents.json in that language."""
     prog = json.loads((ROOT / "observatory" / "data" / "program-agents.json").read_text(encoding="utf-8"))
@@ -202,11 +234,14 @@ def body(lang, t_site, agents_files):
         rows.append(f'''<button class="m-row" id="{esc(AGENT_FILE.get(p, p))}" type="button" aria-expanded="false" aria-controls="m-d{i}"><span class="m-cls m-{c}" aria-label="{esc(t("b3.class", **{"class": c}))}">{c}</span><span class="m-name"><b>{esc(n)}</b>{why}{prov}</span><span class="m-axes">{"".join(bars)}</span>{score}</button>
 {card}''')
     # 1-5 (GTM-138, second block): what it measures, what it's for, the notice, the data line and the map, then the case.
+    # GTM-247: right after the lead, who can change other agents, from the same rule as the cards, in the map's order.
+    chg = changes_line(ordered(ep, scores), names, T, t_site.raw("common.list_sep"), t_site.raw("summary.list_and"))
+    chg = f'\n<p class="m-lead m-changes">{esc(chg)}</p>' if chg else ""
     out.append(f'''<section class="m-wrap m-top" aria-labelledby="m-h1">
 <div class="m-stack">
 <span class="m-eyebrow">{esc(T["b1.eyebrow"])}</span>
 <h1 id="m-h1">{esc(T["b1.h1"])}</h1>
-<p class="m-lead">{esc(T["b1.lead"])}</p>
+<p class="m-lead">{esc(T["b1.lead"])}</p>{chg}
 </div>
 <div class="m-for"><span class="m-eyebrow">{esc(T["for.eyebrow"])}</span><ul class="m-uses">{uses}</ul></div>
 <p class="m-notice">{esc(T["b1.notice"])}</p>
