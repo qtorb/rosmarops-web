@@ -600,7 +600,8 @@ class Combo:
             after = "s1.after_partial" if self.fails_before() else "s1.after"
             body.append(f'<p class="sg-after">{esc(self.G[after])}</p>')
         body += self.fold(self.notes() + self.muted())
-        return self.step(1, self.G["s1.h"], body)
+        # GTM-251 (block 272): with no test, step 1 is not «do the test before…»
+        return self.step(1, self.G["s1.h_notest" if self.no_test() else "s1.h"], body)
 
     def step3(self):
         G = self.G

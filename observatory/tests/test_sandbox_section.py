@@ -765,3 +765,27 @@ class Gtm251(unittest.TestCase):
             s = (ROOT / f).read_text(encoding="utf-8")
             self.assertIn(f'<a href="{sandbox_section.SECTION_PATH[lang]}">{label}</a>', s)
             self.assertNotIn("github.com/qtorb/rosmarops-templates", s)
+
+
+class Gtm251Rest(unittest.TestCase):
+    """GTM-251, block 272 (advisor, 30-11): step 1 of a guide with no test, and the video pages' link to the guide."""
+
+    def test_step1_title_without_a_test(self):
+        for lang in LANGS:
+            gw = combo(page(lang), "gemini-cli-windows")
+            self.assertIn(html.escape(G[lang]["s1.h_notest"], quote=True), gw)
+            self.assertNotIn(html.escape(G[lang]["s1.h"], quote=True), gw)
+            self.assertIn(html.escape(G[lang]["s1.h"], quote=True), combo(page(lang), "codex-windows"))
+
+    def test_video_pages_link_the_guide_with_its_h1(self):
+        import videos_pages
+        for slug, v in videos_pages.load().items():
+            if v.get("topic_page") != "sandbox":
+                continue
+            for lang in LANGS:
+                self.assertEqual(videos_pages.topic_link(v, lang), (G[lang]["h1"], sandbox_section.SECTION_PATH[lang]))
+        pages = {"en": "videos/a-worktree-is-not-a-sandbox", "es": "es/videos/una-worktree-no-es-un-sandbox",
+                 "ca": "ca/videos/una-worktree-no-es-un-sandbox"}
+        for lang, f in pages.items():
+            s = (ROOT / "site" / f / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<a href="{sandbox_section.SECTION_PATH[lang]}">{html.escape(G[lang]["h1"], quote=True)}</a>', s, lang)

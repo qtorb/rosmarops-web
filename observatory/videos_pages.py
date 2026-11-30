@@ -37,17 +37,17 @@ YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
 L = {
     "en": {"ai": "AI-generated presenter", "watch": "Watch on YouTube", "play": "Play the video", "spanish": "The video is in Spanish.",
            "how": "How to use it with care", "transcript": "Transcript", "more": "Read more", "videos": "Videos",
-           "all": "All videos", "download": "Download RosmarOps", "home": "Home", "sandbox": "Turn on your AI agent's sandbox in 3 steps",
+           "all": "All videos", "download": "Download RosmarOps", "home": "Home",
            "index_lead": "Short videos about AI agents: one real question each, and what to do about it. Some are presented by Rosmary, an AI-generated presenter, in Spanish; others are text and drawings only, in your language.",
            "index_title": "Videos about AI agents", "index_desc": "Short videos about AI agents: one real question each, and what to do about it."},
     "es": {"ai": "Presentadora generada con IA", "watch": "Ver en YouTube", "play": "Reproducir el vídeo", "spanish": "",
            "how": "Cómo usarlo con cabeza", "transcript": "Transcripción", "more": "Para seguir", "videos": "Vídeos",
-           "all": "Todos los vídeos", "download": "Descargar RosmarOps", "home": "Inicio", "sandbox": "Enciende el sandbox de tu agente de IA en 3 pasos",
+           "all": "Todos los vídeos", "download": "Descargar RosmarOps", "home": "Inicio",
            "index_lead": "Vídeos cortos sobre agentes de IA: una pregunta real cada uno, y qué hacer. Unos los presenta Rosmary, una presentadora generada con IA, en castellano; otros son solo texto y dibujos, en tu idioma.",
            "index_title": "Vídeos sobre agentes de IA", "index_desc": "Vídeos cortos sobre agentes de IA: una pregunta real cada uno, y qué hacer."},
     "ca": {"ai": "Presentadora generada amb IA", "watch": "Veure a YouTube", "play": "Reproduir el vídeo", "spanish": "El vídeo és en castellà.",
            "how": "Com fer-lo servir amb seny", "transcript": "Transcripció", "more": "Per continuar", "videos": "Vídeos",
-           "all": "Tots els vídeos", "download": "Descarregar RosmarOps", "home": "Inici", "sandbox": "Encén el sandbox del teu agent d'IA en 3 passos",
+           "all": "Tots els vídeos", "download": "Descarregar RosmarOps", "home": "Inici",
            "index_lead": "Vídeos curts sobre agents d'IA: una pregunta real cadascun, i què fer. Uns els presenta la Rosmary, una presentadora generada amb IA, en castellà; d'altres són només text i dibuixos, en el teu idioma.",
            "index_title": "Vídeos sobre agents d'IA", "index_desc": "Vídeos curts sobre agents d'IA: una pregunta real cadascun, i què fer."},
 }
@@ -192,7 +192,9 @@ def topic_link(v, lang):
         return (f[lang]["h1"], f["path"][lang])
     tp = v.get("topic_page")
     if tp == "sandbox":
-        return (L[lang]["sandbox"], SANDBOX[lang])
+        # GTM-251 (block 272): the link says the guide's own H1, the same key as its title, so it never goes stale.
+        import sandbox_section
+        return (sandbox_section.gtexts()[lang]["h1"], SANDBOX[lang])
     if tp:
         import topic_pages
         p = topic_pages.load()["pages"][tp]
