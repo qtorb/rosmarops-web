@@ -1415,7 +1415,9 @@ def min_upcoming_html(lang, t, pending):
     items = []
     for r in pending:
         v = r["vendor"]
-        plan = r.get("tested_plan")
+        # Block 270: the plan is named only for a result in the vendor's cloud, as on the result pages (min_use). An
+        # installed result can carry tested_plan («self-hosted» for n8n), which is not a plan to cite.
+        plan = r.get("tested_plan") if r["applies"]["runs_on"]["value"] == "vendor_cloud" else None
         if v.get("notice_url"):
             notice = Markup(f'<a href="{esc(v["notice_url"])}">{k("upcoming.notice.public")}</a>')
         elif v.get("notified_via") == "email":

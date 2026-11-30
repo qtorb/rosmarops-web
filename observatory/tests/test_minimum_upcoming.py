@@ -31,16 +31,37 @@ def cat(lang):
 
 
 def result(rid, name, publish, plan="Pro", via="github_issue", url="https://example.org/issues/1", met=2, total=5,
-           measured="2026-11-25"):
+           measured="2026-11-25", runs_on="vendor_cloud"):
     return {"candidate": {"id": rid, "name": name}, "tested_plan": plan, "measured_at": measured, "met": met,
+            "applies": {"runs_on": {"value": runs_on}},
             "total": total, "passes": False, "criteria": [{"id": "M1", "answer": "no_answer"}],
             "vendor": {"notified_at": "2026-11-26", "notified_via": via, "notice_url": url, "publish_after": publish}}
 
 
 PLAN = {"en": " · {plan} plan", "es": " · plan {plan}", "ca": " · pla {plan}"}
+NOTIFIED = {"en": "notified on", "es": "avisado el", "ca": "avisat el"}
 
 
 class Texts(unittest.TestCase):
+    def test_plan_only_in_the_vendors_cloud(self):
+        """Block 270: an installed result (user_machine) with a tested_plan shows no plan; one in the vendor's cloud does."""
+        for lang in ("en", "es", "ca"):
+            t = build.T(cat(lang))
+            out = build.min_upcoming_html(lang, t, [result("s", "Selfhost", "2026-12-10", plan="self-hosted", runs_on="user_machine"),
+                                                   result("c", "Cloudy", "2026-12-10", plan="Starter")])
+            self.assertNotIn("self-hosted", out)
+            self.assertIn("Selfhost · " + NOTIFIED[lang], out)
+            self.assertIn("Cloudy" + PLAN[lang].replace("{plan}", "Starter") + " · ", out)
+
+    def test_n8n_installed_has_no_plan_on_the_committed_page(self):
+        pages = {"en": ("site/observatory/control-baseline/index.html", "n8n · notified on"),
+                 "es": ("site/es/observatorio/minimo-de-control/index.html", "n8n · avisado el"),
+                 "ca": ("site/ca/observatori/minim-de-control/index.html", "n8n · avisat el")}
+        for lang, (f, want) in pages.items():
+            s = html.unescape((ROOT / f).read_text(encoding="utf-8"))
+            self.assertIn(want, s, lang)
+            self.assertNotIn("self-hosted", s, lang)
+
     def test_candidate_names_with_brackets_get_no_second_pair(self):
         """Block 268: a candidate name that already has brackets is followed by « · plan …», never by «(…) (…)»."""
         want = {"es": ["Dify (cloud) · plan Professional", "n8n (Cloud) · plan Starter", "Microsoft Copilot Autopilot · plan Frontier (preview)"],
