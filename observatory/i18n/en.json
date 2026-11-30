@@ -204,6 +204,8 @@
   "summary.list_and": " and ",
   "summary.storage": "On Windows, it keeps its configuration in {n} kinds of files. In {k} of them, keys can be written as they are, unencrypted: any program running under your user can read them.",
   "summary.storage_none": "It keeps its configuration in {n} kinds of files on Windows, none of them with keys.",
+  "summary.storage.paths": "On Windows, {agent} keeps its configuration in {n} kinds of files, among them {paths}. In {k} of them, keys can be written as they are, unencrypted: any program running under your user can read them.",
+  "summary.storage_none.paths": "On Windows, {agent} keeps its configuration in {n} kinds of files, among them {paths}, none of them with keys.",
   "summary.tooling": "As of {date}, {agent} leaves {n} kinds of files on your computer, none of them with keys.",
   "summary.cap.read_files.working_directories": "read files in the folders it works in",
   "summary.cap.read_files.outside_working_directories": "read files outside the folders it works in",

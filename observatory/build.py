@@ -686,6 +686,17 @@ def build_index(lang, t, agents, candidates):
 
 MAP_LINK_AGENTS = {"claude-code", "hermes-agent"}  # GTM-145: only these two, signed by Albert 12-11 23:50
 
+def summary_paths(st_items, limit=3):
+    """The paths named in the «In short» storage sentence: the first storage entries, in the order of the data, whose
+    Windows path starts with an environment variable («%»), is a single path (no «, ») and points at a configuration
+    file or folder: its last segment has a dot (a file such as settings.json) or it ends in «\\» (a folder of files).
+    A bare folder such as %LOCALAPPDATA%\\Programs is where an app is installed, not where it keeps its settings, so it
+    is not named (GTM-242, Grok Bot). At most three."""
+    def named(p):
+        return p.startswith("%") and ", " not in p and (p.endswith("\\") or "." in p.rsplit("\\", 1)[-1])
+    return [x["path_windows"] for x in st_items if named(x["path_windows"])][:limit]
+
+
 def build_agent(lang, t, a):
     import company_page  # GTM-169: «Try it in a test environment»
     ag = a["agent"]
@@ -760,7 +771,13 @@ def build_agent(lang, t, a):
             summary.append(t("summary.tooling", date=t.date(ag["reviewed_at"]), agent=ag["name"], n=str(len(st_items))))
         else:
             key = "summary.storage" if k else "summary.storage_none"
-            summary.append(t(key, n=str(len(st_items)), k=str(k)))
+            paths = summary_paths(st_items)
+            if paths:
+                codes = ["<code>" + esc(x) + "</code>" for x in paths]
+                lst = codes[0] if len(codes) == 1 else esc(t.raw("common.list_sep")).join(codes[:-1]) + esc(t.raw("summary.list_and")) + codes[-1]
+                summary.append(t(key + ".paths", agent=ag["name"], n=str(len(st_items)), k=str(k), paths=Markup(lst)))
+            else:
+                summary.append(t(key, n=str(len(st_items)), k=str(k)))
     summary_html = ""
     if summary:
         summary_html = '<div class="box panel summary"><p class="eyebrow">' + t("summary.h") + "</p>" + "".join(f"<p>{x}</p>" for x in summary) + "</div>"
