@@ -386,6 +386,7 @@
   "minimum.use.self": "Installed by whoever uses it",
   "minimum.use.cloud": "In the vendor's cloud, {plan} plan",
   "minimum.use.cloud.noplan": "In the vendor's cloud",
+  "minimum.use.unknown": "Where it runs is not stated",
   "minimum.v.none": "Notified on {fecha}; no reply",
   "minimum.v.received": "Replied on {fecha}",
   "minimum.v.changed": "Changed the product or its documentation on {fecha}",
@@ -409,6 +410,7 @@
   "minimum.x.meta.self": "Installed by whoever uses it · version {versión} · measured on {fecha} · expires on {fecha2}",
   "minimum.x.meta.cloud": "In the vendor's cloud · {plan} plan · measured on {fecha} · expires on {fecha2}",
   "minimum.x.meta.cloud.noplan": "In the vendor's cloud · measured on {fecha} · expires on {fecha2}",
+  "minimum.x.meta.unknown": "Where it runs is not stated · measured on {fecha} · expires on {fecha2}",
   "minimum.x.eyebrow": "Result",
   "minimum.x.count": "{n} of {t} criteria",
   "minimum.x.pass": "It meets the Control Baseline.",
@@ -420,6 +422,7 @@
   "minimum.a.f1.no": "It does not launch agents made by others.",
   "minimum.a.f2.self": "Its agents run on the computer or server of whoever uses it.",
   "minimum.a.f2.cloud": "Its agents run in the vendor's cloud.",
+  "minimum.a.f2.unknown": "Its public sources do not say where its agents run.",
   "minimum.t.h2": "Criterion by criterion",
   "minimum.t.th": "Criterion · Result · How it was checked · Evidence",
   "minimum.res.yes": "Yes",
@@ -445,5 +448,6 @@
   "minimum.row.line": "Control Baseline: {n} of {t} · {fecha}",
   "minimum.row.line.use": "Control Baseline ({forma}): {n} of {t} · {fecha}",
   "minimum.row.use.self": "installed",
-  "minimum.row.use.cloud": "cloud"
+  "minimum.row.use.cloud": "cloud",
+  "minimum.row.use.unknown": "not stated"
 }

@@ -46,6 +46,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm121-titulos.php
           php -l wp/mu-plugins/rosmarops-gtm195-voz.php
           php -l wp/mu-plugins/rosmarops-gtm246-n8n.php
+          php -l wp/mu-plugins/rosmarops-gtm256-n8n.php
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
@@ -476,6 +477,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm121-titulos.php wp-content/mu-plugins/rosmarops-gtm121-titulos.php
           put wp/mu-plugins/rosmarops-gtm195-voz.php wp-content/mu-plugins/rosmarops-gtm195-voz.php
           put wp/mu-plugins/rosmarops-gtm246-n8n.php wp-content/mu-plugins/rosmarops-gtm246-n8n.php
+          put wp/mu-plugins/rosmarops-gtm256-n8n.php wp-content/mu-plugins/rosmarops-gtm256-n8n.php
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
@@ -1131,6 +1133,39 @@ jobs:
               "$SFTP_USER@$SFTP_HOST" && echo "GTM-246 plugin removed from the server" || echo "::warning::rosmarops-gtm246-n8n.php could not be removed from the server"
           else
             echo "::warning::rosmarops-gtm246-n8n.php left on the server: a site has not logged its run yet"
+          fi
+          # GTM-256 (signed by Albert 30-11 16:37): rosmarops-gtm256-n8n.php puts the corrected paragraph on the keys into the
+          # n8n notice posts scheduled for 8-12, only while they are scheduled and still hold exactly what GTM-246 wrote,
+          # once per site. It must run before 7-12.
+          # Once the three logs are read it is removed from the server.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm256=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/gtm256
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtm256-en.log /tmp/gtm256/\n-get gtm256-es.log /tmp/gtm256/\n-get gtm256-ca.log /tmp/gtm256/\n' "$SFTP_PATH" > /tmp/b256
+          sshpass -e sftp -o BatchMode=no -b /tmp/b256 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtm256-en gtm256-es gtm256-ca; do
+            if [ -f "/tmp/gtm256/$f.log" ]; then echo "--- $f.log"; cat "/tmp/gtm256/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/gtm256/*.log 2>/dev/null; then echo "::warning::GTM-256 left an n8n post alone; see the logs"; fi
+          if [ -f /tmp/gtm256/gtm256-en.log ] && [ -f /tmp/gtm256/gtm256-es.log ] && [ -f /tmp/gtm256/gtm256-ca.log ]; then
+            printf 'cd %s/wp-content/mu-plugins\n-rm rosmarops-gtm256-n8n.php\n' "$SFTP_PATH" > /tmp/b256rm
+            sshpass -e sftp -o BatchMode=no -b /tmp/b256rm \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              -o PreferredAuthentications=password,keyboard-interactive \
+              -o PubkeyAuthentication=no \
+              "$SFTP_USER@$SFTP_HOST" && echo "GTM-256 plugin removed from the server" || echo "::warning::rosmarops-gtm256-n8n.php could not be removed from the server"
+          else
+            echo "::warning::rosmarops-gtm256-n8n.php left on the server: a site has not logged its run yet"
           fi
           # GTM-247 (signed by Albert 29-11 12:22): rosmarops-gtm247-mapa.php takes «safe» out of one paragraph of the
           # published AI agent map posts (EN 1241, ES 1233, CA 85), only if that paragraph is there once, once per site.
