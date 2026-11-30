@@ -19,7 +19,35 @@
     "reviewed_at": "2026-10-30"
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-openclaw-2026-11-12-slack",
+      "version": "v2026.11.12",
+      "date": "2026-11-29",
+      "category": "permissions",
+      "before": {
+        "en": "Before v2026.11.12, the OpenClaw release notes did not say that Slack system events with an unverifiable conversation type are rejected.",
+        "es": "Antes de v2026.11.12, las notas de versión de OpenClaw no decían que se rechacen los eventos de sistema de Slack con un tipo de conversación no verificable.",
+        "ca": "Abans de v2026.11.12, les notes de versió d'OpenClaw no deien que es rebutgin els esdeveniments de sistema de Slack amb un tipus de conversa no verificable."
+      },
+      "after": {
+        "en": "From v2026.11.12, OpenClaw rejects Slack system events whose conversation type cannot be verified, so group DMs do not inherit channel permissions, according to the release notes.",
+        "es": "Desde v2026.11.12, OpenClaw rechaza los eventos de sistema de Slack cuyo tipo de conversación no se puede verificar, para que los DM de grupo no hereden permisos del canal, según las notas de versión.",
+        "ca": "Des de v2026.11.12, OpenClaw rebutja els esdeveniments de sistema de Slack amb un tipus de conversa no verificable, perquè els DM de grup no heretin permisos del canal, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.11.12.md",
+        "official": true,
+        "accessed_at": "2026-11-30"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-11-30",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "surfaces": [
     {

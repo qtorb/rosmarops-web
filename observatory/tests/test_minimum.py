@@ -100,6 +100,44 @@ class Rules(unittest.TestCase):
             r["vendor"]["publish_after"] = "2026-11-16"
         self.assertEqual(self.broken(ok), [])
 
+    def early(self, reply, reply_at="2026-11-05", reply_url="https://example.com/reply", publish_after="2026-11-10"):
+        """The fixture (notified on 02-11) published before day 14, with this reply."""
+        def f(r):
+            r["vendor"].update(reply=reply, reply_at=reply_at, publish_after=publish_after)
+            if reply_url is None:
+                r["vendor"].pop("reply_url", None)
+            else:
+                r["vendor"]["reply_url"] = reply_url
+        return self.broken(f)
+
+    def test_p1_public_reply_allows_publishing_before_fourteen_days(self):
+        """P1 (signed 27-11): a vendor that confirmed or corrected the result in public, with a date and a link."""
+        self.assertEqual(self.early("received"), [])
+        self.assertEqual(self.early("changed_product"), [])
+        self.assertEqual(self.early("received", publish_after="2026-11-05"), [])  # the same day as the reply
+
+    def test_p1_needs_the_date_and_the_link(self):
+        for kw in ({"reply_at": ""}, {"reply_url": ""}, {"reply_url": None}):
+            with self.subTest(**{k: repr(v) for k, v in kw.items()}):
+                self.assertTrue(any("14 days" in p for p in self.early("received", **kw)))
+
+    def test_p1_none_or_disputed_keeps_fourteen_days(self):
+        self.assertTrue(any("14 days" in p for p in self.early("none", reply_at="", reply_url=None)))
+        self.assertTrue(any("14 days" in p for p in self.early("disputed")))
+
+    def test_p1_never_before_the_reply(self):
+        bad = self.early("received", reply_at="2026-11-05", publish_after="2026-11-04")
+        self.assertIn("vendor.publish_after is earlier than vendor.reply_at", bad)
+        self.assertFalse(any("14 days" in p for p in bad))
+
+    def test_copilot_autopilot_comes_out_early_by_p1(self):
+        """GTM-250: Microsoft replied in public on 30-11 (vigil 2026-11-27-minimo-avisos-microsoft-y-meta.md §8)."""
+        f = minimum.DATA / "copilot-autopilot" / "2026-11-27.json"
+        v = load(f)["vendor"]
+        self.assertEqual((v["notified_at"], v["reply"], v["reply_at"], v["publish_after"]), ("2026-11-27", "received", "2026-11-30", "2026-12-10"))
+        self.assertTrue(v["reply_url"].startswith("https://learn.microsoft.com/"))
+        self.assertEqual(minimum.problems(load(f), f), [])
+
     def test_ninety_days(self):
         self.assertTrue(any("90 days" in p for p in self.broken(lambda r: r.update(expires_at="2027-01-31"))))
 
@@ -142,7 +180,9 @@ class Published(unittest.TestCase):
         GTM-245: n8n installed was measured again on 29-11; that file supersedes the 25-11 one, which stays on disk,
         so n8n has two files with the same publish_after.
         GTM-249: two more agents on the vendor's computer, Grok Bot and Instinct, measured and notified on 29-11, are
-        published on 13-12-2026."""
+        published on 13-12-2026.
+        GTM-250: Microsoft replied in public on 30-11, so by P1 Copilot Autopilot comes out on 10-12 with the first ones;
+        Meta Muse stays on 11-12."""
         res = minimum.load()
         first = ["dify-cloud", "gumloop", "n8n", "n8n-cloud", "paperclip"]
         second = ["copilot-autopilot", "meta-muse"]
@@ -152,11 +192,11 @@ class Published(unittest.TestCase):
         self.assertEqual([(r["measured_at"], r["supersedes"]) for r in n8n], [("2026-11-25", ""), ("2026-11-29", "2026-11-25")])
         self.assertEqual((n8n[-1]["met"], n8n[-1]["total"]), (5, 6))
         after = {r["candidate"]["id"]: r["vendor"]["publish_after"] for _, r in res}
-        self.assertEqual({after[i] for i in first}, {"2026-12-10"})
-        self.assertEqual({after[i] for i in second}, {"2026-12-11"})
+        self.assertEqual({after[i] for i in first + ["copilot-autopilot"]}, {"2026-12-10"})
+        self.assertEqual(after["meta-muse"], "2026-12-11")
         self.assertEqual({after[i] for i in third}, {"2026-12-13"})
         self.assertEqual(minimum.published(res, "2026-12-09"), {})
-        self.assertEqual(sorted(minimum.published(res, "2026-12-10")), first)
+        self.assertEqual(sorted(minimum.published(res, "2026-12-10")), sorted(first + ["copilot-autopilot"]))
         self.assertEqual(sorted(minimum.published(res, "2026-12-11")), sorted(first + second))
         self.assertEqual(sorted(minimum.published(res, "2026-12-12")), sorted(first + second))
         self.assertEqual(sorted(minimum.published(res, "2026-12-13")), sorted(first + second + third))

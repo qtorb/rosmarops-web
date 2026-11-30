@@ -5653,7 +5653,35 @@
         "reviewed_at": "2026-10-30"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-openclaw-2026-11-12-slack",
+          "version": "v2026.11.12",
+          "date": "2026-11-29",
+          "category": "permissions",
+          "before": {
+            "en": "Before v2026.11.12, the OpenClaw release notes did not say that Slack system events with an unverifiable conversation type are rejected.",
+            "es": "Antes de v2026.11.12, las notas de versión de OpenClaw no decían que se rechacen los eventos de sistema de Slack con un tipo de conversación no verificable.",
+            "ca": "Abans de v2026.11.12, les notes de versió d'OpenClaw no deien que es rebutgin els esdeveniments de sistema de Slack amb un tipus de conversa no verificable."
+          },
+          "after": {
+            "en": "From v2026.11.12, OpenClaw rejects Slack system events whose conversation type cannot be verified, so group DMs do not inherit channel permissions, according to the release notes.",
+            "es": "Desde v2026.11.12, OpenClaw rechaza los eventos de sistema de Slack cuyo tipo de conversación no se puede verificar, para que los DM de grupo no hereden permisos del canal, según las notas de versión.",
+            "ca": "Des de v2026.11.12, OpenClaw rebutja els esdeveniments de sistema de Slack amb un tipus de conversa no verificable, perquè els DM de grup no heretin permisos del canal, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/blob/main/CHANGELOG/2026.11.12.md",
+            "official": true,
+            "accessed_at": "2026-11-30"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-11-30",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -5960,6 +5988,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-27",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-29-1-default",
+          "version": "v0.29.1",
+          "date": "2026-11-29",
+          "category": "default_value",
+          "before": {
+            "en": "Before v0.29.1, the Qwen Code release notes listed no setting for Hosted Harness to claim released sessions through a work poll.",
+            "es": "Antes de v0.29.1, las notas de versión de Qwen Code no recogían ningún ajuste para que Hosted Harness reclame sesiones liberadas mediante un sondeo de trabajo.",
+            "ca": "Abans de v0.29.1, les notes de versió de Qwen Code no recollien cap paràmetre perquè Hosted Harness reclami sessions alliberades mitjançant un sondeig de feina."
+          },
+          "after": {
+            "en": "From v0.29.1, Hosted Harness can claim released sessions through a work poll, behind an opt-in setting off by default, according to the release notes.",
+            "es": "Desde v0.29.1, Hosted Harness puede reclamar sesiones liberadas mediante un sondeo de trabajo, con un ajuste opcional desactivado por defecto, según las notas de versión.",
+            "ca": "Des de v0.29.1, Hosted Harness pot reclamar sessions alliberades mitjançant un sondeig de feina, amb un paràmetre opcional desactivat per defecte, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.1",
+            "official": true,
+            "accessed_at": "2026-11-30"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-11-30",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

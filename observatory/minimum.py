@@ -11,6 +11,9 @@ Rules checked here (vigil docs/research/2026-11-25-minim-de-control-v4-canvis.md
 - M2 is not_applicable exactly when F1 is no, M3 exactly when F2 is vendor_cloud, and no other criterion is;
 - total = the criteria that apply, met = those with yes, passes = (met == total);
 - vendor.publish_after >= vendor.notified_at + 14 days, expires_at = measured_at + 90 days;
+  except (P1, signed by Albert on 27-11; vigil docs/research/2026-11-27-familias-lanzamiento-y-agentes-en-el-ordenador-
+  del-fabricante.md): when the vendor confirmed or corrected the result in public (reply received or changed_product,
+  with reply_at and reply_url), publish_after may be earlier, but never before reply_at;
 - a reply other than none has reply_at; a disputed reply has reply_url.
 And what the page needs to say it with the signed texts (GTM-223 point 7: a missing text stops the build):
 - installed by whoever uses it (F2 user_machine) needs tested_version, the vendor's cloud needs tested_plan, which is
@@ -36,6 +39,13 @@ IDS = ["M1", "M2", "M3", "M4", "M5", "M6", "M7"]
 
 def day(s):
     return datetime.date.fromisoformat(s)
+
+
+def public_reply(v):
+    """P1: the vendor answered in public, confirming or correcting the result. Only then may the result come out before
+    the 14 days. «none» and «disputed» never qualify: a dispute is an answer, but not one that agrees on what to
+    publish. A reply without a date or without a public link does not count either."""
+    return v.get("reply") in ("received", "changed_product") and bool(v.get("reply_at")) and bool(v.get("reply_url"))
 
 
 def problems(r, path=None):
@@ -72,8 +82,10 @@ def problems(r, path=None):
     if r["passes"] != (met == len(applicable)):
         out.append(f"passes is {r['passes']}, it should be {met == len(applicable)}")
     v = r["vendor"]
-    if day(v["publish_after"]) < day(v["notified_at"]) + datetime.timedelta(days=14):
+    if day(v["publish_after"]) < day(v["notified_at"]) + datetime.timedelta(days=14) and not public_reply(v):
         out.append("vendor.publish_after is less than 14 days after vendor.notified_at")
+    if public_reply(v) and day(v["publish_after"]) < day(v["reply_at"]):
+        out.append("vendor.publish_after is earlier than vendor.reply_at")
     if day(r["expires_at"]) != day(r["measured_at"]) + datetime.timedelta(days=90):
         out.append("expires_at is not measured_at + 90 days")
     if v["reply"] != "none" and not v.get("reply_at"):
