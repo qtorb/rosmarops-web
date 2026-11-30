@@ -394,7 +394,12 @@ class Combo:
     # -- status line (§3.2)
     def status(self):
         if self.t["kind"] == "separate_account":
-            key = "status.separate_account"
+            # GTM-251 (D1): «no tiene sandbox» only where the data say so (none); where the vendor's documentation says
+            # nothing (unknown), the line says exactly that. Read from protections.sandbox, never fixed by hand.
+            v = self.a["protections"]["sandbox"][self.s]["value"]
+            if v not in ("none", "unknown"):
+                raise ValueError(f"{self.cid}: another-account guide with protections sandbox value {v!r}")
+            key = "status.separate_account" if v == "none" else "status.separate_account_unknown"
         else:
             v = self.a["protections"]["sandbox"][self.s]["value"]
             if v not in ("off_by_default", "on_by_default", "container_only"):
@@ -513,6 +518,15 @@ class Combo:
             out.append(self.box(c, exp, self.example(test, c, when), self.figure(step, test, lab_when, cmd)))
         return out
 
+    def no_test(self):
+        """GTM-251 §A: the guide has no test for this agent and system (neither reading nor network)."""
+        ch = self.t["checks"]
+        return ch["read"]["kind"] == "none" and ch["network"]["kind"] == "none"
+
+    def fails_before(self):
+        """GTM-251 §A: one of the tests already fails before the template (Codex: its network is cut by default)."""
+        return any(self.t["checks"][x].get("status") == "before_also_fails" for x in ("read", "network"))
+
     def muted_lines(self):
         ch = self.t["checks"]
         lines = []
@@ -583,12 +597,19 @@ class Combo:
             body.append(f'<p>{esc(ctexts(self.lang)["test_line"])}</p>')  # GTM-194 §3.5
         body += self.boxes("before")
         if not (ch["read"]["kind"] == "none" and ch["network"]["kind"] == "none"):
-            body.append(f'<p class="sg-after">{esc(self.G["s1.after"])}</p>')
+            after = "s1.after_partial" if self.fails_before() else "s1.after"
+            body.append(f'<p class="sg-after">{esc(self.G[after])}</p>')
         body += self.fold(self.notes() + self.muted())
         return self.step(1, self.G["s1.h"], body)
 
     def step3(self):
         G = self.G
+        if self.no_test():
+            # GTM-251 §A: nothing to repeat. s3.p_notest already says there is no test, so step 1's «no_test» line is not
+            # repeated, and neither are the lines about a test result (s3.fixed, s3.worked_p and its list); the notes and
+            # the --muted lines stay.
+            body = [f'<p>{esc(G["s3.p_notest"])}</p>'] + self.fold(self.notes() + self.muted())
+            return self.step(3, self.g("s3.h_notest"), body)
         agy = "agy_ask_means_off" in self.t["checks"]["notes"]
         body = [f'<p>{esc(G["s3.p_agy"] if agy else G["s3.p"])}</p>']
         if agy:
@@ -672,7 +693,8 @@ def side_boxes(lang):
 def link_boxes(lang):
     """GTM-194 §2: «¿Qué agentes lo traen?» and «¿Vas a probar un agente que no conoces?», once, after the steps."""
     G = gtexts()[lang]
-    return (f'<div class="sg-box"><h3>{esc(G["side.which.h"])}</h3><a href="{sandbox_page.SANDBOX_PATH[lang]}">{esc(G["side.which.link"])}</a></div>'
+    wq, wa = which_item(lang)
+    return (f'<div class="sg-box"><h3>{esc(wq)}</h3>{wa}<a href="{sandbox_page.SANDBOX_PATH[lang]}">{esc(G["side.which.link"])}</a></div>'
             f'<div class="sg-box"><h3>{esc(G["side.try.h"])}</h3><a href="{company_page.GUIDE_PATH[lang]}">{esc(G["side.try.link"])}</a></div>')
 
 
@@ -692,20 +714,49 @@ def sections(lang, site=SITE):
         level.append(f'<p>{esc(C["level.more"]).replace("{link}", link(C["level.link"], tpl))}</p>')
     import topic_pages  # GTM-198: links to the standing pages on orchestrators and MCP servers
     tp = topic_pages.load()["pages"]
-    mcp_more = f'<p>{esc(C["faq.a4.mcp"]).replace("{link}", link(C["faq.a4.mcp.link"], tp["mcp"]["path"][lang]))}</p>'
-    faq = "".join(f'<details><summary>{esc(C[f"faq.q{i}"])}</summary><div class="sg-dbody"><p>{esc(C[f"faq.a{i}"])}</p>'
-                  f'{mcp_more if i == 4 else ""}</div></details>'
-                  for i in range(1, 6))
+    faq = "".join(f'<details><summary>{esc(q)}</summary><div class="sg-dbody">{a}</div></details>'
+                  for q, a in faq_items(lang))
     return {
         "why": f'<section class="doc"><h2>{esc(C["why.h"])}</h2><p>{esc(C["why.p1"])}</p><p>{esc(C["why.p2"])}</p></section>',
         "day": (f'<section class="doc"><h2>{esc(C["day.h"])}</h2>{ul(["day.1", "day.2", "day.3", "day.4"])}'
                 f'<p>{esc(C["day.end"])}</p></section>'),
         "level": f'<section class="doc">{"".join(level)}</section>',
-        "worktree": (f'<section class="doc"><h2>{esc(C["wt.h"])}</h2><p>{esc(C["wt.p1"])}</p>'
+        "worktree": (f'<section class="doc"><h2>{esc(C["wt.h"])}</h2>{worktree_video(lang)}<p>{esc(C["wt.p1"])}</p>'
                      f'<p>{esc(C["wt.p2"]).replace("{link}", link(C["wt.link"], OBS_PATH[lang]))}</p>'
                      f'<p>{esc(C["wt.orch"]).replace("{link}", link(C["wt.orch.link"], tp["orchestrators"]["path"][lang]))}</p></section>'),
         "faq": f'<section class="doc faq"><h2>{esc(C["faq.h"])}</h2>{faq}</section>',
     }
+
+
+FAQ_N = 8  # GTM-251: the five of GTM-194 and three more (q6 to q8), in that order
+
+
+def faq_items(lang):
+    """The questions at the end of the page, as (question, answer HTML): the same list for the page and its FAQPage."""
+    C = ctexts(lang)
+    import topic_pages  # GTM-198: the MCP page, linked under the fourth answer
+    tp = topic_pages.load()["pages"]
+    mcp_more = f'<p>{esc(C["faq.a4.mcp"]).replace("{link}", link(C["faq.a4.mcp.link"], tp["mcp"]["path"][lang]))}</p>'
+    return [(C[f"faq.q{i}"], f'<p>{esc(C[f"faq.a{i}"])}</p>' + (mcp_more if i == 4 else "")) for i in range(1, FAQ_N + 1)]
+
+
+def which_item(lang):
+    """GTM-251: «¿Qué agentes lo traen?», the box after the steps, now with its answer before the link to the table."""
+    G = gtexts()[lang]
+    return G["side.which.h"], f'<p>{esc(G["side.which.p"])}</p>'
+
+
+def worktree_video(lang):
+    """GTM-251: the sandbox's video, moved from under the H1 to «A worktree is not a sandbox», with its sentence first."""
+    v = videos_pages.top_video(videos_pages.load(), "sandbox")
+    if not v:
+        return ""
+    return f'<p>{esc(ctexts(lang)["wt.video"])}</p>\n{videos_pages.player(v, lang)}\n{videos_pages.SCRIPT}\n'
+
+
+def text_of(html_part):
+    """The visible text of a piece of HTML, for structured data that must say what the page says."""
+    return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html_part))).strip()
 
 
 def selector(lang, agents):
@@ -746,8 +797,8 @@ def article(lang, agents, review, lab=None):
     # Spacing with the site's own rules only: the upper sections share one .doc (gap 18px); the lower part is a sibling of
     # the article, so main .wrap puts its 64px between them.
     return f"""<article class="sg">
-<header class="sg-head"><h1>{esc(G["h1"])}</h1><p class="sg-lead">{esc(ctexts(lang)["lead"])}</p></header>
-{top_video_html(lang)}<div class="doc">
+<header class="sg-head"><h1>{esc(G["h1"])}</h1><p class="sg-lead">{lead_html(lang)}</p></header>
+<div class="doc">
 {S["why"]}
 {S["day"]}
 {S["level"]}
@@ -766,17 +817,20 @@ def article(lang, agents, review, lab=None):
 </div>"""
 
 
+def lead_html(lang):
+    """GTM-251: the lead, with «caja de arena» (or its EN and CA words, sandbox.lead.gloss) linked to the glossary."""
+    C = ctexts(lang)
+    lead, term = esc(C["lead"]), esc(C["lead.gloss"])
+    if lead.count(term) != 1:
+        raise ValueError(f"sandbox.lead ({lang}) must contain sandbox.lead.gloss once")
+    return lead.replace(term, f'<a href="{sandbox_page.GLOSSARY_SANDBOX[lang]}">{term}</a>')
+
+
 def download(lang):
     route, l, alt, mac, mac_label, linux = DOWNLOAD[lang]
     return (f'<div class="dlrow" data-star-block><a class="sbadge" href="{route}?from=sandbox&amp;os=store" target="_blank" rel="nofollow noopener">'
             f'<img src="/assets/store/microsoft-store-{l}.svg" width="161" height="44" alt="{esc(alt)}"></a>'
             f'<a class="hbtn sec" href="{mac}">{esc(mac_label)}</a><a class="hbtn sec" href="{linux}">Linux</a></div>')
-
-
-def top_video_html(lang):
-    """GTM-199: the sandbox's video at the top, loaded only when the person presses play."""
-    v = videos_pages.top_video(videos_pages.load(), "sandbox")
-    return (videos_pages.player(v, lang) + "\n" + videos_pages.SCRIPT + "\n") if v else ""
 
 
 def shell_parts(lang):
@@ -804,11 +858,10 @@ def page(lang, agents, review):
     style, header, footer, scripts = shell_parts(lang)
     url = "https://rosmarops.com" + SECTION_PATH[lang]
     title = G["h1"] + " · RosmarOps"
-    desc = ctexts(lang)["lead"]  # GTM-194 §3.1: the new lead, also as the description
+    desc = ctexts(lang)["meta"]  # GTM-251 (D3): its own description; the lead is longer
     alts = "".join(f'<link rel="alternate" hreflang="{o}" href="https://rosmarops.com{SECTION_PATH[o]}">\n' for o in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="https://rosmarops.com{SECTION_PATH["en"]}">\n'
-    ld = json.dumps({"@context": "https://schema.org", "@type": "WebPage", "@id": url + "#page", "url": url, "name": G["h1"],
-                     "inLanguage": lang, "isPartOf": {"@id": "https://rosmarops.com/#website"}}, ensure_ascii=False)
+    ld = json.dumps(structured_data(lang), ensure_ascii=False)
     alt = {"en": "RosmarOps logo", "es": "Logotipo de RosmarOps", "ca": "Logotip de RosmarOps"}[lang]
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -849,6 +902,33 @@ def page(lang, agents, review):
 </body>
 </html>
 """
+
+
+HOME = {"en": "/", "es": "/es/", "ca": "/ca/"}
+
+
+def structured_data(lang):
+    """GTM-251 §C: WebPage, FAQPage with the visible questions and answers, word for word, and BreadcrumbList (home ›
+    Sandbox). No HowTo."""
+    G = gtexts()[lang]
+    base = "https://rosmarops.com"
+    url = base + SECTION_PATH[lang]
+    qa = [which_item(lang)] + faq_items(lang)
+    return {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebPage", "@id": url + "#page", "url": url, "name": G["h1"], "inLanguage": lang,
+         "isPartOf": {"@id": base + "/#website"}},
+        {"@type": "FAQPage", "@id": url + "#faq", "url": url, "inLanguage": lang,
+         "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": text_of(a)}} for q, a in qa]},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": videos_pages.L[lang]["home"], "item": base + HOME[lang]},
+            {"@type": "ListItem", "position": 2, "name": "Sandbox", "item": url}]},
+    ]}
+
+
+# GTM-251 §C: the guide's line in llms.txt, literal as signed (build.build_llms puts it after the standing pages).
+LLMS_LINE = ("- [What your AI agent's sandbox is and how to turn it on](https://rosmarops.com/sandbox/): what a sandbox is, "
+             "what changes, what it doesn't cover, and how to turn it on, agent by agent. Spanish: https://rosmarops.com/es/sandbox/ "
+             "· Catalan: https://rosmarops.com/ca/sandbox/")
 
 
 def build(agents, site=SITE):
