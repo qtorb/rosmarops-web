@@ -61,6 +61,14 @@ def check(data):
                 raise ValueError(f"topic page {pid}/{lang}: forbidden word «{m.group(0)}»")
 
 
+def link_text(text, href, lang):
+    """GTM-251 (block 273): a «Read more» link to the sandbox guide says the guide's own H1 (the key of its title), not
+    the text stored with the link, so it follows the guide."""
+    if href == sandbox_section.SECTION_PATH[lang]:
+        return sandbox_section.gtexts()[lang]["h1"]
+    return text
+
+
 def body(lang, pid, page, data):
     t, L = page[lang], data["labels"][lang]
     out = [f'<article class="doc"><h1>{esc(t["title"])}</h1>', f'<p class="tp-first">{esc(t["first"])}</p>']
@@ -70,7 +78,7 @@ def body(lang, pid, page, data):
     for s in t["sections"]:
         out.append(f'<h2>{esc(s["h2"])}</h2>')
         out += s["body"]
-    links = "".join(f'<li><a href="{esc(h)}">{esc(x)}</a></li>' for x, h in t["links"])
+    links = "".join(f'<li><a href="{esc(h)}">{esc(link_text(x, h, lang))}</a></li>' for x, h in t["links"])
     links += f'<li><a href="{DOWNLOAD[lang]}">{esc(L["download"])}</a></li>'
     out.append(f'<section class="tp-more"><h2>{esc(L["more"])}</h2><ul>{links}</ul></section>')
     out.append(f'<p>{esc(L["closing"])}</p></article>')

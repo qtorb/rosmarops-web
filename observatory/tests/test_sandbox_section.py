@@ -765,3 +765,60 @@ class Gtm251(unittest.TestCase):
             s = (ROOT / f).read_text(encoding="utf-8")
             self.assertIn(f'<a href="{sandbox_section.SECTION_PATH[lang]}">{label}</a>', s)
             self.assertNotIn("github.com/qtorb/rosmarops-templates", s)
+
+
+class Gtm251Rest(unittest.TestCase):
+    """GTM-251, block 272 (advisor, 30-11): step 1 of a guide with no test, and the video pages' link to the guide."""
+
+    def test_step1_title_without_a_test(self):
+        for lang in LANGS:
+            gw = combo(page(lang), "gemini-cli-windows")
+            self.assertIn(html.escape(G[lang]["s1.h_notest"], quote=True), gw)
+            self.assertNotIn(html.escape(G[lang]["s1.h"], quote=True), gw)
+            self.assertIn(html.escape(G[lang]["s1.h"], quote=True), combo(page(lang), "codex-windows"))
+
+    def test_video_pages_link_the_guide_with_its_h1(self):
+        import videos_pages
+        for slug, v in videos_pages.load().items():
+            if v.get("topic_page") != "sandbox":
+                continue
+            for lang in LANGS:
+                self.assertEqual(videos_pages.topic_link(v, lang), (G[lang]["h1"], sandbox_section.SECTION_PATH[lang]))
+        pages = {"en": "videos/a-worktree-is-not-a-sandbox", "es": "es/videos/una-worktree-no-es-un-sandbox",
+                 "ca": "ca/videos/una-worktree-no-es-un-sandbox"}
+        for lang, f in pages.items():
+            s = (ROOT / "site" / f / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'<a href="{sandbox_section.SECTION_PATH[lang]}">{html.escape(G[lang]["h1"], quote=True)}</a>', s, lang)
+
+
+class Gtm251Last(unittest.TestCase):
+    """GTM-251, block 273 (advisor, 30-11): no chat instruction in a guide with no test, and no old title of the guide."""
+    OLD = ("Enciende el sandbox de tu agente de IA en 3 pasos", "Turn on your AI agent's sandbox in 3 steps",
+           "Encén el sandbox del teu agent d'IA en 3 passos")
+
+    def test_no_test_guide_has_no_s1p(self):
+        for lang in LANGS:
+            p = page(lang)
+            for a in AGENTS:
+                for system in SYSTEMS:
+                    t = (a.get("templates") or {}).get(system)
+                    if not t or t["kind"] == "separate_account":
+                        continue
+                    if t["checks"]["read"]["kind"] == "none" and t["checks"]["network"]["kind"] == "none":
+                        name = map_page.agent_names([a["agent"]], lang)[a["agent"]["id"]]
+                        s1p = html.escape(sandbox_section.gfill(G[lang]["s1.p"], agent=name), quote=True)
+                        self.assertNotIn(s1p, combo(p, f'{a["agent"]["id"]}-{system}'), (lang, a["agent"]["id"], system))
+            self.assertIn(html.escape(sandbox_section.gfill(G[lang]["s1.p"], agent="Codex"), quote=True), combo(p, "codex-windows"))
+
+    def test_topic_pages_link_the_guide_with_its_h1(self):
+        import topic_pages
+        for lang in LANGS:
+            self.assertEqual(topic_pages.link_text("old", sandbox_section.SECTION_PATH[lang], lang), G[lang]["h1"])
+            self.assertEqual(topic_pages.link_text("other", "/elsewhere/", lang), "other")
+
+    def test_no_page_and_no_llms_full_with_the_old_title(self):
+        files = list((ROOT / "site").rglob("*.html")) + [ROOT / "site" / "llms-full.txt", ROOT / "site" / "llms.txt"]
+        for f in files:
+            s = html.unescape(f.read_text(encoding="utf-8", errors="ignore"))
+            for old in self.OLD:
+                self.assertNotIn(old, s, (str(f), old))
