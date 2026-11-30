@@ -66,20 +66,26 @@ jobs:
           sys.exit(1 if bad else 0)
           EOF
 
-      - name: Validate the Control Baseline results against minim-result.v2 (GTM-223)
+      - name: Validate the Control Baseline results against minim-result.v2 or v3 (GTM-223, GTM-253)
         # The data and the test fixtures. The rules the schema does not cover are in observatory/minimum.py, tested in
         # observatory/tests/test_minimum.py observatory/tests/test_minimum_upcoming.py.
         run: |
           python - <<'EOF'
           import glob, json, sys
           from jsonschema import Draft202012Validator, FormatChecker
-          schema = json.load(open("observatory/schema/minim-result.v2.schema.json"))
-          Draft202012Validator.check_schema(schema)
-          v = Draft202012Validator(schema, format_checker=FormatChecker())
+          # GTM-253: each result against the schema of its schema_version (2 or 3).
+          schemas = {n: json.load(open(f"observatory/schema/minim-result.v{n}.schema.json")) for n in (2, 3)}
+          for schema in schemas.values():
+              Draft202012Validator.check_schema(schema)
+          vs = {n: Draft202012Validator(schema, format_checker=FormatChecker()) for n, schema in schemas.items()}
           bad = 0
           files = sorted(glob.glob("observatory/data/minimum/*/*.json")) + sorted(glob.glob("observatory/tests/fixture/minimum/*/*.json"))
           for f in files:
-              errors = sorted(v.iter_errors(json.load(open(f))), key=lambda e: list(e.path))
+              r = json.load(open(f))
+              v = vs.get(r.get("schema_version"))
+              if v is None:
+                  print(f"::error file={f}::schema_version {r.get('schema_version')!r} has no schema"); bad += 1; continue
+              errors = sorted(v.iter_errors(r), key=lambda e: list(e.path))
               for e in errors:
                   print(f"::error file={f}::{'/'.join(map(str, e.path)) or '(root)'}: {e.message}")
               bad += bool(errors)
@@ -103,7 +109,7 @@ jobs:
         run: |
           set -eu
           export OBS_BASE="${{ github.event.pull_request.base.sha || github.event.before }}"
-          python -m unittest observatory/tests/test_daily_check.py observatory/tests/test_daily_alert.py observatory/tests/test_daily_raw.py observatory/tests/test_github_stats.py observatory/tests/test_collect.py observatory/tests/test_rules.py observatory/tests/test_agent_lists.py observatory/tests/test_map_data.py observatory/tests/test_map_page.py observatory/tests/test_agent_pages.py observatory/tests/test_summary_paths.py observatory/tests/test_sandbox_page.py observatory/tests/test_company_page.py observatory/tests/test_sandbox_section.py observatory/tests/test_templates_pages.py observatory/tests/test_topic_pages.py observatory/tests/test_videos_pages.py observatory/tests/test_site_check.py tools/lab-captures/test_collect.py tools/sample-captures/test_version_sentence.py tools/glossary/test_build.py observatory/tests/test_course_pages.py observatory/tests/test_star_card.py observatory/tests/test_minimum.py observatory/tests/test_minimum_upcoming.py observatory/tests/test_academy.py observatory/tests/test_geo.py
+          python -m unittest observatory/tests/test_daily_check.py observatory/tests/test_daily_alert.py observatory/tests/test_daily_raw.py observatory/tests/test_github_stats.py observatory/tests/test_collect.py observatory/tests/test_rules.py observatory/tests/test_agent_lists.py observatory/tests/test_map_data.py observatory/tests/test_map_page.py observatory/tests/test_agent_pages.py observatory/tests/test_summary_paths.py observatory/tests/test_sandbox_page.py observatory/tests/test_company_page.py observatory/tests/test_sandbox_section.py observatory/tests/test_templates_pages.py observatory/tests/test_topic_pages.py observatory/tests/test_videos_pages.py observatory/tests/test_site_check.py tools/lab-captures/test_collect.py tools/sample-captures/test_version_sentence.py tools/glossary/test_build.py observatory/tests/test_course_pages.py observatory/tests/test_star_card.py observatory/tests/test_minimum.py observatory/tests/test_minimum_upcoming.py observatory/tests/test_minimum_v3.py observatory/tests/test_academy.py observatory/tests/test_geo.py
           if ls observatory/daily/*.json >/dev/null 2>&1; then python observatory/daily_check.py observatory/daily/*.json; else echo "no daily files yet"; fi
           php -l wp/mu-plugins/rosmarops-daily.php
           python -m unittest wp/tests/test_daily.py

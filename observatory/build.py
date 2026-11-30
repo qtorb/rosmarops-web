@@ -1396,6 +1396,16 @@ def min_breadcrumbs(lang, t, items):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 
 
+def min_is_expired(r):
+    """GTM-253: expires_at is before the day of this build: the result is no longer shown as current."""
+    import minimum
+    return BUILD_DAY is not None and minimum.expired(r, BUILD_DAY)  # outside a build (tests), nothing is expired
+
+
+def min_expired_line(t, r):
+    return t("minimum.expired", date=t.date(r["expires_at"]))
+
+
 def min_results_html(lang, t, latest):
     """The «Results» table of the criterion page (and of a family page, GTM-232): the latest published result of each
     product, in alphabetical order; or the «no results yet» line."""
@@ -1405,7 +1415,8 @@ def min_results_html(lang, t, latest):
     rows = []
     for r in sorted(latest, key=lambda r: (r["candidate"]["name"].lower(), r["candidate"]["id"])):
         name = f'<a href="{min_result_path(lang, r["candidate"]["id"])}">{esc(r["candidate"]["name"])}</a>'
-        rows.append([name, min_use(t, r), k("r.count", n=str(r["met"]), t=str(r["total"])), esc(t.date(r["measured_at"])), min_vendor(t, r)])
+        result = min_expired_line(t, r) if min_is_expired(r) else k("r.count", n=str(r["met"]), t=str(r["total"]))
+        rows.append([name, min_use(t, r), result, esc(t.date(r["measured_at"])), min_vendor(t, r)])
     return min_table([esc(x) for x in t.raw("minimum.r.th").split(" · ")], rows) + f'\n<p class="note">{k("r.note")}</p>'
 
 
@@ -1445,7 +1456,9 @@ def min_criterion_results(lang, t, latest, pending):
 def min_vendor_section(t):
     """«If you are the vendor», the same on the criterion page and on each family page (GTM-232 §2)."""
     k = lambda key, **kw: t("minimum." + key, **kw)
-    plain = '<ul class="plain">' + "".join(f"<li>{k(x)}</li>" for x in ("f.1", "f.2", "f.3", "f.4")) + "</ul>"
+    # GTM-253: P1 closes the item that explains the 14 days (f.1); how to appeal follows the public reply (f.3).
+    items = [f'{k("f.1")} {k("p1")}', k("f.2"), k("f.3"), k("appeal"), k("f.4")]
+    plain = '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
     return f"""<section id="vendor" class="box panel" aria-labelledby="vendor-h">
 <h2 id="vendor-h">{k("f.h2")}</h2>
 {plain}
@@ -1549,6 +1562,9 @@ def build_min_result(lang, t, rid, history):
     verdict = k("x.pass") if r["passes"] else (k("x.fail.one") if missing == 1 else k("x.fail", k=str(missing)))
     summary = (f'<div class="box panel summary"><p class="eyebrow">{k("x.eyebrow")}</p>'
                f'<h2>{k("x.count", n=str(r["met"]), t=str(r["total"]))}</h2><p>{verdict}</p><p>{k("x.what")}</p></div>')  # GTM-224 point 3
+    if min_is_expired(r):  # GTM-253: neither the count nor the verdict is shown as current any more
+        summary = (f'<div class="box panel summary"><p class="eyebrow">{k("x.eyebrow")}</p>'
+                   f'<p class="expired">{min_expired_line(t, r)}</p><p>{k("x.what")}</p></div>')
 
     def ev_link(x):
         return f' <a href="{esc(x["evidence_url"])}" rel="noopener">{k("ev.link", fecha=t.date(x["accessed_at"]))}</a>' if x.get("evidence_url") else ""
@@ -1566,6 +1582,9 @@ def build_min_result(lang, t, rid, history):
                   + f'<br><span lang="en">{esc(c["unknown_reason"])}</span></span>')  # one child, so the 390 layout keeps it in one cell
         else:
             ev = ev_link(c).strip()
+        if c.get("test"):  # GTM-253 (schema v3): the own test, next to its source, linked to the test's evidence
+            tl = f'<a href="{esc(c["test"]["evidence_url"])}" rel="noopener">{k("test.own", fecha=t.date(c["test"]["run_at"]))}</a>'
+            ev = f"<span>{ev}<br>{tl}</span>" if ev else tl
         how = k("ev.na") if c["result"] == "not_applicable" else k(how_key[c["how"]])  # GTM-224 point 2
         rows.append([f'{c["id"]} · {k(c["id"] + ".name")}', f'<strong>{k(res_key[c["result"]])}</strong>', how, ev])
     table = min_table(t.raw("minimum.t.th").split(" · "), rows, widths=(21, 15, 20, 44))  # GTM-238 §6 and §8: from 700 px
@@ -1675,7 +1694,8 @@ def build_min_data():
     import minimum
     out = SITE / MIN_JSON.strip("/")
     out.mkdir(parents=True, exist_ok=True)
-    (out / minimum.SCHEMA_NAME).write_bytes(minimum.SCHEMA.read_bytes())
+    for f in minimum.SCHEMAS.values():  # GTM-253: v2 and v3, each at its own address ($id)
+        (out / f.name).write_bytes(f.read_bytes())
     for rid, rs in MIN_PUBLISHED.items():
         d = out / rid
         d.mkdir(parents=True, exist_ok=True)

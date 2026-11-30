@@ -239,8 +239,10 @@ class Site(unittest.TestCase):
 
     def test_schema_published_and_nothing_else(self):
         d = ROOT / "site" / "observatory" / "minimum"
-        self.assertEqual(sorted(x.name for x in d.iterdir()), ["minim-result.v2.schema.json"])
-        self.assertEqual((d / "minim-result.v2.schema.json").read_bytes(), minimum.SCHEMA.read_bytes())
+        # GTM-253: the v2 and v3 schemas, each as it is in observatory/schema/
+        self.assertEqual(sorted(x.name for x in d.iterdir()), ["minim-result.v2.schema.json", "minim-result.v3.schema.json"])
+        for f in minimum.SCHEMAS.values():
+            self.assertEqual((d / f.name).read_bytes(), f.read_bytes())
 
 
 class Pages(unittest.TestCase):
@@ -328,7 +330,8 @@ class Pages(unittest.TestCase):
             d = tmp / "min" / "example-orchestrator"
             d.mkdir(parents=True)
             shutil.copy(FIX / "example-orchestrator" / "2026-09-01.json", d)
-            p = run_build(tmp / "out", tmp / "min", "2026-12-01")
+            # GTM-253: built on its expires_at (30-11-2026), the last day it is shown as current
+            p = run_build(tmp / "out", tmp / "min", "2026-11-30")
             self.assertEqual(p.returncode, 0, p.stderr)
             s = (tmp / "out" / CRIT["es"] / "example-orchestrator" / "index.html").read_text(encoding="utf-8")
             self.assertIn(cat("es")["minimum.x.fail.one"], text(s))
