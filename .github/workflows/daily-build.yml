@@ -1,0 +1,73 @@
+name: Daily site build
+
+# GTM-253 (signed by Albert, 30-11 15:32). The site is only rebuilt when someone commits to main, so a Control Baseline
+# result did not come out on its own day and an expired one was never withdrawn. Every day at 05:30 UTC this workflow
+# builds the site for that day (observatory/site_check.py --stage). If the build changed nothing, it stops. If it did,
+# it commits the regenerated files to main and asks deploy.yml to run.
+#
+# It never deploys by itself: it has no deploy step and no deploy secret. A push made with this workflow's GITHUB_TOKEN
+# starts no workflow (the GitHub docs: «events triggered by the GITHUB_TOKEN ... will not create a new workflow run»,
+# except workflow_dispatch and repository_dispatch), so it starts deploy.yml with workflow_dispatch. That run is the same
+# deploy job, in the «production» environment, and waits for Albert's approval there like any other deploy.
+
+on:
+  schedule:
+    - cron: "30 5 * * *" # 05:30 UTC every day (06:30 Madrid in winter)
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the regenerated site to main
+  actions: write # start deploy.yml (workflow_dispatch); its job still waits in the «production» environment
+
+concurrency:
+  group: daily-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the site for today
+        id: build
+        run: |
+          set -eu
+          python3 observatory/site_check.py --stage
+          if git diff --cached --quiet; then
+            echo "nothing changed today: no commit, no deploy"
+            echo "changed=no" >> "$GITHUB_OUTPUT"
+          else
+            git diff --cached --stat
+            echo "changed=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit to main
+        if: steps.build.outputs.changed == 'yes'
+        run: |
+          set -eu
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "daily build: $(date -u +%F)"
+          # Another workflow (GitHub stats, hourly) may have pushed in between: replay this commit on top, three tries.
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          echo "::error::could not push the daily build to main"
+          exit 1
+
+      - name: Ask for a deploy (it waits for Albert's approval)
+        if: steps.build.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh workflow run deploy.yml --ref main
+          echo "deploy.yml started for main: it waits for approval in the production environment"

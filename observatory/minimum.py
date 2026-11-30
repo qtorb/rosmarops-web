@@ -10,6 +10,7 @@ Rules checked here (vigil docs/research/2026-11-25-minim-de-control-v4-canvis.md
 - F1 (applies.third_party_agents) is yes or no, F2 (applies.runs_on) is user_machine or vendor_cloud;
 - M2 is not_applicable exactly when F1 is no, M3 exactly when F2 is vendor_cloud, and no other criterion is;
 - total = the criteria that apply, met = those with yes, passes = (met == total);
+- schema_version 2 or 3 (each checked against its own schema, SCHEMAS);
 - vendor.publish_after >= vendor.notified_at + 14 days, expires_at = measured_at + 90 days;
   except (P1, signed by Albert on 27-11; vigil docs/research/2026-11-27-familias-lanzamiento-y-agentes-en-el-ordenador-
   del-fabricante.md): when the vendor confirmed or corrected the result in public (reply received or changed_product,
@@ -29,6 +30,23 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "observatory" / "data" / "minimum"
 SCHEMA = ROOT / "observatory" / "schema" / "minim-result.v2.schema.json"
 SCHEMA_NAME = SCHEMA.name
+# GTM-253 (schema v3, signed by Albert 30-11 15:32): v3 adds an optional «test» per criterion and «review_url»; a v2
+# result stays valid as it is. Each result is checked against the schema of its schema_version.
+SCHEMAS = {2: SCHEMA, 3: ROOT / "observatory" / "schema" / "minim-result.v3.schema.json"}
+
+
+def schema_for(r):
+    """The schema file of a result, by its schema_version."""
+    v = r.get("schema_version")
+    if v not in SCHEMAS:
+        raise ValueError(f"schema_version {v!r} has no schema")
+    return SCHEMAS[v]
+
+
+def expired(r, today):
+    """GTM-253: a result whose expires_at is before the day of the build is no longer shown as current. Its JSON stays
+    published."""
+    return day(r["expires_at"]) < day(today)
 # GTM-232: the families, each with the kinds it groups and its address in each language (spec
 # vigil docs/research/2026-11-27-minimo-de-control-fichas-de-familia.md §1).
 FAMILIES = ROOT / "observatory" / "data" / "minimum-families.json"
@@ -57,6 +75,8 @@ def problems(r, path=None):
             out.append(f"folder {path.parent.name!r} is not candidate.id {r['candidate']['id']!r}")
         if path.stem != r["measured_at"]:
             out.append(f"file name {path.stem!r} is not measured_at {r['measured_at']!r}")
+    if r.get("schema_version") not in SCHEMAS:
+        out.append(f"schema_version {r.get('schema_version')!r} has no schema")
     crit = r["criteria"]
     if [c["id"] for c in crit] != IDS:
         out.append("criteria are not M1 to M7, once each and in order")
