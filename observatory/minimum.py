@@ -141,10 +141,36 @@ def load(data=DATA):
     return out
 
 
+def superseded_before_publication(results):
+    """GTM-257 (rule signed by Albert, 30-11 17:47; ADR docs/decisions/2026-11-30-superseded-before-publication.md):
+    the results that never come out. A file F of a candidate never comes out, neither in the tables nor in the history,
+    when another file G of the same candidate has G.supersedes == F.measured_at and G.measured_at earlier than
+    F.vendor.publish_after: it was corrected before its day. Each file is judged on its own, so it applies along a
+    chain (25-11 corrected by 29-11, corrected by 30-11: neither 25-11 nor 29-11 comes out). A file corrected on or after
+    its publish_after was public, so it stays in the history. Returns the set of (candidate id, measured_at)."""
+    out = set()
+    for _, g in results:
+        sup = g.get("supersedes")
+        if not sup:
+            continue
+        for _, f in results:
+            if (f["candidate"]["id"] == g["candidate"]["id"] and f["measured_at"] == sup
+                    and day(g["measured_at"]) < day(f["vendor"]["publish_after"])):
+                out.add((f["candidate"]["id"], f["measured_at"]))
+    return out
+
+
+def shown(results):
+    """The results without those superseded before their publication (GTM-257)."""
+    gone = superseded_before_publication(results)
+    return [(f, r) for f, r in results if (r["candidate"]["id"], r["measured_at"]) not in gone]
+
+
 def published(results, today):
-    """Only the results whose vendor.publish_after is today or earlier, by id, oldest first."""
+    """Only the results whose vendor.publish_after is today or earlier, by id, oldest first; never one superseded
+    before its publication (GTM-257)."""
     by = {}
-    for f, r in results:
+    for f, r in shown(results):
         if day(r["vendor"]["publish_after"]) <= day(today):
             by.setdefault(r["candidate"]["id"], []).append(r)
     return {k: sorted(v, key=lambda r: r["measured_at"]) for k, v in sorted(by.items())}
@@ -154,7 +180,7 @@ def pending(results, today):
     """The results still waiting for their vendor.publish_after (later than today): the latest file of each product,
     in the order of publish_after and then of the product's name (GTM-244)."""
     by = {}
-    for f, r in results:
+    for f, r in shown(results):  # GTM-257: a result superseded before its publication is never announced either
         rid = r["candidate"]["id"]
         if rid not in by or r["measured_at"] >= by[rid]["measured_at"]:
             by[rid] = r
