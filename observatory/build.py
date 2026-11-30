@@ -1287,6 +1287,18 @@ def min_results():
     return minimum.published(minimum.load(MIN_DATA), BUILD_DAY)
 
 
+def min_cta(lang, t, cls):
+    """GTM-258 (signed by Albert, 30-11 19:33; vigil docs/research/2026-11-30-captacion-tres-firmas.md §1): the line that
+    invites to download RosmarOps, just before the GitHub line and with its class. The words of minimum.cta.link are
+    linked to the home of the page's language; they must be in minimum.cta exactly once, or the build stops."""
+    text, link = t.raw("minimum.cta"), t.raw("minimum.cta.link")
+    if text.count(link) != 1:
+        raise SystemExit(f"minimum.cta ({lang}) must contain minimum.cta.link once")
+    home = {"en": "/", "es": "/es/", "ca": "/ca/"}[lang]
+    e, l = esc(text), esc(link)
+    return f'<p class="{cls}">' + e.replace(l, f'<a href="{home}">{l}</a>') + "</p>"
+
+
 def min_result_path(lang, rid):
     return MIN_PATH[lang] + rid + "/"
 
@@ -1528,6 +1540,7 @@ def build_min_criterion(lang, t):
 <section id="results" aria-labelledby="results-h">
 <h2 id="results-h">{k("r.h2")}</h2>
 {results}
+{min_cta(lang, t, "note")}
 {github_line.html_line(lang, "note")}
 </section>
 {min_vendor_section(t)}
@@ -1647,6 +1660,7 @@ def build_min_result(lang, t, rid, history):
 <ul class="plain"><li><a href="{json_url}">{k("j.link")}</a></li></ul>
 </section>
 <p class="disclaimer">{t("minimum.x.owner", **{"enlace a la página del criterio": crit_link})}</p>
+{min_cta(lang, t, "disclaimer")}
 {github_line.html_line(lang, "disclaimer")}
 </article>
 </div>"""
@@ -1688,6 +1702,7 @@ def build_min_family(lang, t, fam):
 <section id="results" aria-labelledby="results-h">
 <h2 id="results-h">{k("family.results.h2")}</h2>
 {min_results_html(lang, t, latest)}
+{min_cta(lang, t, "note")}
 {github_line.html_line(lang, "note")}
 </section>
 {min_vendor_section(t)}
