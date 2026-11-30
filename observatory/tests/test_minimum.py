@@ -225,7 +225,14 @@ class Site(unittest.TestCase):
             s = (ROOT / "site" / p / "index.html").read_text(encoding="utf-8")
             c = cat(lang)
             self.assertNotIn('content="noindex"', s)
-            self.assertIn(html.escape(c["minimum.r.empty"], quote=True), s)
+            # GTM-244: with results waiting for their day, the announcement takes the place of the «no results» line.
+            pend = minimum.pending(minimum.load(), committed_day())
+            if pend:
+                first = build.T(c).date(min(r["vendor"]["publish_after"] for r in pend))
+                self.assertIn(html.escape(c["minimum.upcoming.intro"].replace("{first}", first), quote=True), s)
+                self.assertNotIn(html.escape(c["minimum.r.empty"], quote=True), s)
+            else:
+                self.assertIn(html.escape(c["minimum.r.empty"], quote=True), s)
             self.assertIn(html.escape(c["minimum.meta.none"].replace("{v}", "4"), quote=True), s)
             self.assertIn("albert@rosmarops.com", text(s))
             self.assertIn(f"<loc>https://rosmarops.com/{p}</loc>", (ROOT / "site" / "sitemap-pages.xml").read_text(encoding="utf-8"))

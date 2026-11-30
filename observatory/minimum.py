@@ -124,6 +124,18 @@ def published(results, today):
     return {k: sorted(v, key=lambda r: r["measured_at"]) for k, v in sorted(by.items())}
 
 
+def pending(results, today):
+    """The results still waiting for their vendor.publish_after (later than today): the latest file of each product,
+    in the order of publish_after and then of the product's name (GTM-244)."""
+    by = {}
+    for f, r in results:
+        rid = r["candidate"]["id"]
+        if rid not in by or r["measured_at"] >= by[rid]["measured_at"]:
+            by[rid] = r
+    out = [r for r in by.values() if day(r["vendor"]["publish_after"]) > day(today)]
+    return sorted(out, key=lambda r: (r["vendor"]["publish_after"], r["candidate"]["name"].lower(), r["candidate"]["id"]))
+
+
 def owner_agent(rid, agent_ids):
     """Which Observatory product a result belongs to: the same id, or the id with «-cloud» at the end (n8n-cloud is
     n8n in the vendor's cloud; GTM-221 §4). None if there is no such product."""
