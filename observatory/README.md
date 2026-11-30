@@ -41,3 +41,8 @@ The Control Baseline (`minimum.py`, documented in full in the root README) recor
 - `unknown`: no public source says where they run (signed by Albert on 30-11 16:37; vigil `docs/research/2026-11-30-cto-80-decisiones-y-correcciones.md` §1 d). M3 applies and stays «no answer» unless another source settles it. The result needs `tested_plan` (it may be empty) and not `tested_version`. The pages say «Where it runs is not stated».
 
 `minimum.py` stops the build on a result that breaks this, and `tests/test_minimum_f2_unknown.py` checks it.
+
+## Control Baseline: a result corrected before its day never comes out (GTM-257)
+
+A correction is a new result file with `supersedes` set to the date of the file it replaces; the old file stays on disk. A file F never comes out (tables, history, public JSON, announcement of upcoming results) when another file of the same candidate supersedes it and was measured before F's `vendor.publish_after`: it was corrected before its day. A file corrected after it came out stays in the history. The rule is `minimum.superseded_before_publication()`, used by `published()` and `pending()`; the decision and its reason are in `docs/decisions/2026-11-30-superseded-before-publication.md`, the tests in `tests/test_minimum_superseded.py`.
+
