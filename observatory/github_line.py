@@ -6,7 +6,8 @@ words. No icon, no button, no star count: each page shows it in the style its se
 Where it goes:
 - under the results table of the Control Baseline page and of each family page, and at the end of each result page
   (observatory/build.py, through html());
-- under the download buttons of the homes (both download blocks) and of the macOS and Linux pages. Those pages are
+- under the download buttons of the homes (both download blocks; in the first, the short line `common.github.short`,
+  GTM-255) and of the macOS and Linux pages. Those pages are
   hand-written: apply_hand() adds the line once, and the build runs it, so it cannot be left out.
 
 The program's own report is not touched: it never links outside (TestNoExternalInHTML in qtorb/rosmarops).
@@ -32,16 +33,17 @@ HAND = {
 }
 
 
-def texts(lang):
+def texts(lang, key="common.github"):
     c = json.loads((I18N / f"{lang}.json").read_text(encoding="utf-8"))
-    return c["common.github"], c["common.github.link"]
+    return c[key], c["common.github.link"]
 
 
-def html_line(lang, cls):
-    """The line as a paragraph of class cls, with the linked words linked to the repository."""
-    text, link = texts(lang)
+def html_line(lang, cls, key="common.github"):
+    """The line as a paragraph of class cls, with the linked words linked to the repository. key is the catalog text:
+    the full line, or (GTM-255) `common.github.short` where the block already says the program is open source."""
+    text, link = texts(lang, key)
     if text.count(link) != 1:
-        raise ValueError(f"common.github ({lang}) must contain common.github.link once")
+        raise ValueError(f"{key} ({lang}) must contain common.github.link once")
     t, l = html.escape(text, quote=True), html.escape(link, quote=True)
     return f'<p class="{cls}" {MARK}>' + t.replace(l, f'<a href="{REPO}" rel="noopener">{l}</a>') + "</p>"
 
@@ -57,6 +59,9 @@ def add_to_hand_page(page, block, cls):
     reaches them."""
     lang = lang_of(page)
     line = html_line(lang, cls)
+    # GTM-255 (advisor, 30-11 16:35): the homes' first block already says «It's open source…» (its trustline), so
+    # there the line is the short one, without «RosmarOps is open source».
+    short = html_line(lang, cls, "common.github.short")
     page = re.sub(r'\n?<p class="[a-z]+" ' + MARK + r">.*?</p>", "", page)
     if block == "get":
         # each «.get» block is its buttons row («.dlrow», with no paragraph inside) and then paragraphs: the first
@@ -64,7 +69,7 @@ def add_to_hand_page(page, block, cls):
         out, pos = [], 0
         for m in re.finditer(r'<div class="get" data-star-block>', page):
             close = page.index("</p></div>", m.end()) + len("</p>")
-            out.append(page[pos:close] + "\n" + line)
+            out.append(page[pos:close] + "\n" + (short if not out else line))
             pos = close
         return "".join(out) + page[pos:]
     m = re.search(r'<div class="dl" data-star-block>.*?</div>(<div class="star-card".*?</a></div>)?', page, re.S)

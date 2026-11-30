@@ -27,6 +27,13 @@ WANT = {
     "es": ("RosmarOps es código abierto. Si te sirve, dale una estrella en GitHub.", "en GitHub"),
     "ca": ("RosmarOps és codi obert. Si et serveix, dona-li una estrella a GitHub.", "a GitHub"),
 }
+# GTM-255 (advisor, 30-11 16:35): the short line, only in the homes' first download block
+SHORT = {
+    "en": "If it's useful, give it a star on GitHub.",
+    "es": "Si te sirve, dale una estrella en GitHub.",
+    "ca": "Si et serveix, dona-li una estrella a GitHub.",
+}
+OPEN = {"en": "open source", "es": "código abierto", "ca": "codi obert"}
 
 
 def lines(page):
@@ -38,6 +45,7 @@ class Texts(unittest.TestCase):
         for lang, (text, link) in WANT.items():
             c = cat(lang)
             self.assertEqual((c["common.github"], c["common.github.link"]), (text, link))
+            self.assertEqual(c["common.github.short"], SHORT[lang])
 
     def test_the_link_is_the_signed_words_and_points_to_the_repository(self):
         for lang, (text, link) in WANT.items():
@@ -50,13 +58,15 @@ class Texts(unittest.TestCase):
                 self.assertNotIn(word, p)
 
 
-def check(test, page, lang, cls, n=1):
+def check(test, page, lang, cls, n=1, first=None):
+    """n lines of class cls, each linking only the repository; all the full line, or the first one `first`."""
     found = lines(page)
     test.assertEqual(len(found), n, lang)
-    for c, inner in found:
+    for i, (c, inner) in enumerate(found):
         test.assertEqual(c, cls)
         test.assertEqual(re.findall(r'href="([^"]+)"', inner), [REPO])
-        test.assertEqual(html.unescape(re.sub(r"<[^>]+>", "", inner)), WANT[lang][0])
+        test.assertIn(f'<a href="{REPO}" rel="noopener">{html.escape(WANT[lang][1], quote=True)}</a>', inner)
+        test.assertEqual(html.unescape(re.sub(r"<[^>]+>", "", inner)), first if (i == 0 and first) else WANT[lang][0])
 
 
 class Built(unittest.TestCase):
@@ -110,10 +120,19 @@ class HandPages(unittest.TestCase):
             s = (SITE / rel).read_text(encoding="utf-8")
             lang = github_line.lang_of(s)
             blocks = list(re.finditer(rf'<div class="{block}" data-star-block>', s))
-            check(self, s, lang, cls, n=len(blocks))
+            check(self, s, lang, cls, n=len(blocks), first=SHORT[lang] if block == "get" else None)
             self.assertEqual(len(blocks), 2 if block == "get" else 1, rel)
             for m in blocks:  # each line comes after its block's buttons, before the next block
                 self.assertLess(m.start(), s.index("data-gh-line", m.end()))
+
+    def test_open_source_once_in_the_homes_first_block(self):
+        # GTM-255: the first block's trustline already says it; the line there does not repeat it.
+        for rel in ("index.html", "es/index.html", "ca/index.html"):
+            s = (SITE / rel).read_text(encoding="utf-8")
+            lang = github_line.lang_of(s)
+            first = s.split('<div class="get" data-star-block>')[1].split('<div class="star-card"')[0]
+            self.assertIn("data-gh-line", first)
+            self.assertEqual(html.unescape(re.sub(r"<[^>]+>", " ", first)).lower().count(OPEN[lang]), 1, rel)
 
     def test_every_language_has_its_pages(self):
         self.assertEqual(sorted(github_line.lang_of((SITE / r).read_text(encoding="utf-8")) for r in github_line.HAND),
