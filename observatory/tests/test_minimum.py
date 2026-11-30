@@ -323,7 +323,8 @@ class Pages(unittest.TestCase):
             self.assertIn(c["minimum.a.f1.no"], t)
             self.assertIn(c["minimum.a.f2.cloud"], t)
             self.assertIn('href="/observatory/minimum/example-builder-cloud/2026-11-01.json"', s)
-            self.assertEqual(re.findall(r'<h2 id="([a-z-]+)-h">', s), ["measured", "criteria", "reply", "history", "data"])
+            # GTM-259: «What's missing for Verified» comes right after the criteria table
+            self.assertEqual(re.findall(r'<h2 id="([a-z-]+)-h">', s), ["measured", "criteria", "gap", "reply", "history", "data"])
             self.assertIn('<p class="disclaimer">', s)
 
     def test_result_page_pass_and_history(self):

@@ -49,6 +49,9 @@ DAILY_PATH = {"en": "/observatory/daily/", "es": "/es/observatorio/diario/", "ca
 # GTM-223: the RosmarOps Control Baseline. Criterion page, one page per published result, and the data under one path.
 MIN_PATH = {"en": "/observatory/control-baseline/", "es": "/es/observatorio/minimo-de-control/", "ca": "/ca/observatori/minim-de-control/"}
 MIN_JSON = "/observatory/minimum/"
+# GTM-259: the rules of «Verified», and the badges (English only: vendors' documentation is in English).
+VERIFIED_PATH = {l: p + {"en": "verified/", "es": "verificado/", "ca": "verificat/"}[l] for l, p in MIN_PATH.items()}
+BADGE_DIR = MIN_PATH["en"] + "badge/"
 MIN_CONTACT = "albert@rosmarops.com"  # GTM-223 point 9, as selectable text
 MIN_DATA = ROOT / "observatory" / "data" / "minimum"
 BUILD_DAY = None  # the day of the build (UTC), set in main(); results publish from vendor.publish_after on
@@ -372,6 +375,7 @@ tr:last-child td,tr:last-child th{border-bottom:0}
 td.keep{overflow-wrap:normal;word-break:normal;hyphens:none}
 td code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;overflow-wrap:anywhere}
 .panel code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.panel pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
 .plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5}
 .fam-line{display:block;margin-top:2px}
 footer{border-top:1px solid var(--line)}
@@ -1022,6 +1026,9 @@ def build_sitemap(agents):
         falts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{fam["path"][l]}"/>' for l in LANGS)
         falts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{fam["path"]["en"]}"/>'
         lines += [f"  <url><loc>{BASE}{fam['path'][l]}</loc>{falts}</url>" for l in LANGS]
+    valts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{VERIFIED_PATH[l]}"/>' for l in LANGS)
+    valts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{VERIFIED_PATH["en"]}"/>'
+    lines += [f"  <url><loc>{BASE}{VERIFIED_PATH[l]}</loc>{valts}</url>" for l in LANGS]  # GTM-259
     for rid, rs in MIN_PUBLISHED.items():
         ralts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{min_result_path(l, rid)}"/>' for l in LANGS)
         ralts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{min_result_path("en", rid)}"/>'
@@ -1417,6 +1424,89 @@ def min_breadcrumbs(lang, t, items):
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items)]}
 
 
+def min_verified(r):
+    """GTM-259: a result is Verified while it passes, every criterion that applies has a test of our own (schema v3),
+    and it has not expired. Only the latest published result of a product counts."""
+    applies = [c for c in r["criteria"] if c["result"] != "not_applicable"]
+    return bool(r["passes"]) and all(c.get("test") for c in applies) and not min_is_expired(r)
+
+
+def build_min_badges():
+    """GTM-259: one badge per product with a published result, and no other (site/observatory/ is rebuilt from scratch
+    on every build, so a badge that should not exist is never left behind)."""
+    import badge
+    out = SITE / BADGE_DIR.strip("/")
+    out.mkdir(parents=True, exist_ok=True)
+    for rid, rs in MIN_PUBLISHED.items():
+        r = rs[-1]
+        (out / f"{rid}.svg").write_text(badge.svg(r["measured_at"] if min_verified(r) else None), encoding="utf-8")
+
+
+def min_badge_markdown(rid):
+    return (f"[![RosmarOps Control Baseline]({BASE}{BADGE_DIR}{rid}.svg)]"
+            f"({BASE}{min_result_path('en', rid)})")
+
+
+def min_gap_section(t, r):
+    """GTM-259: «What's missing for Verified», right after the criteria table of a result page: each criterion without a
+    yes (no answer: the documentation has to say it; no: the product has to change), then the ones met still without a
+    test of our own. A Verified result shows instead until when, and the badge to show it."""
+    k = lambda key, **kw: t("minimum." + key, **kw)
+    rid = r["candidate"]["id"]
+    if min_verified(r):
+        body = (f'<p>{k("gap.none", fecha=t.date(r["expires_at"]))}</p>\n<p>{k("gap.badge")}</p>\n'
+                f"<pre><code>{esc(min_badge_markdown(rid))}</code></pre>")
+    else:
+        items = []
+        for c in r["criteria"]:
+            if c["result"] in ("unknown", "no"):
+                crit = Markup(c["id"] + " · " + t("minimum." + c["id"] + ".name"))
+                items.append(k("gap." + c["result"], criterio=crit, texto=Markup(t("minimum." + c["id"] + ".text"))))
+        untested = [c["id"] for c in r["criteria"] if c["result"] == "yes" and not c.get("test")]
+        if untested:
+            items.append(k("gap.untested", lista=", ".join(untested)))
+        body = '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+    return f"""<section id="gap" class="box panel" aria-labelledby="gap-h">
+<h2 id="gap-h">{k("gap.h2")}</h2>
+<p>{k("gap.intro")}</p>
+{body}
+</section>"""
+
+
+def build_min_verified(lang, t):
+    """GTM-259: the rules of «Verified», the badge, and the products Verified today (or minimum.verified.none)."""
+    k = lambda key, **kw: t("minimum." + key, **kw)
+    now = sorted((rs[-1] for rs in MIN_PUBLISHED.values() if min_verified(rs[-1])),
+                 key=lambda r: (r["candidate"]["name"].lower(), r["candidate"]["id"]))
+    if now:
+        products = '<ul class="plain">' + "".join(
+            f'<li><a href="{min_result_path(lang, r["candidate"]["id"])}">{esc(r["candidate"]["name"])}</a></li>' for r in now) + "</ul>"
+    else:
+        products = f'<p>{k("verified.none")}</p>'
+    rules = "<ol>" + "".join(f'<li>{k("verified.r" + str(i))}</li>' for i in range(1, 8)) + "</ol>"
+    body = f"""<div class="layout">
+<article class="article">
+<section>
+{min_crumbs(lang, t, f'<a href="{MIN_PATH[lang]}">{k("crumb")}</a>', k("verified.h1"))}
+<h1>{k("verified.h1")}</h1>
+<p class="lead">{k("verified.lead")}</p>
+{rules}
+</section>
+<section id="badge" aria-labelledby="badge-h">
+<h2 id="badge-h">{k("verified.badge.h2")}</h2>
+<p>{k("verified.badge.text")}</p>
+{products}
+</section>
+</article>
+</div>"""
+    path = VERIFIED_PATH[lang]
+    h1 = t.text("minimum.verified.h1")
+    jsonld = [min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
+                                        (t.text("minimum.crumb"), MIN_PATH[lang]), (h1, path)])]
+    write(path, page(lang, t, path=path, title=min_title(t, h1), description=t.text("minimum.verified.lead"),
+                     alternates=VERIFIED_PATH, jsonld=jsonld, body=body, noindex=False))
+
+
 def min_is_expired(r):
     """GTM-253: expires_at is before the day of this build: the result is no longer shown as current."""
     import minimum
@@ -1536,6 +1626,7 @@ def build_min_criterion(lang, t):
 <h2 id="how-h">{k("m.h2")}</h2>
 {plain([k("m.1"), k("m.2"), k("m.3")])}
 <p>{k("m.rules")}</p>
+<p><a href="{VERIFIED_PATH[lang]}">{k("verified.link")}</a></p>
 </section>
 <section id="results" aria-labelledby="results-h">
 <h2 id="results-h">{k("r.h2")}</h2>
@@ -1629,7 +1720,7 @@ def build_min_result(lang, t, rid, history):
     import minimum
     fam = minimum.family_of(r, MIN_FAMILIES)  # GTM-232: Observatory › Control Baseline › family › product
     fam_crumb = [f'<a href="{fam["path"][lang]}">{esc(fam[lang]["h1"])}</a>'] if fam else []
-    toc = min_toc(t, [("measured", "minimum.a.h2"), ("criteria", "minimum.t.h2"), ("reply", "minimum.y.h2"), ("history", "minimum.h.h2"), ("data", "minimum.d.h2")])
+    toc = min_toc(t, [("measured", "minimum.a.h2"), ("criteria", "minimum.t.h2"), ("gap", "minimum.gap.h2"), ("reply", "minimum.y.h2"), ("history", "minimum.h.h2"), ("data", "minimum.d.h2")])
     body = f"""<div class="layout">
 {toc}
 <article class="article">
@@ -1647,6 +1738,7 @@ def build_min_result(lang, t, rid, history):
 <h2 id="criteria-h">{k("t.h2")}</h2>
 {table}
 </section>
+{min_gap_section(t, r)}
 <section id="reply" class="box panel" aria-labelledby="reply-h">
 <h2 id="reply-h">{k("y.h2")}</h2>
 {reply}
@@ -1755,6 +1847,11 @@ def main():
     clash = minimum.clashes(MIN_FAMILIES, minimum.load(MIN_DATA), MIN_PATH)  # GTM-232: a family and a product never share an address
     if clash:
         raise SystemExit("; ".join(clash))
+    # GTM-259: the rules page and the badges live next to the result pages; no product may take their address.
+    taken = {"badge"} | {p.rstrip("/").rsplit("/", 1)[1] for p in VERIFIED_PATH.values()}
+    for _, r in minimum.load(MIN_DATA):
+        if r["candidate"]["id"] in taken:
+            raise SystemExit(f'{r["candidate"]["id"]}: a Control Baseline id may not be {", ".join(sorted(taken))}')
     cats = load_catalogs()
     agents = load_agents()
     candidates = load_candidates()
@@ -1765,6 +1862,7 @@ def main():
         academy.fix_site(SITE)
     build_data(agents)
     build_min_data()  # GTM-223
+    build_min_badges()  # GTM-259
     build_sitemap(agents)
     build_llms(agents, T(cats["en"]), default_out)
     if default_out:
@@ -1801,6 +1899,7 @@ def main():
         build_sandbox(lang, t, agents)
         pages += 1
         build_min_criterion(lang, t)  # GTM-223
+        build_min_verified(lang, t)  # GTM-259
         for fam in MIN_FAMILIES:
             build_min_family(lang, t, fam)  # GTM-232
         pages += 1

@@ -510,6 +510,13 @@ jobs:
               for d in $(find site/observatory/minimum -type d | sort); do echo "-mkdir ${d#site/}"; done
               for f in $(find site/observatory/minimum -type f -name '*.json' | sort); do echo "put $f ${f#site/}"; done
             fi
+            # GTM-259: the Control Baseline badges, one SVG per product with a published result (written by build.py
+            # every day). The server sends .svg as image/svg+xml, as it already does for the site's other SVG files.
+            if [ -d site/observatory/control-baseline/badge ]; then
+              echo "-mkdir observatory/control-baseline"
+              echo "-mkdir observatory/control-baseline/badge"
+              for f in $(find site/observatory/control-baseline/badge -type f -name '*.svg' | sort); do echo "put $f ${f#site/}"; done
+            fi
             echo "-mkdir es/observatorio"
             echo "put site/es/observatorio/index.html es/observatorio/index.html"
             echo "-mkdir ca/observatori"

@@ -1,0 +1,102 @@
+{
+ "minimum.verified.h1": {
+  "en": "Verified with the RosmarOps Control Baseline",
+  "es": "Verificado con el mínimo de control de RosmarOps",
+  "ca": "Verificat amb el mínim de control de RosmarOps"
+ },
+ "minimum.verified.lead": {
+  "en": "A product is Verified when it passes every criterion that applies to it and we have checked each one ourselves.",
+  "es": "Un producto está verificado cuando pasa todos los criterios que le aplican y los hemos comprobado uno a uno nosotros.",
+  "ca": "Un producte està verificat quan passa tots els criteris que li apliquen i els hem comprovat un a un nosaltres."
+ },
+ "minimum.verified.r1": {
+  "en": "It passes every criterion that applies to it, in the current version of the baseline.",
+  "es": "Pasa todos los criterios que le aplican, en la versión vigente del mínimo.",
+  "ca": "Passa tots els criteris que li apliquen, en la versió vigent del mínim."
+ },
+ "minimum.verified.r2": {
+  "en": "Each criterion has, besides the public source, a test of our own with its procedure published. Documentation alone is not enough.",
+  "es": "Cada criterio tiene, además de la fuente pública, una prueba nuestra con su procedimiento publicado. La documentación sola no basta.",
+  "ca": "Cada criteri té, a més de la font pública, una prova nostra amb el procediment publicat. No n'hi ha prou amb la documentació."
+ },
+ "minimum.verified.r3": {
+  "en": "It lasts 90 days. During that time we check the result's sources every day; if one changes, the result goes under review and we measure it again.",
+  "es": "Dura 90 días. Durante ese tiempo comprobamos cada día las fuentes del resultado; si una cambia, el resultado pasa a revisión y lo volvemos a medir.",
+  "ca": "Dura 90 dies. Durant aquest temps comprovem cada dia les fonts del resultat; si una canvia, el resultat passa a revisió i el tornem a mesurar."
+ },
+ "minimum.verified.r4": {
+  "en": "It is withdrawn if the product stops meeting a criterion. The badge shows it on its own.",
+  "es": "Se retira si el producto deja de cumplir un criterio. El sello lo muestra solo.",
+  "ca": "Es retira si el producte deixa de complir un criteri. El segell ho mostra sol."
+ },
+ "minimum.verified.r5": {
+  "en": "It is free. The vendor pays nothing and receives nothing, and the result is not negotiated: it only changes with a public source.",
+  "es": "Es gratis. El fabricante no paga ni recibe nada, y el resultado no se negocia: solo cambia con una fuente pública.",
+  "ca": "És gratuït. El fabricant no paga ni rep res, i el resultat no es negocia: només canvia amb una font pública."
+ },
+ "minimum.verified.r6": {
+  "en": "Any conflict of interest is declared next to the result.",
+  "es": "Cualquier conflicto de interés se declara junto al resultado.",
+  "ca": "Qualsevol conflicte d'interès es declara al costat del resultat."
+ },
+ "minimum.verified.r7": {
+  "en": "“Verified” means we checked it against these criteria. It is not a certification.",
+  "es": "“Verificado” quiere decir que lo hemos comprobado con estos criterios. No es una certificación.",
+  "ca": "“Verificat” vol dir que ho hem comprovat amb aquests criteris. No és una certificació."
+ },
+ "minimum.verified.badge.h2": {
+  "en": "The badge",
+  "es": "El sello",
+  "ca": "El segell"
+ },
+ "minimum.verified.badge.text": {
+  "en": "A verified product can show this badge, linked to its result. We generate it every day from the data, so when a result expires or is withdrawn it changes to “Not verified” on its own.",
+  "es": "Un producto verificado puede mostrar este sello, enlazado a su resultado. Lo generamos cada día con los datos, así que cuando un resultado caduca o se retira pasa solo a “Not verified”.",
+  "ca": "Un producte verificat pot mostrar aquest segell, enllaçat al seu resultat. El generem cada dia amb les dades, així que quan un resultat caduca o es retira passa sol a “Not verified”."
+ },
+ "minimum.verified.none": {
+  "en": "No product is Verified yet.",
+  "es": "Todavía no hay ningún producto verificado.",
+  "ca": "Encara no hi ha cap producte verificat."
+ },
+ "minimum.verified.link": {
+  "en": "What Verified means",
+  "es": "Qué significa Verificado",
+  "ca": "Què vol dir Verificat"
+ },
+ "minimum.gap.h2": {
+  "en": "What's missing for Verified",
+  "es": "Qué falta para Verificado",
+  "ca": "Què falta per a Verificat"
+ },
+ "minimum.gap.intro": {
+  "en": "Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.",
+  "es": "Verificado significa pasar todos los criterios que aplican, cada uno con una prueba nuestra, durante 90 días. Es gratis, y un resultado solo cambia con una fuente pública.",
+  "ca": "Verificat vol dir passar tots els criteris que apliquen, cadascun amb una prova nostra, durant 90 dies. És gratuït, i un resultat només canvia amb una font pública."
+ },
+ "minimum.gap.unknown": {
+  "en": "{criterio}: the public documentation does not say it yet. It has to show this: {texto}",
+  "es": "{criterio}: la documentación pública todavía no lo dice. Tiene que mostrar esto: {texto}",
+  "ca": "{criterio}: la documentació pública encara no ho diu. Ha de mostrar això: {texto}"
+ },
+ "minimum.gap.no": {
+  "en": "{criterio}: the product does not meet it today. It needs a change in the product: {texto}",
+  "es": "{criterio}: hoy el producto no lo cumple. Necesita un cambio en el producto: {texto}",
+  "ca": "{criterio}: avui el producte no ho compleix. Necessita un canvi al producte: {texto}"
+ },
+ "minimum.gap.untested": {
+  "en": "Met, still without a test of our own: {lista}.",
+  "es": "Cumplidos, todavía sin prueba nuestra: {lista}.",
+  "ca": "Complerts, encara sense prova nostra: {lista}."
+ },
+ "minimum.gap.none": {
+  "en": "Nothing is missing: this product is Verified until {fecha}.",
+  "es": "No falta nada: este producto está verificado hasta el {fecha}.",
+  "ca": "No hi falta res: aquest producte està verificat fins al {fecha}."
+ },
+ "minimum.gap.badge": {
+  "en": "Badge to show it, linked to this result:",
+  "es": "Sello para mostrarlo, enlazado a este resultado:",
+  "ca": "Segell per mostrar-ho, enllaçat a aquest resultat:"
+ }
+}
