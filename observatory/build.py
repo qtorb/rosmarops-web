@@ -688,8 +688,13 @@ MAP_LINK_AGENTS = {"claude-code", "hermes-agent"}  # GTM-145: only these two, si
 
 def summary_paths(st_items, limit=3):
     """The paths named in the «In short» storage sentence: the first storage entries, in the order of the data, whose
-    Windows path starts with an environment variable («%») and is a single path (no «, »). At most three."""
-    return [x["path_windows"] for x in st_items if x["path_windows"].startswith("%") and ", " not in x["path_windows"]][:limit]
+    Windows path starts with an environment variable («%»), is a single path (no «, ») and points at a configuration
+    file or folder: its last segment has a dot (a file such as settings.json) or it ends in «\\» (a folder of files).
+    A bare folder such as %LOCALAPPDATA%\\Programs is where an app is installed, not where it keeps its settings, so it
+    is not named (GTM-242, Grok Bot). At most three."""
+    def named(p):
+        return p.startswith("%") and ", " not in p and (p.endswith("\\") or "." in p.rsplit("\\", 1)[-1])
+    return [x["path_windows"] for x in st_items if named(x["path_windows"])][:limit]
 
 
 def build_agent(lang, t, a):

@@ -50,6 +50,22 @@ class SummaryPaths(unittest.TestCase):
                  entry("%USERPROFILE%\\.a\\3.json"), entry("%USERPROFILE%\\.a\\4.json")]
         self.assertEqual(build.summary_paths(items), ["%USERPROFILE%\\.a\\1.json", "%LOCALAPPDATA%\\a\\2.json", "%USERPROFILE%\\.a\\3.json"])
 
+    def test_only_files_and_folders_of_files(self):
+        """GTM-242 (second block): a bare folder such as an install folder is not named; a folder ending in «\\» is."""
+        self.assertEqual(build.summary_paths([entry("%LOCALAPPDATA%\\Programs")]), [])
+        self.assertEqual(build.summary_paths([entry("%LOCALAPPDATA%\\hermes\\mcp-tokens\\")]), ["%LOCALAPPDATA%\\hermes\\mcp-tokens\\"])
+        items = [entry("%LOCALAPPDATA%\\Programs"), entry("%USERPROFILE%\\.a\\settings.json"), entry("%APPDATA%\\A\\tokens\\")]
+        self.assertEqual(build.summary_paths(items), ["%USERPROFILE%\\.a\\settings.json", "%APPDATA%\\A\\tokens\\"])
+
+    def test_grok_bot_keeps_the_usual_sentence(self):
+        a = json.loads((ROOT / "observatory/data/agents/grok-bot.json").read_text(encoding="utf-8"))
+        self.assertEqual(build.summary_paths(a["storage"]), [])
+        s = (ROOT / "site/observatory/grok-bot/index.html").read_text(encoding="utf-8")
+        box = re.search(r'<div class="box panel summary">(.*?)</div>', s, re.S).group(1)
+        self.assertNotIn("Programs", box)
+        usual = build.esc(cat("en")["summary.storage_none"]).replace("{n}", "2")
+        self.assertIn("<p>" + usual + "</p>", box)
+
     def test_catalog_texts_are_literal(self):
         for lang in ("en", "es", "ca"):
             c = cat(lang)

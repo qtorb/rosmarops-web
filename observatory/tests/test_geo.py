@@ -304,3 +304,35 @@ class ResultTable(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SitemapHomesAndAbout(unittest.TestCase):
+    """GTM-242 (second block, from the GTM-241 reading, vigil #871): the English home and the three About pages are
+    static pages, so they are in sitemap-pages.xml, each once, with the alternates of its group, like the CA home. The
+    Spanish home stays in the Spanish WordPress sitemap, as before."""
+    B = "https://rosmarops.com"
+    GROUPS = {"home": {"en": "/", "es": "/es/", "ca": "/ca/"},
+              "about": {"en": "/blog/about/", "es": "/es/blog/que-es-rosmarops/", "ca": "/ca/blog/que-es-rosmarops/"}}
+    WANT = [("home", "en"), ("home", "ca"), ("about", "en"), ("about", "es"), ("about", "ca")]
+
+    def test_in_sitemap_pages_once_with_alternates(self):
+        sm = (SITE / "sitemap-pages.xml").read_text(encoding="utf-8")
+        for g, lang in self.WANT:
+            group = self.GROUPS[g]
+            loc = f"<loc>{self.B}{group[lang]}</loc>"
+            self.assertEqual(sm.count(loc), 1, (g, lang))
+            row = next(l for l in sm.split("\n") if loc in l)
+            for l, p in group.items():
+                self.assertIn(f'<xhtml:link rel="alternate" hreflang="{l}" href="{self.B}{p}"/>', row, (g, lang, l))
+        self.assertNotIn(f"<loc>{self.B}/es/</loc>", sm)
+
+    def test_the_pages_say_the_same_canonical_and_alternates(self):
+        pages = {("home", "en"): SITE / "index.html", ("home", "ca"): SITE / "ca/index.html",
+                 ("about", "en"): SITE / "_static/about-en.html", ("about", "es"): SITE / "_static/about-es.html",
+                 ("about", "ca"): SITE / "_static/about-ca.html"}
+        for (g, lang), f in pages.items():
+            s = f.read_text(encoding="utf-8")
+            self.assertIn(f'<link rel="canonical" href="{self.B}{self.GROUPS[g][lang]}">', s, (g, lang))
+            self.assertNotIn("noindex", s, (g, lang))
+            for l, p in self.GROUPS[g].items():
+                self.assertIn(f'<link rel="alternate" hreflang="{l}" href="{self.B}{p}">', s, (g, lang, l))
