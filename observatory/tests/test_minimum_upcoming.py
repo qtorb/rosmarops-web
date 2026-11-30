@@ -37,13 +37,29 @@ def result(rid, name, publish, plan="Pro", via="github_issue", url="https://exam
             "vendor": {"notified_at": "2026-11-26", "notified_via": via, "notice_url": url, "publish_after": publish}}
 
 
+PLAN = {"en": " · {plan} plan", "es": " · plan {plan}", "ca": " · pla {plan}"}
+
+
 class Texts(unittest.TestCase):
+    def test_candidate_names_with_brackets_get_no_second_pair(self):
+        """Block 268: a candidate name that already has brackets is followed by « · plan …», never by «(…) (…)»."""
+        want = {"es": ["Dify (cloud) · plan Professional", "n8n (Cloud) · plan Starter", "Microsoft Copilot Autopilot · plan Frontier (preview)"],
+                "en": ["Dify (cloud) · Professional plan", "n8n (Cloud) · Starter plan", "Microsoft Copilot Autopilot · Frontier (preview) plan"],
+                "ca": ["Dify (cloud) · pla Professional", "n8n (Cloud) · pla Starter", "Microsoft Copilot Autopilot · pla Frontier (preview)"]}
+        pages = {"en": "site/observatory/control-baseline/index.html", "es": "site/es/observatorio/minimo-de-control/index.html",
+                 "ca": "site/ca/observatori/minim-de-control/index.html"}
+        for lang, f in pages.items():
+            s = html.unescape((ROOT / f).read_text(encoding="utf-8"))
+            for w in want[lang]:
+                self.assertIn(w, s, lang)
+            self.assertNotIn(") (", s, lang)
+
     def test_literal(self):
         for lang in ("en", "es", "ca"):
             c = cat(lang)
             self.assertEqual(c["minimum.upcoming.intro"], INTRO[lang])
             self.assertEqual(c["minimum.upcoming.item"], ITEM[lang])
-            self.assertEqual(c["minimum.upcoming.plan"], " ({plan})")
+            self.assertEqual(c["minimum.upcoming.plan"], PLAN[lang])  # block 268: no second pair of brackets
             self.assertEqual((c["minimum.upcoming.notice.public"], c["minimum.upcoming.notice.email"]), NOTICE[lang])
 
 
@@ -95,7 +111,7 @@ class Section(unittest.TestCase):
             out = build.min_criterion_results(lang, t, [pub], pend)
             self.assertTrue(out.startswith(table))
             self.assertLess(out.index("<table"), out.index(html.escape(INTRO[lang])[:20]))
-            self.assertIn("Qprod (Starter) · ", out)
+            self.assertIn("Qprod" + PLAN[lang].replace("{plan}", "Starter") + " · ", out)
             self.assertIn('<a href="https://example.org/issues/1">' + html.escape(NOTICE[lang][0]) + "</a>", out)
 
     def test_no_result_field_in_the_announcement(self):
