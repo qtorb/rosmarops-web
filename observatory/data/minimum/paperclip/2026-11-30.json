@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "criteria_version": 4,
+  "candidate": {
+    "id": "paperclip",
+    "name": "Paperclip"
+  },
+  "kind": "orchestrator",
+  "tested_version": "v2026.1117.0",
+  "measured_at": "2026-11-30",
+  "expires_at": "2027-02-28",
+  "measured_by": "rosmarops",
+  "reviewed_by": "cto",
+  "reviewed_at": "2026-11-30",
+  "applies": {
+    "third_party_agents": {
+      "value": "yes",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/docs/adapters/overview.md#L21-L26",
+      "accessed_at": "2026-11-25"
+    },
+    "runs_on": {
+      "value": "user_machine",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/README.md#L348",
+      "accessed_at": "2026-11-25"
+    }
+  },
+  "criteria": [
+    {
+      "id": "M1",
+      "result": "no",
+      "how": "official_code",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/packages/adapters/codex-local/src/index.ts#L20",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M2",
+      "result": "no",
+      "how": "official_code",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/packages/adapters/gemini-local/src/server/execute.ts#L604",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M3",
+      "result": "no",
+      "how": "official_code",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/packages/adapters/claude-local/src/server/execute.ts#L503-L504",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M4",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/docs/api/secrets.md#L509-L513",
+      "accessed_at": "2026-11-25"
+    },
+    {
+      "id": "M5",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/docs/api/routines.md#L80-L90",
+      "accessed_at": "2026-11-25"
+    },
+    {
+      "id": "M6",
+      "result": "yes",
+      "how": "test",
+      "evidence_url": "https://github.com/qtorb/rosmarops-lab/actions/runs/45681882389",
+      "accessed_at": "2026-11-25"
+    },
+    {
+      "id": "M7",
+      "result": "yes",
+      "how": "official_code",
+      "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/SECURITY.md#L3-L8",
+      "accessed_at": "2026-11-25"
+    }
+  ],
+  "met": 4,
+  "total": 7,
+  "passes": false,
+  "vendor": {
+    "notified_at": "2026-11-30",
+    "notified_via": "github_issue",
+    "publish_after": "2026-12-14",
+    "reply": "none",
+    "reply_at": "",
+    "notice_url": "https://github.com/paperclipai/paperclip/issues/22924"
+  },
+  "supersedes": "2026-11-25"
+}
