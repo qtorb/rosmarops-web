@@ -592,7 +592,9 @@ class Combo:
 
     def step1(self):
         ch = self.t["checks"]
-        body = [f'<p>{esc(self.g("s1.p"))}</p>']
+        # GTM-251 (block 273): with no test there is nothing to write in the chat, so «s1.p» is left out and only the
+        # «no_test» line stays under «Before you start».
+        body = [] if self.no_test() else [f'<p>{esc(self.g("s1.p"))}</p>']
         if not (ch["read"]["kind"] == "none" and ch["network"]["kind"] == "none"):
             body.append(f'<p>{esc(ctexts(self.lang)["test_line"])}</p>')  # GTM-194 §3.5
         body += self.boxes("before")
