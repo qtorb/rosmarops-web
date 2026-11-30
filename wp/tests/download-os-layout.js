@@ -42,7 +42,8 @@ srv.listen(0, '127.0.0.1', async () => {
         const r = a.getBoundingClientRect();
         return [a.textContent || (a.querySelector('img') || {}).alt || '', Math.round(r.top + scrollY), Math.round(r.height)];
       }));
-      const others = [...document.querySelectorAll('.gh')].map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
+      // GTM-254: the repository line takes the legend's style (.gh) but is not the legend; test_github_line checks it.
+      const others = [...document.querySelectorAll('.gh:not([data-gh-line])')].map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
       const first = document.querySelector('.dlrow').getBoundingClientRect();
       return { rows, others, heroRowBottom: Math.round(first.bottom + scrollY), overflow: document.documentElement.scrollWidth > innerWidth };
     })));

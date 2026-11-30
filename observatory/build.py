@@ -27,6 +27,8 @@ import shutil
 import sys
 from pathlib import Path
 
+import github_line  # GTM-254: the visible line that links the program's repository on GitHub
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "observatory" / "data" / "agents"
 I18N = ROOT / "observatory" / "i18n"
@@ -1519,6 +1521,7 @@ def build_min_criterion(lang, t):
 <section id="results" aria-labelledby="results-h">
 <h2 id="results-h">{k("r.h2")}</h2>
 {results}
+{github_line.html_line(lang, "note")}
 </section>
 {min_vendor_section(t)}
 <section id="not" class="box panel" aria-labelledby="not-h">
@@ -1635,6 +1638,7 @@ def build_min_result(lang, t, rid, history):
 <ul class="plain"><li><a href="{json_url}">{k("j.link")}</a></li></ul>
 </section>
 <p class="disclaimer">{t("minimum.x.owner", **{"enlace a la página del criterio": crit_link})}</p>
+{github_line.html_line(lang, "disclaimer")}
 </article>
 </div>"""
     path = min_result_path(lang, rid)
@@ -1675,6 +1679,7 @@ def build_min_family(lang, t, fam):
 <section id="results" aria-labelledby="results-h">
 <h2 id="results-h">{k("family.results.h2")}</h2>
 {min_results_html(lang, t, latest)}
+{github_line.html_line(lang, "note")}
 </section>
 {min_vendor_section(t)}
 </article>
@@ -1759,6 +1764,9 @@ def main():
         academy.build(SITE)
         import llms_full  # GTM-238 §3: softwareVersion and sameAs of the homes' SoftwareApplication
         llms_full.fix_homes(SITE)
+        # GTM-254: the line that links the program's repository, under the download buttons of the homes and of the
+        # macOS and Linux pages (hand-written; the line is rebuilt from the catalogs on every build).
+        github_line.apply_hand(SITE)
     pages = 0
     for lang in LANGS:
         t = T(cats[lang])
