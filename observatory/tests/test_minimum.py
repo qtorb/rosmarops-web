@@ -88,9 +88,11 @@ class Rules(unittest.TestCase):
         self.assertTrue(any(p.startswith("M5 ") for p in self.broken(f)))
 
     def test_unknown_facts_are_refused(self):
+        # GTM-256 (signed by Albert 30-11 16:37): F2 (runs_on) may now be unknown, see test_minimum_f2_unknown.py.
+        # F1 does not change: third_party_agents unknown is still refused.
         def f(r):
-            r["applies"]["runs_on"]["value"] = "unknown"
-        self.assertTrue(any("runs_on" in p for p in self.broken(f)))
+            r["applies"]["third_party_agents"]["value"] = "unknown"
+        self.assertTrue(any("third_party_agents" in p for p in self.broken(f)))
 
     def test_fourteen_days(self):
         def f(r):

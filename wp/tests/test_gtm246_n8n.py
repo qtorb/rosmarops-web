@@ -13,8 +13,12 @@ import unittest
 from pathlib import Path
 
 TESTS = Path(__file__).resolve().parent
-DRAFTS = TESTS.parent / "drafts"
 BEFORE = TESTS / "fixture-gtm246"  # the three drafts as the blog drafts plugin put them in WordPress
+# GTM-256 (signed by Albert 30-11 16:37) changed wp/drafts/aviso-n8n-<lang>.html again, and rosmarops-gtm256-n8n.php
+# carries that change into WordPress. GTM-246 has already run (logged as done on the three sites by the deploy of
+# 30-11), and its «new» is the version it wrote, kept in fixture-gtm256/ (the posts as GTM-246 left them, which is
+# GTM-256's «old»). So these tests check GTM-246 against that copy, not against the current draft.
+SIGNED = TESTS / "fixture-gtm256"
 SITES = {"en": ("https://rosmarops.com", 1278, "we-told-n8n-about-a-result"),
          "es": ("https://rosmarops.com/es", 1268, "avisamos-a-n8n-de-un-resultado"),
          "ca": ("https://rosmarops.com/ca", 121, "vam-avisar-n8n-dun-resultat")}
@@ -26,7 +30,7 @@ def before(lang):
 
 
 def after(lang):
-    return (DRAFTS / f"aviso-n8n-{lang}.html").read_text(encoding="utf-8")
+    return (SIGNED / f"aviso-n8n-{lang}.html").read_text(encoding="utf-8")
 
 
 def post(pid, slug, content, status="future", ptype="post"):
@@ -48,7 +52,7 @@ class Gtm246(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def run_with(self, home, posts, options=None, drafts=DRAFTS):
+    def run_with(self, home, posts, options=None, drafts=SIGNED):
         self.db.write_text(json.dumps({"options": options or {}, "posts": posts}))
         env = dict(os.environ, GTM246_DB=str(self.db), GTM246_CONTENT=str(self.content), GTM246_DRAFTS=str(drafts))
         out = subprocess.run(["php", str(TESTS / "gtm246-stub.php"), home], env=env, capture_output=True, text=True, check=True)

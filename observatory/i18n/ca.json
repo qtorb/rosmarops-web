@@ -386,6 +386,7 @@
   "minimum.use.self": "Instal·lat per qui el fa servir",
   "minimum.use.cloud": "Al núvol del fabricant, pla {plan}",
   "minimum.use.cloud.noplan": "Al núvol del fabricant",
+  "minimum.use.unknown": "No consta on corre",
   "minimum.v.none": "Avisat el {fecha}; sense resposta",
   "minimum.v.received": "Va contestar el {fecha}",
   "minimum.v.changed": "Va canviar el producte o la documentació el {fecha}",
@@ -409,6 +410,7 @@
   "minimum.x.meta.self": "Instal·lat per qui el fa servir · versió {versión} · mesurat el {fecha} · caduca el {fecha2}",
   "minimum.x.meta.cloud": "Al núvol del fabricant · pla {plan} · mesurat el {fecha} · caduca el {fecha2}",
   "minimum.x.meta.cloud.noplan": "Al núvol del fabricant · mesurat el {fecha} · caduca el {fecha2}",
+  "minimum.x.meta.unknown": "No consta on corre · mesurat el {fecha} · caduca el {fecha2}",
   "minimum.x.eyebrow": "Resultat",
   "minimum.x.count": "{n} de {t} criteris",
   "minimum.x.pass": "Passa el mínim de control.",
@@ -420,6 +422,7 @@
   "minimum.a.f1.no": "No llança agents fets per altres.",
   "minimum.a.f2.self": "Els seus agents corren a l'ordinador o al servidor de qui el fa servir.",
   "minimum.a.f2.cloud": "Els seus agents corren al núvol del fabricant.",
+  "minimum.a.f2.unknown": "Les seves fonts públiques no diuen on corren els seus agents.",
   "minimum.t.h2": "Criteri a criteri",
   "minimum.t.th": "Criteri · Resultat · Com es va comprovar · Evidència",
   "minimum.res.yes": "Sí",
@@ -445,5 +448,6 @@
   "minimum.row.line": "Mínim de control: {n} de {t} · {fecha}",
   "minimum.row.line.use": "Mínim de control ({forma}): {n} de {t} · {fecha}",
   "minimum.row.use.self": "instal·lat",
-  "minimum.row.use.cloud": "núvol"
+  "minimum.row.use.cloud": "núvol",
+  "minimum.row.use.unknown": "no consta"
 }

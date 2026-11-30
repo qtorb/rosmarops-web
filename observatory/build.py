@@ -1295,9 +1295,16 @@ def min_self(r):
     return r["applies"]["runs_on"]["value"] == "user_machine"
 
 
+def min_where(r):
+    """Where its agents run, as the catalog keys name it: self, cloud or (GTM-256, F2 unknown) unknown."""
+    return {"user_machine": "self", "vendor_cloud": "cloud", "unknown": "unknown"}[r["applies"]["runs_on"]["value"]]
+
+
 def min_use(t, r):
     if min_self(r):
         return t("minimum.use.self")
+    if min_where(r) == "unknown":  # GTM-256: no public source says where it runs; no plan is named
+        return t("minimum.use.unknown")
     # A product in the vendor's cloud with no named plan to cite has an empty tested_plan: the sentence then names no
     # plan (vigil docs/research/2026-11-27-minimo-de-control-fichas-de-familia.md §5).
     return t("minimum.use.cloud", plan=r["tested_plan"]) if r["tested_plan"] else t("minimum.use.cloud.noplan")
@@ -1324,7 +1331,7 @@ def min_row_lines(lang, t, a):
     for rid, r in res:
         kw = {"n": str(r["met"]), "t": str(r["total"]), "fecha": t.date(r["measured_at"])}
         if len(res) > 1:
-            text = t("minimum.row.line.use", forma=t.text("minimum.row.use." + ("self" if min_self(r) else "cloud")), **kw)
+            text = t("minimum.row.line.use", forma=t.text("minimum.row.use." + min_where(r)), **kw)
         else:
             text = t("minimum.row.line", **kw)
         out.append(f'<p class="co-meta"><a href="{min_result_path(lang, rid)}">{text}</a></p>')
@@ -1557,6 +1564,8 @@ def build_min_result(lang, t, rid, history):
     name = r["candidate"]["name"]
     if min_self(r):
         meta = k("x.meta.self", **{"versión": r["tested_version"]}, fecha=t.date(r["measured_at"]), fecha2=t.date(r["expires_at"]))
+    elif min_where(r) == "unknown":  # GTM-256: where it runs is not stated, with no version and no plan
+        meta = k("x.meta.unknown", fecha=t.date(r["measured_at"]), fecha2=t.date(r["expires_at"]))
     elif r["tested_plan"]:
         meta = k("x.meta.cloud", plan=r["tested_plan"], fecha=t.date(r["measured_at"]), fecha2=t.date(r["expires_at"]))
     else:  # no named plan to cite (§5 of the family specification)
@@ -1573,7 +1582,7 @@ def build_min_result(lang, t, rid, history):
         return f' <a href="{esc(x["evidence_url"])}" rel="noopener">{k("ev.link", fecha=t.date(x["accessed_at"]))}</a>' if x.get("evidence_url") else ""
 
     f1, f2 = r["applies"]["third_party_agents"], r["applies"]["runs_on"]
-    facts = [k("a.f1.yes" if f1["value"] == "yes" else "a.f1.no") + ev_link(f1), k("a.f2.self" if f2["value"] == "user_machine" else "a.f2.cloud") + ev_link(f2)]
+    facts = [k("a.f1.yes" if f1["value"] == "yes" else "a.f1.no") + ev_link(f1), k("a.f2." + min_where(r)) + ev_link(f2)]
     res_key = {"yes": "res.yes", "no": "res.no", "unknown": "res.unknown", "not_applicable": "res.na"}
     how_key = {"official_doc": "how.doc", "official_code": "how.code", "test": "how.test", "vendor_reply": "how.reply"}
     rows = []

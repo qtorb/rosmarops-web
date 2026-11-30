@@ -7,8 +7,11 @@ A result is observatory/data/minimum/<id>/<measured_at>.json, valid against obse
 Rules checked here (vigil docs/research/2026-11-25-minim-de-control-v4-canvis.md, signed 25-11; GTM-223 point 1):
 - the folder is candidate.id and the file name is measured_at;
 - the seven criteria, M1 to M7, once each and in that order;
-- F1 (applies.third_party_agents) is yes or no, F2 (applies.runs_on) is user_machine or vendor_cloud;
-- M2 is not_applicable exactly when F1 is no, M3 exactly when F2 is vendor_cloud, and no other criterion is;
+- F1 (applies.third_party_agents) is yes or no, F2 (applies.runs_on) is user_machine, vendor_cloud or unknown;
+  unknown when no public source says where its agents run (GTM-256, signed by Albert on 30-11 16:37; vigil
+  docs/research/2026-11-30-cto-80-decisiones-y-correcciones.md §1 d);
+- M2 is not_applicable exactly when F1 is no, M3 exactly when F2 is vendor_cloud (so with F2 unknown, M3 applies and
+  stays unknown unless another source settles it), and no other criterion is;
 - total = the criteria that apply, met = those with yes, passes = (met == total);
 - schema_version 2 or 3 (each checked against its own schema, SCHEMAS);
 - vendor.publish_after >= vendor.notified_at + 14 days, expires_at = measured_at + 90 days;
@@ -18,7 +21,8 @@ Rules checked here (vigil docs/research/2026-11-25-minim-de-control-v4-canvis.md
 - a reply other than none has reply_at; a disputed reply has reply_url.
 And what the page needs to say it with the signed texts (GTM-223 point 7: a missing text stops the build):
 - installed by whoever uses it (F2 user_machine) needs tested_version, the vendor's cloud needs tested_plan, which is
-  empty when the vendor has no named plan to cite (the page then names no plan);
+  empty when the vendor has no named plan to cite (the page then names no plan); with F2 unknown, tested_plan must be
+  there (it may be empty) and tested_version is not required;
 - a criterion never has how = none (there is no text for it).
 """
 
@@ -84,8 +88,8 @@ def problems(r, path=None):
     f2 = r["applies"]["runs_on"]["value"]
     if f1 not in ("yes", "no"):
         out.append(f"applies.third_party_agents is {f1!r}, not yes or no")
-    if f2 not in ("user_machine", "vendor_cloud"):
-        out.append(f"applies.runs_on is {f2!r}, not user_machine or vendor_cloud")
+    if f2 not in ("user_machine", "vendor_cloud", "unknown"):
+        out.append(f"applies.runs_on is {f2!r}, not user_machine, vendor_cloud or unknown")
     na = {"M2": f1 == "no", "M3": f2 == "vendor_cloud"}
     for c in crit:
         should = na.get(c["id"], False)
@@ -116,6 +120,8 @@ def problems(r, path=None):
         out.append("installed by whoever uses it, without tested_version")
     if f2 == "vendor_cloud" and "tested_plan" not in r:  # empty when the vendor has no named plan to cite
         out.append("in the vendor's cloud, without tested_plan")
+    if f2 == "unknown" and "tested_plan" not in r:  # GTM-256: may be empty; tested_version is not required
+        out.append("where it runs is unknown, without tested_plan")
     return out
 
 
