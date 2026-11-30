@@ -497,7 +497,11 @@ class Families(unittest.TestCase):
         for f in FAMS:
             for lang in ("en", "es", "ca"):
                 s = fam_page(self.out, f, lang)
-                for u in re.findall(r'(?:src|href)="((?:https?:)?//[^"]+)"', s):
+                # GTM-254 (signed by Albert, 30-11 15:53): the one link out is the line to the program's repository
+                # (a link, not a resource the page loads); everything else stays on rosmarops.com.
+                for k, u in re.findall(r'(src|href)="((?:https?:)?//[^"]+)"', s):
+                    if k == "href" and u == "https://github.com/qtorb/rosmarops":
+                        continue
                     self.assertTrue(u.startswith("https://rosmarops.com/"), u)
 
     def test_a_family_and_a_product_never_share_an_address(self):

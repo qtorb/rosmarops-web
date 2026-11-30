@@ -97,6 +97,16 @@ After a click on a download button, a small card appears under that block: «Tha
 - Generated pages get it from the generators. For the hand-written pages (homes, macOS, Linux), run `python3 observatory/star_card.py` after editing them; the tests fail if one is missing it.
 - Tests: `observatory/tests/test_star_card.py`. Before and after captures: `docs/captures/gtm-206-estrella/`.
 
+## The line to the GitHub repository (`observatory/github_line.py`)
+
+A visible line, always shown, that links the program's repository: «RosmarOps is open source. If it's useful, give it a star on GitHub.», with «on GitHub» linked to https://github.com/qtorb/rosmarops (GTM-254, signed by Albert). The text is in the catalogs: `common.github` and, for the linked words, `common.github.link` (EN, ES, CA). No icon, no button, no star count: the line takes the style of the page's own secondary text.
+
+- Where it shows, in the three languages: under the results of the Control Baseline page and of each family page (class `note`); at the end of each result page (class `disclaimer`); under the download buttons of the homes (both blocks, class `gh`, as the last line of the block) and of the macOS and Linux pages (class `meta`, after the buttons and the star card).
+- The Observatory pages get it from `observatory/build.py`. The hand-written pages (homes, macOS, Linux) get it from `github_line.apply_hand()`, which the build runs: `python3 observatory/site_check.py --stage` adds it or rebuilds it from the catalogs, so a text change reaches every page and it cannot be left out.
+- Each line carries `data-gh-line`. The download-row layout test (`wp/tests/download-os-layout.js`) leaves it out of the Windows legend it measures.
+- The program's own report does not get it: the report never links outside.
+- Tests: `observatory/tests/test_github_line.py`. Captures in ES at 390 and 1280 px: `docs/captures/gtm-254-github/` (the result page is the test fixture, as no result is published yet).
+
 ## The Control Baseline (`observatory/minimum.py`)
 
 The RosmarOps Control Baseline: seven yes-or-no criteria about a product that puts AI agents to work, and one result per product measured against them (GTM-223; specification in vigil `docs/research/2026-11-26-minimo-de-control-pagina-publica.md`, texts signed by Albert on 26-11).
