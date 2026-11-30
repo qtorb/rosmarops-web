@@ -1,4 +1,5 @@
 """GTM-175: the «Sandbox» section (/sandbox/), its templates (schema v1.13) and the watch of their pages."""
+import copy
 import html
 import json
 import re
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "observatory"))
 import collect  # noqa: E402
 import daily_alert  # noqa: E402
+import map_page  # noqa: E402
 import sandbox_section  # noqa: E402
 
 AGENTS = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "observatory/data/agents").glob("*.json"))]
@@ -140,7 +142,7 @@ class Page(unittest.TestCase):
             for k in ("h1", "sel.agent", "sel.system", "sel.picked", "sel.choose", "pick_line", "none.1", "none.2", "none.3",
                       "side.which.link", "side.try.link"):
                 self.assertIn(G[lang][k], body, (lang, k))
-            self.assertIn(sandbox_section.ctexts(lang)["lead"], body)
+            self.assertIn(sandbox_section.lead_html(lang), p)  # GTM-251: the lead, with its glossary link
             self.assertNotIn(G[lang]["side.what.h"], body)
             self.assertIn(T[lang]["note"], body)
             self.assertIn(f'href="/{"" if lang == "en" else lang + "/"}sandbox/" aria-current="page">Sandbox</a>', p)
@@ -196,7 +198,8 @@ class Page(unittest.TestCase):
         gk = combo(p, "grok-build-macos")
         self.assertIn(G["es"]["after.works_by_design"].replace("{system}", "macOS"), gk)
         gw = combo(p, "gemini-cli-windows")
-        self.assertEqual(gw.count(G["es"]["no_test"].replace("{agent}", "Gemini CLI").replace("{system}", "Windows")), 2)  # step 1 and 3
+        # GTM-251 §A: step 1 says there is no test; step 3 says it once in its own words (s3.p_notest), not again
+        self.assertEqual(gw.count(G["es"]["no_test"].replace("{agent}", "Gemini CLI").replace("{system}", "Windows")), 1)
         self.assertIn(G["es"]["status.gemini_replaced"], gw)
         cp = combo(p, "github-copilot-macos")
         self.assertIn("<code>/sandbox policy</code>", cp)
@@ -610,10 +613,11 @@ class PageOrder(unittest.TestCase):
     def test_sections_in_order(self):
         for lang in LANGS:
             p = page(lang)
+            p = p[p.index("<main"):p.index("</main>")]  # GTM-251: the head's FAQPage also names the questions
             C = sandbox_section.ctexts(lang)
             esc = lambda t: html.escape(t, quote=True)
             h2 = lambda k: f"<h2>{esc(C[k])}</h2>"
-            marks = [esc(G[lang]["h1"]), esc(C["lead"]), h2("why.h"), h2("day.h"), h2("level.h"),
+            marks = [esc(G[lang]["h1"]), sandbox_section.lead_html(lang), h2("why.h"), h2("day.h"), h2("level.h"),
                      '<div class="sg-sel"', '<section class="sg-combo"', esc(G[lang]["side.which.h"]),
                      esc(G[lang]["side.try.h"]), h2("wt.h"), h2("faq.h")]
             pos = [p.index(m) for m in marks]
@@ -626,14 +630,16 @@ class PageOrder(unittest.TestCase):
             # §3.5 before the boxes of step 1; §3.6 links to the Observatory's home
             self.assertIn(esc(C["test_line"]), p)
             self.assertIn(f'<a href="{sandbox_section.OBS_PATH[lang]}">{esc(C["wt.link"])}</a>', p)
-            for i in range(1, 6):
+            for i in range(1, sandbox_section.FAQ_N + 1):
                 self.assertIn(f'<summary>{esc(C[f"faq.q{i}"])}</summary>', p)
 
     def test_all_keys_in_the_three_languages(self):
         keys = [set(sandbox_section.ctexts(l)) for l in LANGS]
         self.assertEqual(keys[0], keys[1])
         self.assertEqual(keys[0], keys[2])
-        self.assertEqual(len(keys[0]), 37)  # GTM-198: wt.orch, wt.orch.link, faq.a4.mcp, faq.a4.mcp.link
+        # GTM-198: wt.orch, wt.orch.link, faq.a4.mcp, faq.a4.mcp.link. GTM-251: lead.gloss, meta, wt.video, faq.q6 to q8
+        # and faq.a6 to a8.
+        self.assertEqual(len(keys[0]), 46)
         for l in LANGS:
             for k, v in sandbox_section.ctexts(l).items():
                 self.assertTrue(v.strip(), (l, k))
@@ -650,3 +656,112 @@ class PageOrder(unittest.TestCase):
                 f.write_text("x")
                 withp = sandbox_section.sections(lang, site=d)["level"]
                 self.assertIn(f'<a href="{sandbox_section.TEMPLATES_PAGE[lang]}">', withp)
+
+
+class Gtm251(unittest.TestCase):
+    """GTM-251 (texts signed by Albert, 30-11 13:04; vigil docs/research/2026-11-30-sandbox-mejora-textos.md)."""
+
+    def test_status_none_unknown_and_with_sandbox(self):
+        """The another-account line follows protections.sandbox: «no tiene» for none, «no documentado» for unknown; an
+        agent with a sandbox keeps its own line."""
+        for lang in LANGS:
+            p = page(lang)
+            for aid, system in SEPARATE:
+                c = combo(p, f"{aid}-{system}")
+                v = BY_ID[aid]["protections"]["sandbox"][system]["value"]
+                key = {"none": "status.separate_account", "unknown": "status.separate_account_unknown"}[v]
+                other = "status.separate_account_unknown" if key == "status.separate_account" else "status.separate_account"
+                name = map_page.agent_names([BY_ID[aid]["agent"]], lang)[aid]
+                sysname = sandbox_section.company_page.SYSTEM_NAME[system]
+                want = sandbox_section.rich(sandbox_section.gfill(G[lang][key], agent=name, system=sysname))
+                self.assertIn(want, c, (lang, aid, system))
+                self.assertNotIn(sandbox_section.rich(sandbox_section.gfill(G[lang][other], agent=name, system=sysname)), c)
+            cx = combo(p, "codex-windows")
+            self.assertIn(sandbox_section.rich(sandbox_section.gfill(G[lang]["status.on_by_default"], agent="Codex", system="Windows")), cx)
+        # the five unknown ones, and only Claude Code on Windows says «no tiene»
+        unknown = {(a, s) for a, s in SEPARATE if BY_ID[a]["protections"]["sandbox"][s]["value"] == "unknown"}
+        self.assertEqual(unknown, {("cline", s) for s in SYSTEMS} | {("cursor", "windows"), ("grok-build", "windows")})
+
+    def test_status_comes_from_the_data(self):
+        a = copy.deepcopy(BY_ID["cline"])
+        a["protections"]["sandbox"]["linux"]["value"] = "none"
+        c = sandbox_section.Combo(a, "linux", "es", set(), [])
+        self.assertIn("no tiene sandbox en", c.status())
+        a["protections"]["sandbox"]["linux"]["value"] = "off_by_default"
+        with self.assertRaises(ValueError):
+            sandbox_section.Combo(a, "linux", "es", set(), []).status()
+
+    def test_no_page_says_no_sandbox_where_the_data_say_unknown(self):
+        for lang in LANGS:
+            p = page(lang)
+            head = G[lang]["status.separate_account"].split("{system}")[0].split("**")[-1].strip()  # «no tiene sandbox en»
+            for aid, system in SEPARATE:
+                if BY_ID[aid]["protections"]["sandbox"][system]["value"] == "unknown":
+                    self.assertNotIn(head, text(combo(p, f"{aid}-{system}")), (lang, aid, system))
+
+    def test_step3_without_a_test(self):
+        for lang in LANGS:
+            gw = combo(page(lang), "gemini-cli-windows")
+            name = "Gemini CLI"
+            self.assertIn(html.escape(sandbox_section.gfill(G[lang]["s3.h_notest"], agent=name), quote=True), gw)
+            self.assertIn(html.escape(G[lang]["s3.p_notest"], quote=True), gw)
+            self.assertNotIn(html.escape(sandbox_section.gfill(G[lang]["s3.h"], agent=name), quote=True), gw)
+            self.assertNotIn(html.escape(G[lang]["s3.p"], quote=True), gw)
+            self.assertNotIn(html.escape(G[lang]["s3.fixed"], quote=True), gw)
+            # a guide with a test keeps the usual step 3
+            cx = combo(page(lang), "codex-windows")
+            self.assertIn(html.escape(sandbox_section.gfill(G[lang]["s3.h"], agent="Codex"), quote=True), cx)
+
+    def test_after_line_when_a_test_already_fails(self):
+        for lang in LANGS:
+            p = page(lang)
+            for system in SYSTEMS:
+                cx = combo(p, f"codex-{system}")
+                self.assertIn(html.escape(G[lang]["s1.after_partial"], quote=True), cx)
+                self.assertNotIn(html.escape(G[lang]["s1.after"], quote=True), cx)
+            self.assertIn(html.escape(G[lang]["s1.after"], quote=True), combo(p, "claude-code-macos"))
+
+    def test_faqpage_says_what_the_page_shows(self):
+        for lang in LANGS:
+            p = page(lang)
+            ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', p, re.S).group(1))
+            graph = {g["@type"]: g for g in ld["@graph"]}
+            self.assertEqual(set(graph), {"WebPage", "FAQPage", "BreadcrumbList"})  # no HowTo
+            qa = [(q["name"], q["acceptedAnswer"]["text"]) for q in graph["FAQPage"]["mainEntity"]]
+            self.assertEqual(len(qa), 1 + sandbox_section.FAQ_N)
+            flat = re.sub(r"\s+", " ", text(p[p.index("<main"):p.index("</main>")]))
+            for q, a in qa:
+                self.assertIn(q, flat, (lang, q))
+                self.assertIn(a, flat, (lang, q))
+            crumbs = graph["BreadcrumbList"]["itemListElement"]
+            self.assertEqual([c["item"] for c in crumbs],
+                             ["https://rosmarops.com" + sandbox_section.HOME[lang], "https://rosmarops.com" + sandbox_section.SECTION_PATH[lang]])
+
+    def test_head_lead_video_and_links(self):
+        for lang in LANGS:
+            p = page(lang)
+            C = sandbox_section.ctexts(lang)
+            esc = lambda t: html.escape(t, quote=True)
+            self.assertIn(f'<meta name="description" content="{esc(C["meta"])}">', p)
+            self.assertIn(f'<meta property="og:description" content="{esc(C["meta"])}">', p)
+            self.assertIn(f'<title>{esc(G[lang]["h1"])} · RosmarOps</title>', p)
+            self.assertIn(f'<a href="{sandbox_section.sandbox_page.GLOSSARY_SANDBOX[lang]}">{esc(C["lead.gloss"])}</a>', p)
+            wt = p.index(f'<h2>{esc(C["wt.h"])}</h2>')
+            self.assertGreater(p.index('<div class="vp">'), wt)
+            self.assertLess(p.index(f'<p>{esc(C["wt.video"])}</p>'), p.index('<div class="vp">'))
+            self.assertGreater(p.index('<div class="vp">'), p.index("<h1>"))
+            self.assertEqual(p.count('<div class="vp">'), 1)
+            box = re.search(r'<div class="sg-box"><h3>([^<]*)</h3><p>([^<]*)</p><a href="([^"]+)"', p)
+            self.assertEqual((html.unescape(box.group(1)), html.unescape(box.group(2))), (G[lang]["side.which.h"], G[lang]["side.which.p"]))
+            for i in (6, 7, 8):
+                self.assertIn(f'<summary>{esc(C[f"faq.q{i}"])}</summary>', p)
+
+    def test_llms_line_and_home_links(self):
+        served = (ROOT / "site/llms.txt").read_text(encoding="utf-8")
+        self.assertEqual(served.count(sandbox_section.LLMS_LINE), 1)
+        self.assertIn(f"[{G['en']['h1']}](https://rosmarops.com/sandbox/)", sandbox_section.LLMS_LINE)
+        for lang, f, label in (("en", "site/index.html", "See the templates"), ("es", "site/es/index.html", "Ver las plantillas"),
+                               ("ca", "site/ca/index.html", "Veure les plantilles")):
+            s = (ROOT / f).read_text(encoding="utf-8")
+            self.assertIn(f'<a href="{sandbox_section.SECTION_PATH[lang]}">{label}</a>', s)
+            self.assertNotIn("github.com/qtorb/rosmarops-templates", s)

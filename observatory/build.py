@@ -1077,6 +1077,8 @@ def build_llms(agents, t_en, save_source=True):
     lines += templates_pages.llms_lines(templates_pages.load())
     import topic_pages  # GTM-198: the three questions, each with its one-sentence answer
     lines += topic_pages.llms_lines(topic_pages.load())
+    import sandbox_section  # GTM-251: the sandbox guide
+    lines.append(sandbox_section.LLMS_LINE)
     import videos_pages  # GTM-199
     lines += videos_pages.llms_lines()
     lines.append(LL_END)

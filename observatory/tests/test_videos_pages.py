@@ -155,13 +155,14 @@ class Site(unittest.TestCase):
             for w in words:
                 self.assertIn(w, html, f)
 
-    def test_sandbox_has_its_video_at_the_top(self):
+    def test_sandbox_has_its_video_in_the_worktree_section(self):
+        """GTM-251 (signed 30-11): the video left the top of the guide for «A worktree is not a sandbox»."""
         v = videos_pages.top_video(videos_pages.load(), "sandbox")
         for f in ("sandbox/index.html", "es/sandbox/index.html", "ca/sandbox/index.html"):
             html = (SITE / f).read_text(encoding="utf-8")
             if v:
-                self.assertLess(html.index('class="sg-lead"'), html.index('<div class="vp">'))
-                self.assertLess(html.index('<div class="vp">'), html.index('<div class="doc">'))
+                self.assertGreater(html.index('<div class="vp">'), html.index('class="sg-lead"'))
+                self.assertGreater(html.index('<div class="vp">'), html.rindex('<section class="sg-combo"'))
             self.assertNotIn("<iframe", html)
 
 
