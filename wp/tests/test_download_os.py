@@ -3,9 +3,9 @@
 - The download band at the end of the page (GTM-137, Albert, 12-11 17:49): the same for every visitor, with no system
   detection: the Microsoft Store badge (Windows), «Mac (preview)» and «Linux», at the same height, and under them the
   GitHub legend (T1) with the direct Windows download.
-- The header (GTM-261, signed by Albert 01-12): one main button that follows the visitor's system (Windows by default,
-  in the HTML), the sample-report button, the line under the main button and «Other systems». An inline script
-  changes only the main button's text and link and the line under it.
+- The header (GTM-261, signed by Albert 01-12; block 306): a centred row with the Microsoft Store badge and the Mac and
+  Linux buttons, each with its logo; under it the Mac preview line and the sample-report text link. The same for every
+  system; no script.
 
 Run from the repository root:  python3 -m unittest wp/tests/test_download_os.py   (Chromium part needs node playwright)
 """
@@ -27,14 +27,11 @@ MAC = {"en": "Mac (preview)", "es": "Mac (vista previa)", "ca": "Mac (vista prè
 STORE = {"en": "Download from the Microsoft Store", "es": "Descargar desde Microsoft Store", "ca": "Descarrega del Microsoft Store"}
 AUTH = {"en": "How to check it's authentic", "es": "Cómo comprobar que es auténtico", "ca": "Com comprovar que és autèntic"}
 SRC = ("home", "home-band")
-WIN = {"en": "Download for Windows", "es": "Descargar para Windows", "ca": "Descarregar per a Windows"}
-BTN = {"windows": WIN,
-       "mac": {"en": "Download for Mac", "es": "Descargar para Mac", "ca": "Descarregar per a Mac"},
-       "linux": {"en": "Download for Linux", "es": "Descargar para Linux", "ca": "Descarregar per a Linux"}}
-NOTES = {"windows": {"en": "From the Microsoft Store.", "es": "Desde la Microsoft Store.", "ca": "Des de la Microsoft Store."},
-         "mac": {"en": "Preview.", "es": "Vista previa.", "ca": "Vista prèvia."}, "linux": None}
-NOTE = NOTES["windows"]
-OTHER = {"en": "Other systems:", "es": "Otros sistemas:", "ca": "Altres sistemes:"}
+MACB = {"en": "Download for Mac", "es": "Descargar para Mac", "ca": "Descarregar per a Mac"}
+LINUXB = {"en": "Download for Linux", "es": "Descargar para Linux", "ca": "Descarregar per a Linux"}
+PREVIEW = {"en": "The Mac version is a preview.", "es": "La versión para Mac es una vista previa.",
+           "ca": "La versió per a Mac és una vista prèvia."}
+REPORT_T = {"en": "See a sample report", "es": "Ver un informe de ejemplo", "ca": "Veure un informe d'exemple"}
 REPORT = {"en": "/sample-report/sample-report.en.html", "es": "/sample-report/sample-report.es.html", "ca": "/sample-report/sample-report.es.html"}
 
 
@@ -42,26 +39,40 @@ class ServedHtml(unittest.TestCase):
     def rows(self, html):
         return re.findall(r'<div class="dlrow">(.*?)</div>\n<p class="gh">(.*?)</p>', html)
 
-    def test_header_defaults_to_windows(self):
+    def test_header_row(self):
         for lang, page in HOMES.items():
             html = page.read_text(encoding="utf-8")
             hero = re.search(r'<section class="hw hero" id="comprobar".*?</section>', html, re.S).group(0)
-            btn = re.search(r'<a class="hbtn hmain" data-os-btn ([^>]*)>(.*?)</a>', hero)
-            self.assertEqual(btn.group(2), WIN[lang], lang)
-            self.assertIn(f'href="{DL[lang]}?from=home&amp;os=store"', btn.group(1), lang)
-            self.assertIn(f'data-mac-href="{BASE[lang]}/macos/"', btn.group(1), lang)
-            self.assertIn(f'data-linux-href="{BASE[lang]}/linux/"', btn.group(1), lang)
-            self.assertIn(f'<a class="hbtn sec" href="{REPORT[lang]}">', hero, lang)
-            self.assertRegex(hero, r'<p class="gh" data-os-note [^>]*>' + re.escape(NOTE[lang]) + "</p>")
-            other = re.search(r'<p class="gh">([^<]*)<a href="([^"]*)"[^>]*>Windows</a> · <a href="([^"]*)">Mac</a> · <a href="([^"]*)">Linux</a></p>', hero)
-            self.assertEqual(other.groups(), (OTHER[lang] + " ", f"{DL[lang]}?from=home&amp;os=store", f"{BASE[lang]}/macos/", f"{BASE[lang]}/linux/"), lang)
-            for gone in ("trustline", "data-gh-line", 'class="diagram"', "sbadge"):
+            row = re.search(r'<div class="dlrow" data-hero-row>(.*?)</div>\n<p class="gh">(.*?)</p>\n<p class="gh">(.*?)</p></div>', hero)
+            self.assertIsNotNone(row, lang)
+            items = re.findall(r'<a class="([^"]*)" href="([^"]*)"[^>]*>(.*?)</a>', row.group(1))
+            self.assertEqual([(c, h) for c, h, _ in items],
+                             [("sbadge", f"{DL[lang]}?from=home&amp;os=store"), ("hbtn sec hos", f"{BASE[lang]}/macos/"),
+                              ("hbtn sec hos", f"{BASE[lang]}/linux/")], lang)
+            self.assertIn(f'src="/assets/store/microsoft-store-{lang}.svg" width="161" height="44"', items[0][2])
+            for (_, _, inner), text in zip(items[1:], (MACB[lang], LINUXB[lang])):
+                self.assertTrue(inner.startswith('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"'), lang)
+                self.assertTrue(inner.endswith("</svg>" + text), (lang, inner[-40:]))
+                self.assertEqual(inner.count("<path "), 1)
+            self.assertEqual(row.group(2), PREVIEW[lang])
+            self.assertEqual(row.group(3), f'<a href="{REPORT[lang]}">{REPORT_T[lang]}</a>')
+            for gone in ("trustline", "data-gh-line", 'class="diagram"', "data-os-btn", "data-os-note", "hmain", "<script>"):
                 self.assertNotIn(gone, hero, (lang, gone))
             img = re.search(r'<figure class="hshot"><a href="([^"]*)"><img ([^>]*)></a></figure>', hero)
             self.assertEqual(img.group(1), REPORT[lang], lang)
             self.assertIn('width="1280" height="800"', img.group(2))
             self.assertIn('fetchpriority="high"', img.group(2))
             self.assertNotIn("loading=", img.group(2))
+
+    def test_header_assets_are_uploaded(self):
+        # GTM-261 (block 306): the capture gave 404 in production because deploy.yml did not upload it.
+        deploy = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+        for lang, page in HOMES.items():
+            hero = re.search(r'<section class="hw hero" id="comprobar".*?</section>', page.read_text(encoding="utf-8"), re.S).group(0)
+            assets = set(re.findall(r'(/assets/[^"\s,]+)', hero))
+            self.assertTrue(assets, lang)
+            for a in assets:
+                self.assertIn(f"put site{a} {a[1:]}", deploy, a)
 
     def test_band_three_options_and_the_github_legend(self):
         for lang, page in HOMES.items():
@@ -100,7 +111,7 @@ class Layout(unittest.TestCase):
             self.skipTest("node playwright not installed")
         env = dict(os.environ, LAYOUT_FONT=font) if font else dict(os.environ)
         if click:
-            env["LAYOUT_CLICK"] = "1"
+            env["LAYOUT_CLICK"] = click
         p = subprocess.run(["node", str(Path(__file__).parent / "download-os-layout.js"), str(ROOT / "site"), path, str(width), agent],
                            capture_output=True, text=True, check=True, timeout=120, env=env)
         return json.loads(p.stdout)
@@ -116,21 +127,21 @@ class Layout(unittest.TestCase):
                     self.assertEqual(len({top for _, top, _ in row}), 1, row)  # on one line
                 self.assertEqual(r["others"], [["GitHub"]], (lang, agent))
 
-    def test_header_main_button_follows_the_system(self):
+    def test_header_row_the_same_for_every_system(self):
         for lang, path in PATHS.items():
             for agent in ("windows", "mac", "linux", "iphone", "android"):
                 r = self.layout(path, 1280, agent)
-                os_ = agent if agent in ("mac", "linux") else "windows"
-                href = {"windows": f"{DL[lang]}?from=home&os=store", "mac": f"{BASE[lang]}/macos/", "linux": f"{BASE[lang]}/linux/"}[os_]
-                self.assertEqual(r["main"], [BTN[os_][lang], href], (lang, agent))
-                self.assertEqual(r["note"], NOTES[os_][lang] if NOTES[os_] else None, (lang, agent))
+                self.assertEqual([t for t, _, _ in r["hero"]], ["", MACB[lang], LINUXB[lang]], (lang, agent))
+                self.assertEqual(len({top for _, top, _ in r["hero"]}), 1, (lang, agent))  # one row
+                self.assertEqual({h for _, _, h in r["hero"]}, {44}, (lang, agent))
                 self.assertFalse(r["overflow"], (lang, agent))
 
-    def test_header_star_card_after_the_main_button(self):
+    def test_header_star_card_after_each_of_the_three(self):
         for lang, path in PATHS.items():
-            r = self.layout(path, 1280, "windows", click=True)
-            self.assertTrue(r["starShown"], lang)
-            self.assertTrue(r["starAfterOthers"], lang)
+            for target in ("store", "mac", "linux"):
+                r = self.layout(path, 1280, "windows", click=target)
+                self.assertTrue(r["starShown"], (lang, target))
+                self.assertTrue(r["starAfterLines"], (lang, target))
 
     def test_390_one_per_line_and_no_horizontal_scroll(self):
         for lang, path in PATHS.items():
@@ -139,21 +150,10 @@ class Layout(unittest.TestCase):
                 self.assertFalse(r["overflow"], (lang, agent))
                 for row in r["rows"]:
                     self.assertEqual(len({top for _, top, _ in row}), 3, row)
-                # the header's two buttons, one per line and the full width of the column
-                self.assertEqual(len({b[0] for b in r["heroButtons"]}), 2, (lang, agent))
-                self.assertEqual(len({b[1] for b in r["heroButtons"]}), 1, (lang, agent))
-                # GTM-261 (block 304): main button, the line under it, the sample-report button, «Other systems»
-                o = r["heroOrder"]
-                self.assertTrue(o["main"] < o["note"] < o["sec"] < o["others"], (lang, agent, o))
-
-    def test_header_buttons_same_height_and_order_above_700(self):
-        # GTM-261 (block 304): both header buttons 52 px high; above 700 px the buttons share a row, then the lines.
-        for lang, path in PATHS.items():
-            for width in (1280, 390):
-                r = self.layout(path, width, "windows")
-                self.assertEqual({b[2] for b in r["heroButtons"]}, {52}, (lang, width))
-            o = self.layout(path, 1280, "windows")["heroOrder"]
-            self.assertTrue(o["main"] == o["sec"] < o["note"] < o["others"], (lang, o))
+                # the header's three, in a column, centred, each at its natural width
+                self.assertEqual(len({top for _, top, _ in r["hero"]}), 3, (lang, agent))
+                self.assertEqual(len({round(c) for c in r["heroCentres"]}), 1, (lang, agent, r["heroCentres"]))
+                self.assertTrue(all(w < 380 for w in r["heroWidths"]), (lang, agent, r["heroWidths"]))
 
 
 if __name__ == "__main__":

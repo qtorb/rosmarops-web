@@ -1,6 +1,6 @@
 // GTM-137 and GTM-261: the download rows of a home in Chromium, with a Windows, Mac, Linux, iPhone or Android agent.
-// node download-os-layout.js <site dir> <path> <width> <mac|windows|linux|iphone|android>   (LAYOUT_CLICK=1 clicks the header's main button)
-//   → prints JSON {rows (the band), others, main: [text, href], note, heroButtons: [[top, width]], starShown, starAfterOthers, overflow}
+// node download-os-layout.js <site dir> <path> <width> <mac|windows|linux|iphone|android>   (LAYOUT_CLICK=store|mac|linux clicks that header button)
+//   → prints JSON {rows (the band), others, hero: [[text, top, height]], heroCentres, heroWidths, starShown, starAfterLines, overflow}
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const [root, page_, width, os] = process.argv.slice(2);
@@ -40,7 +40,11 @@ srv.listen(0, '127.0.0.1', async () => {
     await pg.waitForTimeout(200);
     if (process.env.LAYOUT_CLICK) {
       await ctx.route('**/descargar**', r => r.abort()); await ctx.route('**/download**', r => r.abort()); await ctx.route('**/descarregar**', r => r.abort());
-      await pg.click('[data-os-btn]'); await pg.waitForTimeout(200);
+      await ctx.route('**/macos/**', r => r.abort()); await ctx.route('**/linux/**', r => r.abort());
+      const sel = { store: '.hero .sbadge', mac: '.hero .hos[href$="/macos/"]', linux: '.hero .hos[href$="/linux/"]' }[process.env.LAYOUT_CLICK];
+      // the click is the user's; stop the navigation so the page can be read after it
+      await pg.evaluate(s => { document.addEventListener('click', e => e.preventDefault()); document.querySelector(s).click(); }, sel);
+      await pg.waitForTimeout(200);
     }
     console.log(JSON.stringify(await pg.evaluate(() => {
       const vis = e => getComputedStyle(e).display !== 'none' && !e.hidden;
@@ -50,14 +54,14 @@ srv.listen(0, '127.0.0.1', async () => {
       }));
       // GTM-254: the repository line takes the legend's style (.gh) but is not the legend; test_github_line checks it.
       const others = [...document.querySelectorAll('.gh:not([data-gh-line])')].filter(o => !o.closest('.hero')).map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
-      const btn = document.querySelector('[data-os-btn]'), note = document.querySelector('[data-os-note]');
-      const heroButtons = [...document.querySelectorAll('.hero .dlrow .hbtn')].map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; });
-      const top = s => Math.round(document.querySelector(s).getBoundingClientRect().top);
-      const heroOrder = { main: top('[data-os-btn]'), note: top('[data-os-note]'), sec: top('.hero .hbtn.sec'), others: top('.hero .get > .gh:not([data-os-note])') };
+      const heroItems = [...document.querySelectorAll('.hero .dlrow > a')];
+      const hero = heroItems.map(a => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), Math.round(r.top), Math.round(r.height)]; });
+      const heroCentres = heroItems.map(a => { const r = a.getBoundingClientRect(); return r.left + r.width / 2; });
+      const heroWidths = heroItems.map(a => Math.round(a.getBoundingClientRect().width));
       const card = document.getElementById('star-card'), lines = document.querySelectorAll('.hero .get > .gh');
       const last = lines[lines.length - 1];
-      return { rows, others, main: [btn.textContent, btn.getAttribute('href')], note: note.hidden ? null : note.textContent, heroButtons, heroOrder,
-        starShown: !card.hidden, starAfterOthers: !!(last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING)),
+      return { rows, others, hero, heroCentres, heroWidths,
+        starShown: !card.hidden, starAfterLines: !!(last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING)),
         overflow: document.documentElement.scrollWidth > innerWidth };
     })));
   } finally { await b.close(); srv.close(); }

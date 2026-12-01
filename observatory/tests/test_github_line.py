@@ -122,10 +122,10 @@ class HandPages(unittest.TestCase):
             blocks = list(re.finditer(rf'<div class="{block}" data-star-block>', s))
             self.assertEqual(len(blocks), 2 if block == "get" else 1, rel)
             if block == "get":
-                # GTM-261: the homes' hero block (its main button depends on the system) has no line; the download
+                # GTM-261: the homes' hero block (its row marked data-hero-row) has no line; the download
                 # band has the full one.
                 hero, band = blocks
-                self.assertIn("data-os-btn", s[hero.end():band.start()], rel)
+                self.assertIn("data-hero-row", s[hero.end():band.start()], rel)
                 self.assertNotIn("data-gh-line", s[hero.end():band.start()], rel)
                 blocks = [band]
             check(self, s, lang, cls, n=len(blocks))

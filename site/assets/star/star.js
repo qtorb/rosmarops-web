@@ -10,7 +10,8 @@
   document.addEventListener('click', function (e) {
     if (shown) return;
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (!a || !route.test(a.pathname)) return;
+    // GTM-261 (block 306): the header's Mac and Linux buttons (data-star) show it too.
+    if (!a || !(route.test(a.pathname) || a.hasAttribute('data-star'))) return;
     var block = a.closest('[data-star-block]');
     if (!block) return;
     shown = true;

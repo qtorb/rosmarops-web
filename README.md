@@ -163,20 +163,31 @@ Two files at the root of `site/` prove to search engines that the site is ours. 
 
 ## The homes' header (GTM-261)
 
-Signed by Albert on 01-12; brief in vigil `docs/briefs/GTM-261.md`. Only the section `<section class="hw hero" id="comprobar">` of `site/index.html`, `site/es/index.html` and `site/ca/index.html` changed. The download band at the end of the page is as before.
+Signed by Albert on 01-12, with the second adjustment from block 306; brief in vigil `docs/briefs/GTM-261.md`. Only the section `<section class="hw hero" id="comprobar">` of `site/index.html`, `site/es/index.html` and `site/ca/index.html` changed. The download band at the end of the page is as before.
 
-- **One centred column, in this order:** the eyebrow, the h1, the line under it (`.facts`), then the main button and «See a sample report». Under them come the line under the main button and «Other systems: Windows · Mac · Linux». The GitHub star card follows, hidden until someone clicks download. The capture of the sample report goes last.
-- **The main button follows the visitor's system.**
-  - An inline script reads `navigator.userAgentData.platform`, then `navigator.platform`, then `navigator.userAgent`, without regard to case. Chrome on a Mac says «macOS».
-  - «Win» means Windows. «Mac» means Mac, except iPhone and iPad. «Linux» without «Android» means Linux.
-  - It changes only the button's text and link, and the line under it. Mac shows «Preview.»; Linux shows no line. The values are in the button's and the line's `data-mac`/`data-linux` attributes.
-  - Without the script, or with any other system, the HTML shows the Windows button, which goes to the Microsoft Store (`descargar?from=home&os=store`).
+- **One centred column, in this order:**
+  - the eyebrow, the h1 and the line under it (`.facts`);
+  - the download row;
+  - «The Mac version is a preview.» and «See a sample report» (a text link, class `gh`);
+  - the GitHub star card, hidden until someone clicks one of the three;
+  - the capture of the sample report.
+- **The download row (`data-hero-row`):** it is the same for every system, with no script. Its three items are 12 px apart:
+  - the official Microsoft Store badge of each language, 44 px high, which goes to `descargar?from=home&os=store`;
+  - «Download for Mac» and «Download for Linux», `.hbtn.sec` 44 px high, each with its logo.
+  - The logos are one-ink inline SVG paths from Simple Icons 16.39.0 («apple» and «linux», CC0 1.0), 20 px, `var(--ink)`, `aria-hidden`. Nothing is loaded from outside.
+  - Below 700 px the three stack in a column, centred, each at its natural width.
+  - Above 700 px the block takes the row's width (up to the page's), so the row stays on one line wherever it fits.
+- **The star card:** the Mac and Linux buttons carry `data-star`, so `site/assets/star/star.js` (v=2) shows the card for them too.
 - **The capture:**
   - `site/assets/sample/sample-hero.{en,es}.png` and `@2x` are the first 800 px (1600 px at 2x) of `sample-desktop.{en,es}.png`. Catalan uses the Spanish one.
-  - It links to the sample report: English for English, Spanish for Spanish and Catalan.
-- **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`. Both header buttons are 52 px high, with the vertical padding of `.hbtn.sec` (block 304). Below 700 px they stack at full width, like the band's row, in this order: the main button, the line under it, «See a sample report», «Other systems» (CSS `order`; the HTML order does not change).
-- **The repository line:** `observatory/github_line.py` leaves the header out. The block whose main button has `data-os-btn` gets no line; the band gets the full one.
+  - It is shown at 760 px at most, centred, and links to the sample report.
+  - It sits on a background from side to side of the screen (border-image outset, so there is no horizontal scroll): a vertical gradient from `var(--bg)` to `#ECE7DF` at the centre of the image and back to `var(--bg)`, with 48 px above and below (block 308).
+  - The image has a 12 px radius, a 1 px `var(--line)` border and a two-layer shadow (block 307). The page has no dark mode.
+  - `deploy.yml` uploads the four images and checks after the deploy that they answer 200.
+- **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`.
+- **The repository line:** `observatory/github_line.py` leaves the header out. The block with `data-hero-row` gets no line; the band gets the full one.
 - **Agent lists:** the h1 names four agents as examples, so each h1 is in `observatory/data/agent-list-exclusions.json`.
 - **Tests:**
-  - `wp/tests/test_download_os.py`, with `download-os-layout.js` in Chromium, checks the header's HTML and the main button with Windows, Mac, Linux, iPhone and Android agents. It also checks that the star card shows after a click, and the band.
+  - `wp/tests/test_download_os.py`, with `download-os-layout.js` in Chromium, checks the header's HTML and that every asset it uses is uploaded by `deploy.yml`.
+  - In Chromium it checks the row with five systems, the star card after each of the three, the column at 390 px and the band.
   - `observatory/tests/test_github_line.py` checks that the header has no line.
