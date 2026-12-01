@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Què és RosmarOps — RosmarOps</title>
-<meta name="description" content="RosmarOps mostra què poden fer els agents d’IA per programar que tens a l’ordinador: què pot llegir i canviar cadascun, quines claus té a l’abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d’un altre.">
+<meta name="description" content="RosmarOps fa dues coses.">
 <link rel="canonical" href="https://rosmarops.com/ca/blog/que-es-rosmarops/">
 <link rel="alternate" hreflang="en" href="https://rosmarops.com/blog/about/">
 <link rel="alternate" hreflang="es" href="https://rosmarops.com/es/blog/que-es-rosmarops/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RosmarOps">
 <meta property="og:title" content="Què és RosmarOps — RosmarOps">
-<meta property="og:description" content="RosmarOps mostra què poden fer els agents d’IA per programar que tens a l’ordinador: què pot llegir i canviar cadascun, quines claus té a l’abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d’un altre.">
+<meta property="og:description" content="RosmarOps fa dues coses.">
 <meta property="og:url" content="https://rosmarops.com/ca/blog/que-es-rosmarops/">
 <meta property="og:locale" content="ca_ES">
 <meta property="og:image" content="https://rosmarops.com/assets/brand/rosmarops-social.png">
@@ -64,15 +64,14 @@ footer nav{gap:20px;font-size:15px}
 
 <main><div class="wrap">
 <article class="doc"><h1>Què és RosmarOps</h1>
-<p>RosmarOps mostra què poden fer els agents d’IA per programar que tens a l’ordinador: què pot llegir i canviar cadascun, quines claus té a l’abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d’un altre. Tot es calcula al teu ordinador. El fa Albert Garcia Pujadas.</p>
+<p>RosmarOps fa dues coses. Al teu ordinador, et mostra què poden fer els teus agents d’IA: què pot llegir i canviar cadascun, quines claus té a l’abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d’un altre. Tot es calcula al teu ordinador. En públic, mesura quant control et donen els productes que posen agents a treballar, també els que funcionen al núvol, amb set criteris de sí o no i una font per a cada resposta. El fa Albert Garcia Pujadas.</p>
 <h2>Què és avui</h2>
-<p>Un programa gratuït de codi obert (AGPL-3.0) per a Windows i Linux, i per a macOS en vista prèvia. S’instal·la des de la Microsoft Store, amb Homebrew a macOS i Linux, o descarregant-lo de GitHub (<a href="/ca/">descarregar</a>). Llegeix la configuració que els teus agents deixen al disc i et dona un informe d’un full: la nota de control del teu ordinador, de 0 a 100, una classe de l’A a la D que diu quant fan els teus agents sense preguntar-te, i els avisos que pesen més, amb el que pujaria la nota si els canvies.</p>
+<p>Un programa gratuït de codi obert (AGPL-3.0) per a Windows i Linux, i per a macOS en vista prèvia. S’instal·la des de la Microsoft Store, amb Homebrew a macOS i Linux, o descarregant-lo de GitHub (<a href="/ca/">descarregar</a>). Llegeix la configuració que els teus agents deixen al disc i et dona un informe: una nota de 0 a 100 i una classe de l’A a la D per a cada agent, el primer que convé canviar, amb l’ajust exacte, i qui decideix què fa cada agent: tu, un altre model d’IA o ningú.</p>
 <p>Si no vols ajustar els permisos un per un, li dius per a què fas servir els teus agents i et proposa un perfil per a cadascun, amb un text per enganxar al mateix agent. L’agent t’ensenya el canvi abans de desar-lo: RosmarOps no toca res. Si vols, connectes el programa al teu espai a app.rosmarops.com i hi veus els resultats de tots els teus ordinadors.</p>
 <p>Avui avalua Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot a VS Code, Cline a VS Code, Gemini CLI, Claude Desktop, Kilo Code i OpenCode. Detecta Antigravity i n8n, però encara no els posa nota. També troba Continue i en llegeix els servidors MCP, però no li posa nota, perquè Continue ja no es manté. Més a la <a href="https://rosmarops.com/ca/">portada</a>.</p>
 <h2>El que no fa mai</h2>
 <ul>
-<li>No envia res sense que tu ho aprovis abans. Sense el teu permís no es connecta a res, ni tan sols per buscar actualitzacions. Amb el teu permís pot enviar els teus resultats xifrats al teu espai, la llista de problemes i estadístiques d’ús, sempre només a app.rosmarops.com; mai les teves claus.</li>
-<li>Només envia alguna cosa si tu ho aproves. Si alguna cosa falla, et pregunta si vols enviar la llista d’errors: codis, versió, sistema i dia, mai fitxers, rutes, noms ni claus.</li>
+<li>No envia res sense que tu ho aprovis abans. Sense el teu permís no es connecta a res, ni tan sols per buscar actualitzacions. Amb el teu permís, i sempre només a app.rosmarops.com, pot enviar tres coses: els teus resultats xifrats al teu espai; la llista d’errors quan alguna cosa falla (codis, versió, sistema i dia, mai fitxers, camins, noms ni claus); i estadístiques d’ús, si les actives. Mai les teves claus.</li>
 <li>No canvia mai els teus fitxers, ajustos, claus ni agents. L’informe et diu què canviar; el canvi el fas tu.</li>
 <li>No mostra mai una clau sencera: només els seus quatre primers i quatre últims caràcters.</li>
 <li>Només escriu a la seva pròpia carpeta (~/.rosmarops/) i a la carpeta d’informes que triïs.</li>
@@ -87,11 +86,13 @@ footer nav{gap:20px;font-size:15px}
 </ul>
 <h2>Què publiquem</h2>
 <ul>
-<li><a href="https://rosmarops.com/ca/observatori/">L’Observatori</a>: què pot fer de sèrie cada agent d’IA, empresa per empresa, quines proteccions porta (sandbox, mode només lectura, si et pregunta abans i tall de xarxa) i els seus canvis de seguretat, cada dada amb la seva data i la seva font. Amb un criteri publicat, diu per quins agents començar. Ningú no paga per aparèixer.</li>
-<li><a href="/ca/provar-un-agent-dia/">Com provar un agent d’IA en un entorn de proves</a>: una guia per veure què podria tocar un agent abans de donar-li les teves carpetes.</li>
-<li><a href="https://rosmarops.com/ca/metodologia/">La metodologia</a>: com es calculen la nota de control i la classe, què no mesuren i com recomanem un agent.</li>
-<li>Aquest bloc: les novetats del producte, en català, <a href="https://rosmarops.com/blog/">anglès</a> i <a href="https://rosmarops.com/es/blog/">castellà</a>.</li>
+<li><a href="https://rosmarops.com/ca/observatori/">L’Observatori</a>: què pot fer de sèrie cada agent d’IA, empresa per empresa, quines proteccions porta (sandbox, mode només lectura, si et pregunta abans i tall de xarxa) i els seus canvis de seguretat, cada dada amb la seva data i la seva font. Amb un criteri publicat, diu per quins agents començar.</li>
+<li><a href="https://rosmarops.com/ca/observatori/minim-de-control/">El mínim de control</a>: set criteris públics de sí o no, amb font per a cada resposta, que mesurem a productes que posen agents a treballar. Avisem cada fabricant 14 dies abans de publicar, i un resultat només canvia amb una font pública. Els primers resultats surten el 10 de desembre de 2026. Un producte que passa tots els criteris que li apliquen, comprovats un per un per nosaltres, pot mostrar el segell <a href="https://rosmarops.com/ca/observatori/minim-de-control/verificat/">«Verificat»</a>. És gratuït, el revisem cada dia i no és una certificació.</li>
+<li>Guies: <a href="/ca/provar-un-agent-dia/">com provar un agent d’IA en un entorn de proves</a>, <a href="https://rosmarops.com/ca/blog/quan-un-altre-programa-llanca-els-teus-agents/">què passa quan un altre programa llança els teus agents</a> i <a href="https://rosmarops.com/ca/blog/abans-dinstallar-openbot/">què fa OpenBot sense preguntar-te</a>, entre d’altres.</li>
+<li><a href="https://rosmarops.com/ca/metodologia/">La metodologia</a>: com es calculen la nota i la classe, què no mesuren i com recomanem un agent.</li>
+<li>Aquest bloc, en català, <a href="https://rosmarops.com/blog/">anglès</a> i <a href="https://rosmarops.com/es/blog/">castellà</a>: les novetats del producte i, cada setmana, una crònica de què ha canviat i d’on ha sortit cada canvi.</li>
 </ul>
+<p>Ningú no paga per aparèixer, i als fabricants no els venem res.</p>
 <h2>D’on venim</h2>
 <p>RosmarOps va començar el març de 2025 com un bloc de recerca, en castellà, al voltant d’una pregunta: què pot fer un sistema d’IA que no t’esperes, i qui decideix què llegeix. Va publicar més de cent articles en quatre línies:</p>
 <ul>

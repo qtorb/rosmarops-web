@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Qué es RosmarOps — RosmarOps</title>
-<meta name="description" content="RosmarOps muestra qué pueden hacer los agentes de IA para programar que tienes en tu ordenador: qué puede leer y cambiar cada uno, qué claves tiene a su alcance, adónde envían datos sus servidores MCP y si un agente puede cambiar la configuración o las instrucciones de otro.">
+<meta name="description" content="RosmarOps hace dos cosas.">
 <link rel="canonical" href="https://rosmarops.com/es/blog/que-es-rosmarops/">
 <link rel="alternate" hreflang="en" href="https://rosmarops.com/blog/about/">
 <link rel="alternate" hreflang="es" href="https://rosmarops.com/es/blog/que-es-rosmarops/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RosmarOps">
 <meta property="og:title" content="Qué es RosmarOps — RosmarOps">
-<meta property="og:description" content="RosmarOps muestra qué pueden hacer los agentes de IA para programar que tienes en tu ordenador: qué puede leer y cambiar cada uno, qué claves tiene a su alcance, adónde envían datos sus servidores MCP y si un agente puede cambiar la configuración o las instrucciones de otro.">
+<meta property="og:description" content="RosmarOps hace dos cosas.">
 <meta property="og:url" content="https://rosmarops.com/es/blog/que-es-rosmarops/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://rosmarops.com/assets/brand/rosmarops-social.png">
@@ -64,15 +64,14 @@ footer nav{gap:20px;font-size:15px}
 
 <main><div class="wrap">
 <article class="doc"><h1>Qué es RosmarOps</h1>
-<p>RosmarOps muestra qué pueden hacer los agentes de IA para programar que tienes en tu ordenador: qué puede leer y cambiar cada uno, qué claves tiene a su alcance, adónde envían datos sus servidores MCP y si un agente puede cambiar la configuración o las instrucciones de otro. Todo se calcula en tu ordenador. Lo hace Albert Garcia Pujadas.</p>
+<p>RosmarOps hace dos cosas. En tu ordenador, te muestra qué pueden hacer tus agentes de IA: qué puede leer y cambiar cada uno, qué claves tiene a su alcance, adónde envían datos sus servidores MCP y si un agente puede cambiar la configuración o las instrucciones de otro. Todo se calcula en tu ordenador. En público, mide cuánto control te dan los productos que ponen agentes a trabajar, también los que funcionan en la nube, con siete criterios de sí o no y una fuente para cada respuesta. Lo hace Albert Garcia Pujadas.</p>
 <h2>Qué es hoy</h2>
-<p>Un programa gratuito de código abierto (AGPL-3.0) para Windows y Linux, y para macOS en vista previa. Se instala desde la Microsoft Store, con Homebrew en macOS y Linux, o descargándolo de GitHub (<a href="/es/">descargar</a>). Lee la configuración que tus agentes dejan en el disco y te da un informe de una hoja: la nota de control de tu ordenador, de 0 a 100, una clase de la A a la D que dice cuánto hacen tus agentes sin preguntarte, y los avisos que más pesan, con lo que subiría la nota si los cambias.</p>
+<p>Un programa gratuito de código abierto (AGPL-3.0) para Windows y Linux, y para macOS en vista previa. Se instala desde la Microsoft Store, con Homebrew en macOS y Linux, o descargándolo de GitHub (<a href="/es/">descargar</a>). Lee la configuración que tus agentes dejan en el disco y te da un informe: una nota de 0 a 100 y una clase de la A a la D para cada agente, lo primero que conviene cambiar, con el ajuste exacto, y quién decide lo que hace cada agente: tú, otro modelo de IA o nadie.</p>
 <p>Si no quieres ajustar los permisos uno a uno, le dices para qué usas tus agentes y te propone un perfil para cada uno, con un texto para pegarle al propio agente. El agente te enseña el cambio antes de guardarlo: RosmarOps no toca nada. Si quieres, conectas el programa a tu espacio en app.rosmarops.com y ves allí los resultados de todos tus ordenadores.</p>
-<p>Funciona en Windows y Linux, y en macOS en vista previa. Hoy evalúa Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot en VS Code, Cline en VS Code, Gemini CLI, Claude Desktop, Kilo Code y OpenCode. Detecta Antigravity y n8n, pero todavía no les pone nota. También encuentra Continue y lee sus servidores MCP, pero no le pone nota, porque Continue ya no se mantiene. Más en la <a href="https://rosmarops.com/es/">portada</a>.</p>
+<p>Hoy evalúa Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot en VS Code, Cline en VS Code, Gemini CLI, Claude Desktop, Kilo Code y OpenCode. Detecta Antigravity y n8n, pero todavía no les pone nota. También encuentra Continue y lee sus servidores MCP, pero no le pone nota, porque Continue ya no se mantiene. Más en la <a href="https://rosmarops.com/es/">portada</a>.</p>
 <h2>Lo que nunca hace</h2>
 <ul>
-<li>No envía nada sin que tú lo apruebes antes. Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones. Con tu permiso puede enviar tus resultados cifrados a tu espacio, la lista de problemas y estadísticas de uso, siempre solo a app.rosmarops.com; nunca tus claves.</li>
-<li>Solo envía algo si tú lo apruebas. Si algo falla, te pregunta si quieres enviar la lista de errores: códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves.</li>
+<li>No envía nada sin que tú lo apruebes antes. Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones. Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas: tus resultados cifrados a tu espacio; la lista de errores cuando algo falla (códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves); y estadísticas de uso, si las activas. Nunca tus claves.</li>
 <li>Nunca cambia tus ficheros, ajustes, claves ni agentes. El informe te dice qué cambiar; el cambio lo haces tú.</li>
 <li>Nunca muestra una clave entera: solo sus cuatro primeros y cuatro últimos caracteres.</li>
 <li>Solo escribe en su propia carpeta (~/.rosmarops/) y en la carpeta de informes que elijas.</li>
@@ -87,11 +86,13 @@ footer nav{gap:20px;font-size:15px}
 </ul>
 <h2>Qué publicamos</h2>
 <ul>
-<li><a href="https://rosmarops.com/es/observatorio/">El Observatorio</a>: qué puede hacer de serie cada agente de IA, empresa por empresa, qué protecciones trae (sandbox, modo solo lectura, si te pregunta antes y corte de red) y sus cambios de seguridad, cada dato con su fecha y su fuente. Con un criterio publicado, dice por qué agentes empezar. Nadie paga por aparecer.</li>
-<li><a href="/es/probar-un-agente-de-ia/">Cómo probar un agente de IA en un entorno de pruebas</a>: una guía para ver qué podría tocar un agente antes de darle tus carpetas.</li>
-<li><a href="https://rosmarops.com/es/metodologia/">La metodología</a>: cómo se calculan la nota de control y la clase, qué no miden y cómo recomendamos un agente.</li>
-<li>Este blog: las novedades del producto, en castellano, <a href="https://rosmarops.com/blog/">inglés</a> y <a href="https://rosmarops.com/ca/blog/">catalán</a>.</li>
+<li><a href="https://rosmarops.com/es/observatorio/">El Observatorio</a>: qué puede hacer de serie cada agente de IA, empresa por empresa, qué protecciones trae (sandbox, modo solo lectura, si te pregunta antes y corte de red) y sus cambios de seguridad, cada dato con su fecha y su fuente. Con un criterio publicado, dice por qué agentes empezar.</li>
+<li><a href="https://rosmarops.com/es/observatorio/minimo-de-control/">El mínimo de control</a>: siete criterios públicos de sí o no, con fuente para cada respuesta, que medimos a productos que ponen agentes a trabajar. Avisamos a cada fabricante 14 días antes de publicar, y un resultado solo cambia con una fuente pública. Los primeros resultados salen el 10 de diciembre de 2026. Un producto que pasa todos los criterios que le aplican, comprobados uno a uno por nosotros, puede mostrar el sello <a href="https://rosmarops.com/es/observatorio/minimo-de-control/verificado/">«Verificado»</a>. Es gratis, lo revisamos cada día y no es una certificación.</li>
+<li>Guías: <a href="/es/probar-un-agente-de-ia/">cómo probar un agente de IA en un entorno de pruebas</a>, <a href="https://rosmarops.com/es/blog/cuando-otro-programa-lanza-a-tus-agentes/">qué pasa cuando otro programa lanza a tus agentes</a> y <a href="https://rosmarops.com/es/blog/antes-de-instalar-openbot/">qué hace OpenBot sin preguntarte</a>, entre otras.</li>
+<li><a href="https://rosmarops.com/es/metodologia/">La metodología</a>: cómo se calculan la nota y la clase, qué no miden y cómo recomendamos un agente.</li>
+<li>Este blog, en castellano, <a href="https://rosmarops.com/blog/">inglés</a> y <a href="https://rosmarops.com/ca/blog/">catalán</a>: las novedades del producto y, cada semana, una crónica de qué ha cambiado y de dónde ha salido cada cambio.</li>
 </ul>
+<p>Nadie paga por aparecer, y a los fabricantes no les vendemos nada.</p>
 <h2>De dónde venimos</h2>
 <p>RosmarOps empezó en marzo de 2025 como un blog de investigación alrededor de una pregunta: qué puede hacer un sistema de IA que no esperas, y quién decide lo que lee. Publicó más de cien artículos en cuatro líneas:</p>
 <ul>
