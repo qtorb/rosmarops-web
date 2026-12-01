@@ -168,7 +168,7 @@ Signed by Albert on 01-12, with the second adjustment from block 306; brief in v
 - **One centred column, in this order:**
   - the eyebrow, the h1 and the line under it (`.facts`);
   - the download row;
-  - «The Mac version is a preview.» and «See a sample report» (a text link, class `gh`);
+  - «The Mac version is a preview.», 8 px under the Mac button and centred on it (below 700 px, between the Mac and Linux buttons), then «See a sample report» (a text link, class `gh`);
   - the GitHub star card, hidden until someone clicks one of the three;
   - the capture of the sample report.
 - **The download row (`data-hero-row`):** it is the same for every system, with no script. Its three items are 12 px apart:
@@ -180,7 +180,7 @@ Signed by Albert on 01-12, with the second adjustment from block 306; brief in v
 - **The star card:** the Mac and Linux buttons carry `data-star`, so `site/assets/star/star.js` (v=2) shows the card for them too.
 - **The capture:**
   - `site/assets/sample/sample-hero.{en,es}.png` and `@2x` are the first 800 px (1600 px at 2x) of `sample-desktop.{en,es}.png`. Catalan uses the Spanish one.
-  - It is shown at 760 px at most, centred, and links to the sample report.
+  - It is shown at 760 px at most, centred, and links to the sample report. Between the link and the image there is only the background's 48 px.
   - It sits on a background from side to side of the screen (border-image outset, so there is no horizontal scroll): a vertical gradient from `var(--bg)` to `#ECE7DF` at the centre of the image and back to `var(--bg)`, with 48 px above and below (block 308).
   - The image has a 12 px radius, a 1 px `var(--line)` border and a two-layer shadow (block 307). The page has no dark mode.
   - `deploy.yml` uploads the four images and checks after the deploy that they answer 200.
