@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: RosmarOps SEO
- * Description: hreflang between the EN, ES and CA versions of a post or page, BlogPosting structured data on posts, the Spanish and Catalan sitemaps and the download routes (Disallow) in robots.txt; IndexNow ping on publish. Versioned in qtorb/rosmarops-web; do not edit on the server.
+ * Description: hreflang between the EN, ES and CA versions of a post or page, BlogPosting structured data on posts, the founder as one Person in The SEO Framework's graph, the Spanish and Catalan sitemaps and the download routes (Disallow) in robots.txt; IndexNow ping on publish. Versioned in qtorb/rosmarops-web; do not edit on the server.
  */
 
 if (!defined('ABSPATH')) {
@@ -89,6 +89,33 @@ function rosmarops_author($name) {
 		'sameAs' => ['https://www.qtorb.com/', 'https://www.linkedin.com/in/albertgpujadas/', 'https://x.com/qtorb'],
 	];
 }
+
+// The SEO Framework's own graph (WebPage.author and any Person entity) describes the founder with its own id
+// (#/schema/Person/<hash>) and without his profiles: the same person as two. The founder there becomes #founder, as in
+// the BlogPosting above, the homes and the About pages (SEO/GEO review, Albert 01-12).
+function rosmarops_tsf_founder($graph) {
+	if (!is_array($graph)) {
+		return $graph;
+	}
+	$is_founder = function ($e) {
+		return is_array($e) && ($e['@type'] ?? '') === 'Person' && ($e['name'] ?? '') === 'Albert Garcia Pujadas';
+	};
+	foreach ($graph as $i => $entity) {
+		if ($is_founder($entity)) {
+			$graph[$i] = rosmarops_author('Albert Garcia Pujadas');
+			continue;
+		}
+		if (is_array($entity)) {
+			foreach ($entity as $k => $v) {
+				if ($is_founder($v)) {
+					$graph[$i][$k] = rosmarops_author('Albert Garcia Pujadas');
+				}
+			}
+		}
+	}
+	return $graph;
+}
+add_filter('the_seo_framework_schema_graph_data', 'rosmarops_tsf_founder');
 
 // BlogPosting structured data on single posts.
 add_action('wp_head', function () {

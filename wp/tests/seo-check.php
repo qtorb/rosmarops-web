@@ -36,3 +36,17 @@ check(count($GLOBALS['__posts']) === 1, 'indexnow: drafts, revisions and attachm
 $a = rosmarops_author('Albert Garcia Pujadas');
 check($a['@id'] === 'https://rosmarops.com/#founder' && count($a['sameAs']) === 3, 'author: founder linked');
 check(rosmarops_author('Someone') === ['@type' => 'Person', 'name' => 'Someone'], 'author: others unchanged');
+
+// The SEO Framework's graph: the founder becomes #founder, inline and as an entity; others stay as they are.
+$tsf = [
+	['@type' => 'WebPage', '@id' => 'https://rosmarops.com/blog/x/', 'author' => ['@type' => 'Person', '@id' => 'https://rosmarops.com/#/schema/Person/13e2', 'name' => 'Albert Garcia Pujadas']],
+	['@type' => 'Person', '@id' => 'https://rosmarops.com/#/schema/Person/13e2', 'name' => 'Albert Garcia Pujadas'],
+	['@type' => 'Person', '@id' => 'https://rosmarops.com/#/schema/Person/99', 'name' => 'Someone'],
+	['@type' => 'WebSite', '@id' => 'https://rosmarops.com/#/schema/WebSite', 'name' => 'RosmarOps'],
+];
+$out = rosmarops_tsf_founder($tsf);
+check($out[0]['author']['@id'] === 'https://rosmarops.com/#founder' && count($out[0]['author']['sameAs']) === 3, 'tsf graph: WebPage author is #founder');
+check($out[1]['@id'] === 'https://rosmarops.com/#founder', 'tsf graph: founder entity is #founder');
+check($out[2] === $tsf[2] && $out[3] === $tsf[3], 'tsf graph: other entities unchanged');
+check(strpos(json_encode($out), '#/schema/Person/13e2') === false, 'tsf graph: no second id for the founder');
+check(rosmarops_tsf_founder(null) === null, 'tsf graph: empty graph passes through');
