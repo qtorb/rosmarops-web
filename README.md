@@ -191,3 +191,11 @@ Signed by Albert on 01-12, with the second adjustment from block 306; brief in v
   - `wp/tests/test_download_os.py`, with `download-os-layout.js` in Chromium, checks the header's HTML and that every asset it uses is uploaded by `deploy.yml`.
   - In Chromium it checks the row with five systems, the star card after each of the three, the column at 390 px and the band.
   - `observatory/tests/test_github_line.py` checks that the header has no line.
+
+## The founder as one person in the blog's structured data (01-12)
+
+Each post carries two blocks of structured data: the one from The SEO Framework and the `BlogPosting` from `wp/mu-plugins/rosmarops-seo.php`. The SEO Framework gave the author its own id (`#/schema/Person/<hash>`), without his profiles, so Google and AI assistants saw two people.
+
+`rosmarops_tsf_founder()`, on the filter `the_seo_framework_schema_graph_data`, now replaces Albert in that graph with the same `#founder` Person used everywhere else: his site, LinkedIn and X. It replaces him both as the WebPage author and as an entity. Other people and entities are not touched. `wp/tests/seo-check.php` checks it.
+
+The same day, `observatory/data/llms.txt` gained the OpenBot guide (title and excerpt as published, with its Spanish and Catalan addresses).
