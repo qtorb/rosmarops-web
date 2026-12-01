@@ -267,6 +267,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-333-review-md",
+      "version": "2.1.333",
+      "date": "2026-11-30",
+      "category": "instructions",
+      "before": {
+        "en": "Before 2.1.333, the Claude Code changelog listed no REVIEW.md file for local code reviews to follow.",
+        "es": "Antes de 2.1.333, el changelog de Claude Code no recogía ningún fichero REVIEW.md que siguieran las revisiones de código locales.",
+        "ca": "Abans de 2.1.333, el changelog de Claude Code no recollia cap fitxer REVIEW.md que seguissin les revisions de codi locals."
+      },
+      "after": {
+        "en": "From 2.1.333, local code reviews follow the REVIEW.md file at the root of the repository's default branch, according to the changelog.",
+        "es": "Desde 2.1.333, las revisiones de código locales siguen el fichero REVIEW.md de la raíz de la rama por defecto del repositorio, según el changelog.",
+        "ca": "Des de 2.1.333, les revisions de codi locals segueixen el fitxer REVIEW.md de l'arrel de la branca per defecte del repositori, segons el changelog."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-333",
+        "official": true,
+        "accessed_at": "2026-12-01"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-01",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
