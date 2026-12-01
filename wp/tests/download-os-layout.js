@@ -1,6 +1,6 @@
-// GTM-137: the download rows of a home in Chromium, with a Windows, Mac or Linux agent (the same for all of them).
-// node download-os-layout.js <site dir> <path> <width> <mac|windows>
-//   → prints JSON {rows: [[[text, top, height], ...], ...], others: [[visible items], ...], heroRowBottom, overflow}
+// GTM-137 and GTM-261: the download rows of a home in Chromium, with a Windows, Mac, Linux, iPhone or Android agent.
+// node download-os-layout.js <site dir> <path> <width> <mac|windows|linux|iphone|android>   (LAYOUT_CLICK=1 clicks the header's main button)
+//   → prints JSON {rows (the band), others, main: [text, href], note, heroButtons: [[top, width]], starShown, starAfterOthers, overflow}
 const http = require('http'), fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const [root, page_, width, os] = process.argv.slice(2);
@@ -9,6 +9,8 @@ const AGENTS = {
   mac: ['Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15', 'macOS', 'MacIntel'],
   windows: ['Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36', 'Windows', 'Win32'],
   linux: ['Mozilla/5.0 (X11; Linux x86_64; rv:132.0) Gecko/20100101 Firefox/132.0', 'Linux', 'Linux x86_64'],
+  iphone: ['Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1', '', 'iPhone'],
+  android: ['Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36', 'Android', 'Linux armv81'],
 };
 const srv = http.createServer((req, res) => {
   let p = decodeURIComponent(req.url.split('?')[0]);
@@ -36,16 +38,27 @@ srv.listen(0, '127.0.0.1', async () => {
     // distributions), e.g. "Liberation Sans", which has Arial's metrics, as a stand-in for Windows.
     if (process.env.LAYOUT_FONT) await pg.addStyleTag({ content: `*{font-family:"${process.env.LAYOUT_FONT}",Arial,sans-serif !important}` });
     await pg.waitForTimeout(200);
+    if (process.env.LAYOUT_CLICK) {
+      await ctx.route('**/descargar**', r => r.abort()); await ctx.route('**/download**', r => r.abort()); await ctx.route('**/descarregar**', r => r.abort());
+      await pg.click('[data-os-btn]'); await pg.waitForTimeout(200);
+    }
     console.log(JSON.stringify(await pg.evaluate(() => {
       const vis = e => getComputedStyle(e).display !== 'none' && !e.hidden;
-      const rows = [...document.querySelectorAll('.dlrow')].map(d => [...d.children].filter(vis).map(a => {
+      const rows = [...document.querySelectorAll('.dlrow')].filter(d => !d.closest('.hero')).map(d => [...d.children].filter(vis).map(a => {
         const r = a.getBoundingClientRect();
         return [a.textContent || (a.querySelector('img') || {}).alt || '', Math.round(r.top + scrollY), Math.round(r.height)];
       }));
       // GTM-254: the repository line takes the legend's style (.gh) but is not the legend; test_github_line checks it.
-      const others = [...document.querySelectorAll('.gh:not([data-gh-line])')].map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
-      const first = document.querySelector('.dlrow').getBoundingClientRect();
-      return { rows, others, heroRowBottom: Math.round(first.bottom + scrollY), overflow: document.documentElement.scrollWidth > innerWidth };
+      const others = [...document.querySelectorAll('.gh:not([data-gh-line])')].filter(o => !o.closest('.hero')).map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
+      const btn = document.querySelector('[data-os-btn]'), note = document.querySelector('[data-os-note]');
+      const heroButtons = [...document.querySelectorAll('.hero .dlrow .hbtn')].map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; });
+      const top = s => Math.round(document.querySelector(s).getBoundingClientRect().top);
+      const heroOrder = { main: top('[data-os-btn]'), note: top('[data-os-note]'), sec: top('.hero .hbtn.sec'), others: top('.hero .get > .gh:not([data-os-note])') };
+      const card = document.getElementById('star-card'), lines = document.querySelectorAll('.hero .get > .gh');
+      const last = lines[lines.length - 1];
+      return { rows, others, main: [btn.textContent, btn.getAttribute('href')], note: note.hidden ? null : note.textContent, heroButtons, heroOrder,
+        starShown: !card.hidden, starAfterOthers: !!(last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING)),
+        overflow: document.documentElement.scrollWidth > innerWidth };
     })));
   } finally { await b.close(); srv.close(); }
 });

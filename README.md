@@ -101,7 +101,7 @@ After a click on a download button, a small card appears under that block: «Tha
 
 A visible line, always shown, that links the program's repository: «RosmarOps is open source. If it's useful, give it a star on GitHub.», with «on GitHub» linked to https://github.com/qtorb/rosmarops (GTM-254, signed by Albert). The text is in the catalogs: `common.github` and, for the linked words, `common.github.link` (EN, ES, CA). No icon, no button, no star count: the line takes the style of the page's own secondary text.
 
-- Where it shows, in the three languages: under the results of the Control Baseline page and of each family page (class `note`); at the end of each result page (class `disclaimer`); under the download buttons of the homes (both blocks, class `gh`, as the last line of the block; in the first block, whose line just above already says «It's open source…», the short text `common.github.short`, «If it's useful, give it a star on GitHub.», GTM-255) and of the macOS and Linux pages (class `meta`, after the buttons and the star card).
+- Where it shows, in the three languages: under the results of the Control Baseline page and of each family page (class `note`); at the end of each result page (class `disclaimer`); under the download buttons of the homes' download band at the end of the page (class `gh`, as the last line of the block; since GTM-261 the header has no line) and of the macOS and Linux pages (class `meta`, after the buttons and the star card).
 - The Observatory pages get it from `observatory/build.py`. The hand-written pages (homes, macOS, Linux) get it from `github_line.apply_hand()`, which the build runs: `python3 observatory/site_check.py --stage` adds it or rebuilds it from the catalogs, so a text change reaches every page and it cannot be left out.
 - Each line carries `data-gh-line`. The download-row layout test (`wp/tests/download-os-layout.js`) leaves it out of the Windows legend it measures.
 - The program's own report does not get it: the report never links outside.
@@ -160,3 +160,23 @@ Two files at the root of `site/` prove to search engines that the site is ours. 
 
 - `google5cd09a19ba35efb6.html`: verification of the property https://rosmarops.com/ in Google Search Console (GTM-116, 23-11-2026). Its whole content is the line `google-site-verification: google5cd09a19ba35efb6.html`.
 - `24a8c2078ff9b0ee590acf6cd5901e32.txt`: the IndexNow key, used by `wp/mu-plugins/rosmarops-seo.php`.
+
+## The homes' header (GTM-261)
+
+Signed by Albert on 01-12; brief in vigil `docs/briefs/GTM-261.md`. Only the section `<section class="hw hero" id="comprobar">` of `site/index.html`, `site/es/index.html` and `site/ca/index.html` changed. The download band at the end of the page is as before.
+
+- **One centred column, in this order:** the eyebrow, the h1, the line under it (`.facts`), then the main button and «See a sample report». Under them come the line under the main button and «Other systems: Windows · Mac · Linux». The GitHub star card follows, hidden until someone clicks download. The capture of the sample report goes last.
+- **The main button follows the visitor's system.**
+  - An inline script reads `navigator.userAgentData.platform`, then `navigator.platform`, then `navigator.userAgent`, without regard to case. Chrome on a Mac says «macOS».
+  - «Win» means Windows. «Mac» means Mac, except iPhone and iPad. «Linux» without «Android» means Linux.
+  - It changes only the button's text and link, and the line under it. Mac shows «Preview.»; Linux shows no line. The values are in the button's and the line's `data-mac`/`data-linux` attributes.
+  - Without the script, or with any other system, the HTML shows the Windows button, which goes to the Microsoft Store (`descargar?from=home&os=store`).
+- **The capture:**
+  - `site/assets/sample/sample-hero.{en,es}.png` and `@2x` are the first 800 px (1600 px at 2x) of `sample-desktop.{en,es}.png`. Catalan uses the Spanish one.
+  - It links to the sample report: English for English, Spanish for Spanish and Catalan.
+- **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`. Both header buttons are 52 px high, with the vertical padding of `.hbtn.sec` (block 304). Below 700 px they stack at full width, like the band's row, in this order: the main button, the line under it, «See a sample report», «Other systems» (CSS `order`; the HTML order does not change).
+- **The repository line:** `observatory/github_line.py` leaves the header out. The block whose main button has `data-os-btn` gets no line; the band gets the full one.
+- **Agent lists:** the h1 names four agents as examples, so each h1 is in `observatory/data/agent-list-exclusions.json`.
+- **Tests:**
+  - `wp/tests/test_download_os.py`, with `download-os-layout.js` in Chromium, checks the header's HTML and the main button with Windows, Mac, Linux, iPhone and Android agents. It also checks that the star card shows after a click, and the band.
+  - `observatory/tests/test_github_line.py` checks that the header has no line.
