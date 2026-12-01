@@ -1262,6 +1262,22 @@
       "public_url": "https://github.com/langgenius/dify/releases",
       "fragile": false,
       "notes": "GTM-212 (signed by Albert 25-11): no-code agent builders, second pass. The product's releases on GitHub (one changelog for the cloud and the self-hosted versions; no separate cloud changelog)."
+    },
+    {
+      "id": "F74",
+      "name": "OpenBot",
+      "scope": "openbot",
+      "method": "git-tags",
+      "read": {
+        "git": "https://github.com/CopilotKit/OpenBot.git",
+        "tags": "vN.N.N",
+        "notes": [
+          "github-api"
+        ]
+      },
+      "public_url": "https://github.com/CopilotKit/OpenBot/releases",
+      "fragile": false,
+      "notes": "GTM-260 (signed by Albert 30-11 23:02). The product's GitHub releases, read from the git tags vN.N.N (the vN.N.N-rc.N candidates are left out)."
     }
   ]
 }
