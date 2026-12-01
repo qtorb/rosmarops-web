@@ -21,7 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 REPO = "https://github.com/qtorb/rosmarops"
-V = "1"
+V = "2"
 
 TEXT = {
     "es": ("Gracias por probarlo. Si te resulta útil, una estrella en GitHub ayuda a que otros lo encuentren.",

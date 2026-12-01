@@ -67,13 +67,13 @@ def add_to_hand_page(page, block, cls):
         # each «.get» block is its buttons row («.dlrow», with no paragraph inside) and then paragraphs: the first
         # «</p></div>» after the block's start closes its last paragraph and the block itself
         # GTM-261 (signed by Albert, 01-12): the hero no longer carries the line; only the download band does. The
-        # hero's block is the one with the system-dependent main button (data-os-btn).
+        # hero's block is the one whose row is marked data-hero-row.
         out, pos, n = [], 0, 0
         for m in re.finditer(r'<div class="get" data-star-block>', page):
             close = page.index("</p></div>", m.end()) + len("</p>")
-            if "data-os-btn" in page[m.end():close]:
+            if "data-hero-row" in page[m.end():close]:
                 continue
-            out.append(page[pos:close] + "\n" + (short if (n == 0 and "data-os-btn" not in page) else line))
+            out.append(page[pos:close] + "\n" + (short if (n == 0 and "data-hero-row" not in page) else line))
             n += 1
             pos = close
         return "".join(out) + page[pos:]
