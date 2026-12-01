@@ -1278,6 +1278,22 @@
       "public_url": "https://github.com/CopilotKit/OpenBot/releases",
       "fragile": false,
       "notes": "GTM-260 (signed by Albert 30-11 23:02). The product's GitHub releases, read from the git tags vN.N.N (the vN.N.N-rc.N candidates are left out)."
+    },
+    {
+      "id": "F75",
+      "name": "SenseLab",
+      "scope": "senselab",
+      "method": "git-tags",
+      "read": {
+        "git": "https://github.com/raia-live/amfs.git",
+        "tags": "vN.N.N",
+        "notes": [
+          "github-api"
+        ]
+      },
+      "public_url": "https://github.com/raia-live/amfs/tags",
+      "fragile": false,
+      "notes": "GTM-260 (signed by Albert 01-12 06:03; kinds by the advisor 01-12 06:20). Read from the git tags vN.N.N: its GitHub releases stop at v0.2.0 while the tags go on (v0.3.0, v0.3.6), so the public link is the tags page."
     }
   ]
 }

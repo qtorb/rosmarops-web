@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "senselab",
+    "name": "SenseLab",
+    "vendor": "raia-live",
+    "kinds": [
+      "agent_tooling"
+    ],
+    "platforms": [
+      "python"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "not_supported"
+    },
+    "reviewed_at": "2026-12-01",
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://github.com/raia-live/amfs/blob/04025b04064c77819e1e0a0865284605af10d127/README.md#L44",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://github.com/raia-live/amfs/blob/04025b04064c77819e1e0a0865284605af10d127/docs/index.md#L16",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/raia-live/amfs/blob/04025b04064c77819e1e0a0865284605af10d127/docs/index.md#L24",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/raia-live/amfs/blob/04025b04064c77819e1e0a0865284605af10d127/docs/index.md#L176",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/raia-live/amfs/blob/04025b04064c77819e1e0a0865284605af10d127/README.md#L96",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "local_footprint",
+        "source": {
+          "url": "https://github.com/raia-live/amfs/blob/04025b04064c77819e1e0a0865284605af10d127/README.md#L67",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": [],
+  "surfaces": []
+}

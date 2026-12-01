@@ -1000,7 +1000,7 @@ class SourcesFile(unittest.TestCase):
                          + ["F63", "F64", "F65", "F66", "F67"]  # GTM-191: the orchestrators
                          + ["F68", "F69", "F70", "F71"]  # GTM-208: Make, Multica, Lindy, Relevance AI
                          + ["F72", "F73"]  # GTM-212: Gumloop, Dify
-                         + ["F74"])  # GTM-260: OpenBot
+                         + ["F74", "F75"])  # GTM-260: OpenBot, SenseLab
         for s in SOURCES["sources"]:
             self.assertEqual(set(s) - {"paused"}, {"id", "name", "scope", "method", "read", "public_url", "fragile", "notes"}, s["id"])
             self.assertIn(s["method"], collect.METHODS, s["id"])
@@ -1010,7 +1010,7 @@ class SourcesFile(unittest.TestCase):
                                  "Aider", "OpenHands", "Amp", "Warp", "Junie", "Kilo Code", "Comet", "Grok Build", "Grok Bot",
                                  "Grok Bot: xAI documentation index", "Grok Bot: Cursor API documentation",
                                  "Orca", "Paseo", "Claude Squad", "Paradev", "OpenAI Agents SDK",
-                                 "Make", "Multica", "Lindy", "Relevance AI", "Gumloop", "Dify", "OpenBot") \
+                                 "Make", "Multica", "Lindy", "Relevance AI", "Gumloop", "Dify", "OpenBot", "SenseLab") \
                     and not s["name"].startswith("Sandbox template: "):  # GTM-175: watch only, never in the daily
                 self.assertEqual(s["public_url"], checked[s["name"]], s["id"])
         self.assertEqual(len(set(SOURCES["scope_terms"])), len(SOURCES["scope_terms"]))
