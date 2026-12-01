@@ -120,19 +120,26 @@ class HandPages(unittest.TestCase):
             s = (SITE / rel).read_text(encoding="utf-8")
             lang = github_line.lang_of(s)
             blocks = list(re.finditer(rf'<div class="{block}" data-star-block>', s))
-            check(self, s, lang, cls, n=len(blocks), first=SHORT[lang] if block == "get" else None)
             self.assertEqual(len(blocks), 2 if block == "get" else 1, rel)
+            if block == "get":
+                # GTM-261: the homes' hero block (its main button depends on the system) has no line; the download
+                # band has the full one.
+                hero, band = blocks
+                self.assertIn("data-os-btn", s[hero.end():band.start()], rel)
+                self.assertNotIn("data-gh-line", s[hero.end():band.start()], rel)
+                blocks = [band]
+            check(self, s, lang, cls, n=len(blocks))
             for m in blocks:  # each line comes after its block's buttons, before the next block
                 self.assertLess(m.start(), s.index("data-gh-line", m.end()))
 
-    def test_open_source_once_in_the_homes_first_block(self):
-        # GTM-255: the first block's trustline already says it; the line there does not repeat it.
+    def test_homes_hero_has_no_github_line(self):
+        # GTM-261 (signed by Albert, 01-12): the hero's trustline and its GitHub line are gone; GitHub stays in the
+        # download band at the end of the page.
         for rel in ("index.html", "es/index.html", "ca/index.html"):
             s = (SITE / rel).read_text(encoding="utf-8")
-            lang = github_line.lang_of(s)
             first = s.split('<div class="get" data-star-block>')[1].split('<div class="star-card"')[0]
-            self.assertIn("data-gh-line", first)
-            self.assertEqual(html.unescape(re.sub(r"<[^>]+>", " ", first)).lower().count(OPEN[lang]), 1, rel)
+            self.assertNotIn("data-gh-line", first, rel)
+            self.assertNotIn("trustline", first, rel)
 
     def test_every_language_has_its_pages(self):
         self.assertEqual(sorted(github_line.lang_of((SITE / r).read_text(encoding="utf-8")) for r in github_line.HAND),

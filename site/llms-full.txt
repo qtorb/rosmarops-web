@@ -2,19 +2,15 @@
 
 > The main pages of rosmarops.com in one file, in English. Each section gives its source address and, when the page has one, its date.
 
-## Your AI agents now launch other agents. Understand what they can do, and decide what to change.
+## Claude Code, Cursor, Codex, Gemini: see what they can do on your computer.
 Source: https://rosmarops.com/
 
 Free · Open source · Read-only
-RosmarOps reads the configuration of your agents, orchestrators and subagents on your computer and turns it into one report: a short list of problems and the first thing to change. It only reads and changes nothing.
-Mac (preview)
-Linux
-On Windows, from the Microsoft Store: no blue window. Want the latest version right away? Download it from GitHub. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program isn't signed yet. · How to check it's authentic
-It's open source. RosmarOps only reads your configuration, and nothing leaves your computer unless you approve it.
-If it's useful, give it a star on GitHub.
-without asking your permission
-asks you first
-Simplified example of an agent as it comes installed
+RosmarOps reads your AI agents' settings and tells you, in one report, what they can do without asking and what to change first.
+Download for Windows
+See a sample report
+From the Microsoft Store.
+Other systems: Windows · Mac · Linux
 An agent that launches others
 ### When one agent puts other agents to work
 It tells you which agents an orchestrator such as Paperclip can put to work without asking you, and what those agents can reach. It reads only the header of each Claude Code subagent and tells you when one works without asking you, runs a command of its own or connects to MCP servers defined in its file.
