@@ -54,7 +54,7 @@ srv.listen(0, '127.0.0.1', async () => {
       }));
       // GTM-254: the repository line takes the legend's style (.gh) but is not the legend; test_github_line checks it.
       const others = [...document.querySelectorAll('.gh:not([data-gh-line])')].filter(o => !o.closest('.hero')).map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
-      const heroItems = [...document.querySelectorAll('.hero .dlrow > a')];
+      const heroItems = [...document.querySelectorAll('.hero .dlrow a')];
       const hero = heroItems.map(a => { const r = a.getBoundingClientRect(); return [a.textContent.trim(), Math.round(r.top), Math.round(r.height)]; });
       const heroCentres = heroItems.map(a => { const r = a.getBoundingClientRect(); return r.left + r.width / 2; });
       const heroWidths = heroItems.map(a => Math.round(a.getBoundingClientRect().width));

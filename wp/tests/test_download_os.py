@@ -43,9 +43,11 @@ class ServedHtml(unittest.TestCase):
         for lang, page in HOMES.items():
             html = page.read_text(encoding="utf-8")
             hero = re.search(r'<section class="hw hero" id="comprobar".*?</section>', html, re.S).group(0)
-            row = re.search(r'<div class="dlrow" data-hero-row>(.*?)</div>\n<p class="gh">(.*?)</p>\n<p class="gh">(.*?)</p></div>', hero)
+            row = re.search(r'<div class="dlrow" data-hero-row>(.*?)</div>\n<p class="gh">(.*?)</p></div>', hero)
             self.assertIsNotNone(row, lang)
             items = re.findall(r'<a class="([^"]*)" href="([^"]*)"[^>]*>(.*?)</a>', row.group(1))
+            # the Mac preview line sits under the Mac button, inside the row (Albert, 01-12 18:31)
+            self.assertIn(f'</a><span class="gh hmacn">{PREVIEW[lang]}</span></span>', row.group(1), lang)
             self.assertEqual([(c, h) for c, h, _ in items],
                              [("sbadge", f"{DL[lang]}?from=home&amp;os=store"), ("hbtn sec hos", f"{BASE[lang]}/macos/"),
                               ("hbtn sec hos", f"{BASE[lang]}/linux/")], lang)
@@ -54,8 +56,7 @@ class ServedHtml(unittest.TestCase):
                 self.assertTrue(inner.startswith('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"'), lang)
                 self.assertTrue(inner.endswith("</svg>" + text), (lang, inner[-40:]))
                 self.assertEqual(inner.count("<path "), 1)
-            self.assertEqual(row.group(2), PREVIEW[lang])
-            self.assertEqual(row.group(3), f'<a href="{REPORT[lang]}">{REPORT_T[lang]}</a>')
+            self.assertEqual(row.group(2), f'<a href="{REPORT[lang]}">{REPORT_T[lang]}</a>')
             for gone in ("trustline", "data-gh-line", 'class="diagram"', "data-os-btn", "data-os-note", "hmain", "<script>"):
                 self.assertNotIn(gone, hero, (lang, gone))
             img = re.search(r'<figure class="hshot"><a href="([^"]*)"><img ([^>]*)></a></figure>', hero)
