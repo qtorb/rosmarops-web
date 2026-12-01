@@ -5635,6 +5635,30 @@
     {
       "schema_version": 1,
       "agent": {
+        "id": "openbot",
+        "name": "OpenBot",
+        "vendor": "CopilotKit",
+        "kinds": [
+          "orchestrator",
+          "desktop_app"
+        ],
+        "platforms": [
+          "macos",
+          "windows"
+        ],
+        "local_footprint": "yes",
+        "rosmarops": {
+          "status": "not_supported"
+        },
+        "reviewed_at": "2026-12-01"
+      },
+      "versions": [],
+      "changes": [],
+      "ratings": []
+    },
+    {
+      "schema_version": 1,
+      "agent": {
         "id": "openclaw",
         "name": "OpenClaw",
         "vendor": "OpenClaw Foundation",
@@ -6039,6 +6063,28 @@
           "status": "not_supported"
         },
         "reviewed_at": "2026-11-25"
+      },
+      "versions": [],
+      "changes": [],
+      "ratings": []
+    },
+    {
+      "schema_version": 1,
+      "agent": {
+        "id": "senselab",
+        "name": "SenseLab",
+        "vendor": "raia-live",
+        "kinds": [
+          "agent_tooling"
+        ],
+        "platforms": [
+          "python"
+        ],
+        "local_footprint": "yes",
+        "rosmarops": {
+          "status": "not_supported"
+        },
+        "reviewed_at": "2026-12-01"
       },
       "versions": [],
       "changes": [],

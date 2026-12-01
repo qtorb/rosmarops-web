@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "openbot",
+    "name": "OpenBot",
+    "vendor": "CopilotKit",
+    "kinds": [
+      "orchestrator",
+      "desktop_app"
+    ],
+    "platforms": [
+      "macos",
+      "windows"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "not_supported"
+    },
+    "reviewed_at": "2026-12-01",
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/README.md#L7",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/README.md#L30",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/configuration.md#L99-L101",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/desktop-install.md#L9-L10",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/desktop-install.md#L15",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "local_footprint",
+        "source": {
+          "url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/personal-edition.md#L31-L34",
+          "official": true,
+          "accessed_at": "2026-12-01"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-01",
+          "how": "official_code"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": [],
+  "surfaces": []
+}

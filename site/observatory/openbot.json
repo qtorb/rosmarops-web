@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "openbot",
+    "name": "OpenBot",
+    "vendor": "CopilotKit",
+    "kinds": [
+      "orchestrator",
+      "desktop_app"
+    ],
+    "platforms": [
+      "macos",
+      "windows"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "not_supported"
+    },
+    "reviewed_at": "2026-12-01"
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": []
+}
