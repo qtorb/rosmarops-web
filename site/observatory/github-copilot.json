@@ -273,10 +273,10 @@
         "userConfiguredPaths",
         "deniedPaths",
         "chat.agent.sandbox.allowUnsandboxedCommands",
-        "use their own permission checks",
-        "They don't cover servers you start independently",
+        "Tools that don't start operating system processes have their own permission checks",
+        "These controls don't cover servers you start independently",
         "including registry tokens",
-        "provides Git authentication to sandboxed processes"
+        "let sandboxed processes use your credentials for HTTPS Git operations and the GitHub CLI"
       ],
       "checks": {
         "read": {
@@ -332,10 +332,10 @@
         "userConfiguredPaths",
         "deniedPaths",
         "chat.agent.sandbox.allowUnsandboxedCommands",
-        "use their own permission checks",
-        "They don't cover servers you start independently",
+        "Tools that don't start operating system processes have their own permission checks",
+        "These controls don't cover servers you start independently",
         "including registry tokens",
-        "provides Git authentication to sandboxed processes"
+        "let sandboxed processes use your credentials for HTTPS Git operations and the GitHub CLI"
       ],
       "checks": {
         "read": {
@@ -391,10 +391,10 @@
         "userConfiguredPaths",
         "deniedPaths",
         "chat.agent.sandbox.allowUnsandboxedCommands",
-        "use their own permission checks",
-        "They don't cover servers you start independently",
+        "Tools that don't start operating system processes have their own permission checks",
+        "These controls don't cover servers you start independently",
         "including registry tokens",
-        "provides Git authentication to sandboxed processes"
+        "let sandboxed processes use your credentials for HTTPS Git operations and the GitHub CLI"
       ],
       "checks": {
         "read": {
