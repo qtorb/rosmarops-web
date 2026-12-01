@@ -174,7 +174,7 @@ Signed by Albert on 01-12; brief in vigil `docs/briefs/GTM-261.md`. Only the sec
 - **The capture:**
   - `site/assets/sample/sample-hero.{en,es}.png` and `@2x` are the first 800 px (1600 px at 2x) of `sample-desktop.{en,es}.png`. Catalan uses the Spanish one.
   - It links to the sample report: English for English, Spanish for Spanish and Catalan.
-- **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`. Below 700 px the two buttons stack at full width, like the band's row.
+- **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`. Both header buttons are 52 px high, with the vertical padding of `.hbtn.sec` (block 304). Below 700 px they stack at full width, like the band's row, in this order: the main button, the line under it, «See a sample report», «Other systems» (CSS `order`; the HTML order does not change).
 - **The repository line:** `observatory/github_line.py` leaves the header out. The block whose main button has `data-os-btn` gets no line; the band gets the full one.
 - **Agent lists:** the h1 names four agents as examples, so each h1 is in `observatory/data/agent-list-exclusions.json`.
 - **Tests:**

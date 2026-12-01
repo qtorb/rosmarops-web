@@ -140,8 +140,20 @@ class Layout(unittest.TestCase):
                 for row in r["rows"]:
                     self.assertEqual(len({top for _, top, _ in row}), 3, row)
                 # the header's two buttons, one per line and the full width of the column
-                self.assertEqual(len({top for top, _ in r["heroButtons"]}), 2, (lang, agent))
-                self.assertEqual(len({w for _, w in r["heroButtons"]}), 1, (lang, agent))
+                self.assertEqual(len({b[0] for b in r["heroButtons"]}), 2, (lang, agent))
+                self.assertEqual(len({b[1] for b in r["heroButtons"]}), 1, (lang, agent))
+                # GTM-261 (block 304): main button, the line under it, the sample-report button, «Other systems»
+                o = r["heroOrder"]
+                self.assertTrue(o["main"] < o["note"] < o["sec"] < o["others"], (lang, agent, o))
+
+    def test_header_buttons_same_height_and_order_above_700(self):
+        # GTM-261 (block 304): both header buttons 52 px high; above 700 px the buttons share a row, then the lines.
+        for lang, path in PATHS.items():
+            for width in (1280, 390):
+                r = self.layout(path, width, "windows")
+                self.assertEqual({b[2] for b in r["heroButtons"]}, {52}, (lang, width))
+            o = self.layout(path, 1280, "windows")["heroOrder"]
+            self.assertTrue(o["main"] == o["sec"] < o["note"] < o["others"], (lang, o))
 
 
 if __name__ == "__main__":

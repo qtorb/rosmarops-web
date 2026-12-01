@@ -51,10 +51,12 @@ srv.listen(0, '127.0.0.1', async () => {
       // GTM-254: the repository line takes the legend's style (.gh) but is not the legend; test_github_line checks it.
       const others = [...document.querySelectorAll('.gh:not([data-gh-line])')].filter(o => !o.closest('.hero')).map(o => [...o.querySelectorAll('a')].filter(vis).map(a => a.textContent));
       const btn = document.querySelector('[data-os-btn]'), note = document.querySelector('[data-os-note]');
-      const heroButtons = [...document.querySelectorAll('.hero .dlrow .hbtn')].map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; });
+      const heroButtons = [...document.querySelectorAll('.hero .dlrow .hbtn')].map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width), Math.round(r.height)]; });
+      const top = s => Math.round(document.querySelector(s).getBoundingClientRect().top);
+      const heroOrder = { main: top('[data-os-btn]'), note: top('[data-os-note]'), sec: top('.hero .hbtn.sec'), others: top('.hero .get > .gh:not([data-os-note])') };
       const card = document.getElementById('star-card'), lines = document.querySelectorAll('.hero .get > .gh');
       const last = lines[lines.length - 1];
-      return { rows, others, main: [btn.textContent, btn.getAttribute('href')], note: note.hidden ? null : note.textContent, heroButtons,
+      return { rows, others, main: [btn.textContent, btn.getAttribute('href')], note: note.hidden ? null : note.textContent, heroButtons, heroOrder,
         starShown: !card.hidden, starAfterOthers: !!(last && (last.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING)),
         overflow: document.documentElement.scrollWidth > innerWidth };
     })));
