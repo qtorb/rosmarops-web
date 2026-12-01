@@ -176,10 +176,13 @@ Signed by Albert on 01-12, with the second adjustment from block 306; brief in v
   - «Download for Mac» and «Download for Linux», `.hbtn.sec` 44 px high, each with its logo.
   - The logos are one-ink inline SVG paths from Simple Icons 16.39.0 («apple» and «linux», CC0 1.0), 20 px, `var(--ink)`, `aria-hidden`. Nothing is loaded from outside.
   - Below 700 px the three stack in a column, centred, each at its natural width.
+  - Above 700 px the block takes the row's width (up to the page's), so the row stays on one line wherever it fits.
 - **The star card:** the Mac and Linux buttons carry `data-star`, so `site/assets/star/star.js` (v=2) shows the card for them too.
 - **The capture:**
   - `site/assets/sample/sample-hero.{en,es}.png` and `@2x` are the first 800 px (1600 px at 2x) of `sample-desktop.{en,es}.png`. Catalan uses the Spanish one.
   - It is shown at 760 px at most, centred, and links to the sample report.
+  - It sits on a background the width of the section: a vertical gradient from `var(--bg)` to `#ECE7DF`, with 48 px above and below.
+  - The image has a 12 px radius, a 1 px `var(--line)` border and a two-layer shadow (block 307). The page has no dark mode.
   - `deploy.yml` uploads the four images and checks after the deploy that they answer 200.
 - **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`.
 - **The repository line:** `observatory/github_line.py` leaves the header out. The block with `data-hero-row` gets no line; the band gets the full one.
