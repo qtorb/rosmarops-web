@@ -1,0 +1,42 @@
+<!-- wp:paragraph -->
+<p>This week half the internet discovered OpenBot. It's made by CopilotKit, it's open source, and the promise is very appealing: a team of AI agents working for you, each with its own computer, connected to your apps and free for personal use. It installs on Mac or Windows without touching a terminal, and the first run is one of the best we've seen.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Precisely because it's so easy, it's worth stopping for five minutes before you hand over the keys. Not to get scared, but to know what it will do on its own. The good news is that there's no guessing involved: its documentation explains it, and everything below comes from there.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">It does a lot more than it asks about</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L99-L101">Out of the box, an OpenBot Bot reads and makes ordinary changes without checking with you</a>. There's a more careful mode, "Extra vigilant", but it comes switched off. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L5-L13">What it does ask about are the big actions: deleting, sending, sharing, posting, paying or changing credentials</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The catch is in the answer. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L5-L13">When it asks, you can reply "allow for this conversation" or "always allow", and from then on it stops asking</a>. That's convenient, which is exactly why it's easy to end up with an agent that no longer checks anything. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L78-L85">On top of that, OpenBot recognises those actions by what the action is called, not by what it carries: a document that says "delete the old draft" counts as an ordinary change</a>. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L102-L105">And on its own computer, the commands it runs don't ask, unless you turn on "Extra vigilant"</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Whatever you connect, they all share</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>This is the part that surprised us most. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/personal-edition.md#L175-L180">When you connect an app, all its tools go to all your Bots, and there's no way to give it to one and take it from another: either they all have it or none do</a>. If you connect your email for the Bot that helps with travel, the one researching competitors gets it too.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Disconnecting isn't always simple either. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/google-drive.md#L99-L101">Google Drive</a> and <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/notion.md#L77-L79">Notion</a> can't be disconnected from OpenBot yet; you have to remove the access from your own Google or Notion account. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/arcade.md#L324-L327">And with Arcade, removing Gmail can take your calendar with it</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L70-L76">If you also bring an agent you already use, its own tools don't go through OpenBot's approvals: OpenBot only asks it to check with you before doing something that can't be undone</a>. Asking isn't the same as preventing.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Two more details</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/desktop-install.md#L120-L131">The desktop app sends usage data by default: errors, hangs, updates and available memory, never the content of what you do</a>. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/desktop/TELEMETRY.md#L7">If you'd rather it sent nothing, launching it with DO_NOT_TRACK=1 turns it off completely</a>. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/README.md#L112-L116">And its core, CopilotKit Intelligence, runs on a free 30-day licence that renews over the internet</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How we would start</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>If you want to try it, and it's worth trying, start with a virtual machine or a computer with nothing important on it. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L99-L101">Turn on "Extra vigilant" so it asks before any change</a>. Don't connect your password manager, your messaging or the folders where you keep what matters, at least not at first: remember that whatever you connect, they all get. And while you're trying it, answer "allow once", not "always".</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>OpenBot is an ambitious, very well made product. That's exactly why it deserves to be used knowing what it does. We are measuring it with the RosmarOps Control Baseline and will publish the result on 15 December, after telling CopilotKit.</p>
+<!-- /wp:paragraph -->
