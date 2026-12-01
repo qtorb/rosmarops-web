@@ -1,0 +1,42 @@
+<!-- wp:paragraph -->
+<p>Aquesta setmana mig internet ha descobert OpenBot. L'ha fet CopilotKit, és de codi obert i la promesa és molt atractiva: un equip d'agents d'IA que treballen per a tu, cadascun amb el seu propi ordinador, connectats a les teves aplicacions i gratuït per a ús personal. S'instal·la a Mac o Windows sense tocar el terminal, i l'arrencada és de les millors que hem vist.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Justament perquè és tan fàcil, val la pena aturar-se cinc minuts abans de donar-li les claus. No per espantar-se, sinó per saber què farà pel seu compte. El bo és que no cal endevinar-ho: la seva documentació ho explica, i tot el que segueix surt d'allà.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fa bastant més del que pregunta</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L99-L101">Tal com ve, un Bot d'OpenBot llegeix i fa canvis corrents sense consultar-te</a>. Hi ha un mode més prudent, «Extra vigilant», però ve apagat. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L5-L13">El que sí que et pregunta són les accions grosses: esborrar, enviar, compartir, publicar, pagar o canviar credencials</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El matís és a la resposta. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L22-L23">Quan et pregunta, pots respondre «permetre en aquesta conversa» o «permetre sempre», i a partir d'aquí ja no torna a preguntar</a>. És còmode, i per això mateix és fàcil acabar amb un agent que ja no consulta res. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L78-L85">A més, OpenBot reconeix aquestes accions per com es diu l'acció, no pel que porta a dins: un document que digui «esborra l'esborrany vell» compta com un canvi corrent</a>. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L102-L105">I al seu propi ordinador, les ordres que executa no pregunten, tret que encenguis «Extra vigilant»</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">El que connectes, ho comparteixen tots</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Aquesta és la part que més ens ha sorprès. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/personal-edition.md#L175-L180">Quan connectes una aplicació, totes les seves eines passen a tots els teus Bots, i no hi ha manera de donar-la a un i treure-la a un altre: o la tenen tots o no la té cap</a>. Si connectes el correu per al Bot que t'ajuda amb els viatges, també el té el que investiga la competència.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Desconnectar tampoc no és sempre senzill. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/google-drive.md#L99-L101">Google Drive</a> i <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/notion.md#L77-L79">Notion</a> encara no es poden desconnectar des d'OpenBot; cal retirar l'accés des del teu propi compte de Google o de Notion. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/arcade.md#L324-L327">I amb Arcade, treure Gmail pot endur-se també el calendari</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L70-L76">Si a més hi portes un agent que ja feies servir, les seves pròpies eines no passen per les aprovacions d'OpenBot: OpenBot només li demana que et pregunti abans de fer res que no es pugui desfer</a>. Demanar-ho no és el mateix que impedir-ho.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Dos detalls més</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p><a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/desktop-install.md#L120-L131">La versió d'escriptori envia dades d'ús per defecte: errors, bloquejos, actualitzacions i memòria disponible, mai el contingut del que fas</a>. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/desktop/TELEMETRY.md#L7">Si prefereixes que no enviï res, obrir-la amb la variable DO_NOT_TRACK=1 ho apaga del tot</a>. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/README.md#L112-L116">I la peça central, CopilotKit Intelligence, funciona amb una llicència gratuïta de 30 dies que es renova per internet</a>.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Com hi començaríem nosaltres</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Si el vols provar, i val la pena, comença per una màquina virtual o un ordinador sense res important. <a href="https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L99-L101">Encén «Extra vigilant» perquè et pregunti abans de qualsevol canvi</a>. No hi connectis, d'entrada, el gestor de contrasenyes, la missatgeria ni les carpetes on guardes el que importa: recorda que el que connectes ho tenen tots. I mentre el proves, respon «permetre una vegada», no «sempre».</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>OpenBot és un producte ambiciós i molt ben fet. Justament per això mereix que el fem servir sabent què fa. L'estem mesurant amb el mínim de control de RosmarOps, i en publicarem el resultat el 15 de desembre, després d'avisar CopilotKit.</p>
+<!-- /wp:paragraph -->
