@@ -1,0 +1,1059 @@
+{
+  "date": "2026-12-01",
+  "collected_at": "2026-12-01T05:41:31Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.333",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "2.1.333",
+          "text": "Added Added REVIEW.md support to /code-review: local reviews now follow the root REVIEW.md on your repository’s default branch Added the ability for Claude to stop one running agent of a workflow while the others continue Gateway: Added error.details.error_code: spend_limit_reached to the 429 for a user’s reached spend limit Added CLAUDE_CODE_DISABLE_POWERSHELL_PARSER_OVERLAP=1 to stop a slow PowerShell parser before its retry starts, so the two don’t run together Added a notice when a held message from another session expires unanswered Self-hosted runner: Added a one-time notice to a subage…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Voice Chat with Agents",
+      "latest_date": "2026-11-06",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.172.0",
+      "latest_date": "2026-11-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.37.0",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "v2.37.0",
+          "text": "### Model selector upgrade prompts and drag-in links and conversations This release adds plan upgrade prompts to the model selector and resolves links and conversations you drag into the message box. It includes 4 improvements and 7 fixes. Improvements(4) Updated the model selector to group models that are not included in your current plan under an upgrade prompt and show your current plan with an upgrade button in its footer. This appears only on plans that have an upgrade available. Updated the View Usage panel in the model selector to highlight any quota with 20% or less remaining, and to…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.5",
+      "latest_date": "2026-11-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "Nov.30 Retired Claude Opus 4.8 (fast) deprecated on November 30, 2026 copilot ###"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.71.1",
+      "latest_date": "2026-11-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.117",
+      "latest_date": "2026-11-27",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "Projects (beta) for Team and Enterprise plans The new version of projects is now in beta on Team and Enterprise plans. Users can hand Claude a stream of related work in one conversation, and an owner turns it on in Organization settings. For eligible Team organizations, it starts turning on by default December 9 unless an owner selects \"Keep disabled.\" For more information, see Turn on the new version of projects for your Team or Enterprise organization."
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-01",
+      "new": [
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-r32g-3hfv-h4jj @pinepaper.studio/mcp-server: PinePaper MCP: Server-side request forgery in URL fetching"
+        },
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-2vj2-hwgx-6f23 codebase-memory-mcp, codebase-memory-mcp: codebase-memory-mcp: git option injection through base_branch in detect_changes allows writing a file outside the project"
+        },
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-8xwq-xv2x-853r codebase-memory-mcp, codebase-memory-mcp: codebase-memory-mcp: Heap buffer overflow on artifact import via int-truncated decompression capacity"
+        },
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-r2qv-x3rg-p49m codebase-memory-mcp, codebase-memory-mcp: codebase-memory-mcp: UI process-kill route skipped the ownership check on Windows, allowing termination of arbitrary processes"
+        },
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-cjhf-76h2-4hwg codebase-memory-mcp, codebase-memory-mcp: codebase-memory-mcp: Catastrophic backtracking in .gitignore glob matching lets a repository stall the indexer"
+        },
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-5xhm-p3jx-2fmc @zereight/mcp-gitlab: @zereight/mcp-gitlab gitlab_api_request: Project allowlist is silently skipped for any GitLab API path that has no parseable project ID"
+        },
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "GHSA-vpgh-g3jg-ggx9 codebase-memory-mcp, codebase-memory-mcp: codebase-memory-mcp: Stack out-of-bounds write in query_graph via a RETURN or WITH clause with more than 32 items"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "GHSA-mf4q-589h-8gwx @imrrd/powershell-mcp, powershell-mcp: PowerShell MCP: WinRM credentials exposed in spawned PowerShell command line"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "GHSA-qwwm-vrm9-4mw8 mcp-ssh-manager: mcp-ssh-manager: Remote code execution (RCE) via command injection in the backup subsystem"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "GHSA-4jx9-2fwj-pg4j mcp-ssh-manager: mcp-ssh-manager: Command injection in database helpers (ssh_db_list / ssh_db_dump / ssh_db_import)"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "GHSA-f8rf-rcrx-h6r9 jupyter-mcp-server: Jupyter MCP Server: Host-header spoof bypasses the CVE-2026-77359/GHSA-9x8x-crjq-g64h fix"
+        }
+      ],
+      "ids": [
+        "GHSA-2vj2-hwgx-6f23",
+        "GHSA-4jx9-2fwj-pg4j",
+        "GHSA-5xhm-p3jx-2fmc",
+        "GHSA-8xwq-xv2x-853r",
+        "GHSA-cjhf-76h2-4hwg",
+        "GHSA-f8rf-rcrx-h6r9",
+        "GHSA-mf4q-589h-8gwx",
+        "GHSA-qwwm-vrm9-4mw8",
+        "GHSA-r2qv-x3rg-p49m",
+        "GHSA-r32g-3hfv-h4jj",
+        "GHSA-vpgh-g3jg-ggx9"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-138956 [MCP]: In the Linux kernel, the following vulnerability has been resolved: iio: adc: mcp3911: reject devices without match data SPI driver_override allows a device to bind to this driver without matching either the OF or SPI device ID table. In that case, spi_get_device_match_data() returns NULL. mcp3911_probe() stores the result and later calls through chip->config and accesses other chip-specific fields, causing a NULL pointer dereference. Commit 572a00852635 (\"iio: dac: ad5686: missing NULL check on match data\") fixed the same driver_override issue in another SPI driver. Re…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-138964 [MCP]: In the Linux kernel, the following vulnerability has been resolved: iio: dac: mcp4821: reject devices without match data A device bound through driver_override need not match an entry in the driver tables. In that case spi_get_device_match_data() returns NULL, but mcp4821_probe() dereferences the result while configuring the IIO device. Reject devices without match data before using the chip information."
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139902 [MCP]: The jpmorgan-payments/ai Documentation-Search MCP server before commit cc72482 contains a server-side request forgery vulnerability in the related() tool that skips domain validation of the url argument. Attackers influencing tool arguments through prompt injection can force GET requests to loopback services, internal hosts, and cloud metadata endpoints for internal reachability probing."
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-102735 [MCP]: mcp-server-kubernetes is a Model Context Protocol server for Kubernetes cluster management. Prior to version 4.0.8, the SSE transport of mcp-server-kubernetes does not validate the Host header of incoming requests, which makes it vulnerable to DNS rebinding. This issue has been patched in version 4.0.8."
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-137184 [MCP]: PowerShell MCP is a Model Context Protocol server for headless Windows operations. Prior to 0.5.3, the winrm_exec tool places a script containing the caller-supplied WinRM username and plaintext password in the PowerShell child process's -Command argument when explicit credentials are used. Local users or monitoring systems with access to process command lines or retained telemetry can recover the credentials. ssh_exec is not affected because it uses SSH in process. This issue is fixed in 0.5.3."
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-137186 [MCP]: pluggedin-app is a self-hostable web interface for managing Model Context Protocol servers. Prior to 4.0.0, an authenticated user adding a STDIO MCP server can supply crafted args that PackageManager.transformCommand() extracts as a package name. validateCommandArgs does not reject shell metacharacters in those arguments, and PnpmHandler.install() and UvHandler.install() interpolate the resulting package name into shell-parsed installation commands. The installation runs before the bubblewrap or firejail sandbox is applied to the launched server, allowing arbitrary oper…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-137188 [MCP]: PinePaper MCP server enables AI tools to create animated graphics with PinePaper Studio. From 1.6.13 until 1.6.22, pinepaper_import_svg, pinepaper_import_asset and pinepaper_import_image can fetch attacker-influenced URLs from the MCP server without validating the destination; pinepaper_media and pinepaper_audio_beats are affected from 1.6.14, and pinepaper_brand_kit from_url and page requests from 1.6.18. The fetches can reach internal, loopback, link-local and NAT64 local-use addresses and follow redirects without rechecking each destination, including URLs embedded i…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-137189 [MCP]: Jupyter MCP Server is a Model Context Protocol server for Jupyter. Prior to 2.1.3, ManagementRouteSecurityMiddleware in jupyter_mcp_server/server.py checks request.url.hostname rather than the actual TCP peer before permitting access to /api/connect, /api/stop, and /api/healthz. Starlette derives that hostname from the client-supplied Host header, so a remote caller can supply a localhost Host value to pass the check. The server binds to all network interfaces by default. In --insecure-mcp-noauth mode, the caller can replace the active Jupyter backend configuration; in…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139111 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: blk-iocost: publish hweights as one atomic value current_hweight() publishes the cache generation and both weights with separate stores. Refreshers running on different CPUs can interleave their stores and leave a new generation paired with weights from an older calculation. The compiler can also reorder the generation store before the weight stores, so a reader that sees the new generation can accept stale weights. A stale weight is not only a reporting artifact. It feeds the cost calculation a…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-99842 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: blk-iocost: abort weight transfer on invalid donation weights transfer_surpluses() warns and then keeps going when the donation calculation produced invalid weights. The following propagation can then divide by a zero hweight_inuse, so the warning is immediately followed by a divide error. When the check trips, abandon this period's donation transfer and release the walk lists. This trades one period without donation for not crashing; the invalid state is not expected on the normal path. Develope…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139378 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: Bluetooth: hci_sync: Serialize devcoredump reset during device open An ACTIVE devcoredump's buffer cursors must remain valid from the packet handler's state check through its copy. hci_devcd_rx() holds hdev->lock across that interval, and hci_devcd_reset() requires the same lock. However, hci_dev_open_sync() invokes reset without taking it. A registered VHCI controller can collect a dump through its debugfs interface while the controller is down. If a successful open overlaps with handling a nonempty…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139612 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: wifi: ath12k: fix stale tail_msdu pointer returned from mpdu_pop ath12k_wifi7_dp_rx_mon_mpdu_pop() assigns *tail_msdu from the loop cursor msdu at function exit. That cursor reflects the state of the last msdu_list entry processed, not the end of the accumulated MSDU chain: on next_msdu paths (invalid skb, drop_mpdu, first-MSDU rx_desc invalid) it is set to NULL, and on the set_pktlen failure path it becomes a dangling pointer to a freed skb. When these occur on the final iteration, callers see head_…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139757 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: crypto: asymmetric_keys - fix OOB read in pefile_parse_binary pefile_parse_binary() reads the size field of the certificate table's data-directory entry, which sits at fixed index 4 of the PE optional header's data directory: ctx->certs_size = ddir->certs.size; but nothing ensures index 4 is present. n_data_dirents (the untrusted NumberOfRvaAndSizes) is only upper-bounded against header_size and may be 0, and header_size need only satisfy cursor < header_size < datalen. A crafted PE with n_data_diren…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139781 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: drm/verisilicon: Switch to drm_fb_dma_get_addr() for framebuffer addresses The verisilicon driver has a custom framebuffer address calculating helper that the common drm_fb_dma_get_addr() can substitute. Differences from drm_fb_dma_get_addr(): - Uses drm_format_info_min_pitch() to calculate the horizontal offset; however the driver does not support any of the blocked formats, so this just ends up being the same as in drm_fb_dma_get_addr(): \"cpp[plane] * y\" - Uses clipped source coordinates instead of…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-99889 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: ceph: validate encoded xattr name lengths __build_xattrs() advances over an MDS-provided name length before checking that the name remains in the encoded xattr blob. On 32-bit clients, UINT_MAX wraps the cursor and is stored as a negative internal name length. A later ordinary listxattr() converts it back to a UINT_MAX memcpy size and corrupts kernel memory. Check the name range before advancing and reject name, value, or aggregate sizes that overflow the signed internal accounting. The malformed blob…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-99890 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: ceph: validate MDS reply fragtree split array length parse_reply_info_in() advances over the fragtree split array using an unchecked count multiplication. On a 32-bit client, nsplits=0x20000000 wraps the byte length to zero, so the reply is accepted and ceph_fill_fragtree() sorts far beyond the message front. Compute the split length with size_mul() and require the complete array to remain in the inode record before advancing the cursor. The malformed reply faulted in frag_tree_split_cmp() twice on th…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-99891 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: ceph: bound name skips in ceph_mdsmap_decode() by the message end ceph_mdsmap_decode() reads two remote u32 name lengths and advances its parser cursor without checking that either string remains in the message. On a 32-bit client, a sufficiently large length can wrap the cursor below `end`. The following numerical bounds check then succeeds and dereferences the wrapped address. Use ceph_decode_skip_n() for both names so the remaining bytes are checked before the cursor advances. The issue produced a…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139695 [Copilot]: In the Linux kernel, the following vulnerability has been resolved: wifi: wfx: fix use-after-free of the cooling work on device removal When the device reports that it is too hot, wfx_suspend_hot_dev() blocks the Tx queues and arms cooling_timeout_work with a 10s delay. If the device recovers a normal temperature before the delay expires, the work is canceled. Else, the work declares the chip frozen and unblocks the Tx queues. However, this work is never canceled when the device is removed. cooling_timeout_work is queued on the system workqueue, while struct wfx_dev…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "CVE-2026-139401 [Codex]: In the Linux kernel, the following vulnerability has been resolved: nvmet-auth: reject undersized AUTH_SEND payloads nvmet_execute_auth_send() allocates and copies the initiator-supplied transfer length, then reads auth_type and auth_id through a common DHCHAP message pointer. The existing zero and transfer-length checks do not ensure that both common-header bytes are present. An unauthenticated NVMe/TCP initiator can complete ICReq and admin CONNECT, then send AUTH_SEND with tl equal to one. KASAN reports a one-byte slab out-of-bounds read when auth_id is loaded. Rej…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-102735",
+        "CVE-2026-137184",
+        "CVE-2026-137186",
+        "CVE-2026-137188",
+        "CVE-2026-137189",
+        "CVE-2026-138956",
+        "CVE-2026-138964",
+        "CVE-2026-139111",
+        "CVE-2026-139378",
+        "CVE-2026-139401",
+        "CVE-2026-139612",
+        "CVE-2026-139695",
+        "CVE-2026-139757",
+        "CVE-2026-139781",
+        "CVE-2026-139902",
+        "CVE-2026-99842",
+        "CVE-2026-99889",
+        "CVE-2026-99890",
+        "CVE-2026-99891"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.4.3",
+      "latest_date": "2026-11-29",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "1.6.2",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "1.6.2",
+          "text": "1.6.2IDE ## Memory Across Devices This release lets your memories follow you to your other devices, lets you import and export them, and shows how often Kiro uses each one. ## Sync memories across your devices Video transcript The video shows the Memories view in Kiro IDE with sync off. Each memory shows how many times Kiro has used it, and the view counts 23 memories out of 1,000. The user selects the gear in the view's title bar. The menu lists the three Memory levels, Sync memories across your account, Import memories…, and Export memories…. After the user turns on Sync memories across you…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": "3.8.0",
+          "text": "3.8.0CLI ## Memory Across Devices This release lets your memories follow you to your other devices, and lets you import and export them, in local V3 sessions. ## Sync memories across your devices In a local V3 session, type /memories, select config, then select Sync memories across your account and press Space. Kiro keeps your memories in your Kiro account, so they follow you to every device you sign in to and to Kiro Web. The panel shows when the last sync ran and how many of this machine's memories are in your account. One switch covers your whole account. For profiles in IAM Identity Cente…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "Web ## Memories in Kiro Web You can now see and delete the memories in your Kiro account from Kiro Web. Open Agent Config, then Memory, to search and filter what Kiro learned in the IDE or CLI on any device you synced, by type and by scope. Learn more ->"
+        },
+        {
+          "date": "2026-11-30",
+          "version": "0.14.0",
+          "text": "0.14.0Crew ## Shared Kiro Crew Kiro Crew 0.14.0 adds Shared Kiro Crew, one Kiro Crew that your team works in together. You still run the Crew on a machine you choose. Kiro gives it its own identity, shows its connection in the AWS Console, lets your teammates open it from the desktop app, and records who did what. ## A Crew With Its Own Identity A shared Crew connects to Kiro with a Crew API key, so its work runs and is billed as the Crew and not as any one person. Choose Create crew under AWS Console → Kiro → Shared Crew, and create the key on the Crew's Other hosts tab. The tab shows the co…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "General ## Enterprise Management Is Now Generally Available Govern Kiro for every developer from one policy in the AWS console: rules, settings, cost controls, and the files Kiro distributes. Available in US East (N. Virginia) and Europe (Frankfurt). Kiro Enterprise Management is now generally available. Administrators write one policy in Controls in the AWS console, and every developer on the Kiro profile gets it in the Kiro IDE, Kiro CLI, Kiro Web, and Kiro Crew LTS. A policy combines rules that allow, deny, or ask before Kiro acts; settings such as the default model, prompt logging, local…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": "3.8.0",
+          "text": "3.8.0CLI ## Memory Across Devices This release lets your memories follow you to your other devices, and lets you import and export them, in local V3 sessions. ## Sync memories across your devices In a local V3 session, type /memories, select config, then select Sync memories across your account and press Space. Kiro keeps your memories in your Kiro account, so they follow you to every device you sign in to and to Kiro Web. The panel shows when the last sync ran and how many of this machine's memories are in your account. One switch covers your whole account. For profiles in IAM Identity Cente…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.15.14",
+      "latest_date": "2026-11-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.61.1",
+      "latest_date": "2026-11-25",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "## Bots ### Bots settings reorganized Bots settings moved into the Products group and split into Teammates and Templates tabs with a sortable table. ### Local Hands refuses when a Bot is reachable by outsiders Local Hands Smart and Bypass now refuse when any Bot holding this Bot is reachable by outsiders, and the toast explains the reason. ### All Bots page is now a canvas of Bot cards The All Bots page is now a canvas of Bot cards with each Bot’s sessions grouped by its folders; a layout picker offers Canvas, List and Gallery views. ## Devin Review ### Public-repo reviews run under your acco…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.11.13",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "v2026.11.13",
+          "text": "<!-- openclaw-release-publication:docs-v1 --> ## OpenClaw v2026.11.13 706 commits · 511 pull requests · 54 contributors ### Changes included in this release The release notes and changelog contain the same content, presented in two formats: - [Release notes](https://docs.openclaw.ai/releases/2026.11.13) — formatted for people. - [Changelog](https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.11.13.md) — plain Markdown for AI agents and tools. ### Thanks [@alfredjbclaw](https://github.com/alfredjbclaw) [@alkor2000](https://github.com/alkor2000) [@Anurag-5ingh](https://githu…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.24",
+      "latest_date": "2026-11-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.47",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "1.15.47",
+          "text": "## What's Changed ### Documentation - Update snapshot and changelog for v1.15.46 ### Other Changes - Update litellm model catalog for v1.15.47 ## Contributors @joaomdmoura"
+        },
+        {
+          "date": "2026-11-30",
+          "version": "1.15.46",
+          "text": "## What's Changed ### Features - Add Jev Choice decision tool - Create a temporary account when deploy or evals need a login - Answer human feedback in chat and skip classification for exact options - Give conversational agents a typed state - Let chat callers set listed state fields - Record how the saved login renews or ends - Evaluate without the sharing question when logged in - Explain why the login opens a browser and record how it ends - Keep the crewai login signed in with a refresh token - Add Flow.install_persistence for late-bound backends - Offer crewai login when a signed-out cre…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.26.0",
+      "latest_date": "2026-11-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.148",
+      "latest_date": "2026-11-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.11.30",
+      "latest_date": "2026-11-30",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.25",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.4.1",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.1",
+      "latest_date": "2026-11-29",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.8.1",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.188.0",
+      "latest_date": "2026-11-29",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.102",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "1.1.102",
+          "text": "CLI 1.1.102 ### 远程控制连接与工具调用请求修复 修复远程控制在服务地址变化、账号切换及重连时的环境识别与会话恢复问题，优化连接取消和错误提示 修复会话历史中的工具调用缺少名称时，后续对话可能无法继续的问题"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.47.0",
+      "latest_date": "2026-11-29",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.11.19",
+      "latest_date": "2026-11-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.11.3",
+      "latest_date": "2026-11-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.8.40",
+      "latest_date": "2026-11-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.96",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "1.0.96",
+          "text": "Nov 30 ### Grok Build 1.0.95 Approval prompts now handle narrow or short terminal windows without letting hidden options be chosen by accident Quoted grep patterns no longer trigger unnecessary permission prompts Permission prompts no longer treat a number inside typed text, or Enter right after a number key, as an answer Approving a plan keeps the permission mode you entered plan from, including Auto-review, instead of switching to ask Dashboard now shows Esc:back when Esc returns to the screen you opened it from Contextual hints no longer appear under a session load spinner Messages sent fr…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.0",
+      "latest_date": "2026-11-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [
+        {
+          "date": "2026-12-01",
+          "version": null,
+          "text": "Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": [
+        "use their own permission checks",
+        "They don't cover servers you start independently",
+        "provides Git authentication to sandboxed processes"
+      ]
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.284",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "v1.4.284",
+          "text": "## Mobile project setup, unified status-bar pill & lighter performance This is our second release today. See [v1.4.283](https://github.com/stablyai/orca/releases/tag/v1.4.283) for earlier updates, including lower desktop memory and background work, improved mobile terminal input, a cleaner pull request review view, and steadier bot chats. - 📱 **Create projects from your phone.** Add, clone, or create projects and folder workspaces from New workspace. - 🧾 **One status-bar pill for resumes and updates.** Agents ready to resume and pending updates share one compact pill. - ⚡ **Lighter memory and…"
+        },
+        {
+          "date": "2026-11-30",
+          "version": "v1.4.283",
+          "text": "## Faster Orca, a clearer pull request view and steadier bot chats **Note about the recent release.** We removed Antigravity usage checking based on the Antigravity team’s guidance. - ⚡ **Reduce background work on desktop.** Orca loads more components when needed and uses less memory for terminal scrollback, caches and inactive worktrees. - ⌨️ **Improved terminal input on mobile.** Update your paired computer to Orca v1.4.283 to receive the improvement on your phone through an over-the-air update. - 🔀 **Review pull requests with more room for the diff.** The pull request page has a compact he…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.18.2",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "v0.18.2",
+          "text": "## 0.18.2 - 2026-11-30 - **Redesigned model picker:** Pick models from a two-pane desktop view with cross-provider search, an in-place phone drawer with a thinking slider, and per-provider model lists in settings. ([#11186](https://github.com/getpaseo/paseo/pull/11186), [#11280](https://github.com/getpaseo/paseo/pull/11280), [#11295](https://github.com/getpaseo/paseo/pull/11295), [#11371](https://github.com/getpaseo/paseo/pull/11371), [#11313](https://github.com/getpaseo/paseo/pull/11313)) - **File actions and filter:** Filter the Files tree by name, and reveal, open in your default app, down…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.13",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "desktop-v2.0.13",
+          "text": "## What's Changed * fix(desktop): label the folder link editor action \"Open folder in editor\" by @Kitenite in https://github.com/ParadevAI/Paradev/pull/10213 * refactor(ui): delete the unused FileDiffTool component by @AviPeltz in https://github.com/ParadevAI/Paradev/pull/10209 * feat(pages): move Refresh from the page title menu to the top bar by @AviPeltz in https://github.com/ParadevAI/Paradev/pull/10210 * feat(chat): select reply text to add it to the chat as a quote by @AviPeltz in https://github.com/ParadevAI/Paradev/pull/9881 * feat(desktop): workspace deep links in chat open the works…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.26.1",
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": "v0.26.1",
+          "text": "## [0.26.1](https://github.com/openai/openai-agents-python/compare/v0.26.0...v0.26.1) (2026-11-30) ### Bug Fixes * **deps:** update httpx2 requirement from &gt;=2.16.0 to &gt;=2.16.2 in /examples/realtime/twilio ([#6196](https://github.com/openai/openai-agents-python/issues/6196)) ([cd68216](https://github.com/openai/openai-agents-python/commit/cd68216a09844ba37fc5e0bcaf56a07121ae251c)) * **deps:** update httpx2 requirement from &gt;=2.16.0 to &gt;=2.16.2 in /examples/realtime/twilio_sip ([#6198](https://github.com/openai/openai-agents-python/issues/6198)) ([0d10b5d](https://github.com/openai…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-30",
+      "new": [
+        {
+          "date": "2026-11-30",
+          "version": null,
+          "text": "PREVIOUS Release notes NEXT OpenAI reusable prompts deprecation, Salesforce connection security changes, and more app updates Docs powered by Archbee Docs powered by Archbee ×"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.13.0",
+      "latest_date": "2026-11-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.3.0",
+      "latest_date": "2026-11-27",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.20.0",
+      "latest_date": "2026-11-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    }
+  ],
+  "opened": 71,
+  "total": 71
+}
