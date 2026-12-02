@@ -1,0 +1,95 @@
+<!-- wp:paragraph -->
+<p>El 30 de noviembre SpaceX anunció que Cursor pasa a llamarse Grok Build. La aplicación de escritorio es ahora «Grok Build desktop app», y la herramienta de terminal que hasta ahora se llamaba Grok Build queda como su compañera. Desde el 7 de diciembre, en Slack y en GitHub se llama a @Build en lugar de a @Cursor.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El nombre es lo de menos. Lo que conviene saber es qué lee la herramienta de terminal cuando la abres.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lee la configuración de Claude Code y de Cursor, por defecto</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Según su propia documentación, la herramienta de terminal de Grok Build busca y carga, sin que se lo pidas, cinco cosas de Claude Code y las mismas cinco de Cursor:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>las skills;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>las reglas;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>los agentes y las instrucciones (en Claude Code, CLAUDE.md y CLAUDE.local.md);</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>los servidores MCP;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>los hooks, que son órdenes que se ejecutan solas en ciertos momentos.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Las cinco están encendidas por defecto. Quiere decir que, si tienes Claude Code configurado, Grok Build arranca con tus instrucciones, tus servidores MCP y tus hooks. Las órdenes que preparaste para un agente las ejecuta otro.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">/import-claude copia, de una vez</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Además, la orden /import-claude abre una ventana para importar la configuración de Claude Code. Según el anuncio, trae en un solo paso los permisos, las variables de entorno, los servidores MCP y los hooks. En las variables de entorno suele haber claves. Antes de importar, mira qué tienes en la configuración de Claude Code: todo lo que haya pasará al otro agente.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cómo apagarlo</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>En ~/.grok/config.toml, cada fuente tiene su interruptor:</p>
+<!-- /wp:paragraph -->
+<!-- wp:code -->
+<pre class="wp-block-code"><code>[compat.claude]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false
+
+[compat.cursor]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false</code></pre>
+<!-- /wp:code -->
+<!-- wp:paragraph -->
+<p>Apaga solo lo que no quieras compartir. También hay variables de entorno equivalentes, de GROK_CLAUDE_SKILLS_ENABLED a GROK_CURSOR_HOOKS_ENABLED.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué te dice RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Si tienes la herramienta de terminal de Grok Build, el informe de RosmarOps ya cuenta los hooks de Claude Code y de Cursor como órdenes que también ejecuta Grok Build, mientras esos interruptores estén encendidos. La aplicación de escritorio sigue usando la carpeta ~/.cursor, así que RosmarOps la sigue encontrando igual.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fuentes</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Anuncio: <a href="https://grok.com/news/cursor-is-now-grok-build">https://grok.com/news/cursor-is-now-grok-build</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Referencia de configuración (compat): <a href="https://docs.grok.com/build/settings/reference">https://docs.grok.com/build/settings/reference</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MCP de la aplicación (.cursor/mcp.json): <a href="https://docs.grok.com/build/agents-window/mcp">https://docs.grok.com/build/agents-window/mcp</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Órdenes (/import-claude): <a href="https://docs.grok.com/build/modes-and-commands">https://docs.grok.com/build/modes-and-commands</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
