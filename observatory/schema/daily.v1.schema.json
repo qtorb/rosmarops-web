@@ -9,7 +9,7 @@
     "date": {"$ref": "#/$defs/day"},
     "reviewed_at": {"type": "string", "format": "date-time", "pattern": "Z$"},
     "status": {"enum": ["published", "no_changes", "incomplete"]},
-    "items": {"type": "array", "minItems": 0, "maxItems": 5, "items": {"$ref": "#/$defs/item"}},
+    "items": {"type": "array", "minItems": 0, "maxItems": 8, "items": {"$ref": "#/$defs/item"}},
     "checked": {"type": "array", "minItems": 0, "maxItems": 60, "items": {"$ref": "#/$defs/checked"}},
     "not_checked": {"type": "array", "maxItems": 60, "items": {"type": "string", "minLength": 1, "maxLength": 80}},
     "held": {"type": "array", "items": {"$ref": "#/$defs/held"}},

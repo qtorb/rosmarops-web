@@ -40,8 +40,8 @@ class DailyCheck(unittest.TestCase):
     def test_schema(self):
         self.broken(lambda d: d.update(status="maybe"), "schema:")
 
-    def test_six_items(self):
-        self.broken(lambda d: d.update(items=d["items"] * 3), "schema: items")
+    def test_nine_items(self):  # R9: 8 points at most (GTM-264)
+        self.broken(lambda d: d.update(items=(d["items"] * 9)[:9]), "schema: items")
 
     def test_published_needs_items(self):
         self.broken(lambda d: d.update(items=[]), "schema:")

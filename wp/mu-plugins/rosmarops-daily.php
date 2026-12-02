@@ -116,7 +116,7 @@ function rosmarops_daily_validate($d, $date) {
 	if (!in_array($d['status'], ['published', 'no_changes', 'incomplete'], true)) {
 		return 'status';
 	}
-	if (!is_array($d['items']) || !array_is_list($d['items']) || count($d['items']) > 5) {
+	if (!is_array($d['items']) || !array_is_list($d['items']) || count($d['items']) > 8) {
 		return 'items';
 	}
 	if (($d['status'] === 'published' && count($d['items']) === 0) || ($d['status'] === 'no_changes' && count($d['items']) > 0)) {
@@ -494,7 +494,7 @@ function rosmarops_daily_today($lang, $d) {
 		$inc = strtr(rosmarops_daily_t($lang, 'index.today_incomplete'), ['{checked}' => (string) $n, '{total}' => (string) ($n + count($nc)), '{sources}' => $names]);
 		$out .= '<p class="note">' . rosmarops_daily_e($inc) . "</p>\n";
 	}
-	$items = array_slice((array) $d['items'], 0, 5);
+	$items = array_slice((array) $d['items'], 0, 8);
 	if (count($items) > 0) {
 		$out .= '<ol class="changes box">';
 		foreach ($items as $it) {

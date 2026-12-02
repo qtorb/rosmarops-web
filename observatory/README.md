@@ -74,3 +74,14 @@ On the Control Baseline page, on each family page (in «Results») and at the en
   - «These controls don't cover servers you start independently»;
   - «let sandboxed processes use your credentials for HTTPS Git operations and the GitHub CLI».
   - Each text of the template was checked against the page on 01-12, so «Por revisar» goes at the next build.
+
+## The day to day keeps the most important; the registry keeps everything (GTM-264, GTM-269)
+
+- **Day to day (R9, GTM-264, signed by Albert on 01-12 18:06):** up to 8 points a day, in two quotas.
+  - Up to 3 points for agent changes and up to 5 for public-registry advisories (MAL-, GHSA-, CVE-). A quota that is not full lends its free places to the other.
+  - The limit lives in the daily schema (`schema/daily.v1.schema.json`, `items` maxItems 8), in the WordPress plugin (`wp/mu-plugins/rosmarops-daily.php`, which rejects more than 8 and shows 8) and in the rules (`rules/daily.md`, R9, R10 and the Grok Bot case).
+  - The lead of the day to day (`daily.lead` in `observatory/i18n/` and `wp/daily/i18n.json`) no longer gives a number: it says the most important changes go there, and each agent's other changes go into its page.
+- **Change registry (GTM-269, signed by Albert on 02-12 11:28):** R9 limits the day to day, never the registry.
+  - An agent change left out by the cap (held with rule 9, «fuera por tope») also goes into the agent's `changes[]`. Its version, date and official note are taken from `raw/D.json`.
+  - Rule 5 now skips an entry only when the agent already has one with the same source (`source.url`) and the same version, or with the same identifier. Before, the same source was enough, which blocked a second version from the same changelog page (Junie 26.11.4 and Devin Desktop 3.16.11 on 02-12).
+- **Recovery:** on 02-12, the registry rules were applied to the agent changes left out by the cap from 13-11 to 02-12. Each one was read in its official note, and only the ones that fit a category were written. The list is in the PR of this change.
