@@ -1,0 +1,95 @@
+<!-- wp:paragraph -->
+<p>On 30 November SpaceX announced that Cursor is now called Grok Build. The desktop app is now the "Grok Build desktop app", and the terminal tool that used to be called Grok Build becomes its companion. From 7 December, in Slack and GitHub you mention @Build instead of @Cursor.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The name is the least of it. What matters is what the terminal tool reads when you open it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">It reads Claude Code's and Cursor's configuration, by default</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>According to its own documentation, Grok Build's terminal tool finds and loads, without you asking, five things from Claude Code and the same five from Cursor:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>skills;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>rules;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>agents and instructions (in Claude Code, CLAUDE.md and CLAUDE.local.md);</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>MCP servers;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>hooks, which are commands that run on their own at certain moments.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>All five are on by default. If you have Claude Code set up, Grok Build starts with your instructions, your MCP servers and your hooks. Commands you prepared for one agent are run by another.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">/import-claude copies, in one go</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>On top of that, the /import-claude command opens a window to import Claude Code's settings. According to the announcement, it brings over permissions, environment variables, MCP servers and hooks in one step. Environment variables often hold keys. Before importing, look at what is in your Claude Code settings: all of it will move to the other agent.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to turn it off</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>In ~/.grok/config.toml, each source has its own switch:</p>
+<!-- /wp:paragraph -->
+<!-- wp:code -->
+<pre class="wp-block-code"><code>[compat.claude]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false
+
+[compat.cursor]
+skills = false
+rules = false
+agents = false
+mcps = false
+hooks = false</code></pre>
+<!-- /wp:code -->
+<!-- wp:paragraph -->
+<p>Turn off only what you don't want to share. There are matching environment variables too, from GROK_CLAUDE_SKILLS_ENABLED to GROK_CURSOR_HOOKS_ENABLED.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What RosmarOps tells you</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>If you have Grok Build's terminal tool, the RosmarOps report already counts Claude Code's and Cursor's hooks as commands that Grok Build also runs, while those switches are on. The desktop app still uses the ~/.cursor folder, so RosmarOps finds it just as before.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sources</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Announcement: <a href="https://grok.com/news/cursor-is-now-grok-build">https://grok.com/news/cursor-is-now-grok-build</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Settings reference (compat): <a href="https://docs.grok.com/build/settings/reference">https://docs.grok.com/build/settings/reference</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>App MCP (.cursor/mcp.json): <a href="https://docs.grok.com/build/agents-window/mcp">https://docs.grok.com/build/agents-window/mcp</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Commands (/import-claude): <a href="https://docs.grok.com/build/modes-and-commands">https://docs.grok.com/build/modes-and-commands</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
