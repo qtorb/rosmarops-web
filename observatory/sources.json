@@ -400,7 +400,7 @@
       },
       "public_url": "https://github.com/openclaw/openclaw/releases",
       "fragile": false,
-      "notes": "The CHANGELOG.md is split: each version's line links to CHANGELOG/<version>.md on the same branch, which is read from raw.githubusercontent.com."
+      "notes": "The CHANGELOG.md is split: each version's line links to CHANGELOG/<version>.md on the same branch, which is read from raw.githubusercontent.com. GTM-263: when the GitHub release body only points to that file, the collector reads the file instead."
     },
     {
       "id": "F23",
@@ -793,9 +793,9 @@
       "scope": "grok-bot",
       "method": "page-watch",
       "read": {
-        "url": "https://docs.x.ai/llms.txt"
+        "url": "https://docs.grok.com/llms.txt"
       },
-      "public_url": "https://docs.x.ai/llms.txt",
+      "public_url": "https://docs.grok.com/llms.txt",
       "fragile": false,
       "notes": "GTM-160 (Albert, 14-11): watch only, after CTO-47. Not a changelog: the collector compares today's lines and links that mention Grok Bot with read, rules, settings, connectors, OAuth or scope against every earlier day; a new one goes to new, dated the day it was seen. It never goes to checked or not_checked of the daily."
     },
@@ -1005,10 +1005,10 @@
           "userConfiguredPaths",
           "deniedPaths",
           "chat.agent.sandbox.allowUnsandboxedCommands",
-          "use their own permission checks",
-          "They don't cover servers you start independently",
+          "Tools that don't start operating system processes have their own permission checks",
+          "These controls don't cover servers you start independently",
           "including registry tokens",
-          "provides Git authentication to sandboxed processes"
+          "let sandboxed processes use your credentials for HTTPS Git operations and the GitHub CLI"
         ]
       },
       "public_url": "https://code.visualstudio.com/docs/agents/run/agent-sandboxing.md",

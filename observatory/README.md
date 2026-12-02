@@ -57,3 +57,20 @@ On the Control Baseline page, on each family page (in «Results») and at the en
 - **What's missing for Verified.** Each result page has a section right after the criteria table (`build.min_gap_section`): each criterion in «no answer» (the documentation has to say it) or «no» (the product has to change), with the criterion's text, and the criteria met still without a test of our own. A Verified result shows instead until when, and the Markdown of its badge.
 - The decision, and why there is no «Measured» badge: `docs/decisions/2026-11-30-verified-badge-from-the-data.md`. Tests: `tests/test_minimum_verified.py`.
 
+
+## Source maintenance on 01-12 (GTM-263)
+
+- **F25, Microsoft Agent Framework.** From 18-11 to 30-11 every daily run failed with `git ls-remote: exit 128, Repository not found` for `microsoft/agent-framework`. On 01-12 it opened again with no change in this repository: the run on GitHub Actions reads it without credentials, and GitHub answered «not found» for those days. Nothing changes here.
+- **F22, OpenClaw.**
+  - The GitHub release body now only points to the version's file (`CHANGELOG/<version>.md` on raw.githubusercontent.com). When it does, `collect.version_file()` reads that file instead.
+  - If the file isn't published yet, the body stays as the notes.
+  - On 28-11 and 29-11 the source was closed with «new version without notes»: the tag came out hours before its file and its release.
+- **F46, Grok Bot.** docs.x.ai answers 301 to docs.grok.com.
+  - `read.url` and `public_url` are now `https://docs.grok.com/llms.txt`, and `docs.grok.com` is in the daily's allowed hosts (`daily_check.py` and `wp/mu-plugins/rosmarops-daily.php`).
+  - The collector compares watched items by their route, without the domain (`collect.watch_key()`), so yesterday's pages don't come out as new.
+  - F47 (cursor.com) has no change.
+- **F57, sandbox template github-copilot.** The official page reworded three watched strings, now replaced by today's in `sources.json` and in the template:
+  - «Tools that don't start operating system processes have their own permission checks»;
+  - «These controls don't cover servers you start independently»;
+  - «let sandboxed processes use your credentials for HTTPS Git operations and the GitHub CLI».
+  - Each text of the template was checked against the page on 01-12, so «Por revisar» goes at the next build.

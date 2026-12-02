@@ -409,6 +409,20 @@ class GithubApiNotes(Base):
         self.assertTrue(r["opened"])
         self.assertIn("Cloud tasks toggle", r["new"][0]["text"])
 
+    def test_release_body_that_points_to_the_version_file_reads_the_file(self):
+        # GTM-263 (F22 OpenClaw): the release body only links CHANGELOG/<version>.md; the notes are that file.
+        oc = "https://github.com/openclaw/openclaw.git"
+        f = "https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.11.13.md"
+        self.releases["openclaw/openclaw"] = {"v2026.11.13": f"## OpenClaw v2026.11.13\n- [Changelog]({f}) — plain Markdown"}
+        r = self.run_src(src("F22"), {oc: ["v2026.11.13"]}, {(oc, "v2026.11.13"): ("2026-11-30", "")},
+                         {f: "<!-- mirror -->\n\n## 2026.11.13\n\n- Adds MCP Relay, off by default"})
+        self.assertTrue(r["opened"])
+        self.assertIn("MCP Relay", r["new"][0]["text"])
+        self.assertNotIn("plain Markdown", r["new"][0]["text"])
+        # the file not there yet: the release body stays
+        r = self.run_src(src("F22"), {oc: ["v2026.11.13"]}, {(oc, "v2026.11.13"): ("2026-11-30", "")}, {})
+        self.assertIn("plain Markdown", r["new"][0]["text"])
+
     def test_one_api_read_per_repository(self):
         self.releases["cline/cline"] = {"v4.2.0": "a", "v4.1.9": "b"}
         self.run_src(src("F7"), {CLINE: ["v4.2.0", "v4.1.9"]},
@@ -945,7 +959,7 @@ class PageWatch(Base):
         self.assertEqual(collect.watch_items(CURSOR_API), [])  # Grok Bot without a watch word; script ignored
 
     def test_first_reading_is_the_baseline(self):
-        r = self.run_watch("F46", {"https://docs.x.ai/llms.txt": LLMS})
+        r = self.run_watch("F46", {"https://docs.grok.com/llms.txt": LLMS})
         self.assertTrue(r["opened"])
         self.assertEqual((r["new"], r["latest"], r["latest_date"], r["date_is_detection"]), ([], None, None, True))
         self.assertEqual(len(r["watched"]), 1)
@@ -962,9 +976,22 @@ class PageWatch(Base):
 
     def test_new_llms_page(self):
         page = LLMS + "- [Reference — Connectors API](https://docs.x.ai/grok-bot/connectors-api.md)\n"
-        r = self.run_watch("F46", {"https://docs.x.ai/llms.txt": page}, collect.watch_items(LLMS))
+        r = self.run_watch("F46", {"https://docs.grok.com/llms.txt": page}, collect.watch_items(LLMS))
         self.assertEqual([e["text"] for e in r["new"]],
                          ["Grok Bot › - [Reference — Connectors API](https://docs.x.ai/grok-bot/connectors-api.md)"])
+
+    def test_same_route_on_a_new_domain_is_not_new(self):
+        # GTM-263: docs.x.ai answers 301 to docs.grok.com; yesterday's pages come back with the new domain.
+        seen = collect.watch_items(LLMS)
+        moved = LLMS.replace("https://docs.x.ai/", "https://docs.grok.com/")
+        r = self.run_watch("F46", {"https://docs.grok.com/llms.txt": moved}, seen)
+        self.assertTrue(r["opened"])
+        self.assertEqual(r["new"], [])
+        self.assertEqual(r["watched"], ["Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"])
+        page = moved + "- [Reference — Connectors API](https://docs.grok.com/grok-bot/connectors-api.md)\n"
+        r = self.run_watch("F46", {"https://docs.grok.com/llms.txt": page}, seen)
+        self.assertEqual([e["text"] for e in r["new"]],
+                         ["Grok Bot › - [Reference — Connectors API](https://docs.grok.com/grok-bot/connectors-api.md)"])
 
     def test_unreadable_page_closes_the_source(self):
         r = self.run_watch("F47", {"https://cursor.com/docs/api": collect.ReadError("https://cursor.com/docs/api: HTTP 403")})
@@ -979,7 +1006,7 @@ class PageWatch(Base):
             self.assertEqual(collect.previous_watched(d, "2026-01-15"), {"F46": {"a", "b"}})
 
     def test_output_with_watched_validates(self):
-        r = self.run_watch("F46", {"https://docs.x.ai/llms.txt": LLMS})
+        r = self.run_watch("F46", {"https://docs.grok.com/llms.txt": LLMS})
         base = collect.blank(src("F1"), "curl") | {"opened": True}
         out = {"date": "2026-01-15", "collected_at": "2026-01-15T05:30:00Z", "opened": 47, "total": 47,
                "sources": [dict(base, id=f"F{i}") for i in range(1, 46)] + [r, dict(r, id="F47")]}
@@ -1044,7 +1071,7 @@ class SourcesFile(unittest.TestCase):
         f44 = src("F44")
         self.assertEqual((f44["name"], f44["scope"], f44["method"], f44["read"]["urls"]), ("Grok Build", "grok-build", "changelog-web", ["https://x.ai/changelog/build"]))
         self.assertTrue(daily_check.host_allowed(f44["public_url"]))
-        for i, url in (("F46", "https://docs.x.ai/llms.txt"), ("F47", "https://cursor.com/docs/api")):
+        for i, url in (("F46", "https://docs.grok.com/llms.txt"), ("F47", "https://cursor.com/docs/api")):
             w = src(i)
             self.assertEqual((w["scope"], w["method"], w["read"], w["public_url"], w["fragile"]),
                              ("grok-bot", "page-watch", {"url": url}, url, False), i)

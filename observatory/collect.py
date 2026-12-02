@@ -642,8 +642,15 @@ def read_page_watch(src, since, terms):
     res["date_is_detection"] = True
     seen = PREVIOUS_WATCHED.get(src["id"])
     if seen is not None:
-        res["new"] = [{"date": today(), "version": None, "text": trim(i)} for i in res["watched"] if i not in seen]
+        seen = {watch_key(i) for i in seen}
+        res["new"] = [{"date": today(), "version": None, "text": trim(i)} for i in res["watched"] if watch_key(i) not in seen]
     return res
+
+
+def watch_key(item):
+    """A watched item compared by its route, without the domain (GTM-263: docs.x.ai moved to docs.grok.com with the same
+    pages, which must not come out as new)."""
+    return re.sub(r"https?://[^/\s)]+", "", item)
 
 
 def notes_for(version, tag_text, notes, git_url=None):
@@ -653,7 +660,7 @@ def notes_for(version, tag_text, notes, git_url=None):
         if n == "github-api":
             body = github_releases(git_url).get(version, "") if git_url else ""
             if body:
-                return body
+                return version_file(body, version) or body
             continue
         if n == "tag":
             if tag_text:
@@ -688,6 +695,20 @@ def notes_for(version, tag_text, notes, git_url=None):
         if body_has_text(body):
             return " ".join(body)
     return ""
+
+
+def version_file(body, version):
+    """GTM-263 (F22 OpenClaw): a release body that only points to the version's own changelog file
+    (raw.githubusercontent.com/<owner>/<repo>/<branch>/CHANGELOG/<version>.md) gives way to that file, read without its
+    first line. '' if the body has no such link or the file can't be read."""
+    num = version_number(version)
+    m = re.search(r"\((https://raw\.githubusercontent\.com/[^)\s]+/CHANGELOG/v?" + re.escape(num) + r"\.md)\)", body)
+    if not m:
+        return ""
+    try:
+        return " ".join(page_lines(http_get(m.group(1)))[1:])
+    except ReadError:
+        return ""
 
 
 def body_has_text(body):
