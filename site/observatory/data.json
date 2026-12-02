@@ -1931,6 +1931,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-codex-0-173-0-mcp-shared",
+          "version": "rust-v0.173.0",
+          "date": "2026-12-02",
+          "category": "mcp",
+          "before": {
+            "en": "Before rust-v0.173.0, the Codex release notes did not say that Codex shares MCP connections by default.",
+            "es": "Antes de rust-v0.173.0, las notas de versión de Codex no decían que Codex comparte por defecto las conexiones MCP.",
+            "ca": "Abans de rust-v0.173.0, les notes de versió de Codex no deien que Codex comparteix per defecte les connexions MCP."
+          },
+          "after": {
+            "en": "From rust-v0.173.0, Codex shares MCP connections by default and its command and MCP tool hooks can block a tool when a PreToolUse check fails, according to the release notes.",
+            "es": "Desde rust-v0.173.0, Codex comparte por defecto las conexiones MCP y sus hooks de comandos y de herramientas MCP pueden bloquear una herramienta cuando falla una comprobación PreToolUse, según las notas de versión.",
+            "ca": "Des de rust-v0.173.0, Codex comparteix per defecte les connexions MCP i els seus hooks d'ordres i d'eines MCP poden bloquejar una eina quan falla una comprovació PreToolUse, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
