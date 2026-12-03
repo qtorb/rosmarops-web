@@ -154,6 +154,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-113-browser",
+      "version": "1.0.113",
+      "date": "2026-11-17",
+      "category": "permissions",
+      "before": {
+        "en": "Before 1.0.113, the GitHub Copilot CLI changelog lists no managed setting to disable built-in Browser Use.",
+        "es": "Antes de 1.0.113, el changelog de GitHub Copilot CLI no recoge ningún ajuste gestionado para desactivar Browser Use integrado.",
+        "ca": "Abans de 1.0.113, el changelog de GitHub Copilot CLI no recull cap ajust gestionat per desactivar Browser Use integrat."
+      },
+      "after": {
+        "en": "From 1.0.113, administrators can disable built-in Browser Use in GitHub Copilot CLI with the managed setting features.browserUse, including in running sessions, according to the changelog.",
+        "es": "Desde 1.0.113, los administradores pueden desactivar Browser Use integrado en GitHub Copilot CLI con el ajuste gestionado features.browserUse, también en sesiones en curso, según el changelog.",
+        "ca": "Des de 1.0.113, els administradors poden desactivar Browser Use integrat a GitHub Copilot CLI amb l'ajust gestionat features.browserUse, també en sessions en curs, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

@@ -48,7 +48,62 @@
     ]
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-grok-build-1-0-95-plan",
+      "version": "1.0.95",
+      "date": "2026-11-30",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before 1.0.95, approving a plan in Grok Build switched the permission mode to ask, according to the 1.0.95 changelog.",
+        "es": "Antes de 1.0.95, aprobar un plan en Grok Build cambiaba el modo de permisos a ask, según el changelog de la versión 1.0.95.",
+        "ca": "Abans de 1.0.95, aprovar un pla a Grok Build canviava el mode de permisos a ask, segons el changelog de la versió 1.0.95."
+      },
+      "after": {
+        "en": "From 1.0.95, approving a plan keeps the permission mode the plan was entered from, including Auto-review, according to the changelog.",
+        "es": "Desde 1.0.95, aprobar un plan mantiene el modo de permisos desde el que se entró en el plan, incluido Auto-review, según el changelog.",
+        "ca": "Des de 1.0.95, aprovar un pla manté el mode de permisos des del qual s'hi va entrar, inclòs Auto-review, segons el changelog."
+      },
+      "source": {
+        "url": "https://x.ai/changelog/build",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-grok-build-2-0-6-sandbox",
+      "version": "2.0.6",
+      "date": "2026-12-01",
+      "category": "sandbox",
+      "before": {
+        "en": "Before 2.0.6, the Grok Build changelog lists no entry for grok --sandbox enabled starting the workspace sandbox.",
+        "es": "Antes de 2.0.6, el changelog de Grok Build no recoge que grok --sandbox enabled inicie el sandbox del espacio de trabajo.",
+        "ca": "Abans de 2.0.6, el changelog de Grok Build no recull que grok --sandbox enabled iniciï el sandbox de l'espai de treball."
+      },
+      "after": {
+        "en": "From 2.0.6, grok --sandbox enabled starts the workspace sandbox, according to the changelog.",
+        "es": "Desde 2.0.6, grok --sandbox enabled inicia el sandbox del espacio de trabajo, según el changelog.",
+        "ca": "Des de 2.0.6, grok --sandbox enabled inicia el sandbox de l'espai de treball, segons el changelog."
+      },
+      "source": {
+        "url": "https://x.ai/changelog/build",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "default_mode": {
     "name": "default",
