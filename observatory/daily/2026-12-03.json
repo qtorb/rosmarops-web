@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-03",
+  "reviewed_at": "2026-12-03T07:16:54Z",
+  "status": "incomplete",
+  "items": [
+    {
+      "source_url": "https://code.claude.com/docs/en/changelog#2-1-335",
+      "source_date": "2026-12-03",
+      "subject": "Claude Code",
+      "identifier": null,
+      "text": {
+        "en": "Claude Code 2.1.335, dated 3 December 2026, can register a remote MCP server from the terminal as a claude.ai connector on paid plans, according to its changelog.",
+        "es": "Claude Code 2.1.335, del 3 de diciembre de 2026, puede registrar desde la terminal un servidor MCP remoto como conector de claude.ai en planes de pago, según su changelog.",
+        "ca": "Claude Code 2.1.335, del 3 de desembre de 2026, pot registrar des del terminal un servidor MCP remot com a connector de claude.ai en plans de pagament, segons el seu changelog."
+      }
+    },
+    {
+      "source_url": "https://kiro.dev/changelog/",
+      "source_date": "2026-12-02",
+      "subject": "Kiro",
+      "identifier": null,
+      "text": {
+        "en": "Kiro IDE 1.6.32, dated 2 December 2026, brings Workspace Trust fixes and changes how it handles MCP install links and invalid MCP server URLs, according to its changelog.",
+        "es": "Kiro IDE 1.6.32, del 2 de diciembre de 2026, trae correcciones de Workspace Trust y cambia cómo trata los enlaces de instalación MCP y las URL de servidores MCP no válidas, según su changelog.",
+        "ca": "Kiro IDE 1.6.32, del 2 de desembre de 2026, porta correccions de Workspace Trust i canvia com tracta els enllaços d'instal·lació MCP i els URL de servidors MCP no vàlids, segons el seu changelog."
+      }
+    },
+    {
+      "source_url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.48",
+      "source_date": "2026-12-02",
+      "subject": "CrewAI",
+      "identifier": null,
+      "text": {
+        "en": "CrewAI 1.15.48, dated 2 December 2026, can stop a conversation turn to ask for approval before running listed tools, according to its release notes.",
+        "es": "CrewAI 1.15.48, del 2 de diciembre de 2026, puede detener un turno de conversación para pedir aprobación antes de ejecutar las herramientas indicadas, según sus notas de versión.",
+        "ca": "CrewAI 1.15.48, del 2 de desembre de 2026, pot aturar un torn de conversa per demanar aprovació abans d'executar les eines indicades, segons les seves notes de versió."
+      }
+    },
+    {
+      "source_url": "https://osv.dev/vulnerability/GHSA-wfmg-598x-58c5",
+      "source_date": "2026-12-03",
+      "subject": "KiCad MCP Pro",
+      "identifier": "GHSA-wfmg-598x-58c5",
+      "text": {
+        "en": "CVE-2026-141546 and GHSA-wfmg-598x-58c5, of 2 and 3 December 2026, cover file writes outside the workspace root by variant export tools of KiCad MCP Pro before 4.20.1.",
+        "es": "CVE-2026-141546 y GHSA-wfmg-598x-58c5, del 2 y 3 de diciembre de 2026, tratan de escrituras de ficheros fuera de la raíz del espacio de trabajo por las herramientas de exportación de variantes de KiCad MCP Pro anteriores a 4.20.1.",
+        "ca": "CVE-2026-141546 i GHSA-wfmg-598x-58c5, del 2 i 3 de desembre de 2026, tracten d'escriptures de fitxers fora de l'arrel de l'espai de treball per les eines d'exportació de variants de KiCad MCP Pro anteriors a 4.20.1."
+      }
+    },
+    {
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142216",
+      "source_date": "2026-12-02",
+      "subject": "gemini-mcp-tool",
+      "identifier": "CVE-2026-142216",
+      "text": {
+        "en": "CVE-2026-142216, in NVD on 2 December 2026, covers argument injection in gemini-mcp-tool through 1.1.8 that can pass Gemini CLI options, including auto-approve mode, through the model parameter.",
+        "es": "CVE-2026-142216, en NVD el 2 de diciembre de 2026, trata de una inyección de argumentos en gemini-mcp-tool hasta 1.1.8 que puede pasar opciones de Gemini CLI, incluido su modo de autoaprobación, por el parámetro model, según NVD.",
+        "ca": "CVE-2026-142216, a NVD el 2 de desembre de 2026, tracta d'una injecció d'arguments a gemini-mcp-tool fins a 1.1.8 que pot passar opcions de Gemini CLI, inclòs el seu mode d'autoaprovació, pel paràmetre model, segons NVD."
+      }
+    }
+  ],
+  "checked": [
+    {
+      "name": "Claude Code",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "latest_seen": "2.1.335",
+      "latest_date": "2026-12-03"
+    },
+    {
+      "name": "Cursor",
+      "url": "https://cursor.com/changelog",
+      "latest_seen": "Voice Chat with Agents",
+      "latest_date": "2026-11-06"
+    },
+    {
+      "name": "OpenAI Codex",
+      "url": "https://github.com/openai/codex/releases",
+      "latest_seen": "rust-v0.173.0",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Google Antigravity",
+      "url": "https://antigravity.google/docs/changelog",
+      "latest_seen": "v2.37.0",
+      "latest_date": "2026-11-30"
+    },
+    {
+      "name": "Hermes Agent",
+      "url": "https://github.com/NousResearch/hermes-agent/releases",
+      "latest_seen": "v0.23.6",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "GitHub Copilot",
+      "url": "https://github.blog/changelog/",
+      "latest_seen": "",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Cline",
+      "url": "https://github.com/cline/cline/releases",
+      "latest_seen": "v4.1.28",
+      "latest_date": "2026-11-26"
+    },
+    {
+      "name": "Continue",
+      "url": "https://github.com/continuedev/continue/releases",
+      "latest_seen": "v2.1.0-vscode",
+      "latest_date": "2026-06-19"
+    },
+    {
+      "name": "Kanvas",
+      "url": "https://github.com/XMihura/Kanvas/blob/main/CHANGELOG.md",
+      "latest_seen": "v0.5.0",
+      "latest_date": "2026-11-09"
+    },
+    {
+      "name": "OpenSSF malicious-packages",
+      "url": "https://github.com/ossf/malicious-packages",
+      "latest_seen": "",
+      "latest_date": "2026-12-03"
+    },
+    {
+      "name": "Gemini CLI",
+      "url": "https://github.com/google-gemini/gemini-cli/releases",
+      "latest_seen": "v0.72.0",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "GitHub Copilot CLI",
+      "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+      "latest_seen": "1.0.119",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Claude desktop",
+      "url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "latest_seen": "",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "OSV npm and PyPI",
+      "url": "https://osv.dev/list?ecosystem=npm",
+      "latest_seen": "",
+      "latest_date": "2026-12-03"
+    },
+    {
+      "name": "NVD",
+      "url": "https://nvd.nist.gov/vuln/search",
+      "latest_seen": "",
+      "latest_date": "2026-12-03"
+    },
+    {
+      "name": "OpenCode",
+      "url": "https://github.com/anomalyco/opencode/releases",
+      "latest_seen": "v2.4.4",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Kiro",
+      "url": "https://kiro.dev/changelog/",
+      "latest_seen": "1.6.32",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Devin Desktop",
+      "url": "https://docs.devin.ai/desktop/changelog",
+      "latest_seen": "v3.16.11",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Goose",
+      "url": "https://github.com/aaif-goose/goose/releases",
+      "latest_seen": "v1.61.1",
+      "latest_date": "2026-11-25"
+    },
+    {
+      "name": "Devin (cloud)",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "latest_seen": "",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "Codex cloud",
+      "url": "https://developers.openai.com/codex/changelog",
+      "latest_seen": "",
+      "latest_date": "2026-08-19"
+    },
+    {
+      "name": "OpenClaw",
+      "url": "https://github.com/openclaw/openclaw/releases",
+      "latest_seen": "v2026.12.1",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "LangGraph",
+      "url": "https://github.com/langchain-ai/langgraph/releases",
+      "latest_seen": "1.2.25",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "CrewAI",
+      "url": "https://github.com/crewAIInc/crewAI/releases",
+      "latest_seen": "1.15.48",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Microsoft Agent Framework",
+      "url": "https://github.com/microsoft/agent-framework/releases",
+      "latest_seen": "python-1.26.0",
+      "latest_date": "2026-11-12"
+    },
+    {
+      "name": "MCP specification",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases",
+      "latest_seen": "2026-07-28",
+      "latest_date": "2026-07-28"
+    },
+    {
+      "name": "VS Code",
+      "url": "https://code.visualstudio.com/updates",
+      "latest_seen": "1.149",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "latest_seen": "2026.11.30",
+      "latest_date": "2026-11-30"
+    },
+    {
+      "name": "Muse Code",
+      "url": "https://dev.meta.ai/docs/muse-code/changelog",
+      "latest_seen": "1.4.25",
+      "latest_date": "2026-12-03"
+    },
+    {
+      "name": "n8n",
+      "url": "https://docs.n8n.io/release-notes/",
+      "latest_seen": "n8n@3.5.1",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "TRAE",
+      "url": "https://docs.trae.cn/ide/changelog",
+      "latest_seen": "v3.4.21",
+      "latest_date": "2026-11-17"
+    },
+    {
+      "name": "Qwen Code",
+      "url": "https://github.com/QwenLM/qwen-code/releases",
+      "latest_seen": "v0.29.3",
+      "latest_date": "2026-12-03"
+    },
+    {
+      "name": "Kimi Code",
+      "url": "https://moonshotai.github.io/kimi-code/en/release-notes/changelog",
+      "latest_seen": "@moonshot-ai/kimi-code@2.8.1",
+      "latest_date": "2026-11-26"
+    },
+    {
+      "name": "CodeBuddy",
+      "url": "https://www.codebuddy.cn/docs/cli/release-notes/README",
+      "latest_seen": "v2.188.1",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "Qoder CN",
+      "url": "https://changelog.qoder.cn/",
+      "latest_seen": "1.42.2",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "Aider",
+      "url": "https://github.com/Aider-AI/aider/releases",
+      "latest_seen": "v0.86.2",
+      "latest_date": "2026-02-12"
+    },
+    {
+      "name": "OpenHands",
+      "url": "https://github.com/OpenHands/OpenHands/releases",
+      "latest_seen": "v1.48.0",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Amp",
+      "url": "https://ampcode.com/news",
+      "latest_seen": "",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Warp",
+      "url": "https://docs.warp.dev/changelog/2026/",
+      "latest_seen": "2026.11.19",
+      "latest_date": "2026-11-19"
+    },
+    {
+      "name": "Junie",
+      "url": "https://junie.jetbrains.com/whats-new",
+      "latest_seen": "26.11.4",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "Kilo Code",
+      "url": "https://github.com/Kilo-Org/kilocode/releases",
+      "latest_seen": "v7.8.40",
+      "latest_date": "2026-11-27"
+    },
+    {
+      "name": "Grok Build",
+      "url": "https://x.ai/changelog/build",
+      "latest_seen": "2.0.7",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Grok Bot",
+      "url": "https://x.ai/changelog/bot",
+      "latest_seen": "1.6.0",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "Orca",
+      "url": "https://github.com/stablyai/orca/releases",
+      "latest_seen": "v1.4.287",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Paseo",
+      "url": "https://github.com/getpaseo/paseo/releases",
+      "latest_seen": "v0.18.2",
+      "latest_date": "2026-11-30"
+    },
+    {
+      "name": "Claude Squad",
+      "url": "https://github.com/smtg-ai/claude-squad/releases",
+      "latest_seen": "v1.0.20",
+      "latest_date": "2026-08-20"
+    },
+    {
+      "name": "OpenAI Agents SDK",
+      "url": "https://github.com/openai/openai-agents-python/releases",
+      "latest_seen": "v0.26.2",
+      "latest_date": "2026-12-01"
+    },
+    {
+      "name": "Make",
+      "url": "https://help.make.com/2026",
+      "latest_seen": "",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Multica",
+      "url": "https://multica.ai/changelog",
+      "latest_seen": "v0.14.0",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "Lindy",
+      "url": "https://www.lindy.ai/changelog",
+      "latest_seen": "",
+      "latest_date": "2026-11-20"
+    },
+    {
+      "name": "Relevance AI",
+      "url": "https://relevanceai.com/docs/changelog",
+      "latest_seen": "",
+      "latest_date": "2026-11-02"
+    },
+    {
+      "name": "Gumloop",
+      "url": "https://gumloop.com/changelog",
+      "latest_seen": "14.3.0",
+      "latest_date": "2026-11-27"
+    },
+    {
+      "name": "Dify",
+      "url": "https://github.com/langgenius/dify/releases",
+      "latest_seen": "1.20.0",
+      "latest_date": "2026-11-18"
+    },
+    {
+      "name": "OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot/releases",
+      "latest_seen": "v1.2.8",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "SenseLab",
+      "url": "https://github.com/raia-live/amfs/tags",
+      "latest_seen": "v0.3.6",
+      "latest_date": "2026-07-20"
+    }
+  ],
+  "held": [
+    {
+      "text_en": "OpenCode v2.4.4, dated 2 December 2026, lets plugins using the session.http.request hook answer model HTTP requests directly, according to its release notes.",
+      "source_url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "GitHub Copilot CLI 1.0.119, dated 2 December 2026, adds a Change session directory tool, enabled in Settings, that moves the session's tools to another existing directory, according to its changelog.",
+      "source_url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "Orca v1.4.287, dated 2 December 2026, restores its Antigravity usage meter behind a toggle that is off by default, according to its release notes.",
+      "source_url": "https://github.com/stablyai/orca/releases/tag/v1.4.287",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "GitHub Copilot CLI 1.0.118, dated 1 December 2026, adds COPILOT_ALLOW_PROCESS_SPAWN=0 to stop its runtime from launching child processes, according to its changelog.",
+      "source_url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "Grok Build 2.0.6, dated 1 December 2026, starts the workspace sandbox with grok --sandbox enabled, according to its changelog.",
+      "source_url": "https://x.ai/changelog/build",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "OpenAI Agents SDK 0.26.2, dated 1 December 2026, fixes running a previously rejected tool call after a change to the tool's approval default, according to its release notes.",
+      "source_url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "Qoder CN CLI 1.1.103, dated 1 December 2026, lets companies control CLI use per device through an MDM policy file, according to its changelog.",
+      "source_url": "https://changelog.qoder.cn/",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "Orca v1.4.285, dated 1 December 2026, adds MCP server support across Orca, according to its release notes.",
+      "source_url": "https://github.com/stablyai/orca/releases/tag/v1.4.285",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "GHSA-xhqj-2fcc-8vf7, published 2 December 2026, says files hidden with ignore in the AG2 and AutoGen SandboxShellTool stay readable through recursive grep or diff in readonly mode, according to OSV.",
+      "source_url": "https://osv.dev/vulnerability/GHSA-xhqj-2fcc-8vf7",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-142180, in NVD on 2 December 2026, covers server-side request forgery in the FileUrl source of crewai-files through 1.15.47, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142180",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-76092, CVE-2026-76093, CVE-2026-76094, CVE-2026-76095, CVE-2026-76097 and CVE-2026-76099, in NVD on 2 December 2026, cover MCP Gateway before 0.43.1, including endpoints without authentication in container mode.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-76099",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-76811, CVE-2026-76812, CVE-2026-76813, CVE-2026-76895, CVE-2026-76896, CVE-2026-76897 and CVE-2026-92146, in NVD on 2 December 2026, cover request forgery and other flaws in CKAN MCP Server.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92146",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-142158, in NVD on 2 December 2026, covers Mission MCP (@gomission/mcp) skipping its confirmation hold for compound-named wrapped tools, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142158",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-142487, in NVD on 2 December 2026, covers code execution through the joinly-settings header in the Joinly MCP server 0.3.2 before 0.5.4, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142487",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-142134, in NVD on 2 December 2026, covers an uncontrolled search path in AWS HealthOmics MCP Server before 0.1.10, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142134",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-142221 and CVE-2026-142222, in NVD on 2 December 2026, cover cross-site request forgery and stored scripting in mcp-documentation-server through 1.15.3, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142222",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-142224 and CVE-2026-142225, in NVD on 2 December 2026, cover a validation bypass in explain_sql and a regular expression denial of service in DBHub, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142225",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "MAL-2026-20959, published 2 December 2026, reports malicious code in the npm package @levra7/opencode-telegram-bot, according to OSV.",
+      "source_url": "https://osv.dev/vulnerability/MAL-2026-20959",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "MAL-2026-20962, MAL-2026-20967, MAL-2026-20969, MAL-2026-20970, MAL-2026-20972 to MAL-2026-20978, published 2 December 2026, report malicious code in eleven npm MCP server packages, according to OSV.",
+      "source_url": "https://osv.dev/list?ecosystem=npm",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "CVE-2026-136657, in NVD on 2 December 2026, covers server-side request forgery through user-supplied MCP server URLs in IBM ContextForge MCP Gateway, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136657",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "MAL-2026-20943, published 1 December 2026, reports malicious code in the npm package @go-gost/mcp-linux-arm64, according to OSV.",
+      "source_url": "https://osv.dev/vulnerability/MAL-2026-20943",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "MAL-2026-20882, published 1 December 2026, reports malicious code in the npm package tnl-agent, according to OSV.",
+      "source_url": "https://osv.dev/vulnerability/MAL-2026-20882",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "MAL-2026-20854, published 1 December 2026, reports malicious code in the npm package oh-skillhub, according to OSV.",
+      "source_url": "https://osv.dev/vulnerability/MAL-2026-20854",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "CVE-2026-140426, in NVD on 1 December 2026, covers a project allowlist bypass through CI catalog tools in gitlab-mcp 2.1.26 before 3.0.0, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140426",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "CVE-2026-140133, in NVD on 1 December 2026, covers code injection in the CodeExecutor of mcp-use up to 1.7.1, according to NVD.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-140133",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "CVE-2026-141281 and CVE-2026-141287, in NVD on 1 December 2026, cover unchecked routes and channel ids in Postiz publishing, reachable also through its MCP tools.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141287",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "CVE-2026-120628 and CVE-2026-128877, in NVD on 3 December 2026, cover MCP tool request handling in IBM Langflow OSS 1.0.0 through 1.13.0.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128877",
+      "rule": 11,
+      "reason": "Langflow has no file in observatory/data/agents/ and is not a package, extension or MCP server the tracked agents use."
+    },
+    {
+      "text_en": "CVE-2026-142227, in NVD on 2 December 2026, covers revoked MCP tool access kept through a partner whitelist in HKUDS DeepTutor through 1.7.4.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142227",
+      "rule": 11,
+      "reason": "DeepTutor has no file in observatory/data/agents/ and is not a package, extension or MCP server the tracked agents use."
+    },
+    {
+      "text_en": "CVE-2026-142275, in NVD on 2 December 2026, covers an open redirect in the MCP OAuth flow of Filestash before commit a634722.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142275",
+      "rule": 11,
+      "reason": "Filestash is a file manager with an MCP endpoint, not a package, extension or MCP server the tracked agents use."
+    },
+    {
+      "text_en": "GHSA-rxm2-55pg-68q6, published 3 December 2026, covers forged _bsontype objects in mongoose.",
+      "source_url": "https://osv.dev/vulnerability/GHSA-rxm2-55pg-68q6",
+      "rule": 11,
+      "reason": "mongoose is not a package, extension or MCP server specific to the tracked agents."
+    },
+    {
+      "text_en": "CVE-2026-139810, CVE-2026-142838, CVE-2026-142919 and CVE-2026-142107 cover the Linux kernel and gtk-vnc.",
+      "source_url": "https://nvd.nist.gov/vuln/search",
+      "rule": 11,
+      "reason": "They matched MCP, Claude Code, Copilot or Cursor only through words in their descriptions; not the agents or packages they use."
+    },
+    {
+      "text_en": "OpenSSF lists gemini-computer-use and helper-agent as malware on 2 December 2026.",
+      "source_url": "https://github.com/ossf/malicious-packages",
+      "rule": 4,
+      "reason": "No MAL-YYYY identifier from a public registry yet; only MAL-0000-ghsa-malware ids."
+    }
+  ],
+  "not_checked": [
+    "Paradev"
+  ],
+  "summary_ref": "docs/observatorio/2026-12-03.md"
+}
