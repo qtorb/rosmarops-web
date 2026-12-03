@@ -2,7 +2,7 @@
 
 > The main pages of rosmarops.com in one file, in English. Each section gives its source address and, when the page has one, its date.
 
-## Claude Code, Cursor, Codex, Gemini: see what they can do on your computer.
+## Claude Code, Codex, Grok Build, Gemini: see what they can do on your computer.
 Source: https://rosmarops.com/
 
 Free · Open source · Read-only
@@ -32,7 +32,7 @@ Goes online
 #### They search the internet without asking your permission
 Web search comes turned on by default. A search can send out part of what the agent has read.
 Gemini CLI · Grok Build
-RosmarOps checks these twelve: Claude Code · Cursor · Hermes Agent · Codex · Grok Build · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your space
+RosmarOps checks these twelve: Claude Code · Grok Build (ex Cursor) · Hermes Agent · Codex · Grok Build CLI · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your space
 See each agent in the Observatory
 And on my computer?
 ### What you see above is how they come. Yours may be different.
@@ -77,7 +77,7 @@ RosmarOps reads the configuration of your AI coding agents and draws an exposure
 ### One score per agent
 RosmarOps gives each agent it evaluates its own Agent Posture Score, out of 100. Higher is better.
 ### Which agents are scored
-It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet: the report lists them as detected, not evaluated yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. The report says so. By default, Grok Build also loads the MCP servers, hooks, rules and instructions of Claude Code and Cursor, so its score counts them too.
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet: the report lists them as detected, not evaluated yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. The report says so. By default, Grok Build also loads the MCP servers, hooks, rules and instructions of Claude Code and Cursor, so its score counts them too.
 ### The band comes from the traffic light
 The score never contradicts the agent's own traffic light, because that agent's worst finding sets the band and the score moves inside it:
 - 0–49, red: Exposed.
@@ -171,7 +171,7 @@ Only with your permission, and never your keys. It can send three things, always
 ### Does it change anything on my machine?
 No. It only writes its own reports to its own folder. RosmarOps suggests; you make the change.
 ### Which agents does it evaluate?
-It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Cursor, Hermes Agent, Codex, Grok Build, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
 ### Can I use it on a work computer?
 Yes, but tell your security team first. To look for keys, RosmarOps reads the files in your code projects, and some security systems flag many file reads in a short time. It does not open images, documents or other binary files, and it never changes or sends anything without your permission.
 ### What does it actually look at?
@@ -209,7 +209,7 @@ Updated: 2026-11-26
 
 Observatory · Agent map
 We install each agent as it comes, on the same test computer, and measure what it can do on its own: read your files, run programs, send data out or change what other agents do.
-As they come, Cline in VS Code, Hermes Agent, Codex, Antigravity CLI and GitHub Copilot in VS Code can change other agents' settings or instructions without asking anyone. For Claude Code and Cursor, another AI model decides.
+As they come, Cline in VS Code, Hermes Agent, Codex, Antigravity CLI and GitHub Copilot in VS Code can change other agents' settings or instructions without asking anyone. For Claude Code and Grok Build (ex Cursor), another AI model decides.
 What it's for
 - To choose. Before you install an agent, see what each one can do as it comes.
 - To know what to watch. If you already use one, see what it does without asking you: read your whole disk, run programs or send data out.
@@ -426,7 +426,7 @@ RosmarOps tells you which MCP servers each of your agents has, which file config
 It reads the MCP configuration of Claude Code, Cursor, Cline, Codex, Grok Build, Gemini CLI, GitHub Copilot, Antigravity CLI and Hermes Agent.
 ### Read more
 - What Claude Code can do on your computer
-- What Cursor can do on your computer
+- What Grok Build (ex Cursor) can do on your computer
 - What can Claude Code subagents do without asking you?
 - Can one AI agent change another agent's configuration?
 - Download RosmarOps
@@ -511,7 +511,7 @@ RosmarOps Academy is where RosmarOps teaches what it knows about AI agents: a st
 - To decide for yourself what you let it do, instead of staying with what it ships with.
 - To understand your RosmarOps report and know what to change first.
 ### Who it is for
-For anyone who uses Claude Code, Cursor, Codex or another AI agent to program or to work. You do not need to know how to program: every technical word is explained the first time it appears.
+For anyone who uses Claude Code, Grok Build (ex Cursor), Codex or another AI agent to program or to work. You do not need to know how to program: every technical word is explained the first time it appears.
 ### An example to start with
 Imagine you call a painter to paint your flat while you're away. You give them the key to the front door. Inside are your car keys, your bank card and a notebook with your passwords. You can ask them to call you before opening each drawer, or let them get on with it. An AI agent is similar: an artificial intelligence program that doesn't just answer, it also does things for you on your computer, like reading files, running commands or using your accounts. Some of them it does without asking you. Most of the time that saves you time. But if those files hold a key to your bank or your online shop, what the agent can do without asking you is also what someone who manages to trick it could do.
 ### The course
@@ -536,6 +536,8 @@ Coming soon
 Start with lesson 1
 ### Videos
 Three or four minutes each, with its transcript.
+### When another program launches your AI agents
+Orchestrators, workflow automation and no-code builders launch AI agents for you. Seven yes-or-no questions to know what those agents can do without asking you. · 1:47
 ### Your AI agent now has a computer of its own. Who is in charge of it?
 Meta Muse and Microsoft Copilot Autopilot give the AI agent its own computer in the cloud. Five questions to ask its documentation before you connect your accounts. · 1:37
 ### Use AI agents. You decide.

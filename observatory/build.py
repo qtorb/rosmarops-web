@@ -311,6 +311,8 @@ def software_app(a):
         "applicationCategory": app_category(a),
         "operatingSystem": ", ".join(os_names[p] for p in ag["platforms"]),
         "author": {"@type": "Organization", "name": ag["vendor"]},
+        # GTM-267 (Albert, 02-12): Cursor is now Grok Build; its page keeps the old name for search engines and assistants
+        **({"alternateName": "Cursor"} if ag["id"] == "cursor" else {}),
     }
 
 
