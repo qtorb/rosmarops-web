@@ -233,23 +233,25 @@ class ChangelogWeb(Base):
     CURSOR_CLI = ("<html><body><h2>v2026.01.14</h2><h3>Hooks</h3><p>Hooks fire for subagents.</p>"
                   "<h2>v2026.01.02</h2><p>Old.</p></body></html>")
 
-    def test_rss_cli_page_and_calendar_versions(self):
-        # GTM-158: Cursor's changelog from its RSS feed (no versions: the title is the label), the CLI from its page
-        pages = {"https://cursor.com/changelog/rss.xml": self.CURSOR_RSS, "https://cursor.com/docs/cli/changelog": self.CURSOR_CLI}
+    def test_rss_and_advisories_without_the_cli_page(self):
+        # GTM-158: Cursor's changelog from its RSS feed (no versions: the title is the label). GTM-267: the CLI page is no
+        # longer read here (Cursor is now Grok Build; F44 covers the CLI changelog).
+        self.assertNotIn("urls", src("F2")["read"])
+        pages = {"https://cursor.com/changelog/rss.xml": self.CURSOR_RSS}
         adv = [{"date": "2026-01-12", "version": "GHSA-abcd-efgh-ijkl", "title": "x", "labels": [],
                 "text": "GHSA-abcd-efgh-ijkl CVE-2026-0001: x"}]
         with self.web(pages), mock.patch.object(collect, "repo_advisories", return_value=adv) as ra:
             r = collect.read_changelog_web(src("F2"), L, TERMS)
         ra.assert_called_once_with("cursor/cursor")
         self.assertTrue(r["opened"])
-        self.assertEqual((r["latest"], r["latest_date"]), ("v2026.01.14", "2026-01-14"))
+        self.assertEqual((r["latest"], r["latest_date"]), ("Agent SDK", "2026-01-13"))
         self.assertEqual([(e["date"], e["version"]) for e in r["new"]],
-                         [("2026-01-14", "v2026.01.14"), ("2026-01-13", "Agent SDK"), ("2026-01-12", "GHSA-abcd-efgh-ijkl")])
-        self.assertIn("Agents as code.", r["new"][1]["text"])
+                         [("2026-01-13", "Agent SDK"), ("2026-01-12", "GHSA-abcd-efgh-ijkl")])
+        self.assertIn("Agents as code.", r["new"][0]["text"])
         self.assertEqual(r["ids"], ["CVE-2026-0001", "GHSA-abcd-efgh-ijkl"])
 
     def test_advisories_failure_never_closes_cursor(self):
-        pages = {"https://cursor.com/changelog/rss.xml": self.CURSOR_RSS, "https://cursor.com/docs/cli/changelog": self.CURSOR_CLI}
+        pages = {"https://cursor.com/changelog/rss.xml": self.CURSOR_RSS}
         collect.API_ERRORS.clear()
         with self.web(pages), mock.patch.object(collect, "retry", side_effect=lambda what, fn: (_ for _ in ()).throw(collect.ReadError("HTTP 404"))
                                                  if what.startswith("GitHub advisories") else fn()):

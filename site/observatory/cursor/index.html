@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cursor on Windows: what it can do · RosmarOps</title>
-<meta name="description" content="What Cursor by Anysphere can do on your computer by default, where it keeps its keys, and its dated security changes with sources. Reviewed 29 October 2026.">
+<title>Grok Build (ex Cursor): what it can do on your computer · Observatory</title>
+<meta name="description" content="Cursor is now Grok Build. What it can do on your computer out of the box, what it reads from other agents and its protections, with source and date.">
 <link rel="canonical" href="https://rosmarops.com/observatory/cursor/">
 <link rel="alternate" hreflang="en" href="https://rosmarops.com/observatory/cursor/">
 <link rel="alternate" hreflang="es" href="https://rosmarops.com/es/observatorio/cursor/">
@@ -12,8 +12,8 @@
 <link rel="alternate" hreflang="x-default" href="https://rosmarops.com/observatory/cursor/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RosmarOps">
-<meta property="og:title" content="Cursor on Windows: what it can do · RosmarOps">
-<meta property="og:description" content="What Cursor by Anysphere can do on your computer by default, where it keeps its keys, and its dated security changes with sources. Reviewed 29 October 2026.">
+<meta property="og:title" content="Grok Build (ex Cursor): what it can do on your computer · Observatory">
+<meta property="og:description" content="Cursor is now Grok Build. What it can do on your computer out of the box, what it reads from other agents and its protections, with source and date.">
 <meta property="og:url" content="https://rosmarops.com/observatory/cursor/">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://rosmarops.com/assets/brand/observatory/observatory-social.png">
@@ -24,8 +24,8 @@
 <meta property="article:published_time" content="2026-10-29">
 <meta property="article:modified_time" content="2026-10-29">
 <meta property="og:updated_time" content="2026-10-29">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://rosmarops.com/observatory/cursor/#article","headline":"Cursor on Windows: what it can do on your computer","description":"What Cursor by Anysphere can do on your computer by default, where it keeps its keys, and its dated security changes with sources. Reviewed 29 October 2026.","inLanguage":"en","datePublished":"2026-10-29","dateModified":"2026-10-29","mainEntityOfPage":"https://rosmarops.com/observatory/cursor/","about":{"@type":"SoftwareApplication","name":"Cursor","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","author":{"@type":"Organization","name":"Anysphere"}},"publisher":{"@type":"Organization","@id":"https://rosmarops.com/#org","name":"RosmarOps","url":"https://rosmarops.com/"},"isBasedOn":"https://rosmarops.com/observatory/cursor.json"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RosmarOps","item":"https://rosmarops.com/"},{"@type":"ListItem","position":2,"name":"Observatory","item":"https://rosmarops.com/observatory/"},{"@type":"ListItem","position":3,"name":"Cursor","item":"https://rosmarops.com/observatory/cursor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","@id":"https://rosmarops.com/observatory/cursor/#article","headline":"Grok Build (ex Cursor) on Windows: what it can do on your computer","description":"Cursor is now Grok Build. What it can do on your computer out of the box, what it reads from other agents and its protections, with source and date.","inLanguage":"en","datePublished":"2026-10-29","dateModified":"2026-10-29","mainEntityOfPage":"https://rosmarops.com/observatory/cursor/","about":{"@type":"SoftwareApplication","name":"Grok Build (ex Cursor)","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","author":{"@type":"Organization","name":"SpaceX"},"alternateName":"Cursor"},"publisher":{"@type":"Organization","@id":"https://rosmarops.com/#org","name":"RosmarOps","url":"https://rosmarops.com/"},"isBasedOn":"https://rosmarops.com/observatory/cursor.json"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"RosmarOps","item":"https://rosmarops.com/"},{"@type":"ListItem","position":2,"name":"Observatory","item":"https://rosmarops.com/observatory/"},{"@type":"ListItem","position":3,"name":"Grok Build (ex Cursor)","item":"https://rosmarops.com/observatory/cursor/"}]}</script>
 <style>
 .co-k{margin:0;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .co-hero h1{font-size:34px;line-height:1.15}
@@ -151,10 +151,10 @@ td:empty{display:none}}
 <nav class="toc" aria-label="On this page"><p>On this page</p><a href="#mode">Mode it starts in</a><a href="#capabilities">What it can do by default</a><a href="#storage">Where it keeps configuration and keys</a><a href="#rosmarops">What RosmarOps does with this agent</a><a href="#try">Try it in a test environment</a><a href="#history">Security change history</a><a href="#sources">Sources and data</a><a href="#reply">Vendor&#x27;s reply</a></nav>
 <article class="article">
 <section>
-<p class="crumbs"><img src="/assets/brand/observatory/observatory-mark.svg" width="24" height="24" alt=""><a href="/observatory/">Observatory</a> › Cursor</p>
-<h1>Cursor on Windows: what it can do on your computer</h1>
-<p class="pagemeta">Anysphere · Code editor (IDE), Terminal program (CLI), Cloud · Reviewed on 29 October 2026</p>
-<div class="box panel summary"><p class="eyebrow">In short</p><p>As of 29 October 2026, Cursor&#x27;s documentation recommends the <code>auto_review</code> mode. Which mode you use isn&#x27;t written on your disk, so we assume that one: what would otherwise need your permission is approved or blocked by another AI model, not by you.</p><p>By default, without asking you, it can read files in the folders it works in, read files outside the folders it works in, read files anywhere on the computer from its terminal, even inside its isolated environment (sandbox) and edit files in the folders it works in.</p><p>On Windows, Cursor keeps its configuration in 6 kinds of files, among them <code>%USERPROFILE%\.cursor\mcp.json</code> and <code>%USERPROFILE%\.cursor\cli-config.json</code>. In 2 of them, keys can be written as they are, unencrypted: any program running under your user can read them.</p></div>
+<p class="crumbs"><img src="/assets/brand/observatory/observatory-mark.svg" width="24" height="24" alt=""><a href="/observatory/">Observatory</a> › Grok Build (ex Cursor)</p>
+<h1>Grok Build (ex Cursor) on Windows: what it can do on your computer</h1>
+<p class="pagemeta">SpaceX · Code editor (IDE), Terminal program (CLI), Cloud · Reviewed on 29 October 2026</p>
+<div class="box panel summary"><p class="eyebrow">In short</p><p>As of 29 October 2026, Grok Build (ex Cursor)&#x27;s documentation recommends the <code>auto_review</code> mode. Which mode you use isn&#x27;t written on your disk, so we assume that one: what would otherwise need your permission is approved or blocked by another AI model, not by you.</p><p>By default, without asking you, it can read files in the folders it works in, read files outside the folders it works in, read files anywhere on the computer from its terminal, even inside its isolated environment (sandbox) and edit files in the folders it works in.</p><p>On Windows, Grok Build (ex Cursor) keeps its configuration in 6 kinds of files, among them <code>%USERPROFILE%\.cursor\mcp.json</code> and <code>%USERPROFILE%\.cursor\cli-config.json</code>. In 2 of them, keys can be written as they are, unencrypted: any program running under your user can read them.</p></div>
 </section>
 <section id="mode" class="box panel" aria-labelledby="mode-h">
 <h2 id="mode-h">Mode it starts in</h2>
@@ -182,7 +182,7 @@ td:empty{display:none}}
 </section>
 <section id="try" class="box panel try" aria-labelledby="try-h">
 <h2 id="try-h">Try it in a test environment</h2>
-<p>An empty folder isn&#x27;t enough: most agents can read your whole home folder, keys included. This is how to limit what Cursor could touch:</p>
+<p>An empty folder isn&#x27;t enough: most agents can read your whole home folder, keys included. This is how to limit what Grok Build (ex Cursor) could touch:</p>
 <ul><li>Windows: open it from another user account on the computer, without your folders or keys.</li><li>macOS: its sandbox is on by default. Open it in a test folder.</li><li>Linux: its sandbox is on by default. Open it in a test folder.</li></ul>
 <p>A sandbox limits what it could touch; it doesn&#x27;t make it harmless. In many agents it limits what it writes and where it connects, but not what it reads. With the network open, what it reads could get out.</p>
 <p>Then run RosmarOps in that same environment: you see what the agent could touch.</p>

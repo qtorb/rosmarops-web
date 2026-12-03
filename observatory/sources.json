@@ -53,14 +53,11 @@
       "method": "changelog-web",
       "read": {
         "rss": "https://cursor.com/changelog/rss.xml",
-        "urls": [
-          "https://cursor.com/docs/cli/changelog"
-        ],
         "advisories": "cursor/cursor"
       },
       "public_url": "https://cursor.com/changelog",
       "fragile": false,
-      "notes": "GTM-158 (Albert, 13-11): the changelog is read from its official RSS feed (the page dropped version numbers on 06-11), the CLI changelog from its page, and Cursor's own published GitHub security advisories (cursor/cursor) are added; a failure of the advisories never closes the source."
+      "notes": "GTM-158 (Albert, 13-11): the changelog is read from its official RSS feed (the page dropped version numbers on 06-11), and Cursor's own published GitHub security advisories (cursor/cursor) are added; a failure of the advisories never closes the source. GTM-267 (Albert, 02-12): Cursor is now Grok Build (SpaceX); the CLI changelog (cursor.com/docs/cli/changelog, now a redirect to docs.grok.com with no versions) is no longer read here, because F44 (x.ai/changelog/build) covers it."
     },
     {
       "id": "F3",

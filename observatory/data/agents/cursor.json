@@ -2,8 +2,8 @@
   "schema_version": 1,
   "agent": {
     "id": "cursor",
-    "name": "Cursor",
-    "vendor": "Anysphere",
+    "name": "Grok Build (ex Cursor)",
+    "vendor": "SpaceX",
     "kinds": [
       "ide",
       "cli",
@@ -44,6 +44,32 @@
         "verified": {
           "by": "advisor",
           "at": "2026-11-07",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "name",
+        "source": {
+          "url": "https://grok.com/news/cursor-is-now-grok-build",
+          "official": true,
+          "accessed_at": "2026-12-03"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-03",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://grok.com/news/cursor-is-now-grok-build",
+          "official": true,
+          "accessed_at": "2026-12-03"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-03",
           "how": "official_doc"
         }
       }
