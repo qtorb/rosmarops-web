@@ -106,7 +106,7 @@
     "mcp": {
       "path": {"en": "/mcp-servers/", "es": "/es/servidores-mcp/", "ca": "/ca/servidors-mcp/"},
       "about": "Model Context Protocol",
-      "mentions": ["Claude Code", "Cursor", "Cline", "Codex", "Grok Build", "Gemini CLI", "GitHub Copilot", "Antigravity CLI", "Hermes Agent"],
+      "mentions": ["Claude Code", "Grok Build (ex Cursor)", "Cline", "Codex", "Grok Build", "Gemini CLI", "GitHub Copilot", "Antigravity CLI", "Hermes Agent"],
       "en": {
         "title": "What is an MCP server, and why does it give an AI agent power?",
         "desc": "An MCP server is a door you open for your AI agent: to your email, a database or your repository. Its key decides how far the agent reaches. How to see which doors each agent has.",
@@ -120,7 +120,7 @@
           {"h2": "How to use them with care", "body": ["<ol><li>Install servers only from people you know, and remove the ones you no longer use.</li><li>Give each key the least permission: read only, if reading is enough.</li><li>Don't accept a project's servers without seeing what they do.</li><li>Keep keys out of the configuration file when the agent allows it.</li><li>Check now and then which doors each agent has open.</li></ol>"]},
           {"h2": "What RosmarOps tells you", "body": ["<p>RosmarOps tells you which MCP servers each of your agents has, which file configured them and which keys it recognises among those they receive, without showing them. Run it again and it tells you which servers are new and which now point somewhere else.</p>", "<p>It reads the MCP configuration of Claude Code, Cursor, Cline, Codex, Grok Build, Gemini CLI, GitHub Copilot, Antigravity CLI and Hermes Agent.</p>"]}
         ],
-        "links": [["What Claude Code can do on your computer", "/observatory/claude-code/"], ["What Cursor can do on your computer", "/observatory/cursor/"], ["What can Claude Code subagents do without asking you?", "/claude-code-subagents/"], ["Can one AI agent change another agent's configuration?", "/blog/can-one-ai-agent-change-another-agents-configuration/"]]
+        "links": [["What Claude Code can do on your computer", "/observatory/claude-code/"], ["What Grok Build (ex Cursor) can do on your computer", "/observatory/cursor/"], ["What can Claude Code subagents do without asking you?", "/claude-code-subagents/"], ["Can one AI agent change another agent's configuration?", "/blog/can-one-ai-agent-change-another-agents-configuration/"]]
       },
       "es": {
         "title": "¿Qué es un servidor MCP y por qué le da poder a un agente de IA?",
@@ -135,7 +135,7 @@
           {"h2": "Cómo usarlos con cabeza", "body": ["<ol><li>Instala solo servidores de quien conoces, y quita los que ya no usas.</li><li>Dale a cada llave el mínimo permiso: solo lectura, si basta con leer.</li><li>No aceptes los servidores de un proyecto sin ver qué hacen.</li><li>Guarda las claves fuera del fichero de configuración cuando el agente lo permita.</li><li>Revisa de vez en cuando qué puertas tiene abiertas cada agente.</li></ol>"]},
           {"h2": "Qué te dice RosmarOps", "body": ["<p>RosmarOps te dice qué servidores MCP tiene cada uno de tus agentes, desde qué fichero se configuraron y qué claves reconoce entre las que les llegan, sin enseñarlas. Si lo ejecutas otra vez, te dice qué servidores son nuevos y cuáles apuntan ahora a otro sitio.</p>", "<p>Lee la configuración MCP de Claude Code, Cursor, Cline, Codex, Grok Build, Gemini CLI, GitHub Copilot, Antigravity CLI y Hermes Agent.</p>"]}
         ],
-        "links": [["Qué puede hacer Claude Code en tu ordenador", "/es/observatorio/claude-code/"], ["Qué puede hacer Cursor en tu ordenador", "/es/observatorio/cursor/"], ["¿Qué pueden hacer los subagentes de Claude Code sin preguntarte?", "/es/subagentes-de-claude-code/"], ["¿Puede un agente de IA cambiar la configuración de otro?", "/es/blog/puede-un-agente-de-ia-cambiar-la-configuracion-de-otro/"]]
+        "links": [["Qué puede hacer Claude Code en tu ordenador", "/es/observatorio/claude-code/"], ["Qué puede hacer Grok Build (ex Cursor) en tu ordenador", "/es/observatorio/cursor/"], ["¿Qué pueden hacer los subagentes de Claude Code sin preguntarte?", "/es/subagentes-de-claude-code/"], ["¿Puede un agente de IA cambiar la configuración de otro?", "/es/blog/puede-un-agente-de-ia-cambiar-la-configuracion-de-otro/"]]
       },
       "ca": {
         "title": "Què és un servidor MCP i per què dona poder a un agent d'IA?",
@@ -150,7 +150,7 @@
           {"h2": "Com fer-los servir amb seny", "body": ["<ol><li>Instal·la només servidors de qui coneixes, i treu els que ja no fas servir.</li><li>Dona a cada clau el mínim permís: només lectura, si n'hi ha prou amb llegir.</li><li>No acceptis els servidors d'un projecte sense veure què fan.</li><li>Guarda les claus fora del fitxer de configuració quan l'agent ho permeti.</li><li>Revisa de tant en tant quines portes té obertes cada agent.</li></ol>"]},
           {"h2": "Què et diu RosmarOps", "body": ["<p>RosmarOps et diu quins servidors MCP té cadascun dels teus agents, des de quin fitxer es van configurar i quines claus reconeix entre les que els arriben, sense ensenyar-les. Si el tornes a executar, et diu quins servidors són nous i quins apunten ara a un altre lloc.</p>", "<p>Llegeix la configuració MCP de Claude Code, Cursor, Cline, Codex, Grok Build, Gemini CLI, GitHub Copilot, Antigravity CLI i Hermes Agent.</p>"]}
         ],
-        "links": [["Què pot fer Claude Code al teu ordinador", "/ca/observatori/claude-code/"], ["Què pot fer Cursor al teu ordinador", "/ca/observatori/cursor/"], ["Què poden fer els subagents de Claude Code sense preguntar-te?", "/ca/subagents-de-claude-code/"], ["Pot un agent d'IA canviar la configuració d'un altre?", "/ca/blog/pot-un-agent-dia-canviar-la-configuracio-dun-altre/"]]
+        "links": [["Què pot fer Claude Code al teu ordinador", "/ca/observatori/claude-code/"], ["Què pot fer Grok Build (ex Cursor) al teu ordinador", "/ca/observatori/cursor/"], ["Què poden fer els subagents de Claude Code sense preguntar-te?", "/ca/subagents-de-claude-code/"], ["Pot un agent d'IA canviar la configuració d'un altre?", "/ca/blog/pot-un-agent-dia-canviar-la-configuracio-dun-altre/"]]
       }
     }
   }
