@@ -48,6 +48,60 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-1-91-auto",
+      "version": "1.1.91",
+      "date": "2026-11-17",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before 1.1.91, the changelog does not say that Auto permission mode in Qoder CN CLI sends only high-risk commands to model approval.",
+        "es": "Antes de 1.1.91, el changelog no dice que el modo de permisos Auto de Qoder CN CLI envíe a aprobación del modelo solo los comandos de alto riesgo.",
+        "ca": "Abans de 1.1.91, el changelog no diu que el mode de permisos Auto de Qoder CN CLI enviï a aprovació del model només les ordres d'alt risc."
+      },
+      "after": {
+        "en": "From 1.1.91, Auto permission mode in Qoder CN CLI sends a command to model approval only when it matches a high-risk command, according to the changelog.",
+        "es": "Desde 1.1.91, el modo de permisos Auto de Qoder CN CLI envía un comando a aprobación del modelo solo cuando coincide con un comando de alto riesgo, según el changelog.",
+        "ca": "Des de 1.1.91, el mode de permisos Auto de Qoder CN CLI envia una ordre a aprovació del model només quan coincideix amb una ordre d'alt risc, segons el changelog."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/cli",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-1-94-background",
+      "version": "1.1.94",
+      "date": "2026-11-20",
+      "category": "default_value",
+      "before": {
+        "en": "Before 1.1.94, the changelog lists no background default for subagents in Qoder CN CLI and no default time limit for background Bash commands.",
+        "es": "Antes de 1.1.94, el changelog no recoge en Qoder CN CLI la ejecución en segundo plano por defecto de los subagentes ni un límite de tiempo por defecto para los comandos Bash en segundo plano.",
+        "ca": "Abans de 1.1.94, el changelog no recull a Qoder CN CLI l'execució en segon pla per defecte dels subagents ni un límit de temps per defecte per a les ordres Bash en segon pla."
+      },
+      "after": {
+        "en": "From 1.1.94, Qoder CN CLI runs subagents in the background by default and limits background Bash commands to 10 minutes by default, according to the changelog.",
+        "es": "Desde 1.1.94, Qoder CN CLI ejecuta los subagentes en segundo plano por defecto y limita por defecto a 10 minutos los comandos Bash en segundo plano, según el changelog.",
+        "ca": "Des de 1.1.94, Qoder CN CLI executa els subagents en segon pla per defecte i limita per defecte a 10 minuts les ordres Bash en segon pla, segons el changelog."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/cli",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

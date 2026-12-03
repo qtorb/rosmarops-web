@@ -60,7 +60,35 @@
     ]
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-openai-agents-sdk-0-26-2-approval",
+      "version": "0.26.2",
+      "date": "2026-12-01",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before 0.26.2, a tool call that had been rejected could run after a change to the tool's approval default, according to the release notes.",
+        "es": "Antes de 0.26.2, una llamada a herramienta ya rechazada podía ejecutarse tras un cambio en la aprobación por defecto de la herramienta, según las notas de versión.",
+        "ca": "Abans de 0.26.2, una crida a eina ja rebutjada es podia executar després d'un canvi en l'aprovació per defecte de l'eina, segons les notes de versió."
+      },
+      "after": {
+        "en": "From 0.26.2, the OpenAI Agents SDK no longer runs a previously rejected tool call after a change to the tool's approval default, according to the release notes.",
+        "es": "Desde 0.26.2, el OpenAI Agents SDK ya no ejecuta una llamada a herramienta rechazada antes tras un cambio en la aprobación por defecto de la herramienta, según las notas de versión.",
+        "ca": "Des de 0.26.2, l'OpenAI Agents SDK ja no executa una crida a eina rebutjada abans després d'un canvi en l'aprovació per defecte de l'eina, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "surfaces": [
     {

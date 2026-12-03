@@ -187,6 +187,60 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-opencode-2-3-0-background-subagents",
+          "version": "v2.3.0",
+          "date": "2026-11-13",
+          "category": "default_value",
+          "before": {
+            "en": "Before v2.3.0, OpenCode subagents did not run in the background by default, according to the release notes.",
+            "es": "Antes de v2.3.0, los subagentes de OpenCode no se ejecutaban en segundo plano por defecto, según las notas de versión.",
+            "ca": "Abans de v2.3.0, els subagents d'OpenCode no s'executaven en segon pla per defecte, segons les notes de versió."
+          },
+          "after": {
+            "en": "From v2.3.0, OpenCode subagents run in the background by default: they return immediately and report back when they become idle, according to the release notes.",
+            "es": "Desde v2.3.0, los subagentes de OpenCode se ejecutan en segundo plano por defecto: vuelven enseguida e informan cuando quedan inactivos, según las notas de versión.",
+            "ca": "Des de v2.3.0, els subagents d'OpenCode s'executen en segon pla per defecte: tornen de seguida i informen quan queden inactius, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/anomalyco/opencode/releases/tag/v2.3.0",
+            "official": true,
+            "accessed_at": "2026-11-14"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-opencode-2-4-4-http-hook",
+          "version": "v2.4.4",
+          "date": "2026-12-02",
+          "category": "hooks",
+          "before": {
+            "en": "Before v2.4.4, plugins using the session.http.request hook could not answer model HTTP requests directly, according to the release notes.",
+            "es": "Antes de v2.4.4, los plugins que usan el hook session.http.request no podían responder directamente a las peticiones HTTP al modelo, según las notas de versión.",
+            "ca": "Abans de v2.4.4, els plugins que fan servir el hook session.http.request no podien respondre directament les peticions HTTP al model, segons les notes de versió."
+          },
+          "after": {
+            "en": "From v2.4.4, plugins using the session.http.request hook can set event.response to answer model HTTP requests directly, according to the release notes.",
+            "es": "Desde v2.4.4, los plugins que usan el hook session.http.request pueden fijar event.response para responder directamente a las peticiones HTTP al modelo, según las notas de versión.",
+            "ca": "Des de v2.4.4, els plugins que fan servir el hook session.http.request poden fixar event.response per respondre directament les peticions HTTP al model, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+            "official": true,
+            "accessed_at": "2026-12-03"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -1013,6 +1067,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-antigravity-cli-1-5-16-auto-mode",
+          "version": "1.5.16",
+          "date": "2026-11-24",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before 1.5.16, Auto mode asked before every file write or edit outside the workspace, according to the changelog.",
+            "es": "Antes de la 1.5.16, el modo Auto preguntaba antes de cada escritura o edición de ficheros fuera del espacio de trabajo, según el registro de cambios.",
+            "ca": "Abans de la 1.5.16, el mode Auto preguntava abans de cada escriptura o edició de fitxers fora de l'espai de treball, segons el registre de canvis."
+          },
+          "after": {
+            "en": "From 1.5.16, Auto mode writes files outside the workspace without asking in a version-controlled repository or when it only adds content; other overwrites, hidden paths, VCS and hook metadata and system folders still ask, according to the changelog.",
+            "es": "Desde la 1.5.16, el modo Auto escribe fuera del espacio de trabajo sin preguntar en un repositorio con control de versiones o si solo añade contenido; otras sobrescrituras, rutas ocultas, metadatos de VCS y hooks y carpetas del sistema aún preguntan, según el changelog.",
+            "ca": "Des de la 1.5.16, el mode Auto escriu fora de l'espai de treball sense preguntar en un repositori amb control de versions o si només afegeix contingut; altres sobreescriptures, camins ocults, metadades de VCS i hooks i carpetes del sistema encara pregunten, segons el changelog."
+          },
+          "source": {
+            "url": "https://antigravity.google/docs/changelog",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -1585,6 +1666,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-14",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-113-browser",
+          "version": "1.0.113",
+          "date": "2026-11-17",
+          "category": "permissions",
+          "before": {
+            "en": "Before 1.0.113, the GitHub Copilot CLI changelog lists no managed setting to disable built-in Browser Use.",
+            "es": "Antes de 1.0.113, el changelog de GitHub Copilot CLI no recoge ningún ajuste gestionado para desactivar Browser Use integrado.",
+            "ca": "Abans de 1.0.113, el changelog de GitHub Copilot CLI no recull cap ajust gestionat per desactivar Browser Use integrat."
+          },
+          "after": {
+            "en": "From 1.0.113, administrators can disable built-in Browser Use in GitHub Copilot CLI with the managed setting features.browserUse, including in running sessions, according to the changelog.",
+            "es": "Desde 1.0.113, los administradores pueden desactivar Browser Use integrado en GitHub Copilot CLI con el ajuste gestionado features.browserUse, también en sesiones en curso, según el changelog.",
+            "ca": "Des de 1.0.113, els administradors poden desactivar Browser Use integrat a GitHub Copilot CLI amb l'ajust gestionat features.browserUse, també en sessions en curs, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -2407,7 +2515,62 @@
         "reviewed_at": "2026-11-10"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-grok-build-1-0-95-plan",
+          "version": "1.0.95",
+          "date": "2026-11-30",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before 1.0.95, approving a plan in Grok Build switched the permission mode to ask, according to the 1.0.95 changelog.",
+            "es": "Antes de 1.0.95, aprobar un plan en Grok Build cambiaba el modo de permisos a ask, según el changelog de la versión 1.0.95.",
+            "ca": "Abans de 1.0.95, aprovar un pla a Grok Build canviava el mode de permisos a ask, segons el changelog de la versió 1.0.95."
+          },
+          "after": {
+            "en": "From 1.0.95, approving a plan keeps the permission mode the plan was entered from, including Auto-review, according to the changelog.",
+            "es": "Desde 1.0.95, aprobar un plan mantiene el modo de permisos desde el que se entró en el plan, incluido Auto-review, según el changelog.",
+            "ca": "Des de 1.0.95, aprovar un pla manté el mode de permisos des del qual s'hi va entrar, inclòs Auto-review, segons el changelog."
+          },
+          "source": {
+            "url": "https://x.ai/changelog/build",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-grok-build-2-0-6-sandbox",
+          "version": "2.0.6",
+          "date": "2026-12-01",
+          "category": "sandbox",
+          "before": {
+            "en": "Before 2.0.6, the Grok Build changelog lists no entry for grok --sandbox enabled starting the workspace sandbox.",
+            "es": "Antes de 2.0.6, el changelog de Grok Build no recoge que grok --sandbox enabled inicie el sandbox del espacio de trabajo.",
+            "ca": "Abans de 2.0.6, el changelog de Grok Build no recull que grok --sandbox enabled iniciï el sandbox de l'espai de treball."
+          },
+          "after": {
+            "en": "From 2.0.6, grok --sandbox enabled starts the workspace sandbox, according to the changelog.",
+            "es": "Desde 2.0.6, grok --sandbox enabled inicia el sandbox del espacio de trabajo, según el changelog.",
+            "ca": "Des de 2.0.6, grok --sandbox enabled inicia el sandbox de l'espai de treball, segons el changelog."
+          },
+          "source": {
+            "url": "https://x.ai/changelog/build",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": [],
       "default_mode": {
         "name": "default",
@@ -4680,6 +4843,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-antigravity-2-35-0-history",
+          "version": "v2.35.0",
+          "date": "2026-11-23",
+          "category": "default_value",
+          "before": {
+            "en": "Before v2.35.0, Antigravity pruned older local conversations after 500, according to the changelog.",
+            "es": "Antes de v2.35.0, Antigravity eliminaba las conversaciones locales más antiguas a partir de 500, según el changelog.",
+            "ca": "Abans de v2.35.0, Antigravity eliminava les converses locals més antigues a partir de 500, segons el changelog."
+          },
+          "after": {
+            "en": "From v2.35.0, Antigravity keeps local conversation history unlimited by default instead of pruning older conversations after 500, according to the changelog.",
+            "es": "Desde v2.35.0, Antigravity guarda por defecto un historial local de conversaciones sin límite, en lugar de eliminar las más antiguas a partir de 500, según el changelog.",
+            "ca": "Des de v2.35.0, Antigravity desa per defecte un historial local de converses sense límit, en lloc d'eliminar les més antigues a partir de 500, segons el changelog."
+          },
+          "source": {
+            "url": "https://antigravity.google/docs/changelog",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -4931,6 +5121,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-crewai-1-15-46-login",
+          "version": "1.15.46",
+          "date": "2026-11-30",
+          "category": "credentials",
+          "before": {
+            "en": "Before 1.15.46, the CrewAI release notes did not say that the crewai login stays signed in with a refresh token.",
+            "es": "Antes de 1.15.46, las notas de versión de CrewAI no decían que el inicio de sesión de crewai se mantenga con un token de actualización.",
+            "ca": "Abans de 1.15.46, les notes de versió de CrewAI no deien que l'inici de sessió de crewai es mantingui amb un testimoni d'actualització."
+          },
+          "after": {
+            "en": "From 1.15.46, the crewai login keeps you signed in with a refresh token, according to the release notes.",
+            "es": "Desde 1.15.46, el inicio de sesión de crewai se mantiene con un token de actualización, según las notas de versión.",
+            "ca": "Des de 1.15.46, l'inici de sessió de crewai es manté amb un testimoni d'actualització, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.46",
+            "official": true,
+            "accessed_at": "2026-12-01"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -5006,6 +5223,60 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-07",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-devin-desktop-3-15-14-browser",
+          "version": "v3.15.14",
+          "date": "2026-11-25",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before v3.15.14, the changelog lists no in-app browser in Devin Desktop.",
+            "es": "Antes de v3.15.14, el changelog no recoge en Devin Desktop ningún navegador integrado.",
+            "ca": "Abans de v3.15.14, el changelog no recull a Devin Desktop cap navegador integrat."
+          },
+          "after": {
+            "en": "From v3.15.14, Devin Desktop has an in-app browser, the Browser tab, with persistent cookies and agent browser control, according to the changelog.",
+            "es": "Desde v3.15.14, Devin Desktop tiene un navegador integrado, la pestaña Browser, con cookies persistentes y control del navegador por el agente, según el changelog.",
+            "ca": "Des de v3.15.14, Devin Desktop té un navegador integrat, la pestanya Browser, amb galetes persistents i control del navegador per part de l'agent, segons el changelog."
+          },
+          "source": {
+            "url": "https://docs.devin.ai/desktop/changelog",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-devin-desktop-3-16-11-sites",
+          "version": "v3.16.11",
+          "date": "2026-12-02",
+          "category": "permissions",
+          "before": {
+            "en": "Before v3.16.11, the changelog lists no team setting to limit Devin Desktop's in-app browser and Preview tab to approved sites.",
+            "es": "Antes de v3.16.11, el changelog no recoge ningún ajuste de equipo para limitar el navegador integrado y la pestaña Preview de Devin Desktop a sitios aprobados.",
+            "ca": "Abans de v3.16.11, el changelog no recull cap ajust d'equip per limitar el navegador integrat i la pestanya Preview de Devin Desktop a llocs aprovats."
+          },
+          "after": {
+            "en": "From v3.16.11, administrators can limit the in-app browser and the Preview tab to approved sites with the «Browser tab» team setting, according to the changelog.",
+            "es": "Desde v3.16.11, los administradores pueden limitar el navegador integrado y la pestaña Preview a sitios aprobados con el ajuste de equipo «Browser tab», según el changelog.",
+            "ca": "Des de v3.16.11, els administradors poden limitar el navegador integrat i la pestanya Preview a llocs aprovats amb l'ajust d'equip «Browser tab», segons el changelog."
+          },
+          "source": {
+            "url": "https://docs.devin.ai/desktop/changelog",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -5360,6 +5631,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-junie-26-11-4-mcp",
+          "version": "26.11.4",
+          "date": "2026-12-01",
+          "category": "mcp",
+          "before": {
+            "en": "Before 26.11.4, MCP configurations from untrusted projects could run automatically in Junie, according to the 26.11.4 release notes.",
+            "es": "Antes de 26.11.4, las configuraciones MCP de proyectos no confiables podían ejecutarse automáticamente en Junie, según las notas de la versión 26.11.4.",
+            "ca": "Abans de 26.11.4, les configuracions MCP de projectes no fiables es podien executar automàticament a Junie, segons les notes de la versió 26.11.4."
+          },
+          "after": {
+            "en": "From 26.11.4, Junie no longer runs MCP configurations from untrusted projects automatically, according to its release notes.",
+            "es": "Desde 26.11.4, Junie ya no ejecuta automáticamente las configuraciones MCP de proyectos no confiables, según sus notas de versión.",
+            "ca": "Des de 26.11.4, Junie ja no executa automàticament les configuracions MCP de projectes no fiables, segons les seves notes de versió."
+          },
+          "source": {
+            "url": "https://junie.jetbrains.com/whats-new",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -5523,6 +5821,60 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-3-3-0-allow-rules",
+          "version": "3.3.0",
+          "date": "2026-11-12",
+          "category": "permissions",
+          "before": {
+            "en": "Before Kiro CLI 3.3.0, the changelog did not say that a V2 agent's allow rules are kept from widening when the agent is upgraded to V3.",
+            "es": "Antes de Kiro CLI 3.3.0, el changelog no decía que las reglas de permiso de un agente V2 se mantengan sin ampliarse al actualizar el agente a V3.",
+            "ca": "Abans de Kiro CLI 3.3.0, el changelog no deia que les regles de permís d'un agent V2 es mantinguin sense ampliar-se en actualitzar l'agent a V3."
+          },
+          "after": {
+            "en": "From Kiro CLI 3.3.0, a V2 agent's allow rules do not widen when the agent is upgraded to V3, according to the changelog.",
+            "es": "Desde Kiro CLI 3.3.0, las reglas de permiso de un agente V2 no se amplían al actualizar el agente a V3, según el changelog.",
+            "ca": "Des de Kiro CLI 3.3.0, les regles de permís d'un agent V2 no s'amplien en actualitzar l'agent a V3, segons el changelog."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/cli/",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-3-6-0-subagent-stop",
+          "version": "3.6.0",
+          "date": "2026-11-23",
+          "category": "hooks",
+          "before": {
+            "en": "Before Kiro CLI 3.6.0, the changelog listed no SubagentStop hook.",
+            "es": "Antes de Kiro CLI 3.6.0, el changelog no recogía ningún hook SubagentStop.",
+            "ca": "Abans de Kiro CLI 3.6.0, el changelog no recollia cap hook SubagentStop."
+          },
+          "after": {
+            "en": "From Kiro CLI 3.6.0, in a V3 session a SubagentStop hook runs when a dispatched subagent finishes and can send it one more instruction before its result returns, according to the changelog.",
+            "es": "Desde Kiro CLI 3.6.0, en una sesión V3 un hook SubagentStop se ejecuta cuando termina un subagente y puede enviarle una instrucción más antes de que vuelva su resultado, según el changelog.",
+            "ca": "Des de Kiro CLI 3.6.0, en una sessió V3 un hook SubagentStop s'executa quan acaba un subagent i li pot enviar una instrucció més abans que torni el seu resultat, segons el changelog."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/cli/",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -5683,7 +6035,35 @@
         "reviewed_at": "2026-11-20"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-openai-agents-sdk-0-26-2-approval",
+          "version": "0.26.2",
+          "date": "2026-12-01",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before 0.26.2, a tool call that had been rejected could run after a change to the tool's approval default, according to the release notes.",
+            "es": "Antes de 0.26.2, una llamada a herramienta ya rechazada podía ejecutarse tras un cambio en la aprobación por defecto de la herramienta, según las notas de versión.",
+            "ca": "Abans de 0.26.2, una crida a eina ja rebutjada es podia executar després d'un canvi en l'aprovació per defecte de l'eina, segons les notes de versió."
+          },
+          "after": {
+            "en": "From 0.26.2, the OpenAI Agents SDK no longer runs a previously rejected tool call after a change to the tool's approval default, according to the release notes.",
+            "es": "Desde 0.26.2, el OpenAI Agents SDK ya no ejecuta una llamada a herramienta rechazada antes tras un cambio en la aprobación por defecto de la herramienta, según las notas de versión.",
+            "ca": "Des de 0.26.2, l'OpenAI Agents SDK ja no executa una crida a eina rebutjada abans després d'un canvi en l'aprovació per defecte de l'eina, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.26.2",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -5755,6 +6135,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-30",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-11-10-deep-research",
+          "version": "v2026.11.10",
+          "date": "2026-11-25",
+          "category": "default_value",
+          "before": {
+            "en": "Before v2026.11.10, the OpenClaw release notes listed no Deep Research turned on by default.",
+            "es": "Antes de v2026.11.10, las notas de versión de OpenClaw no recogían Deep Research activado por defecto.",
+            "ca": "Abans de v2026.11.10, les notes de versió d'OpenClaw no recollien Deep Research activat per defecte."
+          },
+          "after": {
+            "en": "From v2026.11.10, Deep Research, which investigates questions across web sources or local documents, is enabled by default, according to the release notes.",
+            "es": "Desde v2026.11.10, Deep Research, que investiga preguntas en fuentes web o documentos locales, está activado por defecto, según las notas de versión.",
+            "ca": "Des de v2026.11.10, Deep Research, que investiga preguntes en fonts web o documents locals, està activat per defecte, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases",
+            "official": true,
+            "accessed_at": "2026-11-25"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -5834,6 +6241,141 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-268-bots",
+          "version": "v1.4.268",
+          "date": "2026-11-21",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before v1.4.268, Orca bots did not run on Cursor, GitHub Copilot or Hermes, according to the release notes.",
+            "es": "Antes de la v1.4.268, los bots de Orca no se ejecutaban en Cursor, GitHub Copilot ni Hermes, según las notas de versión.",
+            "ca": "Abans de la v1.4.268, els bots d'Orca no s'executaven a Cursor, GitHub Copilot ni Hermes, segons les notes de versió."
+          },
+          "after": {
+            "en": "From v1.4.268, Orca bots can run on Cursor, GitHub Copilot and Hermes, according to the release notes.",
+            "es": "Desde la v1.4.268, los bots de Orca pueden ejecutarse en Cursor, GitHub Copilot y Hermes, según las notas de versión.",
+            "ca": "Des de la v1.4.268, els bots d'Orca es poden executar a Cursor, GitHub Copilot i Hermes, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.268",
+            "official": true,
+            "accessed_at": "2026-11-21"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-277-approve",
+          "version": "v1.4.277",
+          "date": "2026-11-25",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before v1.4.277, the Orca release notes listed no Approve for me choice in Antigravity (agy) terminals.",
+            "es": "Antes de la v1.4.277, las notas de versión de Orca no recogían la opción Approve for me en los terminales de Antigravity (agy).",
+            "ca": "Abans de la v1.4.277, les notes de versió d'Orca no recollien l'opció Approve for me als terminals d'Antigravity (agy)."
+          },
+          "after": {
+            "en": "From v1.4.277, Antigravity (agy) terminals in Orca offer an Approve for me choice, according to the release notes.",
+            "es": "Desde la v1.4.277, los terminales de Antigravity (agy) en Orca ofrecen la opción Approve for me, según las notas de versión.",
+            "ca": "Des de la v1.4.277, els terminals d'Antigravity (agy) a Orca ofereixen l'opció Approve for me, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.277",
+            "official": true,
+            "accessed_at": "2026-11-26"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-279-droid-hooks",
+          "version": "v1.4.279",
+          "date": "2026-11-27",
+          "category": "hooks",
+          "before": {
+            "en": "Before v1.4.279, the Orca release notes did not say that custom Droid hook commands are kept when hooks are refreshed.",
+            "es": "Antes de la v1.4.279, las notas de versión de Orca no decían que los comandos personalizados de hooks de Droid se conserven al refrescar los hooks.",
+            "ca": "Abans de la v1.4.279, les notes de versió d'Orca no deien que les ordres personalitzades de hooks de Droid es conservin en refrescar els hooks."
+          },
+          "after": {
+            "en": "From v1.4.279, Orca keeps custom Droid hook commands and recognizes existing hooks when refreshing them, according to the release notes.",
+            "es": "Desde la v1.4.279, Orca conserva los comandos personalizados de hooks de Droid y reconoce los hooks existentes al refrescarlos, según las notas de versión.",
+            "ca": "Des de la v1.4.279, Orca conserva les ordres personalitzades de hooks de Droid i reconeix els hooks existents en refrescar-los, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.279",
+            "official": true,
+            "accessed_at": "2026-11-27"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-285-mcp",
+          "version": "v1.4.285",
+          "date": "2026-12-01",
+          "category": "mcp",
+          "before": {
+            "en": "Before v1.4.285, the Orca release notes listed no MCP server support across Orca.",
+            "es": "Antes de la v1.4.285, las notas de versión de Orca no recogían soporte de servidores MCP en Orca.",
+            "ca": "Abans de la v1.4.285, les notes de versió d'Orca no recollien suport de servidors MCP a Orca."
+          },
+          "after": {
+            "en": "From v1.4.285, MCP servers can be added directly in Orca, according to the release notes.",
+            "es": "Desde la v1.4.285, se pueden añadir servidores MCP directamente en Orca, según las notas de versión.",
+            "ca": "Des de la v1.4.285, es poden afegir servidors MCP directament a Orca, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.285",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-287-usage-meter",
+          "version": "v1.4.287",
+          "date": "2026-12-02",
+          "category": "default_value",
+          "before": {
+            "en": "Before v1.4.287, the Orca release notes listed no toggle for the Antigravity usage meter.",
+            "es": "Antes de la v1.4.287, las notas de versión de Orca no recogían un interruptor para el medidor de uso de Antigravity.",
+            "ca": "Abans de la v1.4.287, les notes de versió d'Orca no recollien un interruptor per al mesurador d'ús d'Antigravity."
+          },
+          "after": {
+            "en": "From v1.4.287, Orca's Antigravity usage meter is back behind a toggle that is off by default, according to the release notes.",
+            "es": "Desde la v1.4.287, el medidor de uso de Antigravity de Orca vuelve tras un interruptor desactivado por defecto, según las notas de versión.",
+            "ca": "Des de la v1.4.287, el mesurador d'ús d'Antigravity d'Orca torna darrere un interruptor desactivat per defecte, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.287",
+            "official": true,
+            "accessed_at": "2026-12-03"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-03",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -5936,6 +6478,60 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paseo-0-18-0-prompt",
+          "version": "v0.18.0",
+          "date": "2026-11-27",
+          "category": "instructions",
+          "before": {
+            "en": "Before v0.18.0, agent profiles in Paseo had no option to save a system prompt, according to the changelog.",
+            "es": "Antes de la v0.18.0, los perfiles de agente de Paseo no tenían la opción de guardar un prompt de sistema, según el changelog.",
+            "ca": "Abans de la v0.18.0, els perfils d'agent de Paseo no tenien l'opció de desar un prompt de sistema, segons el changelog."
+          },
+          "after": {
+            "en": "From v0.18.0, an agent profile can save an optional system prompt that is applied to new agents started from that profile, according to the changelog.",
+            "es": "Desde la v0.18.0, un perfil de agente puede guardar un prompt de sistema opcional que se aplica a los agentes nuevos iniciados desde ese perfil, según el changelog.",
+            "ca": "Des de la v0.18.0, un perfil d'agent pot desar un prompt de sistema opcional que s'aplica als agents nous iniciats des d'aquest perfil, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.18.0",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paseo-0-18-1-metadata",
+          "version": "v0.18.1",
+          "date": "2026-11-27",
+          "category": "instructions",
+          "before": {
+            "en": "Before v0.18.1, Paseo had no host-wide instructions for generated workspace titles, branch names, commit messages and pull requests, according to the changelog.",
+            "es": "Antes de la v0.18.1, Paseo no tenía instrucciones para todo el host para los títulos de espacio de trabajo, nombres de rama, mensajes de commit y pull requests generados, según el changelog.",
+            "ca": "Abans de la v0.18.1, Paseo no tenia instruccions per a tot l'amfitrió per als títols d'espai de treball, noms de branca, missatges de commit i pull requests generats, segons el changelog."
+          },
+          "after": {
+            "en": "From v0.18.1, host-wide instructions set once guide the language, tone and formatting of generated workspace titles, branch names, commit messages and pull requests, according to the changelog.",
+            "es": "Desde la v0.18.1, unas instrucciones para todo el host, fijadas una vez, guían el idioma, el tono y el formato de los títulos de espacio de trabajo, nombres de rama, mensajes de commit y pull requests generados, según el changelog.",
+            "ca": "Des de la v0.18.1, unes instruccions per a tot l'amfitrió, fixades una vegada, guien l'idioma, el to i el format dels títols d'espai de treball, noms de branca, missatges de commit i pull requests generats, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.18.1",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -5987,6 +6583,60 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-1-91-auto",
+          "version": "1.1.91",
+          "date": "2026-11-17",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before 1.1.91, the changelog does not say that Auto permission mode in Qoder CN CLI sends only high-risk commands to model approval.",
+            "es": "Antes de 1.1.91, el changelog no dice que el modo de permisos Auto de Qoder CN CLI envíe a aprobación del modelo solo los comandos de alto riesgo.",
+            "ca": "Abans de 1.1.91, el changelog no diu que el mode de permisos Auto de Qoder CN CLI enviï a aprovació del model només les ordres d'alt risc."
+          },
+          "after": {
+            "en": "From 1.1.91, Auto permission mode in Qoder CN CLI sends a command to model approval only when it matches a high-risk command, according to the changelog.",
+            "es": "Desde 1.1.91, el modo de permisos Auto de Qoder CN CLI envía un comando a aprobación del modelo solo cuando coincide con un comando de alto riesgo, según el changelog.",
+            "ca": "Des de 1.1.91, el mode de permisos Auto de Qoder CN CLI envia una ordre a aprovació del model només quan coincideix amb una ordre d'alt risc, segons el changelog."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/cli",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-1-94-background",
+          "version": "1.1.94",
+          "date": "2026-11-20",
+          "category": "default_value",
+          "before": {
+            "en": "Before 1.1.94, the changelog lists no background default for subagents in Qoder CN CLI and no default time limit for background Bash commands.",
+            "es": "Antes de 1.1.94, el changelog no recoge en Qoder CN CLI la ejecución en segundo plano por defecto de los subagentes ni un límite de tiempo por defecto para los comandos Bash en segundo plano.",
+            "ca": "Abans de 1.1.94, el changelog no recull a Qoder CN CLI l'execució en segon pla per defecte dels subagents ni un límit de temps per defecte per a les ordres Bash en segon pla."
+          },
+          "after": {
+            "en": "From 1.1.94, Qoder CN CLI runs subagents in the background by default and limits background Bash commands to 10 minutes by default, according to the changelog.",
+            "es": "Desde 1.1.94, Qoder CN CLI ejecuta los subagentes en segundo plano por defecto y limita por defecto a 10 minutos los comandos Bash en segundo plano, según el changelog.",
+            "ca": "Des de 1.1.94, Qoder CN CLI executa els subagents en segon pla per defecte i limita per defecte a 10 minuts les ordres Bash en segon pla, segons el changelog."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/cli",
+            "official": true,
+            "accessed_at": "2026-12-02"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-02",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

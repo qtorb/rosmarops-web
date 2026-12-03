@@ -76,6 +76,60 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-opencode-2-3-0-background-subagents",
+      "version": "v2.3.0",
+      "date": "2026-11-13",
+      "category": "default_value",
+      "before": {
+        "en": "Before v2.3.0, OpenCode subagents did not run in the background by default, according to the release notes.",
+        "es": "Antes de v2.3.0, los subagentes de OpenCode no se ejecutaban en segundo plano por defecto, según las notas de versión.",
+        "ca": "Abans de v2.3.0, els subagents d'OpenCode no s'executaven en segon pla per defecte, segons les notes de versió."
+      },
+      "after": {
+        "en": "From v2.3.0, OpenCode subagents run in the background by default: they return immediately and report back when they become idle, according to the release notes.",
+        "es": "Desde v2.3.0, los subagentes de OpenCode se ejecutan en segundo plano por defecto: vuelven enseguida e informan cuando quedan inactivos, según las notas de versión.",
+        "ca": "Des de v2.3.0, els subagents d'OpenCode s'executen en segon pla per defecte: tornen de seguida i informen quan queden inactius, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.3.0",
+        "official": true,
+        "accessed_at": "2026-11-14"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-opencode-2-4-4-http-hook",
+      "version": "v2.4.4",
+      "date": "2026-12-02",
+      "category": "hooks",
+      "before": {
+        "en": "Before v2.4.4, plugins using the session.http.request hook could not answer model HTTP requests directly, according to the release notes.",
+        "es": "Antes de v2.4.4, los plugins que usan el hook session.http.request no podían responder directamente a las peticiones HTTP al modelo, según las notas de versión.",
+        "ca": "Abans de v2.4.4, els plugins que fan servir el hook session.http.request no podien respondre directament les peticions HTTP al model, segons les notes de versió."
+      },
+      "after": {
+        "en": "From v2.4.4, plugins using the session.http.request hook can set event.response to answer model HTTP requests directly, according to the release notes.",
+        "es": "Desde v2.4.4, los plugins que usan el hook session.http.request pueden fijar event.response para responder directamente a las peticiones HTTP al modelo, según las notas de versión.",
+        "ca": "Des de v2.4.4, els plugins que fan servir el hook session.http.request poden fixar event.response per respondre directament les peticions HTTP al model, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.4",
+        "official": true,
+        "accessed_at": "2026-12-03"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

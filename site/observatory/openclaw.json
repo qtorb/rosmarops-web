@@ -46,6 +46,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-11-10-deep-research",
+      "version": "v2026.11.10",
+      "date": "2026-11-25",
+      "category": "default_value",
+      "before": {
+        "en": "Before v2026.11.10, the OpenClaw release notes listed no Deep Research turned on by default.",
+        "es": "Antes de v2026.11.10, las notas de versión de OpenClaw no recogían Deep Research activado por defecto.",
+        "ca": "Abans de v2026.11.10, les notes de versió d'OpenClaw no recollien Deep Research activat per defecte."
+      },
+      "after": {
+        "en": "From v2026.11.10, Deep Research, which investigates questions across web sources or local documents, is enabled by default, according to the release notes.",
+        "es": "Desde v2026.11.10, Deep Research, que investiga preguntas en fuentes web o documentos locales, está activado por defecto, según las notas de versión.",
+        "ca": "Des de v2026.11.10, Deep Research, que investiga preguntes en fonts web o documents locals, està activat per defecte, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases",
+        "official": true,
+        "accessed_at": "2026-11-25"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

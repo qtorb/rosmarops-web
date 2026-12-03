@@ -47,6 +47,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-junie-26-11-4-mcp",
+      "version": "26.11.4",
+      "date": "2026-12-01",
+      "category": "mcp",
+      "before": {
+        "en": "Before 26.11.4, MCP configurations from untrusted projects could run automatically in Junie, according to the 26.11.4 release notes.",
+        "es": "Antes de 26.11.4, las configuraciones MCP de proyectos no confiables podían ejecutarse automáticamente en Junie, según las notas de la versión 26.11.4.",
+        "ca": "Abans de 26.11.4, les configuracions MCP de projectes no fiables es podien executar automàticament a Junie, segons les notes de la versió 26.11.4."
+      },
+      "after": {
+        "en": "From 26.11.4, Junie no longer runs MCP configurations from untrusted projects automatically, according to its release notes.",
+        "es": "Desde 26.11.4, Junie ya no ejecuta automáticamente las configuraciones MCP de proyectos no confiables, según sus notas de versión.",
+        "ca": "Des de 26.11.4, Junie ja no executa automàticament les configuracions MCP de projectes no fiables, segons les seves notes de versió."
+      },
+      "source": {
+        "url": "https://junie.jetbrains.com/whats-new",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

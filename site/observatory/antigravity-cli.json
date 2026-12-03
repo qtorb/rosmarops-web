@@ -155,6 +155,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-antigravity-cli-1-5-16-auto-mode",
+      "version": "1.5.16",
+      "date": "2026-11-24",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before 1.5.16, Auto mode asked before every file write or edit outside the workspace, according to the changelog.",
+        "es": "Antes de la 1.5.16, el modo Auto preguntaba antes de cada escritura o edición de ficheros fuera del espacio de trabajo, según el registro de cambios.",
+        "ca": "Abans de la 1.5.16, el mode Auto preguntava abans de cada escriptura o edició de fitxers fora de l'espai de treball, segons el registre de canvis."
+      },
+      "after": {
+        "en": "From 1.5.16, Auto mode writes files outside the workspace without asking in a version-controlled repository or when it only adds content; other overwrites, hidden paths, VCS and hook metadata and system folders still ask, according to the changelog.",
+        "es": "Desde la 1.5.16, el modo Auto escribe fuera del espacio de trabajo sin preguntar en un repositorio con control de versiones o si solo añade contenido; otras sobrescrituras, rutas ocultas, metadatos de VCS y hooks y carpetas del sistema aún preguntan, según el changelog.",
+        "ca": "Des de la 1.5.16, el mode Auto escriu fora de l'espai de treball sense preguntar en un repositori amb control de versions o si només afegeix contingut; altres sobreescriptures, camins ocults, metadades de VCS i hooks i carpetes del sistema encara pregunten, segons el changelog."
+      },
+      "source": {
+        "url": "https://antigravity.google/docs/changelog",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

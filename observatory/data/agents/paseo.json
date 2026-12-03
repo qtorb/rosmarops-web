@@ -61,6 +61,60 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-paseo-0-18-0-prompt",
+      "version": "v0.18.0",
+      "date": "2026-11-27",
+      "category": "instructions",
+      "before": {
+        "en": "Before v0.18.0, agent profiles in Paseo had no option to save a system prompt, according to the changelog.",
+        "es": "Antes de la v0.18.0, los perfiles de agente de Paseo no tenían la opción de guardar un prompt de sistema, según el changelog.",
+        "ca": "Abans de la v0.18.0, els perfils d'agent de Paseo no tenien l'opció de desar un prompt de sistema, segons el changelog."
+      },
+      "after": {
+        "en": "From v0.18.0, an agent profile can save an optional system prompt that is applied to new agents started from that profile, according to the changelog.",
+        "es": "Desde la v0.18.0, un perfil de agente puede guardar un prompt de sistema opcional que se aplica a los agentes nuevos iniciados desde ese perfil, según el changelog.",
+        "ca": "Des de la v0.18.0, un perfil d'agent pot desar un prompt de sistema opcional que s'aplica als agents nous iniciats des d'aquest perfil, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.18.0",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-paseo-0-18-1-metadata",
+      "version": "v0.18.1",
+      "date": "2026-11-27",
+      "category": "instructions",
+      "before": {
+        "en": "Before v0.18.1, Paseo had no host-wide instructions for generated workspace titles, branch names, commit messages and pull requests, according to the changelog.",
+        "es": "Antes de la v0.18.1, Paseo no tenía instrucciones para todo el host para los títulos de espacio de trabajo, nombres de rama, mensajes de commit y pull requests generados, según el changelog.",
+        "ca": "Abans de la v0.18.1, Paseo no tenia instruccions per a tot l'amfitrió per als títols d'espai de treball, noms de branca, missatges de commit i pull requests generats, segons el changelog."
+      },
+      "after": {
+        "en": "From v0.18.1, host-wide instructions set once guide the language, tone and formatting of generated workspace titles, branch names, commit messages and pull requests, according to the changelog.",
+        "es": "Desde la v0.18.1, unas instrucciones para todo el host, fijadas una vez, guían el idioma, el tono y el formato de los títulos de espacio de trabajo, nombres de rama, mensajes de commit y pull requests generados, según el changelog.",
+        "ca": "Des de la v0.18.1, unes instruccions per a tot l'amfitrió, fixades una vegada, guien l'idioma, el to i el format dels títols d'espai de treball, noms de branca, missatges de commit i pull requests generats, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.18.1",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

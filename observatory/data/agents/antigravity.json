@@ -157,6 +157,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-antigravity-2-35-0-history",
+      "version": "v2.35.0",
+      "date": "2026-11-23",
+      "category": "default_value",
+      "before": {
+        "en": "Before v2.35.0, Antigravity pruned older local conversations after 500, according to the changelog.",
+        "es": "Antes de v2.35.0, Antigravity eliminaba las conversaciones locales más antiguas a partir de 500, según el changelog.",
+        "ca": "Abans de v2.35.0, Antigravity eliminava les converses locals més antigues a partir de 500, segons el changelog."
+      },
+      "after": {
+        "en": "From v2.35.0, Antigravity keeps local conversation history unlimited by default instead of pruning older conversations after 500, according to the changelog.",
+        "es": "Desde v2.35.0, Antigravity guarda por defecto un historial local de conversaciones sin límite, en lugar de eliminar las más antiguas a partir de 500, según el changelog.",
+        "ca": "Des de v2.35.0, Antigravity desa per defecte un historial local de converses sense límit, en lloc d'eliminar les més antigues a partir de 500, segons el changelog."
+      },
+      "source": {
+        "url": "https://antigravity.google/docs/changelog",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

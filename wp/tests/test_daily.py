@@ -174,8 +174,8 @@ class Daily(unittest.TestCase):
         self.assertNotIn("<script>", out)
         self.assertNotIn("<b>", out)
         self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt; Example", out)
-        d["items"] = [copy.deepcopy(self.valid["items"][0]) for _ in range(7)]
-        self.assertEqual(self.today(d, "en").count("<li>"), 5)
+        d["items"] = [copy.deepcopy(self.valid["items"][0]) for _ in range(10)]
+        self.assertEqual(self.today(d, "en").count("<li>"), 8)  # R9: 8 points (GTM-264)
 
     def test_today_incomplete(self):
         """GTM-171: the count and the names of what could not be read; more than three end in «and {n} more»."""
@@ -271,8 +271,8 @@ class Daily(unittest.TestCase):
     def test_reject_lookalike_host(self):
         self.rejected(lambda d: d["items"][0].update(source_url="https://notgithub.com/x"))
 
-    def test_reject_six_items(self):
-        self.rejected(lambda d: d.update(items=d["items"] * 3))
+    def test_reject_nine_items(self):  # R9: 8 points at most (GTM-264)
+        self.rejected(lambda d: d.update(items=(d["items"] * 9)[:9]))
 
     def test_reject_extra_key(self):
         self.rejected(lambda d: d.update(html="<p>x</p>"))

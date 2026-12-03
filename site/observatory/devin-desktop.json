@@ -46,6 +46,60 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-devin-desktop-3-15-14-browser",
+      "version": "v3.15.14",
+      "date": "2026-11-25",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before v3.15.14, the changelog lists no in-app browser in Devin Desktop.",
+        "es": "Antes de v3.15.14, el changelog no recoge en Devin Desktop ningún navegador integrado.",
+        "ca": "Abans de v3.15.14, el changelog no recull a Devin Desktop cap navegador integrat."
+      },
+      "after": {
+        "en": "From v3.15.14, Devin Desktop has an in-app browser, the Browser tab, with persistent cookies and agent browser control, according to the changelog.",
+        "es": "Desde v3.15.14, Devin Desktop tiene un navegador integrado, la pestaña Browser, con cookies persistentes y control del navegador por el agente, según el changelog.",
+        "ca": "Des de v3.15.14, Devin Desktop té un navegador integrat, la pestanya Browser, amb galetes persistents i control del navegador per part de l'agent, segons el changelog."
+      },
+      "source": {
+        "url": "https://docs.devin.ai/desktop/changelog",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-devin-desktop-3-16-11-sites",
+      "version": "v3.16.11",
+      "date": "2026-12-02",
+      "category": "permissions",
+      "before": {
+        "en": "Before v3.16.11, the changelog lists no team setting to limit Devin Desktop's in-app browser and Preview tab to approved sites.",
+        "es": "Antes de v3.16.11, el changelog no recoge ningún ajuste de equipo para limitar el navegador integrado y la pestaña Preview de Devin Desktop a sitios aprobados.",
+        "ca": "Abans de v3.16.11, el changelog no recull cap ajust d'equip per limitar el navegador integrat i la pestanya Preview de Devin Desktop a llocs aprovats."
+      },
+      "after": {
+        "en": "From v3.16.11, administrators can limit the in-app browser and the Preview tab to approved sites with the «Browser tab» team setting, according to the changelog.",
+        "es": "Desde v3.16.11, los administradores pueden limitar el navegador integrado y la pestaña Preview a sitios aprobados con el ajuste de equipo «Browser tab», según el changelog.",
+        "ca": "Des de v3.16.11, els administradors poden limitar el navegador integrat i la pestanya Preview a llocs aprovats amb l'ajust d'equip «Browser tab», segons el changelog."
+      },
+      "source": {
+        "url": "https://docs.devin.ai/desktop/changelog",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

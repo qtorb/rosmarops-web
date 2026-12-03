@@ -61,6 +61,141 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-268-bots",
+      "version": "v1.4.268",
+      "date": "2026-11-21",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before v1.4.268, Orca bots did not run on Cursor, GitHub Copilot or Hermes, according to the release notes.",
+        "es": "Antes de la v1.4.268, los bots de Orca no se ejecutaban en Cursor, GitHub Copilot ni Hermes, según las notas de versión.",
+        "ca": "Abans de la v1.4.268, els bots d'Orca no s'executaven a Cursor, GitHub Copilot ni Hermes, segons les notes de versió."
+      },
+      "after": {
+        "en": "From v1.4.268, Orca bots can run on Cursor, GitHub Copilot and Hermes, according to the release notes.",
+        "es": "Desde la v1.4.268, los bots de Orca pueden ejecutarse en Cursor, GitHub Copilot y Hermes, según las notas de versión.",
+        "ca": "Des de la v1.4.268, els bots d'Orca es poden executar a Cursor, GitHub Copilot i Hermes, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.268",
+        "official": true,
+        "accessed_at": "2026-11-21"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-277-approve",
+      "version": "v1.4.277",
+      "date": "2026-11-25",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before v1.4.277, the Orca release notes listed no Approve for me choice in Antigravity (agy) terminals.",
+        "es": "Antes de la v1.4.277, las notas de versión de Orca no recogían la opción Approve for me en los terminales de Antigravity (agy).",
+        "ca": "Abans de la v1.4.277, les notes de versió d'Orca no recollien l'opció Approve for me als terminals d'Antigravity (agy)."
+      },
+      "after": {
+        "en": "From v1.4.277, Antigravity (agy) terminals in Orca offer an Approve for me choice, according to the release notes.",
+        "es": "Desde la v1.4.277, los terminales de Antigravity (agy) en Orca ofrecen la opción Approve for me, según las notas de versión.",
+        "ca": "Des de la v1.4.277, els terminals d'Antigravity (agy) a Orca ofereixen l'opció Approve for me, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.277",
+        "official": true,
+        "accessed_at": "2026-11-26"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-279-droid-hooks",
+      "version": "v1.4.279",
+      "date": "2026-11-27",
+      "category": "hooks",
+      "before": {
+        "en": "Before v1.4.279, the Orca release notes did not say that custom Droid hook commands are kept when hooks are refreshed.",
+        "es": "Antes de la v1.4.279, las notas de versión de Orca no decían que los comandos personalizados de hooks de Droid se conserven al refrescar los hooks.",
+        "ca": "Abans de la v1.4.279, les notes de versió d'Orca no deien que les ordres personalitzades de hooks de Droid es conservin en refrescar els hooks."
+      },
+      "after": {
+        "en": "From v1.4.279, Orca keeps custom Droid hook commands and recognizes existing hooks when refreshing them, according to the release notes.",
+        "es": "Desde la v1.4.279, Orca conserva los comandos personalizados de hooks de Droid y reconoce los hooks existentes al refrescarlos, según las notas de versión.",
+        "ca": "Des de la v1.4.279, Orca conserva les ordres personalitzades de hooks de Droid i reconeix els hooks existents en refrescar-los, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.279",
+        "official": true,
+        "accessed_at": "2026-11-27"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-285-mcp",
+      "version": "v1.4.285",
+      "date": "2026-12-01",
+      "category": "mcp",
+      "before": {
+        "en": "Before v1.4.285, the Orca release notes listed no MCP server support across Orca.",
+        "es": "Antes de la v1.4.285, las notas de versión de Orca no recogían soporte de servidores MCP en Orca.",
+        "ca": "Abans de la v1.4.285, les notes de versió d'Orca no recollien suport de servidors MCP a Orca."
+      },
+      "after": {
+        "en": "From v1.4.285, MCP servers can be added directly in Orca, according to the release notes.",
+        "es": "Desde la v1.4.285, se pueden añadir servidores MCP directamente en Orca, según las notas de versión.",
+        "ca": "Des de la v1.4.285, es poden afegir servidors MCP directament a Orca, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.285",
+        "official": true,
+        "accessed_at": "2026-12-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-287-usage-meter",
+      "version": "v1.4.287",
+      "date": "2026-12-02",
+      "category": "default_value",
+      "before": {
+        "en": "Before v1.4.287, the Orca release notes listed no toggle for the Antigravity usage meter.",
+        "es": "Antes de la v1.4.287, las notas de versión de Orca no recogían un interruptor para el medidor de uso de Antigravity.",
+        "ca": "Abans de la v1.4.287, les notes de versió d'Orca no recollien un interruptor per al mesurador d'ús d'Antigravity."
+      },
+      "after": {
+        "en": "From v1.4.287, Orca's Antigravity usage meter is back behind a toggle that is off by default, according to the release notes.",
+        "es": "Desde la v1.4.287, el medidor de uso de Antigravity de Orca vuelve tras un interruptor desactivado por defecto, según las notas de versión.",
+        "ca": "Des de la v1.4.287, el mesurador d'ús d'Antigravity d'Orca torna darrere un interruptor desactivat per defecte, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.287",
+        "official": true,
+        "accessed_at": "2026-12-03"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-03",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
