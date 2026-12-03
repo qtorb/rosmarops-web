@@ -1,0 +1,33 @@
+<!-- wp:paragraph -->
+<p>Durante años, una clave de API filtrada era una puerta abierta. Alguien la encontraba, entraba, y el problema era lo que hacía dentro. Ahora es otra cosa: es una tarjeta de crédito. Y quien la encuentra no la usa para entrar, sino para pagar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Me lo han hecho ver dos informes de este noviembre. El primero, de Amazon, el 13 de noviembre. Sus trampas vieron durante un mes a grupos criminales que usaban ARTEX, una herramienta de pruebas de intrusión con agentes de IA que se publicó como código abierto en julio. La herramienta rebuscaba en repositorios de GitHub, paquetes de npm y PyPI, imágenes de contenedores, cuadernos y ficheros de entorno en busca de claves que dan acceso a modelos de IA. Y el detalle que tiene gracia, si no eres tú quien paga: las claves robadas servían para pagar los modelos que hacían funcionar la misma búsqueda. El agente del atacante trabaja, y la factura le llega a otro.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El segundo, de Microsoft, el 25 de noviembre, va en la misma dirección. Varios grupos, unos estatales y otros criminales, usan ARTEX una vez dentro: lee ficheros de configuración, ficheros .env y claves privadas, y reutiliza lo que encuentra. Microsoft lo resume así: los agentes de IA «se han centrado en credenciales de servicios de IA».</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Ninguno de los dos habla de Claude Code, de Cursor ni de servidores MCP. Hablan de servidores abiertos a internet y de secretos que se han escapado dentro del código. Pero cuando lo lees pensando en tu ordenador, el botín es el mismo que tienes: claves de modelos de IA en ficheros de entorno, en la configuración de los servidores MCP y en el historial de git de tus proyectos. Muchas veces, ni te acuerdas de que están ahí.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Lo que recomiendan los dos es poco y es sensato. Da por hecho que un secreto que se ha expuesto se encontrará, y pronto; si una clave ha estado en un repositorio o en un paquete publicado, cámbiala, aunque después la borraras. Saca los secretos del código y de los ficheros que publicas. Y mira de vez en cuando el gasto de tus cuentas de IA: un consumo que no reconoces es el primer aviso.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Por eso RosmarOps te dice qué claves tiene al alcance cada agente de tu ordenador: en la configuración de los servidores MCP, en los ficheros de los proyectos y en el historial de git. No las copia ni las envía a ninguna parte. En el informe solo ves los cuatro primeros caracteres y los cuatro últimos, lo justo para saber cuál es e ir a cambiarla.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fuentes</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Amazon Threat Intelligence, 13-11-2026: <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/">https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Microsoft Threat Intelligence, 25-11-2026: <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

@@ -1,0 +1,33 @@
+<!-- wp:paragraph -->
+<p>Durant anys, una clau d'API filtrada era una porta oberta. Algú la trobava, entrava, i el problema era el que feia a dins. Ara és una altra cosa: és una targeta de crèdit. I els qui la troben no la fan servir per entrar, sinó per pagar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>M'ho han fet veure dos informes d'aquest novembre. El primer, d'Amazon, el 13 de novembre. Els seus paranys van veure durant un mes grups criminals que feien servir ARTEX, una eina de proves d'intrusió amb agents d'IA que es va publicar com a codi obert el juliol. L'eina remenava repositoris de GitHub, paquets de npm i PyPI, imatges de contenidors, quaderns i fitxers d'entorn a la recerca de claus que donen accés a models d'IA. I el detall que fa gràcia, si no ets tu qui paga: les claus robades servien per pagar els models que feien funcionar la mateixa cerca. L'agent de l'atacant treballa, i la factura arriba a un altre.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El segon, de Microsoft, el 25 de novembre, va en la mateixa direcció. Diversos grups, uns d'estatals i uns altres de criminals, fan servir ARTEX un cop són a dins: llegeix fitxers de configuració, fitxers .env i claus privades, i reutilitza el que troba. Microsoft ho resumeix així: els agents d'IA «s'han centrat en credencials de serveis d'IA».</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Cap dels dos parla de Claude Code, de Cursor ni de servidors MCP. Parlen de servidors oberts a internet i de secrets que s'han escapat dins del codi. Però quan ho llegeixes pensant en el teu ordinador, el botí és el mateix que hi tens: claus de models d'IA en fitxers d'entorn, a la configuració dels servidors MCP i a l'historial de git dels teus projectes. Moltes vegades, ni te'n recordes que hi són.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El que recomanen tots dos és poc i és sensat. Dona per fet que un secret que s'ha exposat es trobarà, i aviat; si una clau ha estat en un repositori o en un paquet publicat, canvia-la, encara que després l'esborressis. Treu els secrets del codi i dels fitxers que publiques. I mira de tant en tant la despesa dels teus comptes d'IA: un consum que no reconeixes és el primer avís.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Per això RosmarOps et diu quines claus té a l'abast cada agent del teu ordinador: a la configuració dels servidors MCP, als fitxers dels projectes i a l'historial de git. No les copia ni les envia a enlloc. A l'informe només en veus els quatre primers caràcters i els quatre últims, prou per saber quina és i anar-la a canviar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fonts</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Amazon Threat Intelligence, 13-11-2026: <a href="https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/">https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Microsoft Threat Intelligence, 25-11-2026: <a href="https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/">https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
