@@ -1696,6 +1696,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-120-extension-approval",
+          "version": "1.0.120",
+          "date": "2026-12-03",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before 1.0.120, the GitHub Copilot CLI changelog listed no way to approve a user-installed extension once for all repositories and folders or for folders under the current location's parent.",
+            "es": "Antes de 1.0.120, el changelog de GitHub Copilot CLI no recogía ninguna forma de aprobar una extensión instalada por el usuario una vez para todos los repositorios y carpetas o para las carpetas bajo la carpeta padre de la ubicación actual.",
+            "ca": "Abans de 1.0.120, el changelog de GitHub Copilot CLI no recollia cap manera d'aprovar una extensió instal·lada per l'usuari una vegada per a tots els repositoris i carpetes o per a les carpetes sota la carpeta pare de la ubicació actual."
+          },
+          "after": {
+            "en": "From 1.0.120, a user-installed extension can be approved once for all repositories and folders, or only for folders under the current location's parent, according to the changelog.",
+            "es": "Desde 1.0.120, una extensión instalada por el usuario se puede aprobar una vez para todos los repositorios y carpetas, o solo para las carpetas bajo la carpeta padre de la ubicación actual, según el changelog.",
+            "ca": "Des de 1.0.120, una extensió instal·lada per l'usuari es pot aprovar una vegada per a tots els repositoris i carpetes, o només per a les carpetes sota la carpeta pare de la ubicació actual, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-04"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-04",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -2566,6 +2593,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-grok-build-2-0-9-auth-flags",
+          "version": "2.0.9",
+          "date": "2026-12-03",
+          "category": "credentials",
+          "before": {
+            "en": "Before 2.0.9, the Grok Build changelog did not list --api-key and --auth-token flags working the same as their environment-variable counterparts.",
+            "es": "Antes de 2.0.9, el changelog de Grok Build no recogía que las opciones --api-key y --auth-token funcionaran igual que sus equivalentes en variables de entorno.",
+            "ca": "Abans de 2.0.9, el changelog de Grok Build no recollia que les opcions --api-key i --auth-token funcionessin igual que els seus equivalents en variables d'entorn."
+          },
+          "after": {
+            "en": "From 2.0.9, the --api-key and --auth-token flags work the same as their environment-variable counterparts, according to the changelog.",
+            "es": "Desde 2.0.9, las opciones --api-key y --auth-token funcionan igual que sus equivalentes en variables de entorno, según el changelog.",
+            "ca": "Des de 2.0.9, les opcions --api-key i --auth-token funcionen igual que els seus equivalents en variables d'entorn, segons el changelog."
+          },
+          "source": {
+            "url": "https://x.ai/changelog/build",
+            "official": true,
+            "accessed_at": "2026-12-04"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-04",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -3696,6 +3750,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-01",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-336-managed-hooks",
+          "version": "2.1.336",
+          "date": "2026-12-03",
+          "category": "hooks",
+          "before": {
+            "en": "Before 2.1.336, the Claude Code changelog listed no hooks or status line among the settings applied from an organization managed in Anthropic's Enterprise Admin Console.",
+            "es": "Antes de 2.1.336, el changelog de Claude Code no recogía hooks ni línea de estado entre los ajustes que se aplican desde una organización gestionada en la Enterprise Admin Console de Anthropic.",
+            "ca": "Abans de 2.1.336, el changelog de Claude Code no recollia hooks ni línia d'estat entre els ajustos que s'apliquen des d'una organització gestionada a l'Enterprise Admin Console d'Anthropic."
+          },
+          "after": {
+            "en": "From 2.1.336, Claude Code applies hooks and a status line from the settings of an organization managed in Anthropic's Enterprise Admin Console, including hooks already saved in the console, according to the changelog.",
+            "es": "Desde 2.1.336, Claude Code aplica hooks y una línea de estado desde los ajustes de una organización gestionada en la Enterprise Admin Console de Anthropic, incluidos los hooks ya guardados en la consola, según el changelog.",
+            "ca": "Des de 2.1.336, Claude Code aplica hooks i una línia d'estat des dels ajustos d'una organització gestionada a l'Enterprise Admin Console d'Anthropic, inclosos els hooks ja desats a la consola, segons el changelog."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-336",
+            "official": true,
+            "accessed_at": "2026-12-04"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-04",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -5457,6 +5538,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-grok-bot-1-7-0-saved-logins",
+          "version": "1.7.0",
+          "date": "2026-12-03",
+          "category": "credentials",
+          "before": {
+            "en": "Before 1.7.0, the Grok Bot changelog listed no routine filling the user's saved logins.",
+            "es": "Antes de 1.7.0, el changelog de Grok Bot no recogía ninguna rutina que rellenara los inicios de sesión guardados del usuario.",
+            "ca": "Abans de 1.7.0, el changelog de Grok Bot no recollia cap rutina que emplenés els inicis de sessió desats de l'usuari."
+          },
+          "after": {
+            "en": "From 1.7.0, a routine on the user's own unshared Bot can fill the user's saved logins on the sites they are saved for, without changing what is saved, according to the changelog.",
+            "es": "Desde 1.7.0, una rutina en un Bot propio no compartido puede rellenar los inicios de sesión guardados del usuario en los sitios para los que están guardados, sin cambiar lo guardado, según el changelog.",
+            "ca": "Des de 1.7.0, una rutina en un Bot propi no compartit pot emplenar els inicis de sessió desats de l'usuari als llocs per als quals estan desats, sense canviar el que hi ha desat, segons el changelog."
+          },
+          "source": {
+            "url": "https://x.ai/changelog/bot",
+            "official": true,
+            "accessed_at": "2026-12-04"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-04",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5579,7 +5687,35 @@
         "reviewed_at": "2026-11-25"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-gumloop-14-5-0-scoped-api-keys",
+          "version": "14.5.0",
+          "date": "2026-12-03",
+          "category": "credentials",
+          "before": {
+            "en": "Before 14.5.0, the Gumloop changelog listed no API keys limited to chosen permissions or organization-wide controls over key lifetime.",
+            "es": "Antes de 14.5.0, el changelog de Gumloop no recogía claves de API limitadas a permisos elegidos ni controles de organización sobre la duración de las claves.",
+            "ca": "Abans de 14.5.0, el changelog de Gumloop no recollia claus d'API limitades a permisos triats ni controls d'organització sobre la durada de les claus."
+          },
+          "after": {
+            "en": "From 14.5.0, users can create API keys limited to chosen permissions, with an expiry date and a last-used record, and admins can see every key in the organization and limit how long keys last, according to the changelog.",
+            "es": "Desde 14.5.0, se pueden crear claves de API limitadas a los permisos elegidos, con fecha de caducidad y registro del último uso, y los administradores pueden ver todas las claves de la organización y limitar cuánto duran, según el changelog.",
+            "ca": "Des de 14.5.0, es poden crear claus d'API limitades als permisos triats, amb data de caducitat i registre de l'últim ús, i els administradors poden veure totes les claus de l'organització i limitar quant duren, segons el changelog."
+          },
+          "source": {
+            "url": "https://gumloop.com/changelog",
+            "official": true,
+            "accessed_at": "2026-12-04"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-04",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {

@@ -45,7 +45,35 @@
     ]
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-gumloop-14-5-0-scoped-api-keys",
+      "version": "14.5.0",
+      "date": "2026-12-03",
+      "category": "credentials",
+      "before": {
+        "en": "Before 14.5.0, the Gumloop changelog listed no API keys limited to chosen permissions or organization-wide controls over key lifetime.",
+        "es": "Antes de 14.5.0, el changelog de Gumloop no recogía claves de API limitadas a permisos elegidos ni controles de organización sobre la duración de las claves.",
+        "ca": "Abans de 14.5.0, el changelog de Gumloop no recollia claus d'API limitades a permisos triats ni controls d'organització sobre la durada de les claus."
+      },
+      "after": {
+        "en": "From 14.5.0, users can create API keys limited to chosen permissions, with an expiry date and a last-used record, and admins can see every key in the organization and limit how long keys last, according to the changelog.",
+        "es": "Desde 14.5.0, se pueden crear claves de API limitadas a los permisos elegidos, con fecha de caducidad y registro del último uso, y los administradores pueden ver todas las claves de la organización y limitar cuánto duran, según el changelog.",
+        "ca": "Des de 14.5.0, es poden crear claus d'API limitades als permisos triats, amb data de caducitat i registre de l'últim ús, i els administradors poden veure totes les claus de l'organització i limitar quant duren, segons el changelog."
+      },
+      "source": {
+        "url": "https://gumloop.com/changelog",
+        "official": true,
+        "accessed_at": "2026-12-04"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-04",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "surfaces": [
     {

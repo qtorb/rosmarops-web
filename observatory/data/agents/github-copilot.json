@@ -181,6 +181,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-120-extension-approval",
+      "version": "1.0.120",
+      "date": "2026-12-03",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before 1.0.120, the GitHub Copilot CLI changelog listed no way to approve a user-installed extension once for all repositories and folders or for folders under the current location's parent.",
+        "es": "Antes de 1.0.120, el changelog de GitHub Copilot CLI no recogía ninguna forma de aprobar una extensión instalada por el usuario una vez para todos los repositorios y carpetas o para las carpetas bajo la carpeta padre de la ubicación actual.",
+        "ca": "Abans de 1.0.120, el changelog de GitHub Copilot CLI no recollia cap manera d'aprovar una extensió instal·lada per l'usuari una vegada per a tots els repositoris i carpetes o per a les carpetes sota la carpeta pare de la ubicació actual."
+      },
+      "after": {
+        "en": "From 1.0.120, a user-installed extension can be approved once for all repositories and folders, or only for folders under the current location's parent, according to the changelog.",
+        "es": "Desde 1.0.120, una extensión instalada por el usuario se puede aprobar una vez para todos los repositorios y carpetas, o solo para las carpetas bajo la carpeta padre de la ubicación actual, según el changelog.",
+        "ca": "Des de 1.0.120, una extensió instal·lada per l'usuari es pot aprovar una vegada per a tots els repositoris i carpetes, o només per a les carpetes sota la carpeta pare de la ubicació actual, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-04"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-04",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

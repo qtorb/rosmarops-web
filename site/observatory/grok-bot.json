@@ -47,6 +47,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-grok-bot-1-7-0-saved-logins",
+      "version": "1.7.0",
+      "date": "2026-12-03",
+      "category": "credentials",
+      "before": {
+        "en": "Before 1.7.0, the Grok Bot changelog listed no routine filling the user's saved logins.",
+        "es": "Antes de 1.7.0, el changelog de Grok Bot no recogía ninguna rutina que rellenara los inicios de sesión guardados del usuario.",
+        "ca": "Abans de 1.7.0, el changelog de Grok Bot no recollia cap rutina que emplenés els inicis de sessió desats de l'usuari."
+      },
+      "after": {
+        "en": "From 1.7.0, a routine on the user's own unshared Bot can fill the user's saved logins on the sites they are saved for, without changing what is saved, according to the changelog.",
+        "es": "Desde 1.7.0, una rutina en un Bot propio no compartido puede rellenar los inicios de sesión guardados del usuario en los sitios para los que están guardados, sin cambiar lo guardado, según el changelog.",
+        "ca": "Des de 1.7.0, una rutina en un Bot propi no compartit pot emplenar els inicis de sessió desats de l'usuari als llocs per als quals estan desats, sense canviar el que hi ha desat, segons el changelog."
+      },
+      "source": {
+        "url": "https://x.ai/changelog/bot",
+        "official": true,
+        "accessed_at": "2026-12-04"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-04",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

@@ -102,6 +102,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-grok-build-2-0-9-auth-flags",
+      "version": "2.0.9",
+      "date": "2026-12-03",
+      "category": "credentials",
+      "before": {
+        "en": "Before 2.0.9, the Grok Build changelog did not list --api-key and --auth-token flags working the same as their environment-variable counterparts.",
+        "es": "Antes de 2.0.9, el changelog de Grok Build no recogía que las opciones --api-key y --auth-token funcionaran igual que sus equivalentes en variables de entorno.",
+        "ca": "Abans de 2.0.9, el changelog de Grok Build no recollia que les opcions --api-key i --auth-token funcionessin igual que els seus equivalents en variables d'entorn."
+      },
+      "after": {
+        "en": "From 2.0.9, the --api-key and --auth-token flags work the same as their environment-variable counterparts, according to the changelog.",
+        "es": "Desde 2.0.9, las opciones --api-key y --auth-token funcionan igual que sus equivalentes en variables de entorno, según el changelog.",
+        "ca": "Des de 2.0.9, les opcions --api-key i --auth-token funcionen igual que els seus equivalents en variables d'entorn, segons el changelog."
+      },
+      "source": {
+        "url": "https://x.ai/changelog/build",
+        "official": true,
+        "accessed_at": "2026-12-04"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-04",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
