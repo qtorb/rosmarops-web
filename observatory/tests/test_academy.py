@@ -164,17 +164,18 @@ class Open(unittest.TestCase):
             self.assertEqual(academy.menu_entries(s), INNER_OPEN[lang])
             self.assertIn(f'<a href="{OPEN["path"][lang]}" aria-current="page">Academy</a>', s)
 
-    def test_five_lessons_two_linked_three_coming_soon(self):
+    def test_five_lessons_all_linked(self):
+        """GTM-274: the five lessons are published: each one linked, with its line, and no «Coming soon» pill."""
+        self.assertEqual(len(LESSON_PATHS), 5)
         for lang in LANGS:
             s = self.pages[OPEN["path"][lang]]
             self.assertEqual(s.count('class="cs-lesson"'), 5)
             for paths in LESSON_PATHS:
                 self.assertIn(f'<a class="cs-lesson" href="{paths[lang]}">', s)
-            self.assertEqual(s.count(f'<span class="cs-pill-soon">{academy.esc(OPEN[lang]["soon"])}</span>'), 3)
+            self.assertNotIn('class="cs-pill-soon"', s)
             for h, txt in OPEN[lang]["course.lessons"]:
-                self.assertIn(f"<b>{academy.esc(h)}</b>", s)
-            # Spec §2: lessons 3 to 5 carry the pill, not the «Coming soon.» line.
-            self.assertEqual([x[1] for x in OPEN[lang]["course.lessons"][2:]], ["", "", ""])
+                self.assertIn(f"<b>{academy.esc(h)}</b><span>{academy.esc(txt)}</span>", s)
+                self.assertTrue(txt)
             self.assertIn(f'<a class="cs-btn primary" href="{LESSON_PATHS[0][lang]}">{academy.esc(OPEN[lang]["course.cta"])}</a>', s)
 
     def test_videos_as_on_the_videos_index(self):
@@ -194,8 +195,10 @@ class Open(unittest.TestCase):
                 self.assertEqual(academy.menu_entries(s), INNER_OPEN[lang])
                 self.assertIn(f'<a href="{OPEN["path"][lang]}" aria-current="page">Academy</a>', s)
         for lang in LANGS:
-            two = self.lessons[LESSON_PATHS[1][lang]]
-            self.assertIn(f'<a class="cs-btn primary" href="{OPEN["path"][lang]}">{academy.esc(OPEN[lang]["back"])}</a>', two)
+            # GTM-274: «Back to Academy» is a text link under the end of every lesson
+            for paths in LESSON_PATHS:
+                s = self.lessons[paths[lang]]
+                self.assertIn(f'<p class="cs-back"><a href="{OPEN["path"][lang]}">{academy.esc(OPEN[lang]["back"])}</a></p>', s)
 
     def test_sitemap(self):
         urls = academy.sitemap_urls(OPEN)
