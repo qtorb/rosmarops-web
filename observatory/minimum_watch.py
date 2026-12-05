@@ -258,8 +258,10 @@ def summary(out):
              f"Previous reading: {out['previous_date'] or 'none'}. "
              + ", ".join(f"{k}: {v}" for k, v in out["counts"].items()), ""]
     if warn:
-        lines += ["### To look at (changed, gone, moved)", "", "| product | criterion | state | address |", "|---|---|---|---|"]
-        lines += [f"| {e['product']} | {e['criterion']} | {e['state']} | {e['url']} |" for e in warn]
+        lines += ["### To look at (changed, gone, moved)", "",
+                  "| product | criterion | state | HTTP | address | final address |", "|---|---|---|---|---|---|"]
+        lines += [f"| {e['product']} | {e['criterion']} | {e['state']} | {e.get('status') or ''} | {e['url']} | "
+                  f"{e.get('final_url') or ''} |" for e in warn]
         lines.append("")
     else:
         lines += ["Nothing changed, gone or moved.", ""]

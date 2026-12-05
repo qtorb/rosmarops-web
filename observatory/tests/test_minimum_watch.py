@@ -238,7 +238,7 @@ class Summary(Base):
         self.assertEqual(warnings, ["::warning::n8n M2 changed: https://x.test/changed",
                                     "::warning::n8n M3 gone: https://x.test/gone",
                                     "::warning::n8n M4 moved: https://x.test/moved"])
-        self.assertIn("| n8n | M3 | gone | https://x.test/gone |", text)
+        self.assertIn("| n8n | M3 | gone |  | https://x.test/gone |  |", text)
         self.assertIn("https://x.test/blocked", text)
 
     def test_more_than_three_blocked_warns(self):
