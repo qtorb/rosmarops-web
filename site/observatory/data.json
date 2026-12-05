@@ -241,6 +241,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-opencode-2-4-5-mcp-reconnect",
+          "version": "v2.4.5",
+          "date": "2026-12-04",
+          "category": "mcp",
+          "before": {
+            "en": "Before OpenCode v2.4.5, the release notes did not say that a dropped MCP server's tools stay available.",
+            "es": "Antes de OpenCode v2.4.5, las notas de versión no decían que las herramientas de un servidor MCP caído sigan disponibles.",
+            "ca": "Abans d'OpenCode v2.4.5, les notes de versió no deien que les eines d'un servidor MCP caigut continuïn disponibles."
+          },
+          "after": {
+            "en": "From OpenCode v2.4.5, when an MCP server drops its tools stay available and reconnect on the next call, and new sessions start with each server's saved tool list, according to the release notes.",
+            "es": "Desde OpenCode v2.4.5, cuando un servidor MCP cae sus herramientas siguen disponibles y se reconectan en la siguiente llamada, y las sesiones nuevas empiezan con la lista de herramientas guardada de cada servidor, según las notas de versión.",
+            "ca": "Des d'OpenCode v2.4.5, quan un servidor MCP cau les seves eines continuen disponibles i es reconnecten a la crida següent, i les sessions noves comencen amb la llista d'eines desada de cada servidor, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/anomalyco/opencode/releases/tag/v2.4.5",
+            "official": true,
+            "accessed_at": "2026-12-05"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-05",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -3780,6 +3807,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-337-mcp-built-in",
+          "version": "2.1.337",
+          "date": "2026-12-04",
+          "category": "hooks",
+          "before": {
+            "en": "Before Claude Code 2.1.337, the changelog listed no built_in field in the MCP server details that hooks receive.",
+            "es": "Antes de Claude Code 2.1.337, el changelog no recogía ningún campo built_in en los datos de servidores MCP que reciben los hooks.",
+            "ca": "Abans de Claude Code 2.1.337, el changelog no recollia cap camp built_in a les dades de servidors MCP que reben els hooks."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.337, hooks receive a built_in field in MCP server details, which Claude Desktop sets on its own servers, some of which run commands or control the computer, according to the changelog.",
+            "es": "Desde Claude Code 2.1.337, los hooks reciben un campo built_in en los datos de servidores MCP, que Claude Desktop marca en sus propios servidores, algunos de los cuales ejecutan comandos o controlan el ordenador, según el changelog.",
+            "ca": "Des de Claude Code 2.1.337, els hooks reben un camp built_in a les dades de servidors MCP, que Claude Desktop marca als seus propis servidors, alguns dels quals executen ordres o controlen l'ordinador, segons el changelog."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-337",
+            "official": true,
+            "accessed_at": "2026-12-05"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-05",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -6011,6 +6065,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-1-6-42-mcp-install",
+          "version": "1.6.42",
+          "date": "2026-12-04",
+          "category": "mcp",
+          "before": {
+            "en": "Before Kiro 1.6.42, the changelog listed no size limit on MCP install links.",
+            "es": "Antes de Kiro 1.6.42, el changelog no recogía ningún límite de tamaño para los enlaces de instalación MCP.",
+            "ca": "Abans de Kiro 1.6.42, el changelog no recollia cap límit de mida per als enllaços d'instal·lació MCP."
+          },
+          "after": {
+            "en": "From Kiro 1.6.42, MCP install links too large to review are rejected, and cloud sessions and cloud configuration are limited to Kiro addresses, according to the changelog.",
+            "es": "Desde Kiro 1.6.42, se rechazan los enlaces de instalación MCP demasiado grandes para revisarlos, y las sesiones y la configuración en la nube se limitan a direcciones de Kiro, según el changelog.",
+            "ca": "Des de Kiro 1.6.42, es rebutgen els enllaços d'instal·lació MCP massa grans per revisar-los, i les sessions i la configuració al núvol es limiten a adreces de Kiro, segons el changelog."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/",
+            "official": true,
+            "accessed_at": "2026-12-05"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-05",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6298,6 +6379,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-03",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-3-plugin-approval",
+          "version": "v2026.12.3",
+          "date": "2026-12-05",
+          "category": "permissions",
+          "before": {
+            "en": "Before OpenClaw v2026.12.3, the release notes did not say that a plugin from an interrupted install waits for its capabilities to be approved.",
+            "es": "Antes de OpenClaw v2026.12.3, las notas de versión no decían que un plugin de una instalación interrumpida espere a que se aprueben sus capacidades.",
+            "ca": "Abans d'OpenClaw v2026.12.3, les notes de versió no deien que un plugin d'una instal·lació interrompuda esperi que se n'aprovin les capacitats."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.3, a plugin from an interrupted install cannot load until its capabilities have been approved, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.3, un plugin de una instalación interrumpida no puede cargarse hasta que se aprueben sus capacidades, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.3, un plugin d'una instal·lació interrompuda no es pot carregar fins que se n'aprovin les capacitats, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.3",
+            "official": true,
+            "accessed_at": "2026-12-05"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-05",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -6773,6 +6881,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-02",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-1-106-rules",
+          "version": "1.1.106",
+          "date": "2026-12-04",
+          "category": "instructions",
+          "before": {
+            "en": "Before Qoder CLI 1.1.106, the changelog listed no size limits for AGENTS.md and Rules, nor that project Rules load only from the project root.",
+            "es": "Antes de Qoder CLI 1.1.106, el changelog no recogía límites de tamaño para AGENTS.md y Rules, ni que las Rules del proyecto se carguen solo desde la raíz del proyecto.",
+            "ca": "Abans de Qoder CLI 1.1.106, el changelog no recollia límits de mida per a AGENTS.md i Rules, ni que les Rules del projecte es carreguin només des de l'arrel del projecte."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.1.106, project AGENTS.md is capped at 24 KiB per file and 32 KiB in total, Rules at 8 KiB and 16 KiB, and project Rules load only from .qoder/rules/ at the project root, according to the changelog.",
+            "es": "Desde Qoder CLI 1.1.106, el AGENTS.md del proyecto tiene un tope de 24 KiB por fichero y 32 KiB en total, las Rules de 8 KiB y 16 KiB, y las Rules del proyecto se cargan solo desde .qoder/rules/ en la raíz del proyecto, según el changelog.",
+            "ca": "Des de Qoder CLI 1.1.106, l'AGENTS.md del projecte té un límit de 24 KiB per fitxer i 32 KiB en total, les Rules de 8 KiB i 16 KiB, i les Rules del projecte es carreguen només des de .qoder/rules/ a l'arrel del projecte, segons el changelog."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/cli",
+            "official": true,
+            "accessed_at": "2026-12-05"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-05",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

@@ -73,6 +73,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-12-3-plugin-approval",
+      "version": "v2026.12.3",
+      "date": "2026-12-05",
+      "category": "permissions",
+      "before": {
+        "en": "Before OpenClaw v2026.12.3, the release notes did not say that a plugin from an interrupted install waits for its capabilities to be approved.",
+        "es": "Antes de OpenClaw v2026.12.3, las notas de versión no decían que un plugin de una instalación interrumpida espere a que se aprueben sus capacidades.",
+        "ca": "Abans d'OpenClaw v2026.12.3, les notes de versió no deien que un plugin d'una instal·lació interrompuda esperi que se n'aprovin les capacitats."
+      },
+      "after": {
+        "en": "From OpenClaw v2026.12.3, a plugin from an interrupted install cannot load until its capabilities have been approved, according to the release notes.",
+        "es": "Desde OpenClaw v2026.12.3, un plugin de una instalación interrumpida no puede cargarse hasta que se aprueben sus capacidades, según las notas de versión.",
+        "ca": "Des d'OpenClaw v2026.12.3, un plugin d'una instal·lació interrompuda no es pot carregar fins que se n'aprovin les capacitats, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.3",
+        "official": true,
+        "accessed_at": "2026-12-05"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-05",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

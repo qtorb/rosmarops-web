@@ -102,6 +102,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-1-106-rules",
+      "version": "1.1.106",
+      "date": "2026-12-04",
+      "category": "instructions",
+      "before": {
+        "en": "Before Qoder CLI 1.1.106, the changelog listed no size limits for AGENTS.md and Rules, nor that project Rules load only from the project root.",
+        "es": "Antes de Qoder CLI 1.1.106, el changelog no recogía límites de tamaño para AGENTS.md y Rules, ni que las Rules del proyecto se carguen solo desde la raíz del proyecto.",
+        "ca": "Abans de Qoder CLI 1.1.106, el changelog no recollia límits de mida per a AGENTS.md i Rules, ni que les Rules del projecte es carreguin només des de l'arrel del projecte."
+      },
+      "after": {
+        "en": "From Qoder CLI 1.1.106, project AGENTS.md is capped at 24 KiB per file and 32 KiB in total, Rules at 8 KiB and 16 KiB, and project Rules load only from .qoder/rules/ at the project root, according to the changelog.",
+        "es": "Desde Qoder CLI 1.1.106, el AGENTS.md del proyecto tiene un tope de 24 KiB por fichero y 32 KiB en total, las Rules de 8 KiB y 16 KiB, y las Rules del proyecto se cargan solo desde .qoder/rules/ en la raíz del proyecto, según el changelog.",
+        "ca": "Des de Qoder CLI 1.1.106, l'AGENTS.md del projecte té un límit de 24 KiB per fitxer i 32 KiB en total, les Rules de 8 KiB i 16 KiB, i les Rules del projecte es carreguen només des de .qoder/rules/ a l'arrel del projecte, segons el changelog."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/cli",
+        "official": true,
+        "accessed_at": "2026-12-05"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-05",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

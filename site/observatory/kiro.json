@@ -102,6 +102,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-kiro-1-6-42-mcp-install",
+      "version": "1.6.42",
+      "date": "2026-12-04",
+      "category": "mcp",
+      "before": {
+        "en": "Before Kiro 1.6.42, the changelog listed no size limit on MCP install links.",
+        "es": "Antes de Kiro 1.6.42, el changelog no recogía ningún límite de tamaño para los enlaces de instalación MCP.",
+        "ca": "Abans de Kiro 1.6.42, el changelog no recollia cap límit de mida per als enllaços d'instal·lació MCP."
+      },
+      "after": {
+        "en": "From Kiro 1.6.42, MCP install links too large to review are rejected, and cloud sessions and cloud configuration are limited to Kiro addresses, according to the changelog.",
+        "es": "Desde Kiro 1.6.42, se rechazan los enlaces de instalación MCP demasiado grandes para revisarlos, y las sesiones y la configuración en la nube se limitan a direcciones de Kiro, según el changelog.",
+        "ca": "Des de Kiro 1.6.42, es rebutgen els enllaços d'instal·lació MCP massa grans per revisar-los, i les sessions i la configuració al núvol es limiten a adreces de Kiro, segons el changelog."
+      },
+      "source": {
+        "url": "https://kiro.dev/changelog/",
+        "official": true,
+        "accessed_at": "2026-12-05"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-05",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

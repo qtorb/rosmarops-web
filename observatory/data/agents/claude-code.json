@@ -362,6 +362,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-337-mcp-built-in",
+      "version": "2.1.337",
+      "date": "2026-12-04",
+      "category": "hooks",
+      "before": {
+        "en": "Before Claude Code 2.1.337, the changelog listed no built_in field in the MCP server details that hooks receive.",
+        "es": "Antes de Claude Code 2.1.337, el changelog no recogía ningún campo built_in en los datos de servidores MCP que reciben los hooks.",
+        "ca": "Abans de Claude Code 2.1.337, el changelog no recollia cap camp built_in a les dades de servidors MCP que reben els hooks."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.337, hooks receive a built_in field in MCP server details, which Claude Desktop sets on its own servers, some of which run commands or control the computer, according to the changelog.",
+        "es": "Desde Claude Code 2.1.337, los hooks reciben un campo built_in en los datos de servidores MCP, que Claude Desktop marca en sus propios servidores, algunos de los cuales ejecutan comandos o controlan el ordenador, según el changelog.",
+        "ca": "Des de Claude Code 2.1.337, els hooks reben un camp built_in a les dades de servidors MCP, que Claude Desktop marca als seus propis servidors, alguns dels quals executen ordres o controlen l'ordinador, segons el changelog."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-337",
+        "official": true,
+        "accessed_at": "2026-12-05"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-05",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
