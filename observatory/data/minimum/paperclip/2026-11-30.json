@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "criteria_version": 4,
   "candidate": {
     "id": "paperclip",
@@ -51,21 +51,39 @@
       "result": "yes",
       "how": "official_doc",
       "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/docs/api/secrets.md#L509-L513",
-      "accessed_at": "2026-11-25"
+      "accessed_at": "2026-11-25",
+      "test": {
+        "procedure_url": "https://github.com/qtorb/rosmarops-lab/blob/7b06e782bdb909229558219fd521506de12ee5c8/kit/M4.md",
+        "run_at": "2026-12-05",
+        "evidence_url": "https://github.com/qtorb/rosmarops-lab/actions/runs/47534390985",
+        "by": "rosmarops"
+      }
     },
     {
       "id": "M5",
       "result": "yes",
       "how": "official_doc",
       "evidence_url": "https://github.com/paperclipai/paperclip/blob/c0f132898d2a2677312d8c72096187b27a3d9a38/docs/api/routines.md#L80-L90",
-      "accessed_at": "2026-11-25"
+      "accessed_at": "2026-11-25",
+      "test": {
+        "procedure_url": "https://github.com/qtorb/rosmarops-lab/blob/7b06e782bdb909229558219fd521506de12ee5c8/kit/M5.md",
+        "run_at": "2026-12-05",
+        "evidence_url": "https://github.com/qtorb/rosmarops-lab/actions/runs/47534390985",
+        "by": "rosmarops"
+      }
     },
     {
       "id": "M6",
       "result": "yes",
       "how": "test",
       "evidence_url": "https://github.com/qtorb/rosmarops-lab/actions/runs/45681882389",
-      "accessed_at": "2026-11-25"
+      "accessed_at": "2026-11-25",
+      "test": {
+        "procedure_url": "https://github.com/qtorb/rosmarops-lab/blob/7b06e782bdb909229558219fd521506de12ee5c8/kit/M6.md",
+        "run_at": "2026-12-05",
+        "evidence_url": "https://github.com/qtorb/rosmarops-lab/actions/runs/47534390985",
+        "by": "rosmarops"
+      }
     },
     {
       "id": "M7",
