@@ -1702,6 +1702,8 @@ def build_min_result(lang, t, rid, history):
             ev = ev_link(c).strip()
         if c.get("test"):  # GTM-253 (schema v3): the own test, next to its source, linked to the test's evidence
             tl = f'<a href="{esc(c["test"]["evidence_url"])}" rel="noopener">{k("test.own", fecha=t.date(c["test"]["run_at"]))}</a>'
+            # GTM-276 (5-12): then how it was tested, linked to the procedure
+            tl += f' · <a href="{esc(c["test"]["procedure_url"])}" rel="noopener">{k("test.how")}</a>'
             ev = f"<span>{ev}<br>{tl}</span>" if ev else tl
         how = k("ev.na") if c["result"] == "not_applicable" else k(how_key[c["how"]])  # GTM-224 point 2
         rows.append([f'{c["id"]} · {k(c["id"] + ".name")}', f'<strong>{k(res_key[c["result"]])}</strong>', how, ev])

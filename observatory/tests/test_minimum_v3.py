@@ -62,17 +62,20 @@ class Schema(unittest.TestCase):
 
     def test_v2_stays_valid_and_has_no_test(self):
         try:
-            v2 = validator(2)
+            v = {2: validator(2), 3: validator(3)}
         except ImportError:
             self.skipTest("jsonschema is installed only in the CI")
         for f in minimum.files():
             r = load(f)
-            self.assertEqual(r["schema_version"], 2, f)  # the ten results of 30-11 stay v2
-            self.assertEqual(list(v2.iter_errors(r)), [], f)
+            # Paperclip's 30-11 result goes to v3 on 5-12 (GTM-276), with its own tests; the other results stay v2
+            self.assertIn(r["schema_version"], v, f)
+            self.assertEqual(list(v[r["schema_version"]].iter_errors(r)), [], f)
+            if r["schema_version"] == 2:
+                self.assertFalse(any("test" in c for c in r["criteria"]), f)  # a v2 result never has a test
             self.assertEqual(minimum.problems(r, f), [], f)
         with_test = copy.deepcopy(load(PASS))
         with_test["criteria"][5]["test"] = dict(TEST)
-        self.assertTrue(list(v2.iter_errors(with_test)))  # a test needs v3
+        self.assertTrue(list(v[2].iter_errors(with_test)))  # a test needs v3
         bad = copy.deepcopy(v3(load(PASS)))
         bad["criteria"][5]["test"].pop("by")
         self.assertTrue(list(validator(3).iter_errors(bad)))
@@ -113,6 +116,9 @@ class Built(unittest.TestCase):
         for lang in LANGS:
             s = self.page("2027-01-30", lang, "example-orchestrator")
             self.assertIn(f'<a href="{TEST["evidence_url"]}" rel="noopener">{html.escape(want[lang], quote=True)}</a>', s)
+            # GTM-276: then « · » and how it was tested, linked to the procedure
+            self.assertIn(f'{html.escape(want[lang], quote=True)}</a> · <a href="{TEST["procedure_url"]}" rel="noopener">'
+                          f'{html.escape(cat(lang)["minimum.test.how"], quote=True)}</a>', s)
             row = next(r for r in re.findall(r"<tr>.*?</tr>", s, re.S) if "M6 · " in r)
             self.assertIn(TEST["evidence_url"], row)
             self.assertEqual(s.count(TEST["evidence_url"]), 1)  # only on M6
@@ -171,6 +177,7 @@ class Texts(unittest.TestCase):
         for lang, (p1, exp, own) in want.items():
             c = cat(lang)
             self.assertEqual((c["minimum.p1"], c["minimum.expired"], c["minimum.test.own"]), (p1, exp, own))
+            self.assertEqual(c["minimum.test.how"], {"es": "Cómo se probó", "en": "How it was tested", "ca": "Com es va provar"}[lang])
             self.assertIn("github.com/qtorb/rosmarops-web", c["minimum.appeal"])
 
 

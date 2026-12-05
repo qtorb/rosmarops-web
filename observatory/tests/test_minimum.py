@@ -57,9 +57,12 @@ class Rules(unittest.TestCase):
             from jsonschema import Draft202012Validator
         except ImportError:
             self.skipTest("jsonschema is installed only in the CI")
-        v = Draft202012Validator(load(minimum.SCHEMA))
+        # GTM-276: each result against the schema of its own schema_version; an unknown version fails
+        v = {n: Draft202012Validator(load(p)) for n, p in minimum.SCHEMAS.items()}
         for f in minimum.files(FIX) + minimum.files():
-            self.assertEqual([e.message for e in v.iter_errors(load(f))], [], str(f))
+            r = load(f)
+            self.assertIn(r.get("schema_version"), v, str(f))
+            self.assertEqual([e.message for e in v[r["schema_version"]].iter_errors(r)], [], str(f))
 
     def broken(self, change, path=FAIL):
         r = load(path)
