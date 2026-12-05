@@ -52,6 +52,16 @@ MIN_JSON = "/observatory/minimum/"
 # GTM-259: the rules of «Verified», and the badges (English only: vendors' documentation is in English).
 VERIFIED_PATH = {l: p + {"en": "verified/", "es": "verificado/", "ca": "verificat/"}[l] for l, p in MIN_PATH.items()}
 BADGE_DIR = MIN_PATH["en"] + "badge/"
+# GTM-277: the specification v1, English only, from vigil docs/research/2026-12-05-especificacion-v1-borrador.md
+# («Texto (EN, fuente)», signed by Albert on 5-12 17:55), kept literal in observatory/data/minimum-spec/v1.en.md.
+SPEC_PATH = MIN_PATH["en"] + "spec/v1/"
+SPEC_SRC = ROOT / "observatory" / "data" / "minimum-spec" / "v1.en.md"
+SPEC_TITLE = "Control Baseline · Specification v1 · RosmarOps"
+SPEC_DESC = ("Seven yes-or-no criteria for products that put AI agents to work, how they are measured, the Verified rules "
+             "and the result format. CC BY 4.0.")
+SPEC_LINKS = [("https://rosmarops.com/observatory/minimum/minim-result.v3.schema.json",
+               "https://rosmarops.com/observatory/minimum/minim-result.v3.schema.json"),
+              ("github.com/qtorb/rosmarops-web", "https://github.com/qtorb/rosmarops-web/issues")]
 MIN_CONTACT = "albert@rosmarops.com"  # GTM-223 point 9, as selectable text
 MIN_DATA = ROOT / "observatory" / "data" / "minimum"
 BUILD_DAY = None  # the day of the build (UTC), set in main(); results publish from vendor.publish_after on
@@ -1031,6 +1041,7 @@ def build_sitemap(agents):
     valts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{VERIFIED_PATH[l]}"/>' for l in LANGS)
     valts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{VERIFIED_PATH["en"]}"/>'
     lines += [f"  <url><loc>{BASE}{VERIFIED_PATH[l]}</loc>{valts}</url>" for l in LANGS]  # GTM-259
+    lines.append(f"  <url><loc>{BASE}{SPEC_PATH}</loc></url>")  # GTM-277: English only, no alternates
     for rid, rs in MIN_PUBLISHED.items():
         ralts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{min_result_path(l, rid)}"/>' for l in LANGS)
         ralts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{min_result_path("en", rid)}"/>'
@@ -1509,6 +1520,107 @@ def build_min_verified(lang, t):
                      alternates=VERIFIED_PATH, jsonld=jsonld, body=body, noindex=False))
 
 
+def spec_inline(s):
+    """GTM-277: **bold**, *italic*, `code` and the two addresses of the text as links; nothing else is rewritten."""
+    s = esc(s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![*\w])\*(\S.*?)\*(?![*\w])", r"<em>\1</em>", s)
+    s = re.sub(r"`(.+?)`", r"<code>\1</code>", s)
+    for text, href in SPEC_LINKS:
+        if s.count(text) > 1:
+            raise SystemExit(f"spec: {text!r} appears more than once in a line")
+        s = s.replace(text, f'<a href="{href}" rel="noopener">{text}</a>')
+    if "*" in s or "`" in s:
+        raise SystemExit(f"spec: markup left in {s!r}")
+    return s
+
+
+def spec_html(text):
+    """(h1, body) of the specification. The text keeps its own lines: a bold first line is the h1, «### » an h2, «- » a
+    list item (and «  - » one inside the item above), «1. » an ordered item, any other line a paragraph. Anything else
+    stops the build: the text is published as it is signed, or not at all."""
+    lines = text.split("\n")
+    first = lines[0]
+    if not (first.startswith("**") and first.endswith("**")):
+        raise SystemExit("spec: the first line is not the bold title")
+    h1 = first[2:-2]
+    out, stack, sec = [], [], 0  # stack: open lists, as (tag, has open li)
+
+    def close(depth=0):
+        while len(stack) > depth:
+            tag = stack.pop()
+            out.append(f"</li></{tag}>")
+
+    for line in lines[1:]:
+        if not line.strip():
+            close()
+            continue
+        m_ul, m_sub, m_ol = re.match(r"- (.+)$", line), re.match(r"  - (.+)$", line), re.match(r"\d+\. (.+)$", line)
+        if line.startswith("### "):
+            close()
+            head = line[4:]
+            sec += 1
+            anchor = "licence" if head == "Licence" else f"s{sec}"
+            if sec > 1:
+                out.append("</section>")
+            out.append(f'<section id="{anchor}" aria-labelledby="{anchor}-h">\n<h2 id="{anchor}-h">{spec_inline(head)}</h2>')
+        elif m_sub:
+            if len(stack) < 1:
+                raise SystemExit(f"spec: a sub-item with no item above: {line!r}")
+            if len(stack) == 1:
+                out.append("<ul>")
+                stack.append("ul")
+            else:
+                out.append("</li>")
+            out.append(f"<li>{spec_inline(m_sub.group(1))}")
+        elif m_ul or m_ol:
+            tag = "ul" if m_ul else "ol"
+            close(1)
+            if stack and stack[0] != tag:
+                close()
+            if not stack:
+                out.append(f"<{tag}>")
+                stack.append(tag)
+            else:
+                out.append("</li>")
+            out.append(f"<li>{spec_inline((m_ul or m_ol).group(1))}")
+        elif line.startswith(("#", " ", ">", "|")):
+            raise SystemExit(f"spec: a line that cannot be laid out as it is: {line!r}")
+        else:
+            close()
+            out.append(f"<p>{spec_inline(line)}</p>")
+    close()
+    if sec:
+        out.append("</section>")
+    return h1, "\n".join(out)
+
+
+def build_min_spec(t):
+    """GTM-277: the specification v1 of the Control Baseline, in English only, at SPEC_PATH. Not in the menu; linked
+    from «The data» of the three criterion pages."""
+    lang = "en"
+    h1, body = spec_html(SPEC_SRC.read_text(encoding="utf-8").rstrip("\n"))
+    page_body = f"""<div class="layout">
+<article class="article spec">
+<section>
+{min_crumbs(lang, t, f'<a href="{MIN_PATH[lang]}">{t("minimum.crumb")}</a>', esc(h1))}
+<h1>{esc(h1)}</h1>
+</section>
+{body}
+</article>
+</div>"""
+    jsonld = [min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
+                                        (t.text("minimum.crumb"), MIN_PATH[lang]), (h1, SPEC_PATH)])]
+    # English only: the menus keep ES and CA like every page (test_academy), and lead to the criterion page in that
+    # language; the head declares only the English alternate.
+    html_ = page(lang, t, path=SPEC_PATH, title=SPEC_TITLE, description=SPEC_DESC,
+                 alternates={"en": SPEC_PATH, "es": MIN_PATH["es"], "ca": MIN_PATH["ca"]}, jsonld=jsonld, body=page_body, noindex=False,
+                 # the schema address is one long word: it wraps like .plain li does, so 390 px has no horizontal scroll
+                 extra_head=["<style>.spec li,.spec p{overflow-wrap:anywhere}</style>"])
+    html_ = re.sub(r'<link rel="alternate" hreflang="(es|ca)"[^>]*>\n', "", html_)
+    write(SPEC_PATH, html_)
+
+
 def min_is_expired(r):
     """GTM-253: expires_at is before the day of this build: the result is no longer shown as current."""
     import minimum
@@ -1648,7 +1760,7 @@ def build_min_criterion(lang, t):
 <section id="data" class="box panel" aria-labelledby="data-h">
 <h2 id="data-h">{k("d.h2")}</h2>
 <p>{k("d.text")}</p>
-{plain([f'<a href="{MIN_JSON}{minimum.SCHEMA_NAME}">{k("d.schema")}</a>'])}
+{plain([f'<a href="{MIN_JSON}{minimum.SCHEMAS[3].name}">{k("d.schema")}</a>', f'<a href="{SPEC_PATH}">{k("d.spec")}</a>'])}
 </section>
 </article>
 </div>"""
@@ -1852,7 +1964,7 @@ def main():
     if clash:
         raise SystemExit("; ".join(clash))
     # GTM-259: the rules page and the badges live next to the result pages; no product may take their address.
-    taken = {"badge"} | {p.rstrip("/").rsplit("/", 1)[1] for p in VERIFIED_PATH.values()}
+    taken = {"badge", "spec"} | {p.rstrip("/").rsplit("/", 1)[1] for p in VERIFIED_PATH.values()}  # GTM-277: spec/
     for _, r in minimum.load(MIN_DATA):
         if r["candidate"]["id"] in taken:
             raise SystemExit(f'{r["candidate"]["id"]}: a Control Baseline id may not be {", ".join(sorted(taken))}')
@@ -1904,6 +2016,8 @@ def main():
         pages += 1
         build_min_criterion(lang, t)  # GTM-223
         build_min_verified(lang, t)  # GTM-259
+        if lang == "en":
+            build_min_spec(t)  # GTM-277
         for fam in MIN_FAMILIES:
             build_min_family(lang, t, fam)  # GTM-232
         pages += 1
