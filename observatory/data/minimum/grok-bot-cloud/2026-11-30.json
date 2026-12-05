@@ -15,13 +15,13 @@
   "applies": {
     "third_party_agents": {
       "value": "no",
-      "evidence_url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+      "evidence_url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
       "accessed_at": "2026-11-29"
     },
     "runs_on": {
       "value": "vendor_cloud",
-      "evidence_url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
-      "accessed_at": "2026-11-29"
+      "evidence_url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
+      "accessed_at": "2026-12-05"
     }
   },
   "criteria": [
@@ -29,7 +29,7 @@
       "id": "M1",
       "result": "yes",
       "how": "official_doc",
-      "evidence_url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+      "evidence_url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
       "accessed_at": "2026-11-29"
     },
     {
@@ -46,30 +46,30 @@
       "id": "M4",
       "result": "yes",
       "how": "official_doc",
-      "evidence_url": "https://docs.x.ai/grok-bot/vault",
-      "accessed_at": "2026-11-29"
+      "evidence_url": "https://docs.grok.com/grok-bot/vault",
+      "accessed_at": "2026-12-05"
     },
     {
       "id": "M5",
       "result": "yes",
       "how": "official_doc",
-      "evidence_url": "https://docs.x.ai/grok-bot/skills-routines-and-automations",
-      "accessed_at": "2026-11-29"
+      "evidence_url": "https://docs.grok.com/grok-bot/skills-routines-and-automations",
+      "accessed_at": "2026-12-05"
     },
     {
       "id": "M6",
       "result": "unknown",
       "how": "official_doc",
-      "evidence_url": "https://docs.x.ai/grok-bot/computer-and-apps",
-      "accessed_at": "2026-11-30",
-      "unknown_reason": "Recover or Reset in Settings → Computer interrupts all running work at once (and an Enterprise admin can terminate a member's computer), but stopping one Bot is documented only as sending it a \"Stop now\" message, which asks the model and is not a control of the product."
+      "evidence_url": "https://docs.grok.com/grok-bot/computer-and-apps",
+      "accessed_at": "2026-12-05",
+      "unknown_reason": "Recover or Reset in Settings → Computer interrupts all running work on the shared computer at once, but stopping one Bot is documented only as sending it a \"Stop now\" message (docs.grok.com/grok-bot/chat-and-collaboration), which asks the model and is not a control of the product."
     },
     {
       "id": "M7",
       "result": "unknown",
       "how": "official_doc",
-      "evidence_url": "https://x.ai/security",
-      "accessed_at": "2026-11-29",
+      "evidence_url": "https://spacexsi.com/security",
+      "accessed_at": "2026-12-05",
       "unknown_reason": "The page says how to report a flaw (HackerOne or vulnerabilities@x.ai), but no page says where xAI publishes its security advisories."
     }
   ],
