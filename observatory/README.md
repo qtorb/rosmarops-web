@@ -57,6 +57,25 @@ On the Control Baseline page, on each family page (in «Results») and at the en
 - **What's missing for Verified.** Each result page has a section right after the criteria table (`build.min_gap_section`): each criterion in «no answer» (the documentation has to say it) or «no» (the product has to change), with the criterion's text, and the criteria met still without a test of our own. A Verified result shows instead until when, and the Markdown of its badge.
 - The decision, and why there is no «Measured» badge: `docs/decisions/2026-11-30-verified-badge-from-the-data.md`. Tests: `tests/test_minimum_verified.py`.
 
+## Control Baseline: daily watch of the evidence (BV-338)
+
+Every day at 05:40 UTC, `.github/workflows/minimum-watch.yml` runs `minimum_watch.py`. For the latest result of each product in `data/minimum/`, it opens every `evidence_url` (F1, F2 and M1 to M7) and every `test.evidence_url`. It writes `data/minimum-watch/<date>.json` (Madrid date) and commits it to main with the workflow's own `GITHUB_TOKEN`, the way the collector saves its raw file. The file is internal: no page reads it, nothing is published, and no result changes on its own. The advisor reads it and decides what goes «to review».
+
+- **What is kept per address.** The product, the result's `measured_at`, the criterion, the field, the address, the HTTP code, the final address after redirects and the SHA-256 of the page's main text. The same three values from the previous reading are kept too. Nothing of the page's text is stored.
+- **How pages are read.** As the collector reads its sources (`collect.py`): its User-Agent, timeout, retries and pause. When Python's client gets a 403, the page is read again with curl and the same User-Agent. A 4xx answer is not retried, because it answers the same straight away. Eight addresses are read at a time, and an address used by several criteria is read once.
+- **What is hashed.** The main text that `llms_full.py` extracts: what is inside `<main>`, without header, menu, footer, scripts, styles, forms or hidden parts. Before hashing, every date the collector recognises and every clock time is replaced by a fixed mark. A page that only changes its date therefore keeps its hash.
+- **States.**
+  - `same`: the same final address and the same hash.
+  - `changed`: the same final address and another hash.
+  - `moved`: another final address than at the previous reading, or than the address itself on its first reading.
+  - `gone`: a 4xx/5xx answer, or no answer from the domain, at two readings in a row.
+  - `unreachable`: the first such reading.
+  - `blocked`: the site refuses the robot, with a 403, a 429 or a challenge wall. A blocked page is not compared.
+  - `new`: the address's first reading, opened at the address itself.
+- **Yellow, not red.** Each `changed`, `gone` or `moved` address is a `::warning::`, listed in the run summary. More than three blocked addresses is one more warning. The run only fails if the script itself breaks or the push fails.
+- **On a pull request** that touches the watch, the workflow reads the evidence and uploads the file as an artifact, without committing.
+- Tests: `tests/test_minimum_watch.py`, against fake pages served on 127.0.0.1.
+
 
 ## Source maintenance on 01-12 (GTM-263)
 

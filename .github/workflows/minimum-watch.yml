@@ -1,0 +1,74 @@
+name: Control Baseline evidence watch (daily)
+
+# BV-338 part A. Opens every evidence address of the latest Control Baseline result of each product and writes
+# observatory/data/minimum-watch/<date>.json (Madrid date) to main, the way observatory-collect.yml saves its raw file:
+# this workflow's own GITHUB_TOKEN with contents: write, no other token or secret. Internal: nothing here builds or
+# changes a page, and observatory/ is outside deploy.yml's paths; a push made with GITHUB_TOKEN starts no other workflow.
+# Any changed, gone or moved address ends the run in yellow (warnings and the list in the run summary), never red; the
+# advisor reads the file and decides what goes «to review». On a pull request that touches the watch it only reads and
+# shows the output (artifact and summary), without committing.
+
+on:
+  schedule:
+    - cron: "40 5 * * *" # 05:40 UTC every day
+  workflow_dispatch:
+  pull_request:
+    paths: ["observatory/minimum_watch.py", ".github/workflows/minimum-watch.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('minimum-watch-{0}', github.ref) || 'daily' }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Read the evidence addresses
+        id: watch
+        run: |
+          set -eu
+          d="$(python -c 'import datetime, zoneinfo; print(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).date())')"
+          echo "date=$d" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python observatory/minimum_watch.py --out "$RUNNER_TEMP/minimum-watch/$d.json"
+          else
+            python observatory/minimum_watch.py
+            test -f "observatory/data/minimum-watch/$d.json"
+          fi
+
+      - name: Keep the output of a pull request run
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: minimum-watch-${{ steps.watch.outputs.date }}
+          path: ${{ runner.temp }}/minimum-watch/
+
+      - name: Commit to main
+        if: github.event_name != 'pull_request'
+        run: |
+          set -eu
+          d="${{ steps.watch.outputs.date }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "observatory/data/minimum-watch/$d.json"
+          if git diff --cached --quiet; then echo "nothing new to commit"; exit 0; fi
+          git commit -m "minimum-watch: $d"
+          # Another daily workflow may have pushed in between: replay this commit on top, three tries.
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git pull --rebase origin main
+          done
+          echo "::error::could not push the evidence watch to main"
+          exit 1
