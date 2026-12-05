@@ -571,7 +571,7 @@ Before changing anything, someone has to look.
 Imagine that, before buying a flat, you call in an inspector. They go in, open the doors, check which keys there are and who has a copy. They write it all down in a report. They don't fix anything: they tell you what they saw and what they would change. They don't move in either, so they don't see what happens in the flat once they've left. RosmarOps does that job with the AI agents on your computer.
 AI agent
 #### What is it?
-An artificial intelligence program that doesn't just answer: it also does things for you, like reading files, running commands or using your accounts. Claude Code, Cursor and Codex are agents.
+An artificial intelligence program that doesn't just answer: it also does things for you, like reading files, running commands or using your accounts. Claude Code, Grok Build (ex Cursor) and Codex are agents.
 Without asking
 #### What does it do on its own?
 Some actions it takes without you having to approve them first. The more it does that way, the further it can go if something tricks it.
@@ -582,7 +582,7 @@ RosmarOps
 #### What does the inspector do?
 It reads the settings each agent keeps in files on your computer and writes you a report: what each one can do without asking you and what is worth changing first.
 #### What it looks at
-- The settings of twelve agents, among them Claude Code, Cursor, Codex and GitHub Copilot.
+- The settings of twelve agents, among them Claude Code, Grok Build (ex Cursor), Codex and GitHub Copilot.
 - Your projects, which it finds on its own, and the instructions your agents read in them.
 - The keys saved in files on your computer. For each one it notes what type it is and where it is, never the value.
 #### What it doesn't look at
@@ -686,7 +686,7 @@ Four questions, always in the same order.
 In lesson 1 we were looking at the inspector. Now we look at the painter: what it can open while it works.
 Agent
 #### Who gets in?
-The painter who comes to work in the building. Claude Code, Cursor, an MCP server: any program that can act on your computer.
+The painter who comes to work in the building. Claude Code, Grok Build (ex Cursor), an MCP server: any program that can act on your computer.
 Capability
 #### What do you let it do?
 Walk into the flats without knocking, only with permission, or never. Read, write, run commands, go online.
