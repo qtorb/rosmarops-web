@@ -88,8 +88,9 @@ class LlmsFull(unittest.TestCase):
         want = [p for p in llms_full.paths(published) if (SITE / p.strip("/") / "index.html").exists() or p == "/"]
         self.assertEqual(sources, want)
         self.assertEqual(sources[:5], ["/", "/methodology/", "/faq/", map_page.MAP_PATH["en"], "/observatory/control-baseline/"])
-        self.assertEqual(sources[-6:], ["/mcp-servers/", "/claude-code-subagents/", "/agent-orchestrators/", "/academy/",
-                                        "/course/the-inspector/", "/course/the-chain/"])
+        self.assertEqual(sources[-9:], ["/mcp-servers/", "/claude-code-subagents/", "/agent-orchestrators/", "/academy/",
+                                        "/course/the-inspector/", "/course/the-chain/", "/course/what-can-be-known/",
+                                        "/course/how-its-measured/", "/course/why-trust-it/"])  # GTM-274: lessons 3 to 5
 
     def test_each_section(self):
         s = read("llms-full.txt")

@@ -26,7 +26,8 @@ CLOSED = dict(json.loads(json.dumps(ENTRY)), open=False)
 OPENED = dict(json.loads(json.dumps(ENTRY)), open=True)
 PATHS = DATA["path"]
 ONE_PATHS = ONE["path"]
-COURSE_PATHS = list(PATHS.values()) + list(ONE_PATHS.values()) + list(ENTRY["path"].values())
+# GTM-274: the five lessons
+COURSE_PATHS = [p for n in course_pages.LESSONS for p in ALL[n]["path"].values()] + list(ENTRY["path"].values())
 JS = (SITE / "assets" / "course" / "chain.js").read_text(encoding="utf-8")
 CSS = (SITE / "assets" / "course" / "chain.css").read_text(encoding="utf-8")
 
@@ -99,7 +100,8 @@ class Texts(unittest.TestCase):
 
     def test_retouches_of_block_188_are_in_place(self):
         """GTM-217 (vigil docs/briefs/GTM-217.md): each retouch is in its text, the part it replaced is gone, and no
-        text points to a lesson 3 that does not exist yet. tools/course/check_signed.py checks them against the brief."""
+        text of lessons 1 and 2 points to lesson 3, except lesson 2's button to it (GTM-274). tools/course/check_signed.py
+        checks them against the brief."""
         mod = check_signed()
         self.assertEqual(len(mod.RETOUCHES), 18)
         for path, new, old in mod.RETOUCHES:
@@ -112,7 +114,9 @@ class Texts(unittest.TestCase):
             else:
                 self.assertNotEqual(s, old, path)
         for lang, word in (("en", "lesson 3"), ("es", "lección 3"), ("ca", "lliçó 3")):
-            self.assertNotIn(word, json.dumps(DATA[lang], ensure_ascii=False).lower(), lang)
+            chain = json.loads(json.dumps(DATA[lang]))
+            del chain["take"]["button"]  # GTM-274: «Next: Lesson 3 · …», now that lesson 3 exists
+            self.assertNotIn(word, json.dumps(chain, ensure_ascii=False).lower(), lang)
             self.assertNotIn(word, json.dumps(ONE[lang], ensure_ascii=False).lower(), lang)
 
     def test_the_two_corrected_sentences_of_gtm_219(self):
@@ -172,7 +176,7 @@ class Pages(unittest.TestCase):
                         self.assertNotIn(f"rosmarops.com{p}", s, f.name)
 
     def test_no_page_links_to_the_course(self):
-        """Only the course pages link to each other (lesson 1 to lesson 2), and the Academy pages to the lessons; no other
+        """Only the course pages link to each other (each lesson to the next), and the Academy pages to the lessons; no other
         page links to them. The header menu links to Academy only while it is open, so the menu is taken out first."""
         own = {(SITE / p.strip("/") / "index.html").resolve() for p in COURSE_PATHS}
         for f in SITE.rglob("*.html"):
@@ -302,20 +306,29 @@ class Six(unittest.TestCase):
                     self.assertNotIn(f'href="{p}"', s)
 
     def test_back_to_academy_once_open(self):
-        """Rendered in memory only: with the switch open, lesson 2 ends with «Back to Academy»; lesson 1 still leads to
-        lesson 2."""
-        e = dict(json.loads(json.dumps(ENTRY)), open=True)
-        built = course_pages.pages(academy=e)
+        """Rendered in memory only: with the switch open, each lesson but the last ends with its button to the next one
+        and «Back to Academy» under it, as a text link (spec §6.1; GTM-274: in the five lessons). The last one ends the
+        course: its title and paragraph, «Download RosmarOps», the Control Baseline as a text link, then «Back to
+        Academy». Closed, no lesson links to Academy."""
+        built = course_pages.pages(academy=OPENED)
+        closed = course_pages.pages(academy=CLOSED)
+        names = course_pages.LESSONS
         for lang in MESSAGES:
-            self.assertIn(f'<a class="cs-btn primary" href="{ENTRY["path"][lang]}">{course_pages.esc(ENTRY[lang]["back"])}</a>',
-                          built[PATHS[lang]])
-            self.assertIn(f'<a class="cs-btn primary" href="{PATHS[lang]}">{course_pages.esc(ONE[lang]["take"]["button"])}</a>',
-                          built[ONE_PATHS[lang]])
-            # Spec §6.1: lesson 1 keeps its button and gets «Back to Academy» under it, as a text link.
-            self.assertIn(f'<a class="cs-btn primary" href="{PATHS[lang]}">{course_pages.esc(ONE[lang]["take"]["button"])}</a></p>'
-                          f'<p class="cs-back"><a href="{ENTRY["path"][lang]}">{course_pages.esc(ENTRY[lang]["back"])}</a></p>',
-                          built[ONE_PATHS[lang]])
-            self.assertNotIn('class="cs-back"', built[PATHS[lang]])
+            back = f'<p class="cs-back"><a href="{ENTRY["path"][lang]}">{course_pages.esc(ENTRY[lang]["back"])}</a></p>'
+            for k, name in enumerate(names):
+                s = built[ALL[name]["path"][lang]]
+                self.assertNotIn(f'<a class="cs-btn primary" href="{ENTRY["path"][lang]}">', s)
+                self.assertNotIn(f'href="{ENTRY["path"][lang]}"', closed[ALL[name]["path"][lang]].split("<main")[1].split("</main>")[0])
+                if k + 1 < len(names):
+                    nxt = ALL[names[k + 1]]["path"][lang]
+                    self.assertIn(f'<a class="cs-btn primary" href="{nxt}">{course_pages.esc(ALL[name][lang]["take"]["button"])}</a></p>'
+                                  + back, s, (name, lang))
+                else:
+                    N = ALL[name][lang]["take"]["end"]
+                    (dl, dl_href), (cb, cb_href) = N["buttons"]
+                    self.assertIn(f'<h2 class="cs-st">{course_pages.esc(N["title"])}</h2><p>{course_pages.fmt(N["p"])}</p>'
+                                  f'<p class="cs-next"><a class="cs-btn primary" href="{dl_href}">{course_pages.esc(dl)}</a></p>'
+                                  f'<p class="cs-back"><a href="{cb_href}">{course_pages.esc(cb)}</a></p>' + back, s, lang)
 
     def test_no_braces_in_sight(self):
         """GTM-229: no { or } is left for a reader to see, in the served HTML or in the texts the script shows

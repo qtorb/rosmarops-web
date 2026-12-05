@@ -24,11 +24,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / "observatory" / "data" / "course"
-FILES = ("the-inspector", "the-chain")
+FILES = ("the-inspector", "the-chain", "what-can-be-known", "how-its-measured", "why-trust-it")  # GTM-274: lessons 3 to 5
 ACADEMY = ROOT / "observatory" / "data" / "academy.json"
 ACADEMY_SPEC = ["docs/research/2026-11-27-academy-portada-y-menu.md"]
 DATA = DIR / "the-chain.json"
-TEXTS = ["docs/research/2026-11-26-curso-publico-textos-finales.md"]
+TEXTS = ["docs/research/2026-11-26-curso-publico-textos-finales.md",
+         "docs/research/2026-12-06-curso-lecciones-3-4-5.md"]  # GTM-274: lessons 3 to 5, Academy §5, lesson 2 §6
 DESIGN = ["docs/research/2026-11-26-curso-diseno-entrada-y-seis-pasos.md"]
 RETOUCHES_DOC = ["docs/briefs/GTM-217.md"]
 # (path, new part from GTM-217.md, the part it replaced in the lesson documents). Where the brief changes a whole
@@ -81,6 +82,11 @@ CORRECTED = {
            ["En mode manual, Claude Code et pregunta abans de llegir fora del projecte.", "En mode auto, ho decideix un altre model d'IA."]),
 }
 CORRECTED_AT = [("try", "piece", "detail", 1, 2, 1), ("check", "game", "items", 0, "expl")]
+# GTM-274: the advisor's review of parts 2 and 3 (§8) replaces one sentence of lesson 4, step 2, in English. The
+# paragraph is checked with the signed sentence of part 2 in its place, and the new sentence on its own.
+REVIEWED = {("how-its-measured", "en", "idea", "para", 0): (
+    "Think of a driving licence with points, as in Spain or France: you start with a set of points, each offence takes some away, and serious ones take more.",
+    "Think of a driving licence with points. Each offence takes points away, and serious ones take more.")}
 SKIP_KEYS = {"answer", "exclusive", "states", "checked", "button_to", "path", "_source", "name"}
 
 
@@ -120,7 +126,13 @@ def missing(vigil, files):
                     continue  # glossary ids, not text
                 where = design if path[2:] == ("steps_aria",) else texts
                 if name == "academy":
-                    where = texts if path[2:3] in (("ex.p",), ("course.lessons",)) else spec
+                    # GTM-274: course.meta and the lessons' lines come from the lessons 3-5 document (§5)
+                    where = texts if path[2:3] in (("ex.p",), ("course.lessons",), ("course.meta",)) else spec
+                if path in REVIEWED:
+                    new, old = REVIEWED[path]
+                    if norm(new) not in texts:
+                        out.append((path, new))
+                    s = s.replace(new, old)
                 # {name} placeholders: the signed text may use another name ({fuente}, {aciertos})
                 rx = re.escape(norm(s)).replace(r"\{", "{").replace(r"\}", "}")
                 rx = re.sub(r"\{\w+\}", r"\\{[^}]+\\}", rx)

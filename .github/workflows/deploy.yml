@@ -196,6 +196,25 @@ jobs:
           put site/es/curso/el-inspector/index.html es/curso/el-inspector/index.html
           -mkdir ca/curs/linspector
           put site/ca/curs/linspector/index.html ca/curs/linspector/index.html
+          # GTM-274: lessons 3 to 5, uploaded by name like lessons 1 and 2.
+          -mkdir course/what-can-be-known
+          put site/course/what-can-be-known/index.html course/what-can-be-known/index.html
+          -mkdir es/curso/lo-que-se-puede-saber
+          put site/es/curso/lo-que-se-puede-saber/index.html es/curso/lo-que-se-puede-saber/index.html
+          -mkdir ca/curs/el-que-es-pot-saber
+          put site/ca/curs/el-que-es-pot-saber/index.html ca/curs/el-que-es-pot-saber/index.html
+          -mkdir course/how-its-measured
+          put site/course/how-its-measured/index.html course/how-its-measured/index.html
+          -mkdir es/curso/como-se-mide
+          put site/es/curso/como-se-mide/index.html es/curso/como-se-mide/index.html
+          -mkdir ca/curs/com-es-mesura
+          put site/ca/curs/com-es-mesura/index.html ca/curs/com-es-mesura/index.html
+          -mkdir course/why-trust-it
+          put site/course/why-trust-it/index.html course/why-trust-it/index.html
+          -mkdir es/curso/por-que-fiarte
+          put site/es/curso/por-que-fiarte/index.html es/curso/por-que-fiarte/index.html
+          -mkdir ca/curs/per-que-fiar-te
+          put site/ca/curs/per-que-fiar-te/index.html ca/curs/per-que-fiar-te/index.html
           # GTM-230: the Academy page exists only once its switch is open; while closed these three lines do nothing.
           -mkdir academy
           -put site/academy/index.html academy/index.html

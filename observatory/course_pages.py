@@ -29,12 +29,12 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 DIR = ROOT / "observatory" / "data" / "course"
 DATA = DIR / "the-chain.json"
-LESSONS = ("the-inspector", "the-chain")
+LESSONS = ("the-inspector", "the-chain", "what-can-be-known", "how-its-measured", "why-trust-it")  # GTM-274: lessons 3 to 5
 DOWNLOAD = {"en": "/download?from=course", "es": "/es/descargar?from=course", "ca": "/ca/descarregar?from=course"}
 GLOSS = {"en": "/glossary/", "es": "/es/glosario/", "ca": "/ca/glossari/"}
 TERMS = ROOT / "tools" / "glossary" / "terms.json"
 CATALOG = ROOT / "observatory" / "i18n"
-ASSET_V = "3"
+ASSET_V = "4"  # GTM-274: the stacked cards of the still images
 
 
 def esc(s):
@@ -111,8 +111,13 @@ def index(t):
     return f'<ol class="cs-steps" aria-label="{esc(t["steps_aria"])}">{items}</ol>'
 
 
+def sub_list(items):
+    return '<ul class="cs-see-list">' + "".join(f"<li>{fmt(x)}</li>" for x in items) + "</ul>"
+
+
 def todo(label, items, cls=""):
-    lis = "".join(f"<li>{fmt(x)}</li>" for x in items)
+    """items: strings, or [text, [sub-items]] (GTM-274, lesson 5)."""
+    lis = "".join(f"<li>{fmt(x)}</li>" if isinstance(x, str) else f"<li>{fmt(x[0])}{sub_list(x[1])}</li>" for x in items)
     return f'<p class="cs-do">{esc(label)}</p><ol class="cs-todo{cls}">{lis}</ol>'
 
 
@@ -132,10 +137,44 @@ def step2(t):
     cards = "".join(f'<div class="cs-c"><span class="cs-l">{esc(c[0])}</span><h3>{esc(c[1])}</h3><p>{fmt(c[2])}</p></div>'
                     for c in I["cards"])
     blocks = "".join(f"<h3>{esc(h)}</h3><ul>" + "".join(f"<li>{fmt(x)}</li>" for x in lines) + "</ul>"
-                     for h, lines in I["blocks"])
+                     for h, lines in I.get("blocks", []))
+    blocks += "".join(f'<h3>{esc(s["h"])}</h3>' + parts_html(s["parts"]) for s in I.get("sections", []))  # GTM-274
+    cards = cards and f'<div class="cs-cards">{cards}</div>\n' 
     return step(2, t, f"""<div class="doc">{title(I["title"], I["sub"])}<div class="cs-para">{paras}</div></div>
-<div class="cs-cards">{cards}</div>
-<div class="doc cs-blocks">{blocks}</div>""")
+{cards}<div class="doc cs-blocks">{blocks}</div>""")
+
+
+def parts_html(parts, Y=None):
+    """GTM-274: paragraphs, lists and text links in their order; {"do": true} is the «Do this, in order» list of Y."""
+    out = []
+    for p in parts:
+        if "p" in p:
+            out.append(f"<p>{fmt(p['p'])}</p>")
+        elif "ul" in p:
+            out.append("<ul>" + "".join(f"<li>{fmt(x)}</li>" for x in p["ul"]) + "</ul>")
+        elif "ol" in p:
+            out.append("<ol>" + "".join(f"<li>{fmt(x)}</li>" if isinstance(x, str) else f"<li>{fmt(x[0])}{sub_list(x[1])}</li>"
+                                        for x in p["ol"]) + "</ol>")
+        elif "link" in p:
+            out.append(f'<p><a href="{esc(p["link"][1])}">{esc(p["link"][0])}</a></p>')
+        elif "do" in p:
+            out.append(todo(Y["do_label"], Y["do"]))
+        else:
+            raise ValueError(f"unknown part {p!r}")
+    return "".join(out)
+
+
+# Lessons 3 to 5, step 3 (GTM-274, the advisor's answer of 5-12 18:15): each still image is cards like those of step 2,
+# one under another in the text column, then the lines that go under the image in the footer style.
+
+def still_piece(Y):
+    S = Y["still"]
+    cards = "".join(f'<div class="cs-c"><span class="cs-l">{esc(c[0])}</span><h3>{esc(c[1])}</h3>'
+                    + (f"<p>{fmt(c[2])}</p>" if c[2] else "") + "</div>" for c in S["cards"])
+    notes = "".join(f'<p class="cs-note">{fmt(n)}</p>' for n in S["notes"])
+    return f"""<div class="doc"><div class="cs-cards cs-stack">{cards}</div>{notes}
+<div class="cs-try3">{parts_html(Y["parts"], Y)}</div>
+{seen(Y["seen"])}</div>"""
 
 
 # Lesson 1, step 3: «Who decides?»
@@ -214,7 +253,7 @@ def chain_piece(Y):
 def step3(t, lang):
     Y = t["try"]
     body = f'<div class="doc">{title(Y["title"], Y["sub"])}</div>\n'
-    body += modes_piece(Y, lang) if "modes" in Y else chain_piece(Y)
+    body += modes_piece(Y, lang) if "modes" in Y else still_piece(Y) if "still" in Y else chain_piece(Y)
     return step(3, t, body)
 
 
@@ -242,6 +281,8 @@ def step5(t, lang):
     items = []
     for s in E["steps"]:
         h = fmt(s["do"])
+        if "do_list" in s:  # GTM-274: lesson 5, one line per system
+            h += sub_list(s["do_list"])
         if "link" in s:
             star = " data-star-block" if s.get("star") else ""
             h += (f'<br><a class="cs-btn primary"{star} href="{esc(s["link"][1])}" target="_blank" rel="nofollow noopener">'
@@ -254,8 +295,13 @@ def step5(t, lang):
             h += f'<p class="cs-also">{link_text(a["text"], a["link"]) if "link" in a else fmt(a["text"])}</p>'
         items.append(f"<li>{h}</li>")
     intro = f"<p>{esc(E['intro'])}</p>" if E["intro"] else ""
+    outro = ""
+    if "outro" in E:  # GTM-274: lesson 5, the way without installing it
+        O = E["outro"]
+        outro = (f'<p class="cs-also">{fmt(O["text"])}<br><a class="cs-btn primary" href="{esc(O["link"][1])}" target="_blank" '
+                 f'rel="nofollow noopener">{esc(O["link"][0])}</a></p><p class="cs-see"><b>{esc(E["see_label"])}</b> {fmt(O["see"])}</p>')
     return step(5, t, f"""<div class="doc"><p class="sub cs-st5">{fmt(E["sub"])}</p>
-<div class="cs-piece cs-ex">{intro}<ol>{"".join(items)}</ol>
+<div class="cs-piece cs-ex">{intro}<ol>{"".join(items)}</ol>{outro}
 <h3>{esc(E["none_title"])}</h3><p>{fmt(E["none"])}</p></div></div>""")
 
 
@@ -266,6 +312,12 @@ def step6(t, lang, button, back=None):
     items = "".join(f"<li>{fmt(x)}</li>" for x in C["items"])
     links = " · ".join(f'<a href="{GLOSS[lang]}#{esc(glossary_anchor(tid, lang))}">{esc(name)}</a>' for name, tid in C["terms"])
     btn = f'<p class="cs-next"><a class="cs-btn primary" href="{esc(button[1])}">{esc(button[0])}</a></p>' if button else ""
+    if "end" in C:  # GTM-274: the end of the course (lesson 5): title, paragraph, download, the Control Baseline as a text link
+        N = C["end"]
+        (dl, dl_href), (cb, cb_href) = N["buttons"]
+        btn = (f'{title(N["title"])}<p>{fmt(N["p"])}</p>'
+               f'<p class="cs-next"><a class="cs-btn primary" href="{esc(dl_href)}">{esc(dl)}</a></p>'
+               f'<p class="cs-back"><a href="{esc(cb_href)}">{esc(cb)}</a></p>')
     return step(6, t, f"""<div class="doc"><ul class="cs-take">{items}</ul></div>
 <div class="doc cs-terms"><h2>{esc(C["terms_label"])}</h2><p>{links}</p>
 {btn}{f'<p class="cs-back"><a href="{esc(back[1])}">{esc(back[0])}</a></p>' if back else ""}<p class="cs-note">{esc(C["footer"])}</p></div>""")
@@ -276,7 +328,7 @@ def script_data(t):
     keep = {"game": C["game"], "test": C["test"]}
     if "modes" in Y:
         keep["modes"] = {k: v for k, v in Y["modes"].items() if k not in ("note", "checked", "fixed", "label", "buttons")}
-    else:
+    elif "piece" in Y:
         keep["piece"] = Y["piece"]
     return json.dumps(keep, ensure_ascii=False).replace("</", "<\\/")
 
@@ -335,17 +387,18 @@ def lesson_html(lang, data, button, academy=None, back=None):
 
 
 def buttons(every, academy):
-    """The end of each lesson: {lesson: {lang: (button, back link)}}. Lesson 1 leads to lesson 2; lesson 2 ends with the
-    «Back to Academy» button. While Academy is open, lesson 1 also gets «Back to Academy» as a text link under its button
-    (spec §6.1). While it is closed, nothing points to Academy."""
+    """The end of each lesson: {lesson: {lang: (button, back link)}}. GTM-274: each lesson leads to the next with its
+    take.button; the last one ends the course (take.end). While Academy is open, every lesson also gets «Back to Academy»
+    as a text link under its button (spec §6.1, now in the five lessons). While it is closed, nothing points to Academy."""
     import academy as ac
-    out = {"the-inspector": {l: ((every["the-inspector"][l]["take"]["button"], every["the-chain"]["path"][l]), None) for l in LANGS},
-           "the-chain": {l: (None, None) for l in LANGS}}
-    if ac.is_open(academy):
+    out = {}
+    for k, name in enumerate(LESSONS):
+        nxt = LESSONS[k + 1] if k + 1 < len(LESSONS) else None
+        out[name] = {}
         for l in LANGS:
-            back = (academy[l]["back"], academy["path"][l])
-            out["the-inspector"][l] = (out["the-inspector"][l][0], back)
-            out["the-chain"][l] = (back, None)
+            button = (every[name][l]["take"]["button"], every[nxt]["path"][l]) if nxt else None
+            back = (academy[l]["back"], academy["path"][l]) if ac.is_open(academy) else None
+            out[name][l] = (button, back)
     return out
 
 

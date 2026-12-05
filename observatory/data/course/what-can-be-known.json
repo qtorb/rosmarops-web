@@ -1,0 +1,1019 @@
+{
+ "_source": "qtorb/rosmarops-vigil: docs/research/2026-12-06-curso-lecciones-3-4-5.md (parts 1, 2 and 3), signed by Albert on 5-12 14:19 with the advisor's two reviews (block 358, GTM-274); the still images as cards and the end of the course, from the advisor's answer to the stop (5-12 18:15). Literal: do not edit here; change the signed document first. **x** is bold and `x` is code. In English pages, quotes are “ ” (design §6).",
+ "path": {
+  "en": "/course/what-can-be-known/",
+  "es": "/es/curso/lo-que-se-puede-saber/",
+  "ca": "/ca/curs/el-que-es-pot-saber/"
+ },
+ "en": {
+  "eyebrow": "Lesson 3 of 5 · 7 minutes of reading, plus 10 on your report",
+  "title": "What can be known and what can't",
+  "lead": "RosmarOps reads what each agent is allowed to do, not what it does while it works. And what it couldn't read, it doesn't count as clean: it tells you. In this lesson you learn to find in your report the two edges of what it knows.",
+  "steps_aria": "The six steps of the lesson",
+  "labels": [
+   "Step 1 of 6 · Before you start",
+   "Step 2 of 6 · The idea, with an example",
+   "Step 3 of 6 · Try it",
+   "Step 4 of 6 · Check it",
+   "Step 5 of 6 · On your computer",
+   "Step 6 of 6 · What you take away"
+  ],
+  "before": [
+   [
+    "You'll learn",
+    "what RosmarOps can know by reading your computer, what it can't know, and where your report says so."
+   ],
+   [
+    "You need",
+    "nothing for steps 1 to 4. For step 5, RosmarOps or the sample report."
+   ],
+   [
+    "In the previous lesson",
+    "you saw the chain: who gets in, what they can do, which keys they find and what those keys open."
+   ]
+  ],
+  "idea": {
+   "title": "The building's rulebook",
+   "sub": "Reading the rules is not following the painter around.",
+   "para": [
+    "Imagine the inspector from lesson 1 reads the building's rulebook: who has a key to each flat, what the painter can do without knocking, and where the keys are hanging. That tells them a lot: how far the painter could go. But they don't follow the painter around with a camera, so they don't know what the painter did today. And if a page of the rulebook is in a drawer that won't open, they don't take it as fine: they note that they couldn't read it."
+   ],
+   "cards": [
+    [
+     "What it reads",
+     "What is written down?",
+     "The settings of each agent, your projects and the keys saved in files on your computer. This is configuration at rest: the settings as they are saved, not what the agent does with them."
+    ],
+    [
+     "What it doesn't look at",
+     "What is left out?",
+     "What an agent does while it works, what an MCP tool does inside, and the Windows credential store. Nor settings that live only inside an app or on the vendor's servers."
+    ],
+    [
+     "What it couldn't read",
+     "What was left half done?",
+     "A project that wasn't checked to the end in time, a file that couldn't be opened or understood, and on Windows whatever is inside WSL or a container."
+    ],
+    [
+     "What it does with that",
+     "How does it count it?",
+     "None of that counts as clean. What it couldn't read shows up in the report. And if it's missing something it needs to score an agent, it doesn't score it."
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Two words in this lesson",
+     "parts": [
+      {
+       "ul": [
+        "WSL is the part of Windows where you can use Linux without leaving Windows.",
+        "A container is an isolated box inside the computer where a program runs with its own files."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Why it matters",
+     "parts": [
+      {
+       "ul": [
+        "A report with no problems doesn't mean there is no risk. It means it found no exposure in what it could read.",
+        "If a project wasn't checked to the end, its findings don't count as fixed: they count as not checked.",
+        "Hiding a file so RosmarOps can't read it doesn't buy a better score: it gives “No score”."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "try": {
+   "title": "The two edges of your report",
+   "sub": "What RosmarOps never looks at and what it couldn't read on your computer are in two different places in the report.",
+   "still": {
+    "cards": [
+     [
+      "It never looks at this",
+      "Analysis assumptions ›",
+      ""
+     ],
+     [
+      "It tried and couldn't",
+      "What we could not read",
+      ""
+     ]
+    ],
+    "notes": []
+   },
+   "parts": [
+    {
+     "do": true
+    }
+   ],
+   "do_label": "Do this, in order:",
+   "do": [
+    "Look at the top area of the image, labelled “It never looks at this”. It's the “Analysis assumptions ›” fold.",
+    "Read the marked line: “Outside the scope of this analysis: what agents do while they run, what an MCP tool does inside, and the Windows credential store.” It doesn't look at that on any computer.",
+    "Look at the bottom area, labelled “It tried and couldn't”. It's the “What we could not read” block.",
+    "Read its first sentence: “These were not checked, so they are not reported as clean:”.",
+    "Read the line in the list: “RosmarOps doesn't look inside WSL or containers: if you use an agent there, run RosmarOps for Linux inside it too.”"
+   ],
+   "seen": [
+    "What you've just seen",
+    [
+     "“Analysis assumptions” says what RosmarOps never looks at. It's the same for everyone.",
+     "“What we could not read” says what it tried to read on your computer and couldn't. It changes from one computer to another, and from one day to the next.",
+     "Neither of the two counts as clean."
+    ]
+   ]
+  },
+  "check": {
+   "intro": "First a game of six cases, then a four-question test.",
+   "game": {
+    "title": "Where does your report say it?",
+    "sub": "Something happens on your computer. In which part of the report do you see it?",
+    "question": "",
+    "header": "Something happens. Where do you see it?",
+    "options": [
+     "In the findings: it read it",
+     "In “What we could not read”",
+     "In “Analysis assumptions”"
+    ],
+    "buttons": {
+     "check": "Check",
+     "next": "Next",
+     "result": "See the result",
+     "again": "Play again"
+    },
+    "card": "Case {i} of 6",
+    "right": "Correct.",
+    "wrong": "Not quite.",
+    "source": "Where it says so: {source}",
+    "exclusive": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "text": "You have a Stripe key in a `.env` file that Claude Code can read without asking you.",
+      "answer": [
+       0
+      ],
+      "expl": "It's a file on your computer and a permission written in the agent's settings. RosmarOps reads it and turns it into a finding, as you saw in lesson 2.",
+      "source": "Website glossary, “Key or credential”."
+     },
+     {
+      "text": "A very large project, with a long git history, isn't checked to the end within the minute RosmarOps gives it.",
+      "answer": [
+       1
+      ],
+      "expl": "What it found in that project up to that point is in the report; what was left to check is not. Its findings don't count as fixed, but as not checked.",
+      "source": "Website methodology, section “Which fixes count”."
+     },
+     {
+      "text": "You use an agent inside WSL and run RosmarOps for Windows.",
+      "answer": [
+       1
+      ],
+      "expl": "RosmarOps for Windows doesn't look inside WSL or containers, and says so in that block. To check that agent, you need to run RosmarOps for Linux inside WSL.",
+      "source": "Sample report, “What we could not read” block"
+     },
+     {
+      "text": "Yesterday, during a session, your agent deleted a folder.",
+      "answer": [
+       2
+      ],
+      "expl": "What agents do while they work is outside the analysis. The line “Outside the scope of this analysis” says so.",
+      "source": "Website methodology, section “What it does not measure”."
+     },
+     {
+      "text": "You change Claude Code's mode from the app, not in its settings file.",
+      "answer": [
+       2
+      ],
+      "expl": "What you pick inside an app isn't written in a file RosmarOps can read. The report says what it assumes: the start mode in your settings or, if you set none, the one it comes with.",
+      "source": "Sample report, “Analysis assumptions ›”, Claude Code line"
+     },
+     {
+      "text": "A settings file of an agent is broken and can't be understood.",
+      "answer": [
+       1
+      ],
+      "expl": "It shows up with its path and the reason: “opened, but its contents could not be understood”. And since it's missing something it needs, that agent gets no score.",
+      "source": "Website methodology, section “When there is no score”."
+     }
+    ],
+    "end": {
+     "high": "You know where the edges are.",
+     "mid": "You're on the right track.",
+     "low": "Go back to step 3."
+    },
+    "always": "In lesson 4 you'll see how the score is worked out from what it could read."
+   },
+   "test": {
+    "title": "Test",
+    "counter": "Question {i} of 4",
+    "right": "Exactly.",
+    "wrong": "Not quite.",
+    "buttons": {
+     "next": "Next",
+     "result": "See the result",
+     "again": "Start again"
+    },
+    "result": "{score} out of 4.",
+    "all": "You know what RosmarOps can know and what it can't.",
+    "less": "Go back to step 2, read the four cards again and take the test again.",
+    "items": [
+     {
+      "q": "Your report has no problems. What does that mean?",
+      "options": [
+       "That your computer has no risk at all",
+       "That it found no exposure in what it could read",
+       "That your agents haven't done anything bad"
+      ],
+      "answer": 1,
+      "expl": "What it couldn't read and what it doesn't look at are left out. That's why the report says so."
+     },
+     {
+      "q": "A project wasn't checked to the end. What happens to the findings it had?",
+      "options": [
+       "They are taken as fixed",
+       "They count as not checked, not as fixed",
+       "They disappear from the report"
+      ],
+      "answer": 1,
+      "expl": "A finding only counts as fixed when RosmarOps has checked its whole place."
+     },
+     {
+      "q": "A settings file of an agent couldn't be read. What score does that agent get?",
+      "options": [
+       "The one from last time",
+       "100, because it found nothing",
+       "None: it gets no score, and the report says why"
+      ],
+      "answer": 2,
+      "expl": "To score it, RosmarOps needs to read everything it needs from that agent."
+     },
+     {
+      "q": "Where does your report say what RosmarOps never looks at, like what an agent does while it works?",
+      "options": [
+       "In “What we could not read”",
+       "In “Analysis assumptions”, in the line “Outside the scope of this analysis”",
+       "Nowhere"
+      ],
+      "answer": 1,
+      "expl": "“What we could not read” is what it tried on your computer. What it never looks at is in the assumptions."
+     }
+    ]
+   }
+  },
+  "computer": {
+   "sub": "Ten minutes. Find in your report what couldn't be read and what is left out.",
+   "intro": "",
+   "see_label": "What you see:",
+   "steps": [
+    {
+     "do": "Run RosmarOps and open the report.",
+     "link": [
+      "Don't have it yet? Download it",
+      "/download?from=course"
+     ],
+     "star": true,
+     "after": [
+      {
+       "text": "If you don't want to install it yet, do these steps with the sample report.",
+       "link": [
+        "sample report",
+        "/sample-report/"
+       ]
+      }
+     ],
+     "see": "the report in your browser, with “RosmarOps report” at the top."
+    },
+    {
+     "do": "In the “Findings” block, look at the line of numbers.",
+     "see": "something like “3 problems · 5 findings · 1 urgent · 2 to review”. If some project wasn't checked to the end, it says “at least” and adds how many: for example, “3 problems · at least 5 findings · 2 projects not finished · 1 urgent · 2 to review”."
+    },
+    {
+     "do": "If you see “projects not finished”, tap it.",
+     "see": "the page scrolls down to the “What we could not read” block, to a paragraph like “2 projects were not checked to the end. Each one went over the minute RosmarOps gives it.”, with the list of those projects. Below it: “This usually happens with very large projects or with a long git history. Run RosmarOps again.”"
+    },
+    {
+     "do": "If you have no unfinished projects, scroll down almost to the end of the page and look for the “What we could not read” block.",
+     "see": "“These were not checked, so they are not reported as clean:” and a list. On Windows, the line “RosmarOps doesn't look inside WSL or containers: if you use an agent there, run RosmarOps for Linux inside it too.” is always there."
+    },
+    {
+     "do": "Read the other lines in the list, if there are any.",
+     "see": "the path of a file and why it wasn't read, for example “could not be opened”, “opened, but its contents could not be understood” or “not opened: it is larger than 2 MB”. There can also be a line like “12 files in your repositories were not opened because they are images, documents or other binary files.”"
+    },
+    {
+     "do": "Go back up. At the end of the numbered blocks, just above the line “Generated on your computer. Read only: nothing was changed.”, open “Analysis assumptions ›”.",
+     "see": "a list of what RosmarOps assumes. One of the lines starts with “Outside the scope of this analysis:”. On Windows it ends with “the Windows credential store”; on Linux, with “the system keyring”."
+    },
+    {
+     "do": "Write down both things: what it couldn't read on your computer and what it never looks at. If you use an agent inside WSL or a container, also run RosmarOps for Linux in there."
+    }
+   ],
+   "none_title": "What if you don't see the “What we could not read” block?",
+   "none": "It only shows up when there is something it couldn't read. On Windows it always shows up, because of the WSL line. If you don't see it, RosmarOps could read everything it tried. What “Analysis assumptions” says still holds."
+  },
+  "take": {
+   "items": [
+    "RosmarOps reads what each agent is allowed to do, not what it does while it works.",
+    "What it tried to read on your computer and couldn't is in “What we could not read”, and doesn't count as clean.",
+    "What it never looks at is in “Analysis assumptions”, in the line “Outside the scope of this analysis”."
+   ],
+   "terms_label": "New terms",
+   "terms": [
+    [
+     "Repository",
+     "repo"
+    ],
+    [
+     "MCP server",
+     "mcp"
+    ],
+    [
+     "Key or credential",
+     "credential"
+    ]
+   ],
+   "button": "Next: Lesson 4 · How it's measured",
+   "footer": "Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the website methodology and from the sample report."
+  }
+ },
+ "es": {
+  "eyebrow": "Lección 3 de 5 · 7 minutos de lectura, más 10 en tu informe",
+  "title": "Lo que se puede saber y lo que no",
+  "lead": "RosmarOps lee lo que cada agente tiene permitido, no lo que hace mientras trabaja. Y lo que no ha podido leer no lo cuenta como limpio: te lo dice. En esta lección aprendes a encontrar en tu informe los dos bordes de lo que sabe.",
+  "steps_aria": "Los seis pasos de la lección",
+  "labels": [
+   "Paso 1 de 6 · Antes de empezar",
+   "Paso 2 de 6 · La idea, con un ejemplo",
+   "Paso 3 de 6 · Pruébalo",
+   "Paso 4 de 6 · Compruébalo",
+   "Paso 5 de 6 · En tu ordenador",
+   "Paso 6 de 6 · Lo que te llevas"
+  ],
+  "before": [
+   [
+    "Vas a aprender",
+    "qué puede saber RosmarOps leyendo tu ordenador, qué no puede saber, y dónde lo dice tu informe."
+   ],
+   [
+    "Necesitas",
+    "nada para los pasos 1 a 4. Para el paso 5, RosmarOps o el informe de ejemplo."
+   ],
+   [
+    "En la lección anterior",
+    "viste la cadena: quién entra, qué puede hacer, qué llaves encuentra y qué abren."
+   ]
+  ],
+  "idea": {
+   "title": "El reglamento del edificio",
+   "sub": "Leer las normas no es ir detrás del pintor.",
+   "para": [
+    "Imagina que el inspector de la lección 1 lee el reglamento del edificio: quién tiene llave de cada piso, qué puede hacer el pintor sin llamar y dónde están colgadas las llaves. Con eso sabe mucho: hasta dónde podría llegar el pintor. Pero no va detrás de él con una cámara, así que no sabe qué ha hecho hoy. Y si una página del reglamento está en un cajón que no se abre, no la da por buena: apunta que no la ha podido leer."
+   ],
+   "cards": [
+    [
+     "Lo que lee",
+     "¿Qué está escrito?",
+     "Los ajustes de cada agente, tus proyectos y las claves guardadas en ficheros de tu ordenador. Es la configuración en reposo: los ajustes tal como están guardados, no lo que el agente hace con ellos."
+    ],
+    [
+     "Lo que no mira",
+     "¿Qué queda fuera?",
+     "Lo que hace un agente mientras trabaja, lo que hace por dentro una herramienta MCP y el almacén de credenciales de Windows. Tampoco los ajustes que solo viven dentro de una aplicación o en los servidores del fabricante."
+    ],
+    [
+     "Lo que no pudo leer",
+     "¿Qué se quedó a medias?",
+     "Un proyecto que no se terminó de revisar a tiempo, un fichero que no se pudo abrir o entender, y en Windows lo que hay dentro de WSL o de un contenedor."
+    ],
+    [
+     "Lo que hace con eso",
+     "¿Cómo lo cuenta?",
+     "Nada de eso cuenta como limpio. Lo que no pudo leer sale en el informe. Y si le falta algo que necesita para poner nota a un agente, no le pone nota."
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Dos palabras que salen en esta lección",
+     "parts": [
+      {
+       "ul": [
+        "WSL es la parte de Windows donde se puede usar Linux sin salir de Windows.",
+        "Un contenedor es una caja aislada dentro del ordenador donde corre un programa con sus propios ficheros."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Por qué importa",
+     "parts": [
+      {
+       "ul": [
+        "Un informe sin problemas no quiere decir que no haya riesgo. Quiere decir que no encontró exposición en lo que pudo leer.",
+        "Si un proyecto no se terminó de revisar, sus avisos no cuentan como resueltos: cuentan como no revisados.",
+        "Esconder un fichero para que RosmarOps no lo lea no da mejor nota: da «Sin nota»."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "try": {
+   "title": "Los dos bordes de tu informe",
+   "sub": "Lo que RosmarOps no mira nunca y lo que en tu ordenador no pudo leer están en dos sitios distintos del informe.",
+   "still": {
+    "cards": [
+     [
+      "No lo mira nunca",
+      "Supuestos del análisis ›",
+      ""
+     ],
+     [
+      "Lo intentó y no pudo",
+      "Lo que no pudimos leer",
+      ""
+     ]
+    ],
+    "notes": []
+   },
+   "parts": [
+    {
+     "do": true
+    }
+   ],
+   "do_label": "Haz esto, en orden:",
+   "do": [
+    "Mira la zona de arriba de la imagen, rotulada «No lo mira nunca». Es el plegado «Supuestos del análisis ›».",
+    "Lee la línea marcada: «Fuera del alcance de este análisis: lo que hacen los agentes mientras se ejecutan, lo que hace por dentro una herramienta MCP y el almacén de credenciales de Windows.» Eso no lo mira en ningún ordenador.",
+    "Mira la zona de abajo, rotulada «Lo intentó y no pudo». Es el bloque «Lo que no pudimos leer».",
+    "Lee su primera frase: «Esto no se revisó, así que no lo damos por limpio:».",
+    "Lee la línea de la lista: «RosmarOps no mira dentro de WSL ni de los contenedores: si usas un agente ahí, ejecuta también RosmarOps para Linux dentro.»"
+   ],
+   "seen": [
+    "Lo que acabas de ver",
+    [
+     "«Supuestos del análisis» dice lo que RosmarOps no mira nunca. Es igual para todo el mundo.",
+     "«Lo que no pudimos leer» dice lo que intentó leer en tu ordenador y no pudo. Cambia de un ordenador a otro, y de un día a otro.",
+     "Ninguno de los dos cuenta como limpio."
+    ]
+   ]
+  },
+  "check": {
+   "intro": "Primero un juego de seis casos, después un test de cuatro preguntas.",
+   "game": {
+    "title": "¿Dónde lo dice tu informe?",
+    "sub": "Pasa algo en tu ordenador. ¿En qué parte del informe lo ves?",
+    "question": "",
+    "header": "Pasa algo. ¿Dónde lo ves?",
+    "options": [
+     "En los avisos: lo ha leído",
+     "En «Lo que no pudimos leer»",
+     "En «Supuestos del análisis»"
+    ],
+    "buttons": {
+     "check": "Comprobar",
+     "next": "Siguiente",
+     "result": "Ver el resultado",
+     "again": "Volver a jugar"
+    },
+    "card": "Caso {i} de 6",
+    "right": "Correcto.",
+    "wrong": "No del todo.",
+    "source": "Dónde se dice: {source}",
+    "exclusive": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "text": "Tienes una clave de Stripe en un `.env` que Claude Code puede leer sin preguntarte.",
+      "answer": [
+       0
+      ],
+      "expl": "Es un fichero en tu ordenador y un permiso escrito en los ajustes del agente. RosmarOps lo lee y lo convierte en un aviso, como viste en la lección 2.",
+      "source": "Glosario de la web, «Clave o credencial»."
+     },
+     {
+      "text": "Un proyecto muy grande, con mucho historial de git, no se termina de revisar en el minuto que RosmarOps le da.",
+      "answer": [
+       1
+      ],
+      "expl": "Lo que encontró en ese proyecto hasta ese momento está en el informe; lo que le faltaba por mirar, no. Sus avisos no cuentan como resueltos, sino como no revisados.",
+      "source": "Metodología de la web, apartado «Qué arreglos cuentan»."
+     },
+     {
+      "text": "Usas un agente dentro de WSL y pasas RosmarOps para Windows.",
+      "answer": [
+       1
+      ],
+      "expl": "RosmarOps para Windows no mira dentro de WSL ni de los contenedores, y lo dice en ese bloque. Para revisar ese agente, hay que pasar RosmarOps para Linux dentro de WSL.",
+      "source": "Informe de ejemplo, bloque «Lo que no pudimos leer»."
+     },
+     {
+      "text": "Ayer, durante una sesión, tu agente borró una carpeta.",
+      "answer": [
+       2
+      ],
+      "expl": "Lo que hacen los agentes mientras trabajan queda fuera del análisis. La línea «Fuera del alcance de este análisis» lo dice.",
+      "source": "Metodología de la web, apartado «Lo que no mide»."
+     },
+     {
+      "text": "Cambias el modo de Claude Code desde la aplicación, no en su fichero de ajustes.",
+      "answer": [
+       2
+      ],
+      "expl": "Lo que eliges dentro de una aplicación no queda escrito en un fichero que RosmarOps pueda leer. El informe dice qué supone: el modo de arranque de tus ajustes o, si no fijaste ninguno, el que trae de fábrica.",
+      "source": "Informe de ejemplo, «Supuestos del análisis ›», línea de Claude Code"
+     },
+     {
+      "text": "Un fichero de ajustes de un agente está roto y no se puede entender.",
+      "answer": [
+       1
+      ],
+      "expl": "Sale con su ruta y el motivo: «se abrió, pero su contenido no se pudo entender». Y como le falta algo que necesita, ese agente se queda sin nota.",
+      "source": "Metodología de la web, apartado «Cuándo no hay nota»."
+     }
+    ],
+    "end": {
+     "high": "Ya sabes dónde están los bordes.",
+     "mid": "Vas bien.",
+     "low": "Vuelve al paso 3."
+    },
+    "always": "En la lección 4 verás cómo se pone la nota con lo que sí pudo leer."
+   },
+   "test": {
+    "title": "Test",
+    "counter": "Pregunta {i} de 4",
+    "right": "Exacto.",
+    "wrong": "No del todo.",
+    "buttons": {
+     "next": "Siguiente",
+     "result": "Ver el resultado",
+     "again": "Empezar de nuevo"
+    },
+    "result": "{score} de 4.",
+    "all": "Ya sabes qué puede saber RosmarOps y qué no.",
+    "less": "Vuelve al paso 2, relee las cuatro tarjetas y repite el test.",
+    "items": [
+     {
+      "q": "Tu informe no tiene ningún problema. ¿Qué quiere decir?",
+      "options": [
+       "Que tu ordenador no tiene ningún riesgo",
+       "Que no encontró exposición en lo que pudo leer",
+       "Que tus agentes no han hecho nada malo"
+      ],
+      "answer": 1,
+      "expl": "Lo que no pudo leer y lo que no mira quedan fuera. Por eso se dicen en el informe."
+     },
+     {
+      "q": "Un proyecto no se terminó de revisar. ¿Qué pasa con los avisos que tenía?",
+      "options": [
+       "Se dan por resueltos",
+       "Cuentan como no revisados, no como resueltos",
+       "Desaparecen del informe"
+      ],
+      "answer": 1,
+      "expl": "Un aviso solo cuenta como resuelto cuando RosmarOps ha revisado su sitio entero."
+     },
+     {
+      "q": "No se pudo leer un fichero de ajustes de un agente. ¿Qué nota tiene ese agente?",
+      "options": [
+       "La de la última vez",
+       "100, porque no encontró nada",
+       "Ninguna: se queda sin nota, y el informe dice por qué"
+      ],
+      "answer": 2,
+      "expl": "Para poner nota, RosmarOps necesita leer todo lo que hace falta de ese agente."
+     },
+     {
+      "q": "¿Dónde dice tu informe lo que RosmarOps no mira nunca, como lo que hace un agente mientras trabaja?",
+      "options": [
+       "En «Lo que no pudimos leer»",
+       "En «Supuestos del análisis», en la línea «Fuera del alcance de este análisis»",
+       "En ningún sitio"
+      ],
+      "answer": 1,
+      "expl": "«Lo que no pudimos leer» es lo que intentó en tu ordenador. Lo que no mira nunca está en los supuestos."
+     }
+    ]
+   }
+  },
+  "computer": {
+   "sub": "Diez minutos. Encuentra en tu informe lo que no se pudo leer y lo que queda fuera.",
+   "intro": "",
+   "see_label": "Lo que ves:",
+   "steps": [
+    {
+     "do": "Pasa RosmarOps y abre el informe.",
+     "link": [
+      "¿Todavía no lo tienes? Descárgalo",
+      "/es/descargar?from=course"
+     ],
+     "star": true,
+     "after": [
+      {
+       "text": "Si todavía no quieres instalarlo, haz estos pasos con el informe de ejemplo.",
+       "link": [
+        "informe de ejemplo",
+        "/es/informe-de-ejemplo/"
+       ]
+      }
+     ],
+     "see": "el informe en tu navegador, con «Informe RosmarOps» arriba."
+    },
+    {
+     "do": "En el bloque «Avisos», mira la línea de los números.",
+     "see": "algo como «3 problemas · 5 avisos · 1 urgente · 2 para revisar». Si algún proyecto no se terminó de revisar, dice «al menos» y añade cuántos: por ejemplo, «3 problemas · al menos 5 avisos · 2 proyectos sin terminar · 1 urgente · 2 para revisar»."
+    },
+    {
+     "do": "Si ves «proyectos sin terminar», tócalo.",
+     "see": "la página baja hasta el bloque «Lo que no pudimos leer», a un párrafo como «2 proyectos no se terminaron de revisar. Cada uno pasó del minuto que RosmarOps le da.», con la lista de esos proyectos. Debajo: «Suele pasar con proyectos muy grandes o con mucho historial de git. Vuelve a pasar RosmarOps.»"
+    },
+    {
+     "do": "Si no tienes proyectos sin terminar, baja hasta casi el final de la página y busca el bloque «Lo que no pudimos leer».",
+     "see": "«Esto no se revisó, así que no lo damos por limpio:» y una lista. En Windows, siempre está la línea «RosmarOps no mira dentro de WSL ni de los contenedores: si usas un agente ahí, ejecuta también RosmarOps para Linux dentro.»"
+    },
+    {
+     "do": "Lee las demás líneas de la lista, si las hay.",
+     "see": "la ruta de un fichero y por qué no se leyó, por ejemplo «no se pudo abrir», «se abrió, pero su contenido no se pudo entender» o «no se abrió: pesa más de 2 MB». Puede haber también una línea como «12 ficheros de tus repositorios no se abrieron porque son imágenes, documentos u otros ficheros binarios.»"
+    },
+    {
+     "do": "Vuelve arriba. Al final de los bloques numerados, justo encima de la línea «Generado en tu ordenador. Solo lectura: no ha cambiado nada.», abre «Supuestos del análisis ›».",
+     "see": "una lista de lo que RosmarOps supone. Una de las líneas empieza por «Fuera del alcance de este análisis:». En Windows termina en «el almacén de credenciales de Windows»; en Linux, en «el llavero del sistema»."
+    },
+    {
+     "do": "Apunta las dos cosas: qué no pudo leer en tu ordenador y qué no mira nunca. Si usas un agente dentro de WSL o de un contenedor, pasa también RosmarOps para Linux ahí dentro."
+    }
+   ],
+   "none_title": "¿Y si no ves el bloque «Lo que no pudimos leer»?",
+   "none": "Solo sale cuando hay algo que no pudo leer. En Windows sale siempre, por la línea de WSL. Si no lo ves, RosmarOps pudo leer todo lo que intentó. Lo de «Supuestos del análisis» sigue valiendo."
+  },
+  "take": {
+   "items": [
+    "RosmarOps lee lo que cada agente tiene permitido, no lo que hace mientras trabaja.",
+    "Lo que intentó leer en tu ordenador y no pudo está en «Lo que no pudimos leer», y no cuenta como limpio.",
+    "Lo que no mira nunca está en «Supuestos del análisis», en la línea «Fuera del alcance de este análisis»."
+   ],
+   "terms_label": "Términos nuevos",
+   "terms": [
+    [
+     "Repositorio",
+     "repo"
+    ],
+    [
+     "Servidor MCP",
+     "mcp"
+    ],
+    [
+     "Clave o credencial",
+     "credential"
+    ]
+   ],
+   "button": "Siguiente: Lección 4 · Cómo se mide",
+   "footer": "Cada dato de esta lección sale del código de RosmarOps, que es público (github.com/qtorb/rosmarops), de la metodología de la web y del informe de ejemplo."
+  }
+ },
+ "ca": {
+  "eyebrow": "Lliçó 3 de 5 · 7 minuts de lectura, més 10 al teu informe",
+  "title": "El que es pot saber i el que no",
+  "lead": "RosmarOps llegeix el que cada agent té permès, no el que fa mentre treballa. I el que no ha pogut llegir no ho compta com a net: t'ho diu. En aquesta lliçó aprens a trobar al teu informe les dues vores del que sap.",
+  "steps_aria": "Els sis passos de la lliçó",
+  "labels": [
+   "Pas 1 de 6 · Abans de començar",
+   "Pas 2 de 6 · La idea, amb un exemple",
+   "Pas 3 de 6 · Prova-ho",
+   "Pas 4 de 6 · Comprova-ho",
+   "Pas 5 de 6 · Al teu ordinador",
+   "Pas 6 de 6 · El que t'emportes"
+  ],
+  "before": [
+   [
+    "Aprendràs",
+    "què pot saber RosmarOps llegint el teu ordinador, què no pot saber, i on ho diu el teu informe."
+   ],
+   [
+    "Necessites",
+    "res per als passos 1 a 4. Per al pas 5, RosmarOps o l'informe d'exemple."
+   ],
+   [
+    "A la lliçó anterior",
+    "vas veure la cadena: qui entra, què pot fer, quines claus troba i què obren."
+   ]
+  ],
+  "idea": {
+   "title": "El reglament de l'edifici",
+   "sub": "Llegir les normes no és anar darrere del pintor.",
+   "para": [
+    "Imagina que l'inspector de la lliçó 1 llegeix el reglament de l'edifici: qui té clau de cada pis, què pot fer el pintor sense trucar i on són penjades les claus. Amb això en sap molt: fins on podria arribar el pintor. Però no va darrere seu amb una càmera, així que no sap què ha fet avui. I si una pàgina del reglament és en un calaix que no s'obre, no la dona per bona: apunta que no l'ha pogut llegir."
+   ],
+   "cards": [
+    [
+     "El que llegeix",
+     "Què hi ha escrit?",
+     "Els ajustos de cada agent, els teus projectes i les claus desades en fitxers del teu ordinador. És la configuració en repòs: els ajustos tal com estan desats, no el que l'agent en fa."
+    ],
+    [
+     "El que no mira",
+     "Què queda fora?",
+     "El que fa un agent mentre treballa, el que fa per dins una eina MCP i el magatzem de credencials de Windows. Tampoc els ajustos que només viuen dins d'una aplicació o als servidors del fabricant."
+    ],
+    [
+     "El que no va poder llegir",
+     "Què va quedar a mitges?",
+     "Un projecte que no es va acabar de revisar a temps, un fitxer que no es va poder obrir o entendre, i a Windows el que hi ha dins de WSL o d'un contenidor."
+    ],
+    [
+     "El que en fa",
+     "Com ho compta?",
+     "Res d'això no compta com a net. El que no va poder llegir surt a l'informe. I si li falta alguna cosa que necessita per posar nota a un agent, no li'n posa."
+    ]
+   ],
+   "sections": [
+    {
+     "h": "Dues paraules que surten en aquesta lliçó",
+     "parts": [
+      {
+       "ul": [
+        "WSL és la part de Windows on es pot fer servir Linux sense sortir de Windows.",
+        "Un contenidor és una capsa aïllada dins de l'ordinador on corre un programa amb els seus propis fitxers."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Per què importa",
+     "parts": [
+      {
+       "ul": [
+        "Un informe sense problemes no vol dir que no hi hagi risc. Vol dir que no va trobar exposició en el que va poder llegir.",
+        "Si un projecte no es va acabar de revisar, els seus avisos no compten com a resolts: compten com a no revisats.",
+        "Amagar un fitxer perquè RosmarOps no el llegeixi no dona millor nota: dona «Sin nota»."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "try": {
+   "title": "Les dues vores del teu informe",
+   "sub": "El que RosmarOps no mira mai i el que al teu ordinador no va poder llegir són en dos llocs diferents de l'informe.",
+   "still": {
+    "cards": [
+     [
+      "No ho mira mai",
+      "Supuestos del análisis ›",
+      ""
+     ],
+     [
+      "Ho va intentar i no va poder",
+      "Lo que no pudimos leer",
+      ""
+     ]
+    ],
+    "notes": []
+   },
+   "parts": [
+    {
+     "do": true
+    }
+   ],
+   "do_label": "Fes això, en ordre:",
+   "do": [
+    "Mira la zona de dalt de la imatge, retolada «No ho mira mai». És el plegat «Supuestos del análisis ›».",
+    "Llegeix la línia marcada: «Fuera del alcance de este análisis: lo que hacen los agentes mientras se ejecutan, lo que hace por dentro una herramienta MCP y el almacén de credenciales de Windows.» Això no ho mira en cap ordinador.",
+    "Mira la zona de baix, retolada «Ho va intentar i no va poder». És el bloc «Lo que no pudimos leer».",
+    "Llegeix-ne la primera frase: «Esto no se revisó, así que no lo damos por limpio:».",
+    "Llegeix la línia de la llista: «RosmarOps no mira dentro de WSL ni de los contenedores: si usas un agente ahí, ejecuta también RosmarOps para Linux dentro.»"
+   ],
+   "seen": [
+    "El que acabes de veure",
+    [
+     "«Supuestos del análisis» diu el que RosmarOps no mira mai. És igual per a tothom.",
+     "«Lo que no pudimos leer» diu el que va intentar llegir al teu ordinador i no va poder. Canvia d'un ordinador a un altre, i d'un dia a un altre.",
+     "Cap dels dos no compta com a net."
+    ]
+   ]
+  },
+  "check": {
+   "intro": "Primer un joc de sis casos, després un test de quatre preguntes.",
+   "game": {
+    "title": "On ho diu el teu informe?",
+    "sub": "Passa alguna cosa al teu ordinador. A quina part de l'informe ho veus?",
+    "question": "",
+    "header": "Passa alguna cosa. On ho veus?",
+    "options": [
+     "Als avisos: ho ha llegit",
+     "A «Lo que no pudimos leer»",
+     "A «Supuestos del análisis»"
+    ],
+    "buttons": {
+     "check": "Comprova",
+     "next": "Següent",
+     "result": "Mira el resultat",
+     "again": "Torna a jugar"
+    },
+    "card": "Cas {i} de 6",
+    "right": "Correcte.",
+    "wrong": "No del tot.",
+    "source": "On es diu: {source}",
+    "exclusive": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "text": "Tens una clau d'Stripe en un `.env` que Claude Code pot llegir sense preguntar-te.",
+      "answer": [
+       0
+      ],
+      "expl": "És un fitxer del teu ordinador i un permís escrit als ajustos de l'agent. RosmarOps ho llegeix i ho converteix en un avís, com vas veure a la lliçó 2.",
+      "source": "Glossari del web, «Clau o credencial»."
+     },
+     {
+      "text": "Un projecte molt gran, amb molt d'historial de git, no s'acaba de revisar dins del minut que RosmarOps li dona.",
+      "answer": [
+       1
+      ],
+      "expl": "El que va trobar en aquell projecte fins aquell moment és a l'informe; el que li faltava per mirar, no. Els seus avisos no compten com a resolts, sinó com a no revisats.",
+      "source": "Metodologia del web, apartat «Quins arranjaments compten»."
+     },
+     {
+      "text": "Fas servir un agent dins de WSL i passes RosmarOps per a Windows.",
+      "answer": [
+       1
+      ],
+      "expl": "RosmarOps per a Windows no mira dins de WSL ni dels contenidors, i ho diu en aquell bloc. Per revisar aquell agent, cal passar RosmarOps per a Linux dins de WSL.",
+      "source": "Informe d'exemple, bloc «Lo que no pudimos leer»."
+     },
+     {
+      "text": "Ahir, durant una sessió, el teu agent va esborrar una carpeta.",
+      "answer": [
+       2
+      ],
+      "expl": "El que fan els agents mentre treballen queda fora de l'anàlisi. La línia «Fuera del alcance de este análisis» ho diu.",
+      "source": "Metodologia del web, apartat «El que no mesura»."
+     },
+     {
+      "text": "Canvies el mode de Claude Code des de l'aplicació, no al seu fitxer d'ajustos.",
+      "answer": [
+       2
+      ],
+      "expl": "El que tries dins d'una aplicació no queda escrit en un fitxer que RosmarOps pugui llegir. L'informe diu què suposa: el mode d'arrencada dels teus ajustos o, si no n'hi vas fixar cap, el que porta de fàbrica.",
+      "source": "Informe d'exemple, «Supuestos del análisis ›», línia de Claude Code"
+     },
+     {
+      "text": "Un fitxer d'ajustos d'un agent està trencat i no es pot entendre.",
+      "answer": [
+       1
+      ],
+      "expl": "Surt amb el seu camí i el motiu: «se abrió, pero su contenido no se pudo entender». I com que li falta una cosa que necessita, aquell agent es queda sense nota.",
+      "source": "Metodologia del web, apartat «Quan no hi ha nota»."
+     }
+    ],
+    "end": {
+     "high": "Ja saps on són les vores.",
+     "mid": "Vas bé.",
+     "low": "Torna al pas 3."
+    },
+    "always": "A la lliçó 4 veuràs com es posa la nota amb el que sí que va poder llegir."
+   },
+   "test": {
+    "title": "Test",
+    "counter": "Pregunta {i} de 4",
+    "right": "Exacte.",
+    "wrong": "No del tot.",
+    "buttons": {
+     "next": "Següent",
+     "result": "Mira el resultat",
+     "again": "Torna a començar"
+    },
+    "result": "{score} de 4.",
+    "all": "Ja saps què pot saber RosmarOps i què no.",
+    "less": "Torna al pas 2, rellegeix les quatre targetes i repeteix el test.",
+    "items": [
+     {
+      "q": "El teu informe no té cap problema. Què vol dir?",
+      "options": [
+       "Que el teu ordinador no té cap risc",
+       "Que no va trobar exposició en el que va poder llegir",
+       "Que els teus agents no han fet res dolent"
+      ],
+      "answer": 1,
+      "expl": "El que no va poder llegir i el que no mira queden fora. Per això l'informe ho diu."
+     },
+     {
+      "q": "Un projecte no es va acabar de revisar. Què passa amb els avisos que tenia?",
+      "options": [
+       "Es donen per resolts",
+       "Compten com a no revisats, no com a resolts",
+       "Desapareixen de l'informe"
+      ],
+      "answer": 1,
+      "expl": "Un avís només compta com a resolt quan RosmarOps ha revisat sencer el lloc on és."
+     },
+     {
+      "q": "No es va poder llegir un fitxer d'ajustos d'un agent. Quina nota té aquell agent?",
+      "options": [
+       "La de l'última vegada",
+       "100, perquè no va trobar res",
+       "Cap: es queda sense nota, i l'informe diu per què"
+      ],
+      "answer": 2,
+      "expl": "Per posar nota, RosmarOps necessita llegir tot el que cal d'aquell agent."
+     },
+     {
+      "q": "On diu el teu informe el que RosmarOps no mira mai, com el que fa un agent mentre treballa?",
+      "options": [
+       "A «Lo que no pudimos leer»",
+       "A «Supuestos del análisis», a la línia «Fuera del alcance de este análisis»",
+       "Enlloc"
+      ],
+      "answer": 1,
+      "expl": "«Lo que no pudimos leer» és el que va intentar al teu ordinador. El que no mira mai és als supòsits."
+     }
+    ]
+   }
+  },
+  "computer": {
+   "sub": "Deu minuts. Troba al teu informe el que no es va poder llegir i el que queda fora.",
+   "intro": "",
+   "see_label": "El que veus:",
+   "steps": [
+    {
+     "do": "Passa RosmarOps i obre l'informe.",
+     "link": [
+      "Encara no el tens? Descarrega'l",
+      "/ca/descarregar?from=course"
+     ],
+     "star": true,
+     "after": [
+      {
+       "text": "Si encara no el vols instal·lar, fes aquests passos amb l'informe d'exemple.",
+       "link": [
+        "informe d'exemple",
+        "/ca/informe-dexemple/"
+       ]
+      }
+     ],
+     "see": "l'informe al navegador, amb «Informe RosmarOps» a dalt."
+    },
+    {
+     "do": "Al bloc «Avisos», mira la línia dels números.",
+     "see": "una cosa com «3 problemas · 5 avisos · 1 urgente · 2 para revisar». Si algun projecte no es va acabar de revisar, diu «al menos» i hi afegeix quants: per exemple, «3 problemas · al menos 5 avisos · 2 proyectos sin terminar · 1 urgente · 2 para revisar»."
+    },
+    {
+     "do": "Si veus «proyectos sin terminar», toca-ho.",
+     "see": "la pàgina baixa fins al bloc «Lo que no pudimos leer», a un paràgraf com «2 proyectos no se terminaron de revisar. Cada uno pasó del minuto que RosmarOps le da.», amb la llista d'aquells projectes. A sota: «Suele pasar con proyectos muy grandes o con mucho historial de git. Vuelve a pasar RosmarOps.»"
+    },
+    {
+     "do": "Si no tens projectes sense acabar, baixa fins gairebé al final de la pàgina i busca el bloc «Lo que no pudimos leer».",
+     "see": "«Esto no se revisó, así que no lo damos por limpio:» i una llista. A Windows, sempre hi ha la línia «RosmarOps no mira dentro de WSL ni de los contenedores: si usas un agente ahí, ejecuta también RosmarOps para Linux dentro.»"
+    },
+    {
+     "do": "Llegeix les altres línies de la llista, si n'hi ha.",
+     "see": "el camí d'un fitxer i per què no es va llegir, per exemple «no se pudo abrir», «se abrió, pero su contenido no se pudo entender» o «no se abrió: pesa más de 2 MB». També hi pot haver una línia com «12 ficheros de tus repositorios no se abrieron porque son imágenes, documentos u otros ficheros binarios.»"
+    },
+    {
+     "do": "Torna a dalt. Al final dels blocs numerats, just a sobre de la línia «Generado en tu ordenador. Solo lectura: no ha cambiado nada.», obre «Supuestos del análisis ›».",
+     "see": "una llista del que RosmarOps suposa. Una de les línies comença per «Fuera del alcance de este análisis:». A Windows acaba en «el almacén de credenciales de Windows»; a Linux, en «el llavero del sistema»."
+    },
+    {
+     "do": "Apunta les dues coses: què no va poder llegir al teu ordinador i què no mira mai. Si fas servir un agent dins de WSL o d'un contenidor, passa també RosmarOps per a Linux allà dins."
+    }
+   ],
+   "none_title": "I si no veus el bloc «Lo que no pudimos leer»?",
+   "none": "Només surt quan hi ha alguna cosa que no va poder llegir. A Windows surt sempre, per la línia de WSL. Si no el veus, RosmarOps va poder llegir tot el que va intentar. El que diu «Supuestos del análisis» continua valent."
+  },
+  "take": {
+   "items": [
+    "RosmarOps llegeix el que cada agent té permès, no el que fa mentre treballa.",
+    "El que va intentar llegir al teu ordinador i no va poder és a «Lo que no pudimos leer», i no compta com a net.",
+    "El que no mira mai és a «Supuestos del análisis», a la línia «Fuera del alcance de este análisis»."
+   ],
+   "terms_label": "Termes nous",
+   "terms": [
+    [
+     "Repositori",
+     "repo"
+    ],
+    [
+     "Servidor MCP",
+     "mcp"
+    ],
+    [
+     "Clau o credencial",
+     "credential"
+    ]
+   ],
+   "button": "Següent: Lliçó 4 · Com es mesura",
+   "footer": "Cada dada d'aquesta lliçó surt del codi de RosmarOps, que és públic (github.com/qtorb/rosmarops), de la metodologia del web i de l'informe d'exemple."
+  }
+ }
+}

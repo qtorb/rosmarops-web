@@ -517,7 +517,7 @@ For anyone who uses Claude Code, Grok Build (ex Cursor), Codex or another AI age
 Imagine you call a painter to paint your flat while you're away. You give them the key to the front door. Inside are your car keys, your bank card and a notebook with your passwords. You can ask them to call you before opening each drawer, or let them get on with it. An AI agent is similar: an artificial intelligence program that doesn't just answer, it also does things for you on your computer, like reading files, running commands or using your accounts. Some of them it does without asking you. Most of the time that saves you time. But if those files hold a key to your bank or your online shop, what the agent can do without asking you is also what someone who manages to trick it could do.
 ### The course
 What your agent can do without asking you
-2 of 5 lessons published · each one, 5 to 10 minutes of reading and about 10 more on your computer
+5 lessons · each one, 5 to 10 minutes of reading and about 10 more on your computer
 To read them you need nothing. For the “On your computer” exercises, RosmarOps, which is free and open source.
 1
 The inspector.
@@ -527,13 +527,13 @@ The chain.
 Why a single permission doesn't tell you much: who gets in, what they can do, which keys they find and what those keys open.
 3
 What can be known and what can't.
-Coming soon
+What RosmarOps reads, what it never looks at, and where your report says what it couldn't read.
 4
 How it's measured.
-Coming soon
+Why your report has the score it has, which fix raises it most, and what the Control Baseline is.
 5
 Why trust a tool that reads your keys.
-Coming soon
+What RosmarOps promises, which test watches each promise, and how to check one yourself.
 Start with lesson 1
 ### Videos
 Three or four minutes each, with its transcript.
@@ -749,12 +749,323 @@ What you see: that sentence just under the problem's title.
 - Now decide which link you would break. It's almost always the second one: the agent asking you before reading that file. The first problem in your report and the “Start here” card tell you how.
 What you see: the “Start here” card, right at the top, in the “Result” block.
 #### What if you don't have any problem marked “KEY”?
-It means that, in what RosmarOps was able to read, no agent reaches a key without asking you. Also look at the line “Outside the scope of this analysis” in your report: what it couldn't read doesn't count as clean.
+It means that, in what RosmarOps was able to read, no agent reaches a key without asking you. Also look at what is left out: at the end of the blocks at the top, just above the line “Generated on your computer. Read only: nothing was changed.”, open “Analysis assumptions ›” and read the line “Outside the scope of this analysis”. What it couldn't read doesn't count as clean.
 Step 6 of 6 · What you take away
 - The chain has four links: who gets in, what it can do, which keys it finds and what they open.
 - To break it, removing one is enough, and the easiest is almost always the second: that it asks you.
 - Forbidding it to read a file isn't enough if it can run any command without asking you.
 ### New terms
 AI agent · Capability · Key or credential · Resource · MCP server · Allow, ask, deny · Key fingerprint
+Next: Lesson 3 · What can be known and what can't
 Back to Academy
 Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the Observatory and from Claude Code's official documentation.
+
+## What can be known and what can't
+Source: https://rosmarops.com/course/what-can-be-known/
+
+Lesson 3 of 5 · 7 minutes of reading, plus 10 on your report
+RosmarOps reads what each agent is allowed to do, not what it does while it works. And what it couldn't read, it doesn't count as clean: it tells you. In this lesson you learn to find in your report the two edges of what it knows.
+- 1 Before you start
+- 2 The idea, with an example
+- 3 Try it
+- 4 Check it
+- 5 On your computer
+- 6 What you take away
+Step 1 of 6 · Before you start
+You'll learn what RosmarOps can know by reading your computer, what it can't know, and where your report says so.
+You need nothing for steps 1 to 4. For step 5, RosmarOps or the sample report.
+In the previous lesson you saw the chain: who gets in, what they can do, which keys they find and what those keys open.
+Step 2 of 6 · The idea, with an example
+### The building's rulebook
+Reading the rules is not following the painter around.
+Imagine the inspector from lesson 1 reads the building's rulebook: who has a key to each flat, what the painter can do without knocking, and where the keys are hanging. That tells them a lot: how far the painter could go. But they don't follow the painter around with a camera, so they don't know what the painter did today. And if a page of the rulebook is in a drawer that won't open, they don't take it as fine: they note that they couldn't read it.
+What it reads
+#### What is written down?
+The settings of each agent, your projects and the keys saved in files on your computer. This is configuration at rest: the settings as they are saved, not what the agent does with them.
+What it doesn't look at
+#### What is left out?
+What an agent does while it works, what an MCP tool does inside, and the Windows credential store. Nor settings that live only inside an app or on the vendor's servers.
+What it couldn't read
+#### What was left half done?
+A project that wasn't checked to the end in time, a file that couldn't be opened or understood, and on Windows whatever is inside WSL or a container.
+What it does with that
+#### How does it count it?
+None of that counts as clean. What it couldn't read shows up in the report. And if it's missing something it needs to score an agent, it doesn't score it.
+#### Two words in this lesson
+- WSL is the part of Windows where you can use Linux without leaving Windows.
+- A container is an isolated box inside the computer where a program runs with its own files.
+#### Why it matters
+- A report with no problems doesn't mean there is no risk. It means it found no exposure in what it could read.
+- If a project wasn't checked to the end, its findings don't count as fixed: they count as not checked.
+- Hiding a file so RosmarOps can't read it doesn't buy a better score: it gives “No score”.
+Step 3 of 6 · Try it
+### The two edges of your report
+What RosmarOps never looks at and what it couldn't read on your computer are in two different places in the report.
+It never looks at this
+#### Analysis assumptions ›
+It tried and couldn't
+#### What we could not read
+Do this, in order:
+- Look at the top area of the image, labelled “It never looks at this”. It's the “Analysis assumptions ›” fold.
+- Read the marked line: “Outside the scope of this analysis: what agents do while they run, what an MCP tool does inside, and the Windows credential store.” It doesn't look at that on any computer.
+- Look at the bottom area, labelled “It tried and couldn't”. It's the “What we could not read” block.
+- Read its first sentence: “These were not checked, so they are not reported as clean:”.
+- Read the line in the list: “RosmarOps doesn't look inside WSL or containers: if you use an agent there, run RosmarOps for Linux inside it too.”
+#### What you've just seen
+- “Analysis assumptions” says what RosmarOps never looks at. It's the same for everyone.
+- “What we could not read” says what it tried to read on your computer and couldn't. It changes from one computer to another, and from one day to the next.
+- Neither of the two counts as clean.
+Step 4 of 6 · Check it
+First a game of six cases, then a four-question test.
+### Where does your report say it?
+Something happens on your computer. In which part of the report do you see it?
+Something happens. Where do you see it?
+### Test
+Step 5 of 6 · On your computer
+Ten minutes. Find in your report what couldn't be read and what is left out.
+- Run RosmarOps and open the report.
+Don't have it yet? Download it
+What you see: the report in your browser, with “RosmarOps report” at the top.
+If you don't want to install it yet, do these steps with the sample report.
+- In the “Findings” block, look at the line of numbers.
+What you see: something like “3 problems · 5 findings · 1 urgent · 2 to review”. If some project wasn't checked to the end, it says “at least” and adds how many: for example, “3 problems · at least 5 findings · 2 projects not finished · 1 urgent · 2 to review”.
+- If you see “projects not finished”, tap it.
+What you see: the page scrolls down to the “What we could not read” block, to a paragraph like “2 projects were not checked to the end. Each one went over the minute RosmarOps gives it.”, with the list of those projects. Below it: “This usually happens with very large projects or with a long git history. Run RosmarOps again.”
+- If you have no unfinished projects, scroll down almost to the end of the page and look for the “What we could not read” block.
+What you see: “These were not checked, so they are not reported as clean:” and a list. On Windows, the line “RosmarOps doesn't look inside WSL or containers: if you use an agent there, run RosmarOps for Linux inside it too.” is always there.
+- Read the other lines in the list, if there are any.
+What you see: the path of a file and why it wasn't read, for example “could not be opened”, “opened, but its contents could not be understood” or “not opened: it is larger than 2 MB”. There can also be a line like “12 files in your repositories were not opened because they are images, documents or other binary files.”
+- Go back up. At the end of the numbered blocks, just above the line “Generated on your computer. Read only: nothing was changed.”, open “Analysis assumptions ›”.
+What you see: a list of what RosmarOps assumes. One of the lines starts with “Outside the scope of this analysis:”. On Windows it ends with “the Windows credential store”; on Linux, with “the system keyring”.
+- Write down both things: what it couldn't read on your computer and what it never looks at. If you use an agent inside WSL or a container, also run RosmarOps for Linux in there.
+#### What if you don't see the “What we could not read” block?
+It only shows up when there is something it couldn't read. On Windows it always shows up, because of the WSL line. If you don't see it, RosmarOps could read everything it tried. What “Analysis assumptions” says still holds.
+Step 6 of 6 · What you take away
+- RosmarOps reads what each agent is allowed to do, not what it does while it works.
+- What it tried to read on your computer and couldn't is in “What we could not read”, and doesn't count as clean.
+- What it never looks at is in “Analysis assumptions”, in the line “Outside the scope of this analysis”.
+### New terms
+Repository · MCP server · Key or credential
+Next: Lesson 4 · How it's measured
+Back to Academy
+Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the website methodology and from the sample report.
+
+## How it's measured
+Source: https://rosmarops.com/course/how-its-measured/
+
+Lesson 4 of 5 · 8 minutes of reading, plus 10 on your report
+RosmarOps measures in two ways. It gives the agents on your computer a score that goes down with every problem. And it puts products that put agents to work through seven yes-or-no questions, in public.
+- 1 Before you start
+- 2 The idea, with an example
+- 3 Try it
+- 4 Check it
+- 5 On your computer
+- 6 What you take away
+Step 1 of 6 · Before you start
+You'll learn why your report has the score it has, which fix raises it most, and what the Control Baseline is.
+You need nothing for steps 1 to 4. For step 5, RosmarOps or the sample report.
+In the previous lesson you saw what RosmarOps can know and what it can't. The score comes only from what it could read.
+Step 2 of 6 · The idea, with an example
+### The points licence
+Every problem takes points away. The worst one sets the colour.
+Think of a driving licence with points, as in Spain or France: you start with a set of points, each offence takes some away, and serious ones take more. Your report's score works in a similar way: it goes from 0 to 100, each problem weighs according to how serious it is, and the more they weigh together, the lower the score. But there's a difference: here the most serious problem also decides the colour, and the score moves within that colour.
+Weight
+#### How much does it take away?
+Each finding weighs according to how serious it is. An important key that an agent can read and send out weighs 20. An agent that can rewrite its own instructions weighs 4.
+Colour
+#### Who decides it?
+The most serious finding. With a red finding, the score is between 0 and 49: “Exposed”. If the worst is yellow, between 50 and 79: “Open gaps”. With neither, between 80 and 100: “Contained”.
+Score
+#### Whose is it?
+Each agent has its own. The big score in your report is that of your agent with the least control.
+Fix
+#### What moves it?
+Fixing something never lowers the score, and almost always raises it. If there's a lot left to fix, a small fix may not move the number. And a setting that reduces the risk without closing it, according to the vendor's documentation, doesn't move it either.
+#### What the score says
+- A 79 is not “almost fine”: it still has open gaps.
+- A 100 means it found no exposure in what it read. It never means there is no risk.
+- The score only changes when you run RosmarOps again and it reads the new configuration.
+- It's for comparing yourself with yourself, not with anyone else.
+#### The other measure: the Control Baseline
+The score measures the agents on your computer. The Control Baseline measures products: RosmarOps applies it, in public, to products that put AI agents to work for you. It's seven yes-or-no questions. It's not a score and it doesn't say whether a product is good or bad: it says whether the minimum needed to control it exists and is written down.
+The seven criteria:
+- What it does out of the box. The official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.
+- The agents' questions. The documentation says whether the product removes the approval questions from the agents it launches, and there is a documented way to keep them.
+- What each agent inherits. The documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.
+- The keys of connected services. They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- Work with nobody watching. Runs that are scheduled or triggered by an event can be listed and turned off one by one from the product.
+- Stopping. One agent can be stopped, and every run at once, from the product.
+- Security advisories. The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+How it's answered:
+- Each answer comes with its source: the official documentation or code, with the sentence, its address and the date.
+- “No answer” counts as no: if it isn't written down and can't be checked, the person using the product can't know it either.
+- A product meets it when it has “Yes” on every criterion that applies to it. Criteria 2 and 3 only apply to some products.
+- Before publishing, the vendor sees its result and has 14 days to correct it.
+- A result expires after 90 days.
+See the Control Baseline
+Step 3 of 6 · Try it
+### A licence with four findings
+A made-up agent, with four findings. See what happens to its score depending on what you fix.
+Score
+#### 27 · Exposed
+Findings: 30, 15, 12 and 4
+Stamp
+#### You fix the first one: 35
+Stamp
+#### You fix both reds: 74
+Stamp
+#### You fix everything: 100
+If you fix only the finding that weighs 4, the score goes from 27 to 28. And if this agent also had a medium key it can read but not send out, which adds 2, the score would stay at 27 with it and without it: the fix counts, but it doesn't move the number.
+Made-up example. The weights and the formula are those of the website methodology.
+The four findings:
+- an important key it can read from any project: 30 (red);
+- being able to change another agent's configuration: 15 (red);
+- a key of medium importance it can read from any project: 12 (yellow);
+- being able to rewrite its own instructions: 4 (yellow).
+Do this, in order:
+- Add up the weights: 30 + 15 + 12 + 4 = 61. There are red findings, so the score is between 0 and 49. It comes to 27.
+- Look at the first stamp. Fixing only the heaviest finding, the score goes to 35. It stays red, because another red finding is left.
+- Look at the second stamp. Fixing both reds, the score jumps to 74. It changes colour: the worst finding left is yellow.
+- Look at the third stamp. Fixing everything, 100.
+- Read the note below the image.
+#### What you've just seen
+- The fix that raises the score most is usually the one that changes the colour.
+- Fixing something never lowers the score.
+- When there's a lot left, a small fix may not move it.
+Step 4 of 6 · Check it
+First a game of six changes, then a four-question test.
+### What happens to the score?
+You change something and run RosmarOps again. What happens to that agent's score?
+You change something. What happens to the score?
+### Test
+Step 5 of 6 · On your computer
+Ten minutes. Understand your score and find the fix that raises it most.
+- Run RosmarOps and open the report.
+Don't have it yet? Download it
+What you see: the report in your browser, with “RosmarOps report” at the top.
+If you don't want to install it yet, do these steps with the sample report.
+- In the “Result” block, look at the number.
+What you see: the score out of 100 and a word: “Exposed”, “Open gaps” or “Contained”. The word is the colour, and your most serious finding sets it.
+- Read the sentence below it.
+What you see: something like “Score of Claude Code, your agent with the least control: does quite a lot without asking you (class C). With factory settings it would get 70.” The big score is that agent's.
+- Scroll down to the “Findings” block and look at the “Level” column.
+What you see: each problem with its level. The urgent ones are the red ones; the “to review” ones, the yellow ones.
+- Tap “See the steps ›” on the first problem.
+What you see: the page scrolls down to that problem. Below its title, a line like “If you fix this: 11 → 13”.
+- Do the same with the other problems and write down how much each one raises the score.
+What you see: each line counts that problem alone, so the rises don't add up. If a problem has no such line, fixing it alone doesn't move the number today.
+- Write down the problem that raises the score most. It's usually the one that takes away the last red finding.
+#### What if it says “No score”?
+The report tells you why. For example: “No score: some sources could not be read”. You saw it in lesson 3: without reading what it needs, RosmarOps doesn't give a score.
+Step 6 of 6 · What you take away
+- Each problem weighs, the most serious one sets the colour, and the score moves within it.
+- Fixing never lowers the score. The fix that raises it most is usually the one that changes the colour.
+- The Control Baseline measures products with seven yes-or-no questions, each answer with its source, and “No answer” counts as no.
+### New terms
+Band · MCP server · Key or credential
+Next: Lesson 5 · Why trust a tool that reads your keys
+Back to Academy
+Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the website methodology and from the Control Baseline page.
+
+## Why trust a tool that reads your keys
+Source: https://rosmarops.com/course/why-trust-it/
+
+Lesson 5 of 5 · 8 minutes of reading, plus 10 on your computer
+RosmarOps reads your settings and finds your keys. To do its job, it reads the same things someone who wants to steal your keys would look for. That's why each of its promises has a public test that fails if someone breaks it, and what each test doesn't cover is written down.
+- 1 Before you start
+- 2 The idea, with an example
+- 3 Try it
+- 4 Check it
+- 5 On your computer
+- 6 What you take away
+Step 1 of 6 · Before you start
+You'll learn where RosmarOps's promises are written, which test watches each one, what each test doesn't cover, and how to check one yourself.
+You need nothing for steps 1 to 4. For step 5, the program you downloaded.
+In the previous lesson you saw how it's measured. Now, why you can trust whoever does the measuring.
+Step 2 of 6 · The idea, with an example
+### The seals
+You don't have to take its word for it.
+Think of the seal on an electricity meter. It doesn't tell you everything inside is fine. It tells you something else: whether someone has opened it. If the seal is broken, you can see it. RosmarOps's tests do that with its promises. Each one is written in its code, which is public. If a change breaks the promise, the test fails, and the tests run on every change to the code.
+#### The four promises
+As they are written in “What it never does”:
+- It sends nothing unless you approve it first. Without your permission it connects to nothing, not even to check for updates.
+- It never changes your files, settings, keys or agents. The report tells you what to change; you make the change.
+- It never shows a key in full: only its first and last four characters.
+- It only writes in its own folder (~/.rosmarops/) and in the reports folder you choose.
+#### What does leave your computer, with your permission
+With your permission, and always only to app.rosmarops.com, it can send three things. All three are data that leave your computer, and that's why each one needs you to say yes:
+- Your results, encrypted, to your space, if you connect this computer to your space. After each check. You can disconnect it whenever you want.
+- The list of errors when something fails, if you press “Send”: codes, version, system and day, never files, paths, names or keys. You can tick that it sends the next ones without asking, and untick it.
+- Usage statistics, if you turn them on: after each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with rosmarops usage off.
+Each send is recorded in a file on your computer, rosmarops-sends.log. Your keys never leave.
+#### What it doesn't promise yet
+- The program downloaded from GitHub isn't signed with a code-signing certificate yet. Windows may warn you the first time you open it.
+- No independent security review has been published.
+Step 3 of 6 · Try it
+### Promise, test and limit
+Each seal has three parts: what it promises, the test that fails if it's broken, and what that test doesn't cover.
+Seal
+#### The network
+Seal
+#### Writes
+Seal
+#### Keys
+There is one more check: when it starts, RosmarOps checks that its own program and its configuration haven't changed. Its limit is written down too: it doesn't help against someone who can already write as your user, because a changed program doesn't check itself. That's what step 5 is for.
+Do this, in order:
+- Read the first seal, the network one.
+- Promises: without your permission it connects to nothing.
+- Watched by: a test that checks the program's code for Windows, macOS and Linux, and fails if anything other than the one part in charge of sending can use the network. On Linux, it also runs the program watching every connection attempt: without permission, a single one makes the test fail. With permission, it can only connect to app.rosmarops.com.
+- Doesn't cover: the part that watches the program while it works only runs on Linux. On Windows and macOS only the code is checked.
+- Read the second one, the writing one.
+- Promises: it only writes in its folder and in the reports one.
+- Watched by: a test that runs the real program in an isolated space, the programs it launches too, and fails if it writes anywhere else.
+- Doesn't cover: that test runs on Linux, not on Windows. And inside its own folder it does write: its state, its configuration and the file with your space's key.
+- Read the third one, the keys one.
+- Promises: it never shows a key in full.
+- Watched by: two tests that give it made-up keys shaped like real ones, and fail if the full value appears in the report, in its logs or in its state.
+- Doesn't cover: they test with made-up keys, of the types the program knows.
+- Read the line below the image.
+#### What you've just seen
+- Each promise has a test in the public code, which runs on every change, on Linux and on Windows.
+- Each test has a limit, and it's written down.
+- What leaves with your permission isn't watched by a test that stops it: you decide it, and it's recorded.
+Step 4 of 6 · Check it
+First a game of six cases, then a four-question test.
+### What stops it?
+Something happens. What stops it, or who decides?
+Something happens. What stops it?
+### Test
+Step 5 of 6 · On your computer
+Ten minutes. Check that the program you downloaded is the one RosmarOps publishes.
+- Open the page of the version you downloaded on GitHub.
+RosmarOps releases on GitHub
+What you see: the list of versions. Under each one, its files: the program for each system and SHA256SUMS.txt.
+- Open SHA256SUMS.txt.
+What you see: one line per program, with a long fingerprint of letters and numbers and the file name. That fingerprint is the checksum: if a single byte of the program changes, the fingerprint changes.
+- Work out the fingerprint of the program you have.
+- On Windows, open PowerShell in the program's folder and type Get-FileHash rosmarops.exe.
+- On macOS, open Terminal in that folder and type shasum -a 256 -c --ignore-missing SHA256SUMS.txt, with SHA256SUMS.txt downloaded into the same folder.
+- On Linux, the same with sha256sum -c --ignore-missing SHA256SUMS.txt.
+What you see: on Windows, a line with “SHA256” and the fingerprint. On macOS and Linux, the name of the program and “OK”.
+- On Windows, compare your fingerprint with the one for rosmarops.exe in SHA256SUMS.txt.
+What you see: if they match, it's the program that came out of the public code. If they don't match, don't open it.
+- If you want to go further, build it yourself. The README explains how: in a clean copy of the code, at the version you have, with Go 1.24.7 and the two commands it gives. The rosmarops.exe you get has the same fingerprint as the one in SHA256SUMS.txt.
+Build it yourself
+What you see: the same fingerprint as in step 4.
+If you don't want to install it yet, do steps 1 and 2, and look at the tests yourself: they are in the tests/trust folder of the code.
+the trust tests
+What you see: one file per test. The network one is no_network_test.go.
+#### Did you install it with Homebrew?
+Homebrew builds RosmarOps on your computer, so its fingerprint isn't the one in SHA256SUMS.txt. In that case, Homebrew checks the fingerprint of the source code.
+Step 6 of 6 · What you take away
+- Each of RosmarOps's promises has a public test that fails if it's broken.
+- Each test has a written limit, and there are three sends that only leave with your permission.
+- You can check yourself that the program you have comes from the public code.
+### New terms
+Checksum and attestation · Encrypted · Key or credential
+### You've finished the course
+You now know what an agent can do without asking you, how it chains together, what RosmarOps can know and what it can't, how it's measured, and why to trust whoever measures it.
+Download RosmarOps
+See the Control Baseline
+Back to Academy
+Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from its trust model and from the About RosmarOps page.
