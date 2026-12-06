@@ -50,6 +50,15 @@ A correction is a new result file with `supersedes` set to the date of the file 
 
 On the Control Baseline page, on each family page (in «Results») and at the end of each result page, the paragraph right before the GitHub line (`github_line.py`) invites the reader to download RosmarOps: «Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.» (signed by Albert on 30-11 19:33; vigil `docs/research/2026-11-30-captacion-tres-firmas.md` §1). The text is `minimum.cta` in the catalogs; the words of `minimum.cta.link` («download it», «descárgalo», «descarrega'l») link to the home of the page's language (`/`, `/es/`, `/ca/`), where the download buttons are. It takes the class of the GitHub line next to it (`note` or `disclaimer`): no new style, no button, no colour. `build.min_cta()` stops the build if `minimum.cta.link` is not in `minimum.cta` exactly once. Tests: `tests/test_minimum_cta.py`.
 
+## Control Baseline: the specification v1 (GTM-277)
+
+`/observatory/control-baseline/spec/v1/` publishes the Control Baseline specification v1, in English only, as Albert signed it on 5-12 (vigil `docs/research/2026-12-05-especificacion-v1-borrador.md`, «Texto (EN, fuente)», with the date of publication, 6 December 2026). The text lives literally in `data/minimum-spec/v1.en.md`, and `build.build_min_spec` lays it out with the Observatory's text-page template:
+- the bold first line is the h1, each «### » line an h2, «- » and «1. » lists, and «  - » a list inside the item above;
+- `**bold**`, `*italic*` and `` `code` `` are kept;
+- the schema address and github.com/qtorb/rosmarops-web (to its issues) become links.
+
+Any other markup stops the build, so the text is never changed to fit. The page declares only the English alternate. Its ES and CA menu links lead to the criterion page in that language, because every page keeps the same menu. It is in the sitemap and not in the menu. «The data» on the three criterion pages links the file format to `minim-result.v3.schema.json` and, below it, to this page (`minimum.d.spec`). A new version of the specification is a new page (`spec/v2/`), never a change to this one. Checked by `tests/test_minimum_spec.py`.
+
 ## Control Baseline: own tests on a result page (GTM-253, GTM-276)
 
 A result in schema v3 can carry, per criterion, our own test (`test`: `procedure_url`, `run_at`, `evidence_url`, `by`). On the result page, the criterion's evidence cell shows its source and then, on the next line, «Own test · {date}» linked to the test's run (`test.evidence_url`), « · » and «How it was tested» linked to the procedure (`test.procedure_url`). These texts are `minimum.test.own` and `minimum.test.how` in EN, ES and CA; the second was signed by Albert on 5-12. The tests validate every result against the schema of its own `schema_version`, and a v2 result never has a test. Paperclip's 30-11 result went to v3 on 5-12 (GTM-276), with tests on M4, M5 and M6; the other results are v2.
