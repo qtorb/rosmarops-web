@@ -55,17 +55,23 @@ The glossary pages (`/glossary/`, `/es/glosario/`, `/ca/glossari/`), the «i» h
 
 ## The course (`observatory/course_pages.py`)
 
-The public course has two lessons built (GTM-206, GTM-227), each in six steps: before you start, the idea, try it, check it (a game and a test), on your computer, and what you take away.
+The public course has five lessons (GTM-206, GTM-227; lessons 3 to 5 in GTM-274), each in six steps: before you start, the idea, try it, check it (a game and a test), on your computer, and what you take away.
 
 - Lesson 1, «The inspector»: `/course/the-inspector/`, `/es/curso/el-inspector/`, `/ca/curs/linspector/`. Its piece «Who decides?» shows the same agent (Claude Code) in three modes, Manual, Auto and Bypass permissions, and who gives permission for four actions in each.
 - Lesson 2, «The chain»: `/course/the-chain/`, `/es/curso/la-cadena/`, `/ca/curs/la-cadena/`. Its piece is «Break the chain».
+- Lessons 3 to 5 (GTM-274, signed by Albert on 5-12):
+  - «What can be known and what can't»: `/course/what-can-be-known/`, `/es/curso/lo-que-se-puede-saber/`, `/ca/curs/el-que-es-pot-saber/`;
+  - «How it's measured»: `/course/how-its-measured/`, `/es/curso/como-se-mide/`, `/ca/curs/com-es-mesura/`;
+  - «Why trust a tool that reads your keys»: `/course/why-trust-it/`, `/es/curso/por-que-fiarte/`, `/ca/curs/per-que-fiar-te/`.
+
+  They have no piece of their own. Step 3's still image is cards like those of step 2, one under another in the text column (`.cs-cards.cs-stack`), with the lines that go under the image in the footer style. The game in step 4 is lesson 1's, with one answer per card. Lesson 5 ends the course: its title and paragraph, «Download RosmarOps», and the Control Baseline as a text link.
 - The course has no entry page of its own (GTM-230): the RosmarOps Academy page presents it (see the next section). Nothing is written at `/course/`, `/es/curso/` or `/ca/curs/`.
-- Texts: `observatory/data/course/the-inspector.json` and `the-chain.json`, copied literally from the signed documents in rosmarops-vigil (see each file's `_source`). Change the signed document first, then these files. `**x**` is bold and `` `x` `` is code. In English pages the quotes are “ ” (the build stops on a « »). To check that every text is still literal, run `python3 tools/course/check_signed.py <path to a copy of rosmarops-vigil>` by hand (CI cannot read that repository). It compares every text with `docs/research/2026-11-26-curso-publico-textos-finales.md` (and the design document for the step list label), and keeps the retouches of `docs/briefs/GTM-217.md` and the two sentences corrected in GTM-219.
+- Texts: `observatory/data/course/<lesson>.json` (one per lesson), copied literally from the signed documents in rosmarops-vigil (see each file's `_source`). Change the signed document first, then these files. `**x**` is bold and `` `x` `` is code. In English pages the quotes are “ ” (the build stops on a « »). To check that every text is still literal, run `python3 tools/course/check_signed.py <path to a copy of rosmarops-vigil>` by hand (CI cannot read that repository). It compares every text with `docs/research/2026-11-26-curso-publico-textos-finales.md` and `docs/research/2026-12-06-curso-lecciones-3-4-5.md` (and the design document for the step list label), and keeps the retouches of `docs/briefs/GTM-217.md` and the two sentences corrected in GTM-219.
 - `observatory/build.py` writes the pages (or run `python3 observatory/course_pages.py`). Their styles and script are `site/assets/course/chain.css` and `chain.js`, which read the texts from the page itself.
 - What a visitor does in a lesson (the mode or permissions they try, their answers in the game and the test) stays in the page: nothing goes into the address, the browser's storage or cookies, and nothing is sent. The page still counts a visit like every page of the site.
 - The download buttons in step 5 send `from=course`, which the counter keeps as its own source, `course`. In lesson 1, step 5 also links to the sample report of each language.
-- Open since 27-11-2026, with RosmarOps Academy (next section): the Academy page links to them, they are in `sitemap-pages.xml` without `noindex`, and they end with «Back to Academy». No other page links to them, and they are not in `llms.txt`. If Academy is closed again, they go back to `noindex`, out of the sitemap, and linked only from lesson 1 to lesson 2.
-- Tests: `observatory/tests/test_course_pages.py`. Captures: `docs/captures/gtm-206-leccion-2/` and `docs/captures/gtm-227-curso/`.
+- Open since 27-11-2026, with RosmarOps Academy (next section): the Academy page links to them, they are in `sitemap-pages.xml` without `noindex`, and each lesson ends with its button to the next one (lesson 5: the end of the course) and «Back to Academy» under it as a text link. No other page links to them, and they are not in `llms.txt`. If Academy is closed again, they go back to `noindex`, out of the sitemap, and linked only from each lesson to the next.
+- Tests: `observatory/tests/test_course_pages.py` and `test_course_lessons_3_5.py`. Captures: `docs/captures/gtm-206-leccion-2/` and `docs/captures/gtm-227-curso/`.
 
 ## RosmarOps Academy (`observatory/academy.py`)
 

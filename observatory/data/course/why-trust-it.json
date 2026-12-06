@@ -1,0 +1,1142 @@
+{
+ "_source": "qtorb/rosmarops-vigil: docs/research/2026-12-06-curso-lecciones-3-4-5.md (parts 1, 2 and 3), signed by Albert on 5-12 14:19 with the advisor's two reviews (block 358, GTM-274); the still images as cards and the end of the course, from the advisor's answer to the stop (5-12 18:15). Literal: do not edit here; change the signed document first. **x** is bold and `x` is code. In English pages, quotes are “ ” (design §6).",
+ "path": {
+  "en": "/course/why-trust-it/",
+  "es": "/es/curso/por-que-fiarte/",
+  "ca": "/ca/curs/per-que-fiar-te/"
+ },
+ "en": {
+  "eyebrow": "Lesson 5 of 5 · 8 minutes of reading, plus 10 on your computer",
+  "title": "Why trust a tool that reads your keys",
+  "lead": "RosmarOps reads your settings and finds your keys. To do its job, it reads the same things someone who wants to steal your keys would look for. That's why each of its promises has a public test that fails if someone breaks it, and what each test doesn't cover is written down.",
+  "steps_aria": "The six steps of the lesson",
+  "labels": [
+   "Step 1 of 6 · Before you start",
+   "Step 2 of 6 · The idea, with an example",
+   "Step 3 of 6 · Try it",
+   "Step 4 of 6 · Check it",
+   "Step 5 of 6 · On your computer",
+   "Step 6 of 6 · What you take away"
+  ],
+  "before": [
+   [
+    "You'll learn",
+    "where RosmarOps's promises are written, which test watches each one, what each test doesn't cover, and how to check one yourself."
+   ],
+   [
+    "You need",
+    "nothing for steps 1 to 4. For step 5, the program you downloaded."
+   ],
+   [
+    "In the previous lesson",
+    "you saw how it's measured. Now, why you can trust whoever does the measuring."
+   ]
+  ],
+  "idea": {
+   "title": "The seals",
+   "sub": "You don't have to take its word for it.",
+   "para": [
+    "Think of the seal on an electricity meter. It doesn't tell you everything inside is fine. It tells you something else: whether someone has opened it. If the seal is broken, you can see it. RosmarOps's tests do that with its promises. Each one is written in its code, which is public. If a change breaks the promise, the test fails, and the tests run on every change to the code."
+   ],
+   "cards": [],
+   "sections": [
+    {
+     "h": "The four promises",
+     "parts": [
+      {
+       "p": "As they are written in “What it never does”:"
+      },
+      {
+       "ul": [
+        "**It sends nothing unless you approve it first.** Without your permission it connects to nothing, not even to check for updates.",
+        "**It never changes your files, settings, keys or agents.** The report tells you what to change; you make the change.",
+        "**It never shows a key in full:** only its first and last four characters.",
+        "**It only writes in its own folder** (`~/.rosmarops/`) and in the reports folder you choose."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "What does leave your computer, with your permission",
+     "parts": [
+      {
+       "p": "With your permission, and always only to app.rosmarops.com, it can send three things. All three are data that leave your computer, and that's why each one needs you to say yes:"
+      },
+      {
+       "ul": [
+        "**Your results, encrypted, to your space**, if you connect this computer to your space. After each check. You can disconnect it whenever you want.",
+        "**The list of errors when something fails**, if you press “Send”: codes, version, system and day, never files, paths, names or keys. You can tick that it sends the next ones without asking, and untick it.",
+        "**Usage statistics, if you turn them on:** after each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with `rosmarops usage off`."
+       ]
+      },
+      {
+       "p": "Each send is recorded in a file on your computer, `rosmarops-sends.log`. Your keys never leave."
+      }
+     ]
+    },
+    {
+     "h": "What it doesn't promise yet",
+     "parts": [
+      {
+       "ul": [
+        "The program downloaded from GitHub isn't signed with a code-signing certificate yet. Windows may warn you the first time you open it.",
+        "No independent security review has been published."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "try": {
+   "title": "Promise, test and limit",
+   "sub": "Each seal has three parts: what it promises, the test that fails if it's broken, and what that test doesn't cover.",
+   "still": {
+    "cards": [
+     [
+      "Seal",
+      "The network",
+      ""
+     ],
+     [
+      "Seal",
+      "Writes",
+      ""
+     ],
+     [
+      "Seal",
+      "Keys",
+      ""
+     ]
+    ],
+    "notes": [
+     "There is one more check: when it starts, RosmarOps checks that its own program and its configuration haven't changed. Its limit is written down too: it doesn't help against someone who can already write as your user, because a changed program doesn't check itself. That's what step 5 is for."
+    ]
+   },
+   "parts": [
+    {
+     "do": true
+    }
+   ],
+   "do_label": "Do this, in order:",
+   "do": [
+    [
+     "Read the first seal, the network one.",
+     [
+      "Promises: without your permission it connects to nothing.",
+      "Watched by: a test that checks the program's code for Windows, macOS and Linux, and fails if anything other than the one part in charge of sending can use the network. On Linux, it also runs the program watching every connection attempt: without permission, a single one makes the test fail. With permission, it can only connect to app.rosmarops.com.",
+      "Doesn't cover: the part that watches the program while it works only runs on Linux. On Windows and macOS only the code is checked."
+     ]
+    ],
+    [
+     "Read the second one, the writing one.",
+     [
+      "Promises: it only writes in its folder and in the reports one.",
+      "Watched by: a test that runs the real program in an isolated space, the programs it launches too, and fails if it writes anywhere else.",
+      "Doesn't cover: that test runs on Linux, not on Windows. And inside its own folder it does write: its state, its configuration and the file with your space's key."
+     ]
+    ],
+    [
+     "Read the third one, the keys one.",
+     [
+      "Promises: it never shows a key in full.",
+      "Watched by: two tests that give it made-up keys shaped like real ones, and fail if the full value appears in the report, in its logs or in its state.",
+      "Doesn't cover: they test with made-up keys, of the types the program knows."
+     ]
+    ],
+    "Read the line below the image."
+   ],
+   "seen": [
+    "What you've just seen",
+    [
+     "Each promise has a test in the public code, which runs on every change, on Linux and on Windows.",
+     "Each test has a limit, and it's written down.",
+     "What leaves with your permission isn't watched by a test that stops it: you decide it, and it's recorded."
+    ]
+   ]
+  },
+  "check": {
+   "intro": "First a game of six cases, then a four-question test.",
+   "game": {
+    "title": "What stops it?",
+    "sub": "Something happens. What stops it, or who decides?",
+    "question": "",
+    "header": "Something happens. What stops it?",
+    "options": [
+     "A test fails",
+     "You decide",
+     "It's a written limit"
+    ],
+    "buttons": {
+     "check": "Check",
+     "next": "Next",
+     "result": "See the result",
+     "again": "Play again"
+    },
+    "card": "Case {i} of 6",
+    "right": "Correct.",
+    "wrong": "Not quite.",
+    "source": "Where it says so: {source}",
+    "exclusive": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "text": "A change in the code makes the program connect somewhere else without asking for permission.",
+      "answer": [
+       0
+      ],
+      "expl": "The network test fails if anything outside the part in charge of sending can use the network. On Linux it also fails with a single connection attempt without permission.",
+      "source": "RosmarOps trust model, claim 2"
+     },
+     {
+      "text": "A change makes the report show a key in full.",
+      "answer": [
+       0
+      ],
+      "expl": "The key tests give it made-up keys and fail if the full value comes out in the report, the logs or the state.",
+      "source": "RosmarOps trust model, claim 4"
+     },
+     {
+      "text": "You turn on usage statistics.",
+      "answer": [
+       1
+      ],
+      "expl": "After each check a summary goes to app.rosmarops.com: version, system, agents, score, class and finding codes. They are turned off with `rosmarops usage off`.",
+      "source": "RosmarOps README, “What it sends, only with your permission”."
+     },
+     {
+      "text": "RosmarOps runs into a failure and asks you whether to send the list of errors. You press “Send”.",
+      "answer": [
+       1
+      ],
+      "expl": "The list carries codes, version, system and day, never files, paths, names or keys. It's recorded in `rosmarops-sends.log`.",
+      "source": "About RosmarOps page, “What it never does”."
+     },
+     {
+      "text": "Someone who can already write as your user swaps the program for another one.",
+      "answer": [
+       2
+      ],
+      "expl": "The program's own check doesn't help against that: a changed program doesn't check itself. To know, compare its fingerprint with the published one.",
+      "source": "RosmarOps trust model, claim 9"
+     },
+     {
+      "text": "Nobody from outside has reviewed RosmarOps's code and published what they found.",
+      "answer": [
+       2
+      ],
+      "expl": "It's written down: no independent security review has been published.",
+      "source": "About RosmarOps page, “What it doesn't do yet”."
+     }
+    ],
+    "end": {
+     "high": "You can read the seals.",
+     "mid": "You're on the right track.",
+     "low": "Go back to step 3."
+    },
+    "always": "In step 5 you check one yourself."
+   },
+   "test": {
+    "title": "Test",
+    "counter": "Question {i} of 4",
+    "right": "Exactly.",
+    "wrong": "Not quite.",
+    "buttons": {
+     "next": "Next",
+     "result": "See the result",
+     "again": "Start again"
+    },
+    "result": "{score} out of 4.",
+    "all": "You know why to trust it, and how far.",
+    "less": "Go back to step 3, read the three seals again and take the test again.",
+    "items": [
+     {
+      "q": "What does a RosmarOps trust test do?",
+      "options": [
+       "It proves the program has no flaws at all",
+       "It fails if a change breaks the promise it watches",
+       "An outside company runs it once a year"
+      ],
+      "answer": 1,
+      "expl": "It's a seal: it doesn't say everything is fine, it says whether someone has broken it."
+     },
+     {
+      "q": "What can RosmarOps send, and when?",
+      "options": [
+       "Nothing, ever",
+       "Whatever it needs to work",
+       "Three things, each one only with your permission and only to app.rosmarops.com"
+      ],
+      "answer": 2,
+      "expl": "Your encrypted results, the list of errors and usage statistics. Never your keys."
+     },
+     {
+      "q": "The test that watches connections while the program works: where does it run?",
+      "options": [
+       "On every system",
+       "Only on Linux. On Windows and macOS only the code is checked",
+       "On none"
+      ],
+      "answer": 1,
+      "expl": "That's its limit, and it's written down."
+     },
+     {
+      "q": "How do you check that the program you downloaded comes from the public code?",
+      "options": [
+       "By asking on GitHub",
+       "By comparing its fingerprint with the one in `SHA256SUMS.txt`, or by building that version yourself with the documented command",
+       "By seeing whether Windows warns you when you open it"
+      ],
+      "answer": 1,
+      "expl": "If a single byte changes, the fingerprint changes."
+     }
+    ]
+   }
+  },
+  "computer": {
+   "sub": "Ten minutes. Check that the program you downloaded is the one RosmarOps publishes.",
+   "intro": "",
+   "see_label": "What you see:",
+   "steps": [
+    {
+     "do": "Open the page of the version you downloaded on GitHub.",
+     "link": [
+      "RosmarOps releases on GitHub",
+      "https://github.com/qtorb/rosmarops/releases"
+     ],
+     "see": "the list of versions. Under each one, its files: the program for each system and `SHA256SUMS.txt`."
+    },
+    {
+     "do": "Open `SHA256SUMS.txt`.",
+     "see": "one line per program, with a long fingerprint of letters and numbers and the file name. That fingerprint is the checksum: if a single byte of the program changes, the fingerprint changes."
+    },
+    {
+     "do": "Work out the fingerprint of the program you have.",
+     "do_list": [
+      "On Windows, open PowerShell in the program's folder and type `Get-FileHash rosmarops.exe`.",
+      "On macOS, open Terminal in that folder and type `shasum -a 256 -c --ignore-missing SHA256SUMS.txt`, with `SHA256SUMS.txt` downloaded into the same folder.",
+      "On Linux, the same with `sha256sum -c --ignore-missing SHA256SUMS.txt`."
+     ],
+     "see": "on Windows, a line with “SHA256” and the fingerprint. On macOS and Linux, the name of the program and “OK”."
+    },
+    {
+     "do": "On Windows, compare your fingerprint with the one for `rosmarops.exe` in `SHA256SUMS.txt`.",
+     "see": "if they match, it's the program that came out of the public code. If they don't match, don't open it."
+    },
+    {
+     "do": "If you want to go further, build it yourself. The README explains how: in a clean copy of the code, at the version you have, with Go 1.24.7 and the two commands it gives. The `rosmarops.exe` you get has the same fingerprint as the one in `SHA256SUMS.txt`.",
+     "link": [
+      "Build it yourself",
+      "https://github.com/qtorb/rosmarops#build-it-yourself"
+     ],
+     "see": "the same fingerprint as in step 4."
+    }
+   ],
+   "outro": {
+    "text": "If you don't want to install it yet, do steps 1 and 2, and look at the tests yourself: they are in the `tests/trust` folder of the code.",
+    "link": [
+     "the trust tests",
+     "https://github.com/qtorb/rosmarops/tree/master/tests/trust"
+    ],
+    "see": "one file per test. The network one is `no_network_test.go`."
+   },
+   "none_title": "Did you install it with Homebrew?",
+   "none": "Homebrew builds RosmarOps on your computer, so its fingerprint isn't the one in `SHA256SUMS.txt`. In that case, Homebrew checks the fingerprint of the source code."
+  },
+  "take": {
+   "items": [
+    "Each of RosmarOps's promises has a public test that fails if it's broken.",
+    "Each test has a written limit, and there are three sends that only leave with your permission.",
+    "You can check yourself that the program you have comes from the public code."
+   ],
+   "terms_label": "New terms",
+   "terms": [
+    [
+     "Checksum and attestation",
+     "checksum"
+    ],
+    [
+     "Encrypted",
+     "encrypted"
+    ],
+    [
+     "Key or credential",
+     "credential"
+    ]
+   ],
+   "end": {
+    "title": "You've finished the course",
+    "p": "You now know what an agent can do without asking you, how it chains together, what RosmarOps can know and what it can't, how it's measured, and why to trust whoever measures it.",
+    "buttons": [
+     [
+      "Download RosmarOps",
+      "/download?from=course"
+     ],
+     [
+      "See the Control Baseline",
+      "/observatory/control-baseline/"
+     ]
+    ]
+   },
+   "footer": "Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from its trust model and from the About RosmarOps page."
+  }
+ },
+ "es": {
+  "eyebrow": "Lección 5 de 5 · 8 minutos de lectura, más 10 en tu ordenador",
+  "title": "Por qué fiarte de una herramienta que lee tus claves",
+  "lead": "RosmarOps lee tus ajustes y encuentra tus claves. Para hacer su trabajo, lee lo mismo que buscaría quien quiere robarte las claves. Por eso cada promesa suya tiene una prueba pública que falla si alguien la rompe, y lo que no cubre cada prueba está escrito.",
+  "steps_aria": "Los seis pasos de la lección",
+  "labels": [
+   "Paso 1 de 6 · Antes de empezar",
+   "Paso 2 de 6 · La idea, con un ejemplo",
+   "Paso 3 de 6 · Pruébalo",
+   "Paso 4 de 6 · Compruébalo",
+   "Paso 5 de 6 · En tu ordenador",
+   "Paso 6 de 6 · Lo que te llevas"
+  ],
+  "before": [
+   [
+    "Vas a aprender",
+    "dónde están escritas las promesas de RosmarOps, qué prueba vigila cada una, qué no cubre cada prueba y cómo comprobar una tú misma o tú mismo."
+   ],
+   [
+    "Necesitas",
+    "nada para los pasos 1 a 4. Para el paso 5, el programa que descargaste."
+   ],
+   [
+    "En la lección anterior",
+    "viste cómo se mide. Ahora, por qué te puedes fiar de quien mide."
+   ]
+  ],
+  "idea": {
+   "title": "Los precintos",
+   "sub": "No hace falta que te fíes de su palabra.",
+   "para": [
+    "Piensa en el precinto de un contador de la luz. No te dice que todo lo de dentro esté bien. Te dice otra cosa: si alguien lo ha abierto. Si el precinto está roto, se ve. Las pruebas de RosmarOps hacen eso con sus promesas. Cada una está escrita en su código, que es público. Si un cambio rompe la promesa, la prueba falla, y se pasan en cada cambio del código."
+   ],
+   "cards": [],
+   "sections": [
+    {
+     "h": "Las cuatro promesas",
+     "parts": [
+      {
+       "p": "Tal como están escritas en «Lo que nunca hace»:"
+      },
+      {
+       "ul": [
+        "**No envía nada sin que tú lo apruebes antes.** Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones.",
+        "**Nunca cambia tus ficheros, ajustes, claves ni agentes.** El informe te dice qué cambiar; el cambio lo haces tú.",
+        "**Nunca muestra una clave entera:** solo sus cuatro primeros y cuatro últimos caracteres.",
+        "**Solo escribe en su propia carpeta** (`~/.rosmarops/`) y en la carpeta de informes que elijas."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Lo que sí sale de tu ordenador, con tu permiso",
+     "parts": [
+      {
+       "p": "Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas. Las tres son datos que salen de tu ordenador, y por eso cada una necesita que digas que sí:"
+      },
+      {
+       "ul": [
+        "**Tus resultados, cifrados, a tu espacio**, si conectas este ordenador a tu espacio. Después de cada revisión. Puedes desconectarlo cuando quieras.",
+        "**La lista de errores cuando algo falla**, si pulsas «Enviar»: códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves. Puedes marcar que mande los siguientes sin preguntar, y desmarcarlo.",
+        "**Estadísticas de uso, si las activas:** después de cada revisión, un resumen con la versión, el sistema, los agentes que encontró, la nota, la clase y los códigos de los avisos. Nunca rutas, nombres, claves ni el contenido de tus ajustes. Se apagan con `rosmarops usage off`."
+       ]
+      },
+      {
+       "p": "Cada envío queda apuntado en un fichero de tu ordenador, `rosmarops-sends.log`. Tus claves no salen nunca."
+      }
+     ]
+    },
+    {
+     "h": "Lo que todavía no promete",
+     "parts": [
+      {
+       "ul": [
+        "El programa descargado de GitHub todavía no está firmado con un certificado de firma de código. Windows puede avisarte la primera vez que lo abras.",
+        "No se ha publicado ninguna revisión de seguridad independiente."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "try": {
+   "title": "Promesa, prueba y límite",
+   "sub": "Cada precinto tiene tres partes: lo que promete, la prueba que falla si se rompe, y lo que esa prueba no cubre.",
+   "still": {
+    "cards": [
+     [
+      "Precinto",
+      "La red",
+      ""
+     ],
+     [
+      "Precinto",
+      "Las escrituras",
+      ""
+     ],
+     [
+      "Precinto",
+      "Las claves",
+      ""
+     ]
+    ],
+    "notes": [
+     "Hay una comprobación más: al arrancar, RosmarOps comprueba que su propio programa y su configuración no han cambiado. Su límite también está escrito: no sirve contra alguien que ya puede escribir con tu usuario, porque un programa cambiado no se comprueba a sí mismo. Para eso está el paso 5."
+    ]
+   },
+   "parts": [
+    {
+     "do": true
+    }
+   ],
+   "do_label": "Haz esto, en orden:",
+   "do": [
+    [
+     "Lee el primer precinto, el de la red.",
+     [
+      "Promete: sin tu permiso no se conecta a nada.",
+      "Lo vigila: una prueba que revisa el código del programa para Windows, macOS y Linux, y falla si algo que no sea la única parte encargada de los envíos puede usar la red. En Linux, además, ejecuta el programa mirando cada intento de conexión: sin permiso, uno solo hace fallar la prueba. Con permiso, solo puede conectarse a app.rosmarops.com.",
+      "No cubre: la parte que mira el programa mientras trabaja solo se hace en Linux. En Windows y en macOS solo se revisa el código."
+     ]
+    ],
+    [
+     "Lee el segundo, el de las escrituras.",
+     [
+      "Promete: solo escribe en su carpeta y en la de informes.",
+      "Lo vigila: una prueba que ejecuta el programa de verdad en un espacio aislado, también los programas que lanza, y falla si escribe en cualquier otro sitio.",
+      "No cubre: esa prueba se hace en Linux, no en Windows. Y dentro de su carpeta sí escribe: su estado, su configuración y el fichero de la clave de tu espacio."
+     ]
+    ],
+    [
+     "Lee el tercero, el de las claves.",
+     [
+      "Promete: nunca muestra una clave entera.",
+      "Lo vigila: dos pruebas que le dan claves inventadas con la forma de las de verdad, y fallan si el valor entero aparece en el informe, en sus registros o en su estado.",
+      "No cubre: prueban con claves inventadas, de los tipos que el programa conoce."
+     ]
+    ],
+    "Lee la línea de debajo de la imagen."
+   ],
+   "seen": [
+    "Lo que acabas de ver",
+    [
+     "Cada promesa tiene una prueba en el código público, que se pasa en cada cambio, en Linux y en Windows.",
+     "Cada prueba tiene un límite, y está escrito.",
+     "Lo que sale con tu permiso no lo vigila una prueba que lo impida: lo decides tú, y queda apuntado."
+    ]
+   ]
+  },
+  "check": {
+   "intro": "Primero un juego de seis casos, después un test de cuatro preguntas.",
+   "game": {
+    "title": "¿Qué lo para?",
+    "sub": "Pasa algo. ¿Qué lo para, o quién lo decide?",
+    "question": "",
+    "header": "Pasa algo. ¿Qué lo para?",
+    "options": [
+     "Una prueba falla",
+     "Lo decides tú",
+     "Es un límite escrito"
+    ],
+    "buttons": {
+     "check": "Comprobar",
+     "next": "Siguiente",
+     "result": "Ver el resultado",
+     "again": "Volver a jugar"
+    },
+    "card": "Caso {i} de 6",
+    "right": "Correcto.",
+    "wrong": "No del todo.",
+    "source": "Dónde se dice: {source}",
+    "exclusive": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "text": "Un cambio en el código hace que el programa se conecte a otro sitio sin pedir permiso.",
+      "answer": [
+       0
+      ],
+      "expl": "La prueba de la red falla si algo fuera de la parte encargada de los envíos puede usar la red. En Linux falla también con un solo intento de conexión sin permiso.",
+      "source": "Modelo de confianza de RosmarOps, afirmación 2"
+     },
+     {
+      "text": "Un cambio hace que el informe muestre una clave entera.",
+      "answer": [
+       0
+      ],
+      "expl": "Las pruebas de las claves le dan claves inventadas y fallan si el valor entero sale en el informe, en los registros o en el estado.",
+      "source": "Modelo de confianza de RosmarOps, afirmación 4"
+     },
+     {
+      "text": "Activas las estadísticas de uso.",
+      "answer": [
+       1
+      ],
+      "expl": "Después de cada revisión sale un resumen a app.rosmarops.com: versión, sistema, agentes, nota, clase y códigos de los avisos. Se apagan con `rosmarops usage off`.",
+      "source": "README de RosmarOps, «What it sends, only with your permission»."
+     },
+     {
+      "text": "RosmarOps encuentra un fallo y te pregunta si mandas la lista de errores. Pulsas «Enviar».",
+      "answer": [
+       1
+      ],
+      "expl": "La lista lleva códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves. Queda apuntada en `rosmarops-sends.log`.",
+      "source": "Post «Qué es RosmarOps», «Lo que nunca hace»."
+     },
+     {
+      "text": "Alguien que ya puede escribir con tu usuario cambia el programa por otro.",
+      "answer": [
+       2
+      ],
+      "expl": "La comprobación del propio programa no sirve contra eso: un programa cambiado no se comprueba a sí mismo. Para saberlo, compara su huella con la publicada.",
+      "source": "Modelo de confianza de RosmarOps, afirmación 9"
+     },
+     {
+      "text": "Nadie de fuera ha revisado el código de RosmarOps y ha publicado lo que encontró.",
+      "answer": [
+       2
+      ],
+      "expl": "Está escrito: no se ha publicado ninguna revisión de seguridad independiente.",
+      "source": "Post «Qué es RosmarOps», «Lo que todavía no hace»."
+     }
+    ],
+    "end": {
+     "high": "Ya sabes leer los precintos.",
+     "mid": "Vas bien.",
+     "low": "Vuelve al paso 3."
+    },
+    "always": "En el paso 5 compruebas una tú."
+   },
+   "test": {
+    "title": "Test",
+    "counter": "Pregunta {i} de 4",
+    "right": "Exacto.",
+    "wrong": "No del todo.",
+    "buttons": {
+     "next": "Siguiente",
+     "result": "Ver el resultado",
+     "again": "Empezar de nuevo"
+    },
+    "result": "{score} de 4.",
+    "all": "Ya sabes por qué fiarte, y hasta dónde.",
+    "less": "Vuelve al paso 3, relee los tres precintos y repite el test.",
+    "items": [
+     {
+      "q": "¿Qué hace una prueba de confianza de RosmarOps?",
+      "options": [
+       "Demuestra que el programa no tiene ningún fallo",
+       "Falla si un cambio rompe la promesa que vigila",
+       "La pasa una empresa externa una vez al año"
+      ],
+      "answer": 1,
+      "expl": "Es un precinto: no dice que todo esté bien, dice si alguien lo ha roto."
+     },
+     {
+      "q": "¿Qué puede enviar RosmarOps, y cuándo?",
+      "options": [
+       "Nada, nunca",
+       "Lo que necesite para funcionar",
+       "Tres cosas, cada una solo con tu permiso y solo a app.rosmarops.com"
+      ],
+      "answer": 2,
+      "expl": "Tus resultados cifrados, la lista de errores y las estadísticas de uso. Nunca tus claves."
+     },
+     {
+      "q": "La prueba que mira las conexiones mientras el programa trabaja, ¿dónde se hace?",
+      "options": [
+       "En todos los sistemas",
+       "Solo en Linux. En Windows y en macOS solo se revisa el código",
+       "En ninguno"
+      ],
+      "answer": 1,
+      "expl": "Es su límite, y está escrito."
+     },
+     {
+      "q": "¿Cómo compruebas que el programa que bajaste sale del código público?",
+      "options": [
+       "Preguntándolo en GitHub",
+       "Comparando su huella con la de `SHA256SUMS.txt`, o compilando tú esa versión con la orden documentada",
+       "Mirando si Windows te avisa al abrirlo"
+      ],
+      "answer": 1,
+      "expl": "Si cambia un solo byte, cambia la huella."
+     }
+    ]
+   }
+  },
+  "computer": {
+   "sub": "Diez minutos. Comprueba que el programa que descargaste es el que publica RosmarOps.",
+   "intro": "",
+   "see_label": "Lo que ves:",
+   "steps": [
+    {
+     "do": "Abre la página de la versión que descargaste en GitHub.",
+     "link": [
+      "versiones de RosmarOps en GitHub",
+      "https://github.com/qtorb/rosmarops/releases"
+     ],
+     "see": "la lista de versiones. Debajo de cada una, sus ficheros: el programa para cada sistema y `SHA256SUMS.txt`."
+    },
+    {
+     "do": "Abre `SHA256SUMS.txt`.",
+     "see": "una línea por programa, con una huella larga de letras y números y el nombre del fichero. Esa huella es la suma de control: si cambia un solo byte del programa, cambia la huella."
+    },
+    {
+     "do": "Calcula la huella del programa que tienes.",
+     "do_list": [
+      "En Windows, abre PowerShell en la carpeta del programa y escribe `Get-FileHash rosmarops.exe`.",
+      "En macOS, abre el Terminal en esa carpeta y escribe `shasum -a 256 -c --ignore-missing SHA256SUMS.txt`, con `SHA256SUMS.txt` descargado en la misma carpeta.",
+      "En Linux, lo mismo con `sha256sum -c --ignore-missing SHA256SUMS.txt`."
+     ],
+     "see": "en Windows, una línea con «SHA256» y la huella. En macOS y Linux, el nombre del programa y «OK»."
+    },
+    {
+     "do": "En Windows, compara tu huella con la de `rosmarops.exe` en `SHA256SUMS.txt`.",
+     "see": "si coinciden, es el programa que salió del código público. Si no coinciden, no lo abras."
+    },
+    {
+     "do": "Si quieres ir más lejos, compílalo tú. El README explica cómo: en una copia limpia del código, en la versión que tienes, con Go 1.24.7 y las dos órdenes que da. El `rosmarops.exe` que sale tiene la misma huella que el de `SHA256SUMS.txt`.",
+     "link": [
+      "Build it yourself",
+      "https://github.com/qtorb/rosmarops#build-it-yourself"
+     ],
+     "see": "la misma huella que en el paso 4."
+    }
+   ],
+   "outro": {
+    "text": "Si todavía no quieres instalarlo, haz los pasos 1 y 2, y mira las pruebas tú: están en la carpeta `tests/trust` del código.",
+    "link": [
+     "las pruebas de confianza",
+     "https://github.com/qtorb/rosmarops/tree/master/tests/trust"
+    ],
+    "see": "un fichero por prueba. El de la red es `no_network_test.go`."
+   },
+   "none_title": "¿Lo has instalado con Homebrew?",
+   "none": "Homebrew compila RosmarOps en tu ordenador, así que su huella no es la de `SHA256SUMS.txt`. En ese caso, Homebrew comprueba la huella del código."
+  },
+  "take": {
+   "items": [
+    "Cada promesa de RosmarOps tiene una prueba pública que falla si se rompe.",
+    "Cada prueba tiene un límite escrito, y hay tres envíos que salen solo con tu permiso.",
+    "Puedes comprobar tú que el programa que tienes sale del código público."
+   ],
+   "terms_label": "Términos nuevos",
+   "terms": [
+    [
+     "Suma de control y atestación",
+     "checksum"
+    ],
+    [
+     "Cifrado",
+     "encrypted"
+    ],
+    [
+     "Clave o credencial",
+     "credential"
+    ]
+   ],
+   "end": {
+    "title": "Has terminado el curso",
+    "p": "Ya sabes qué puede hacer un agente sin preguntarte, cómo se encadena, qué puede saber RosmarOps y qué no, cómo se mide y por qué fiarte de quien lo mide.",
+    "buttons": [
+     [
+      "Descarga RosmarOps",
+      "/es/descargar?from=course"
+     ],
+     [
+      "Mira el mínimo de control",
+      "/es/observatorio/minimo-de-control/"
+     ]
+    ]
+   },
+   "footer": "Cada dato de esta lección sale del código de RosmarOps, que es público (github.com/qtorb/rosmarops), de su modelo de confianza y del post «Qué es RosmarOps»."
+  }
+ },
+ "ca": {
+  "eyebrow": "Lliçó 5 de 5 · 8 minuts de lectura, més 10 al teu ordinador",
+  "title": "Per què fiar-te d'una eina que llegeix les teves claus",
+  "lead": "RosmarOps llegeix els teus ajustos i troba les teves claus. Per fer la seva feina, llegeix el mateix que buscaria qui vol robar-te les claus. Per això cada promesa seva té una prova pública que falla si algú la trenca, i el que no cobreix cada prova està escrit.",
+  "steps_aria": "Els sis passos de la lliçó",
+  "labels": [
+   "Pas 1 de 6 · Abans de començar",
+   "Pas 2 de 6 · La idea, amb un exemple",
+   "Pas 3 de 6 · Prova-ho",
+   "Pas 4 de 6 · Comprova-ho",
+   "Pas 5 de 6 · Al teu ordinador",
+   "Pas 6 de 6 · El que t'emportes"
+  ],
+  "before": [
+   [
+    "Aprendràs",
+    "on estan escrites les promeses de RosmarOps, quina prova vigila cadascuna, què no cobreix cada prova i com comprovar-ne una tu mateixa o tu mateix."
+   ],
+   [
+    "Necessites",
+    "res per als passos 1 a 4. Per al pas 5, el programa que vas descarregar."
+   ],
+   [
+    "A la lliçó anterior",
+    "vas veure com es mesura. Ara, per què et pots fiar de qui mesura."
+   ]
+  ],
+  "idea": {
+   "title": "Els precintes",
+   "sub": "No cal que te'n fiïs de la paraula.",
+   "para": [
+    "Pensa en el precinte d'un comptador de la llum. No et diu que tot el que hi ha dins estigui bé. Et diu una altra cosa: si algú l'ha obert. Si el precinte està trencat, es veu. Les proves de RosmarOps fan això amb les seves promeses. Cadascuna està escrita al seu codi, que és públic. Si un canvi trenca la promesa, la prova falla, i es passen a cada canvi del codi."
+   ],
+   "cards": [],
+   "sections": [
+    {
+     "h": "Les quatre promeses",
+     "parts": [
+      {
+       "p": "Tal com estan escrites a «El que no fa mai»:"
+      },
+      {
+       "ul": [
+        "**No envia res sense que tu ho aprovis abans.** Sense el teu permís no es connecta a res, ni tan sols per buscar actualitzacions.",
+        "**No canvia mai els teus fitxers, ajustos, claus ni agents.** L'informe et diu què canviar; el canvi el fas tu.",
+        "**No mostra mai una clau sencera:** només els seus quatre primers i quatre últims caràcters.",
+        "**Només escriu a la seva pròpia carpeta** (`~/.rosmarops/`) i a la carpeta d'informes que triïs."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "El que sí que surt del teu ordinador, amb el teu permís",
+     "parts": [
+      {
+       "p": "Amb el teu permís, i sempre només a app.rosmarops.com, pot enviar tres coses. Totes tres són dades que surten del teu ordinador, i per això cadascuna necessita que diguis que sí:"
+      },
+      {
+       "ul": [
+        "**Els teus resultats, xifrats, al teu espai**, si connectes aquest ordinador al teu espai. Després de cada revisió. El pots desconnectar quan vulguis.",
+        "**La llista d'errors quan alguna cosa falla**, si prems «Enviar»: codis, versió, sistema i dia, mai fitxers, camins, noms ni claus. Pots marcar que enviï les següents sense preguntar, i desmarcar-ho.",
+        "**Estadístiques d'ús, si les actives:** després de cada revisió, un resum amb la versió, el sistema, els agents que va trobar, la nota, la classe i els codis dels avisos. Mai camins, noms, claus ni el contingut dels teus ajustos. S'apaguen amb `rosmarops usage off`."
+       ]
+      },
+      {
+       "p": "Cada enviament queda apuntat en un fitxer del teu ordinador, `rosmarops-sends.log`. Les teves claus no surten mai."
+      }
+     ]
+    },
+    {
+     "h": "El que encara no promet",
+     "parts": [
+      {
+       "ul": [
+        "El programa descarregat de GitHub encara no està signat amb un certificat de signatura de codi. Windows et pot avisar la primera vegada que l'obris.",
+        "No s'ha publicat cap revisió de seguretat independent."
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "try": {
+   "title": "Promesa, prova i límit",
+   "sub": "Cada precinte té tres parts: el que promet, la prova que falla si es trenca, i el que aquesta prova no cobreix.",
+   "still": {
+    "cards": [
+     [
+      "Precinte",
+      "La xarxa",
+      ""
+     ],
+     [
+      "Precinte",
+      "Les escriptures",
+      ""
+     ],
+     [
+      "Precinte",
+      "Les claus",
+      ""
+     ]
+    ],
+    "notes": [
+     "Hi ha una comprovació més: en arrencar, RosmarOps comprova que el seu propi programa i la seva configuració no han canviat. El seu límit també està escrit: no serveix contra algú que ja pot escriure amb el teu usuari, perquè un programa canviat no es comprova a si mateix. Per això hi ha el pas 5."
+    ]
+   },
+   "parts": [
+    {
+     "do": true
+    }
+   ],
+   "do_label": "Fes això, en ordre:",
+   "do": [
+    [
+     "Llegeix el primer precinte, el de la xarxa.",
+     [
+      "Promet: sense el teu permís no es connecta a res.",
+      "Ho vigila: una prova que revisa el codi del programa per a Windows, macOS i Linux, i falla si alguna cosa que no sigui l'única part encarregada dels enviaments pot fer servir la xarxa. A Linux, a més, executa el programa mirant cada intent de connexió: sense permís, un de sol fa fallar la prova. Amb permís, només es pot connectar a app.rosmarops.com.",
+      "No cobreix: la part que mira el programa mentre treballa només es fa a Linux. A Windows i a macOS només es revisa el codi."
+     ]
+    ],
+    [
+     "Llegeix el segon, el de les escriptures.",
+     [
+      "Promet: només escriu a la seva carpeta i a la d'informes.",
+      "Ho vigila: una prova que executa el programa de debò en un espai aïllat, també els programes que llança, i falla si escriu a qualsevol altre lloc.",
+      "No cobreix: aquesta prova es fa a Linux, no a Windows. I dins de la seva carpeta sí que hi escriu: el seu estat, la seva configuració i el fitxer de la clau del teu espai."
+     ]
+    ],
+    [
+     "Llegeix el tercer, el de les claus.",
+     [
+      "Promet: no mostra mai una clau sencera.",
+      "Ho vigila: dues proves que li donen claus inventades amb la forma de les de debò, i fallen si el valor sencer apareix a l'informe, als seus registres o al seu estat.",
+      "No cobreix: proven amb claus inventades, dels tipus que el programa coneix."
+     ]
+    ],
+    "Llegeix la línia de sota la imatge."
+   ],
+   "seen": [
+    "El que acabes de veure",
+    [
+     "Cada promesa té una prova al codi públic, que es passa a cada canvi, a Linux i a Windows.",
+     "Cada prova té un límit, i està escrit.",
+     "El que surt amb el teu permís no ho vigila una prova que ho impedeixi: ho decideixes tu, i queda apuntat."
+    ]
+   ]
+  },
+  "check": {
+   "intro": "Primer un joc de sis casos, després un test de quatre preguntes.",
+   "game": {
+    "title": "Què ho atura?",
+    "sub": "Passa alguna cosa. Què ho atura, o qui ho decideix?",
+    "question": "",
+    "header": "Passa alguna cosa. Què ho atura?",
+    "options": [
+     "Falla una prova",
+     "Ho decideixes tu",
+     "És un límit escrit"
+    ],
+    "buttons": {
+     "check": "Comprova",
+     "next": "Següent",
+     "result": "Mira el resultat",
+     "again": "Torna a jugar"
+    },
+    "card": "Cas {i} de 6",
+    "right": "Correcte.",
+    "wrong": "No del tot.",
+    "source": "On es diu: {source}",
+    "exclusive": [
+     0,
+     1,
+     2
+    ],
+    "items": [
+     {
+      "text": "Un canvi al codi fa que el programa es connecti a un altre lloc sense demanar permís.",
+      "answer": [
+       0
+      ],
+      "expl": "La prova de la xarxa falla si alguna cosa de fora de la part encarregada dels enviaments pot fer servir la xarxa. A Linux falla també amb un sol intent de connexió sense permís.",
+      "source": "Model de confiança de RosmarOps, afirmació 2"
+     },
+     {
+      "text": "Un canvi fa que l'informe mostri una clau sencera.",
+      "answer": [
+       0
+      ],
+      "expl": "Les proves de les claus li donen claus inventades i fallen si el valor sencer surt a l'informe, als registres o a l'estat.",
+      "source": "Model de confiança de RosmarOps, afirmació 4"
+     },
+     {
+      "text": "Actives les estadístiques d'ús.",
+      "answer": [
+       1
+      ],
+      "expl": "Després de cada revisió surt un resum cap a app.rosmarops.com: versió, sistema, agents, nota, classe i codis dels avisos. S'apaguen amb `rosmarops usage off`.",
+      "source": "README de RosmarOps, «What it sends, only with your permission»."
+     },
+     {
+      "text": "RosmarOps troba una fallada i et pregunta si envies la llista d'errors. Prems «Enviar».",
+      "answer": [
+       1
+      ],
+      "expl": "La llista porta codis, versió, sistema i dia, mai fitxers, camins, noms ni claus. Queda apuntada a `rosmarops-sends.log`.",
+      "source": "Entrada «Què és RosmarOps», «El que no fa mai»."
+     },
+     {
+      "text": "Algú que ja pot escriure amb el teu usuari canvia el programa per un altre.",
+      "answer": [
+       2
+      ],
+      "expl": "La comprovació del propi programa no serveix contra això: un programa canviat no es comprova a si mateix. Per saber-ho, compara la seva empremta amb la publicada.",
+      "source": "Model de confiança de RosmarOps, afirmació 9"
+     },
+     {
+      "text": "Ningú de fora ha revisat el codi de RosmarOps i ha publicat el que ha trobat.",
+      "answer": [
+       2
+      ],
+      "expl": "Està escrit: no s'ha publicat cap revisió de seguretat independent.",
+      "source": "Entrada «Què és RosmarOps», «El que encara no fa»."
+     }
+    ],
+    "end": {
+     "high": "Ja saps llegir els precintes.",
+     "mid": "Vas bé.",
+     "low": "Torna al pas 3."
+    },
+    "always": "Al pas 5 en comproves un tu."
+   },
+   "test": {
+    "title": "Test",
+    "counter": "Pregunta {i} de 4",
+    "right": "Exacte.",
+    "wrong": "No del tot.",
+    "buttons": {
+     "next": "Següent",
+     "result": "Mira el resultat",
+     "again": "Torna a començar"
+    },
+    "result": "{score} de 4.",
+    "all": "Ja saps per què fiar-te'n, i fins on.",
+    "less": "Torna al pas 3, rellegeix els tres precintes i repeteix el test.",
+    "items": [
+     {
+      "q": "Què fa una prova de confiança de RosmarOps?",
+      "options": [
+       "Demostra que el programa no té cap fallada",
+       "Falla si un canvi trenca la promesa que vigila",
+       "La passa una empresa externa un cop l'any"
+      ],
+      "answer": 1,
+      "expl": "És un precinte: no diu que tot estigui bé, diu si algú l'ha trencat."
+     },
+     {
+      "q": "Què pot enviar RosmarOps, i quan?",
+      "options": [
+       "Res, mai",
+       "El que necessiti per funcionar",
+       "Tres coses, cadascuna només amb el teu permís i només a app.rosmarops.com"
+      ],
+      "answer": 2,
+      "expl": "Els teus resultats xifrats, la llista d'errors i les estadístiques d'ús. Mai les teves claus."
+     },
+     {
+      "q": "La prova que mira les connexions mentre el programa treballa, on es fa?",
+      "options": [
+       "A tots els sistemes",
+       "Només a Linux. A Windows i a macOS només es revisa el codi",
+       "Enlloc"
+      ],
+      "answer": 1,
+      "expl": "És el seu límit, i està escrit."
+     },
+     {
+      "q": "Com comproves que el programa que vas baixar surt del codi públic?",
+      "options": [
+       "Preguntant-ho a GitHub",
+       "Comparant la seva empremta amb la de `SHA256SUMS.txt`, o compilant tu aquella versió amb l'ordre documentada",
+       "Mirant si Windows t'avisa en obrir-lo"
+      ],
+      "answer": 1,
+      "expl": "Si canvia un sol byte, canvia l'empremta."
+     }
+    ]
+   }
+  },
+  "computer": {
+   "sub": "Deu minuts. Comprova que el programa que vas descarregar és el que publica RosmarOps.",
+   "intro": "",
+   "see_label": "El que veus:",
+   "steps": [
+    {
+     "do": "Obre a GitHub la pàgina de la versió que vas descarregar.",
+     "link": [
+      "versions de RosmarOps a GitHub",
+      "https://github.com/qtorb/rosmarops/releases"
+     ],
+     "see": "la llista de versions. A sota de cadascuna, els seus fitxers: el programa per a cada sistema i `SHA256SUMS.txt`."
+    },
+    {
+     "do": "Obre `SHA256SUMS.txt`.",
+     "see": "una línia per programa, amb una empremta llarga de lletres i números i el nom del fitxer. Aquesta empremta és la suma de control: si canvia un sol byte del programa, canvia l'empremta."
+    },
+    {
+     "do": "Calcula l'empremta del programa que tens.",
+     "do_list": [
+      "A Windows, obre PowerShell a la carpeta del programa i escriu `Get-FileHash rosmarops.exe`.",
+      "A macOS, obre el Terminal en aquesta carpeta i escriu `shasum -a 256 -c --ignore-missing SHA256SUMS.txt`, amb `SHA256SUMS.txt` descarregat a la mateixa carpeta.",
+      "A Linux, el mateix amb `sha256sum -c --ignore-missing SHA256SUMS.txt`."
+     ],
+     "see": "a Windows, una línia amb «SHA256» i l'empremta. A macOS i Linux, el nom del programa i «OK»."
+    },
+    {
+     "do": "A Windows, compara la teva empremta amb la de `rosmarops.exe` a `SHA256SUMS.txt`.",
+     "see": "si coincideixen, és el programa que va sortir del codi públic. Si no coincideixen, no l'obris."
+    },
+    {
+     "do": "Si vols anar més lluny, compila'l tu. El README explica com: en una còpia neta del codi, a la versió que tens, amb Go 1.24.7 i les dues ordres que dona. El `rosmarops.exe` que en surt té la mateixa empremta que el de `SHA256SUMS.txt`.",
+     "link": [
+      "Build it yourself",
+      "https://github.com/qtorb/rosmarops#build-it-yourself"
+     ],
+     "see": "la mateixa empremta que al pas 4."
+    }
+   ],
+   "outro": {
+    "text": "Si encara no el vols instal·lar, fes els passos 1 i 2, i mira tu les proves: són a la carpeta `tests/trust` del codi.",
+    "link": [
+     "les proves de confiança",
+     "https://github.com/qtorb/rosmarops/tree/master/tests/trust"
+    ],
+    "see": "un fitxer per prova. El de la xarxa és `no_network_test.go`."
+   },
+   "none_title": "L'has instal·lat amb Homebrew?",
+   "none": "Homebrew compila RosmarOps al teu ordinador, així que la seva empremta no és la de `SHA256SUMS.txt`. En aquest cas, Homebrew comprova l'empremta del codi."
+  },
+  "take": {
+   "items": [
+    "Cada promesa de RosmarOps té una prova pública que falla si es trenca.",
+    "Cada prova té un límit escrit, i hi ha tres enviaments que només surten amb el teu permís.",
+    "Pots comprovar tu que el programa que tens surt del codi públic."
+   ],
+   "terms_label": "Termes nous",
+   "terms": [
+    [
+     "Suma de control i atestació",
+     "checksum"
+    ],
+    [
+     "Xifrat",
+     "encrypted"
+    ],
+    [
+     "Clau o credencial",
+     "credential"
+    ]
+   ],
+   "end": {
+    "title": "Has acabat el curs",
+    "p": "Ja saps què pot fer un agent sense preguntar-te, com s'encadena, què pot saber RosmarOps i què no, com es mesura i per què fiar-te de qui ho mesura.",
+    "buttons": [
+     [
+      "Descarrega RosmarOps",
+      "/ca/descarregar?from=course"
+     ],
+     [
+      "Mira el mínim de control",
+      "/ca/observatori/minim-de-control/"
+     ]
+    ]
+   },
+   "footer": "Cada dada d'aquesta lliçó surt del codi de RosmarOps, que és públic (github.com/qtorb/rosmarops), del seu model de confiança i de l'entrada «Què és RosmarOps»."
+  }
+ }
+}

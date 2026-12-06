@@ -410,7 +410,7 @@
     }
    ],
    "none_title": "What if you don't have any problem marked “KEY”?",
-   "none": "It means that, in what RosmarOps was able to read, no agent reaches a key without asking you. Also look at the line “Outside the scope of this analysis” in your report: what it couldn't read doesn't count as clean."
+   "none": "It means that, in what RosmarOps was able to read, no agent reaches a key without asking you. Also look at what is left out: at the end of the blocks at the top, just above the line “Generated on your computer. Read only: nothing was changed.”, open “Analysis assumptions ›” and read the line “Outside the scope of this analysis”. What it couldn't read doesn't count as clean."
   },
   "take": {
    "items": [
@@ -449,6 +449,7 @@
      "key-fingerprint"
     ]
    ],
+   "button": "Next: Lesson 3 · What can be known and what can't",
    "footer": "Every fact in this lesson comes from RosmarOps's code, which is public (github.com/qtorb/rosmarops), from the Observatory and from Claude Code's official documentation."
   }
  },
@@ -857,7 +858,7 @@
     }
    ],
    "none_title": "¿Y si no tienes ningún problema con «CLAVE»?",
-   "none": "Quiere decir que, en lo que RosmarOps ha podido leer, ningún agente llega a una clave sin preguntarte. Mira también la línea «Fuera del alcance de este análisis» de tu informe: lo que no ha podido leer no cuenta como limpio."
+   "none": "Quiere decir que, en lo que RosmarOps ha podido leer, ningún agente llega a una clave sin preguntarte. Mira también lo que queda fuera: al final de los bloques de arriba, justo encima de la línea «Generado en tu ordenador. Solo lectura: no ha cambiado nada.», abre «Supuestos del análisis ›» y lee la línea «Fuera del alcance de este análisis». Lo que no ha podido leer no cuenta como limpio."
   },
   "take": {
    "items": [
@@ -896,6 +897,7 @@
      "key-fingerprint"
     ]
    ],
+   "button": "Siguiente: Lección 3 · Lo que se puede saber y lo que no",
    "footer": "Cada dato de esta lección sale del código de RosmarOps, que es público (github.com/qtorb/rosmarops), del Observatorio y de la documentación oficial de Claude Code."
   }
  },
@@ -1304,7 +1306,7 @@
     }
    ],
    "none_title": "I si no tens cap problema amb «CLAVE»?",
-   "none": "Vol dir que, en el que RosmarOps ha pogut llegir, cap agent no arriba a una clau sense preguntar-te. Mira també la línia «Fuera del alcance de este análisis» del teu informe: el que no ha pogut llegir no compta com a net."
+   "none": "Vol dir que, en el que RosmarOps ha pogut llegir, cap agent no arriba a una clau sense preguntar-te. Mira també el que queda fora: al final dels blocs de dalt, just a sobre de la línia «Generado en tu ordenador. Solo lectura: no ha cambiado nada.», obre «Supuestos del análisis ›» i llegeix la línia «Fuera del alcance de este análisis». El que no ha pogut llegir no compta com a net."
   },
   "take": {
    "items": [
@@ -1343,6 +1345,7 @@
      "key-fingerprint"
     ]
    ],
+   "button": "Següent: Lliçó 3 · El que es pot saber i el que no",
    "footer": "Cada dada d'aquesta lliçó surt del codi de RosmarOps, que és públic (github.com/qtorb/rosmarops), de l'Observatori i de la documentació oficial de Claude Code."
   }
  }
