@@ -1,0 +1,904 @@
+{
+  "date": "2026-12-07",
+  "collected_at": "2026-12-07T05:35:45Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.337",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "Multiplayer Agents Everywhere you Work",
+          "text": "Multiplayer Agents Everywhere you Work. Cloud Agents are now built for multiplayer teamwork and steering by default. Mention `@Build` in any channel, thread, epic, or PR, and teammates can jump in, add context, or steer the agent as it works. Across shared surfaces like Slack, Microsoft Teams, Linear, GitHub, and Jira, agents run under team-owned service accounts and use each user's auth, attribution, and billing for the work. Personal credentials and resources are not exposed, allowing safe multiplayer steering by default. ## Faster, cleaner collaboration Working with Grok Build in Slack and…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.174.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.10.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.72.0",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.121",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-129345 [MCP]: Allocation of Resources Without Limits or Throttling vulnerability in BeamMCP.Schema in ScriptKittyOS beam_mcp allows an MCP client to exhaust server memory via a tools/call request whose arguments fail validation below a long key that the client chose. When arguments contain unknown properties or lack required properties, BeamMCP.Schema.validate/2 returns a refusal that names each of them. names/2 in lib/beam_mcp/schema.ex writes the path to the enclosing object again for every name. Below a schema-valued additionalProperties, a path segment is a key from the request,…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143537 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: ocfs2: advance locking_state through the live cursor locking_state copies each lock resource under ocfs2_dlm_tracking_lock so its containing inode or quota object can be freed during the dump. The copied l_debug_list pointers do not have that lifetime protection. Yet ocfs2_dlm_seq_next() follows them to find the next record. Remounting read-only can free a quota-info object while a debugfs read is between the snapshot and the next iterator callback: locking_state reader Quota suspension -------------…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143612 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: fgraph: Allocate shadow stacks inline with GFP_NOWAIT When ftrace graphing is turned on, all tasks in the system missing return stack page are assigned one. This is done in a simplistic multi-sweep loop of FTRACE_RETSTACK_ALLOC_SIZE (currently 32) tasks at a time as follows: start_graph_tracing() do { alloc_retstack_tasklist } while (-EAGAIN); alloc_retstack_tasklist() alloc x32 # GFP_KERNEL, may sleep rcu_read_lock() # preempt off for_each_process_thread walk N_total, no cond_resched t->ret_stack =…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143631 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: drm/vmwgfx: validate the framebuffer selected for cursor updates Cursor atomic checks select an update path and look up surfaces through vps->uo. That object is copied from the previous plane state and is only replaced with the new framebuffer's object in prepare_fb(). Switching between snooped surfaces and buffer objects therefore applies the old framebuffer's cursor limits to the new image. KMS clients can also submit a guest-backed surface without a backing BO. The check accepts it, but the MOB up…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143636 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: drm/vmwgfx: keep cursor mappings and pins with each plane state Cursor plane states duplicate the user object reference without acquiring its mapping or pin. Preparing the duplicated state nevertheless unmaps that object, and only pins the new buffer if it is not already pinned. Cleanup of an older state can therefore remove a mapping or pin still needed by another cursor commit. Repeated cursor updates from KMS clients can then access an unmapped or movable buffer. Give each prepared state its own m…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145915 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: sched_ext: make DSQ iterator stay drained after NULL nldsq_cursor_next_task() unlinks the iteration cursor when it reaches the end of the DSQ. A later call sees list_empty(&cursor->node), starts from the DSQ head again, and returns the first task of the same iteration. The verifier relies on the iterator contract that once next() returns NULL it keeps returning NULL: process_iter_next_call() marks the iterator DRAINED and treats the result of later next() calls as the constant zero. A restarted DSQ i…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-130415 [Cursor]: Inefficient Algorithmic Complexity vulnerability in Absinthe.Relay.Connection in absinthe-graphql absinthe_relay allows an attacker to exhaust server CPU via a crafted after pagination cursor. cursor_to_offset/1 in lib/absinthe/relay/connection.ex parses the offset in a client-supplied cursor with Integer.parse/1, which accepts an integer of any size and sign. offset/1 does not clamp the after offset, unlike the before offset. from_list/3 then calls offset_to_cursor/1 for every returned edge, which converts the large negative offset back to decimal text in time quadr…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145918 [Codex]: In the Linux kernel, the following vulnerability has been resolved: ksmbd: pin parent dentries in SMB2 CREATE ACL path smb2_open() and smb_inherit_dacl() read a child's d_parent without a dentry reference. A concurrent SMB request can move the child and remove the parent while CREATE uses its inode for permission, status, and ACL inheritance work. A remote SMB race with concurrent opener and mover connections on a writable KSMBD acl_xattr share triggered an 8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4 KASAN guests. With oops=panic, it also cause…"
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145588 [MCP]: Crawl4AI Docker server before 0.9.6 contains a memory exhaustion vulnerability that allows authenticated API clients to crash workers by passing unchecked DefaultMarkdownGenerator options to html2text. Attackers can set the internal blockquote counter to a huge value via /crawl, /crawl/stream, /crawl/job, or the MCP crawl tool to repeatedly kill workers and deny service."
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145600 [MCP]: SiYuan before 3.8.12 contains an OAuth mix-up vulnerability in the MCP OAuth callback route that accepts state-valid authorization responses lacking the iss parameter despite metadata advertising issuer-response support. Malicious MCP operators can cross-wire authorization-server metadata so the honest issuer's code and PKCE verifier are sent to an attacker-controlled token endpoint, potentially obtaining tokens for user-approved scopes."
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145651 [MCP]: Obot before 0.28.2 contains a cross-site request forgery vulnerability that allows same-site attackers to perform actions as signed-in users by abusing session or bootstrap cookies without origin checks. Attackers on sibling subdomains can send text/plain POST requests without CORS preflight to create local admin accounts, add malicious MCP servers, or redirect model providers."
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145652 [MCP]: Obot from 0.12.0 before 0.28.2 contains a URL template injection vulnerability that allows authenticated users to redirect remote MCP server connections by supplying crafted template values. Attackers can inject URL syntax into host template variables to route connections to attacker-controlled hosts and capture admin-set static headers such as shared API keys or bearer tokens."
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145653 [MCP]: Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote MCP server is the user who started it, so the upstream token is stored for the initiator. An authenticated attacker can start a sign-in and send the authorization link to a signed-in Obot user, then run MCP tool calls as the victim at the upstream service."
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145654 [MCP]: Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, access rules, virtual server profiles, and API key scopes."
+        },
+        {
+          "date": "2026-12-06",
+          "version": null,
+          "text": "CVE-2026-145660 [MCP]: BaaRai ARTEX before 0.7.0 contains a server-side request forgery vulnerability in the legacy MCP SSE client that accepts any absolute URL announced as the JSON-RPC endpoint. A malicious MCP SSE server can announce an attacker-controlled URL so readSSEEndpoint and legacyRoundTrip POST JSON-RPC bodies there with configured Authorization headers and API keys."
+        }
+      ],
+      "ids": [
+        "CVE-2026-129345",
+        "CVE-2026-130415",
+        "CVE-2026-143537",
+        "CVE-2026-143612",
+        "CVE-2026-143631",
+        "CVE-2026-143636",
+        "CVE-2026-145588",
+        "CVE-2026-145600",
+        "CVE-2026-145651",
+        "CVE-2026-145652",
+        "CVE-2026-145653",
+        "CVE-2026-145654",
+        "CVE-2026-145660",
+        "CVE-2026-145915",
+        "CVE-2026-145918"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.4.5",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "1.6.42",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.16.16",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.62.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.4",
+      "latest_date": "2026-12-06",
+      "new": [
+        {
+          "date": "2026-12-06",
+          "version": "v2026.12.4",
+          "text": "## 2026.12.4 ### Highlights - **Safer restart recovery in shared chats.** If the original requester was not saved and someone else has joined the session, interrupted work no longer resumes with the session owner's access. (#212137) Thanks @joshavant. - **Model permissions apply beyond chat.** Talk, transcription, and media generation now respect the caller's model policy, without blocking configured non-chat models simply because the policy has no allowlist. (#212347, #212448, #212532) Thanks @obviyus. - **Restarts preserve work already accepted.** An acknowledged follow-up is kept if a rest…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.25",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.50",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.26.0",
+      "latest_date": "2026-11-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.149",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.04",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.25",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.5.3",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.5",
+      "latest_date": "2026-12-06",
+      "new": [
+        {
+          "date": "2026-12-06",
+          "version": "v0.29.5",
+          "text": "<!-- qwen-release-notes:v2 --> ## Highlights - Session-scoped JavaScript REPL Tool Mode shares one QuickJS runtime across calls in the same live session. ([#18997](https://github.com/QwenLM/qwen-code/pull/18997)) - Opt-in confined Shell profile for Hosted Agent Sessions isolates commands with read-only images, private temp storage, and no networking. ([#18155](https://github.com/QwenLM/qwen-code/pull/18155)) - Managed Agent extension packages can declare per-server MCP trust, gated by a fail-closed operator policy; MCP definitions accept description and discoveryTimeoutMs. ([#19173](https://g…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.9.0",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.189.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.43.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.49.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.03",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.11.4",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.8.44",
+      "latest_date": "2026-12-06",
+      "new": [
+        {
+          "date": "2026-12-06",
+          "version": "v7.8.44",
+          "text": "## VS Code ### Patch Changes - [#16877](https://github.com/Kilo-Org/kilocode/pull/16877) [`8bcf55b`](https://github.com/Kilo-Org/kilocode/commit/8bcf55bda2c9483954f7a7c3aa5ebcf7f3d312d9) - Respect organization policy in VS Code: keep managed approvals one-time and actionable after reconnect, respect restrictions on local provider credentials, and hide session dollar amounts when visibility is restricted or cannot be verified. Block all client PostHog uploads when the active organization disables telemetry, without changing usage accounting. Refresh the active organization policy with `/reload…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.9",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.294",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "v1.4.294",
+          "text": "## Fixes and polish on top of today's two big releases ✨ This is our third release today. Earlier today we shipped [v1.4.292](https://github.com/stablyai/orca/releases/tag/v1.4.292) and [v1.4.293](https://github.com/stablyai/orca/releases/tag/v1.4.293), which brought most of the new features below. This release adds a few fixes and small improvements on top. ### Earlier today in [v1.4.292](https://github.com/stablyai/orca/releases/tag/v1.4.292) - 🗂️ **Multi repo source control view:** Add a plain folder that holds several repositories as one project, with a worktree for every repository, one…"
+        },
+        {
+          "date": "2026-12-06",
+          "version": "v1.4.293",
+          "text": "## Faster worktree removal, clearer WSL host status, and smoother bots ✨ This release makes removing worktrees in large repositories much faster, shows clearly when a WSL distro has stopped, and polishes chat, bots, source control, the phone app and Windows support. **In case you missed it:** [v1.4.292](https://github.com/stablyai/orca/releases/tag/v1.4.292) was one of our biggest releases yet. It added a multi repo source control view, so a folder holding several repositories works as one project with one Source Control view and a combined pull request and CI badge. WSL hosts left Experiment…"
+        },
+        {
+          "date": "2026-12-06",
+          "version": "v1.4.292",
+          "text": "## Multi Repo Source Control View, WSL 2.0, and rounded tabs ✨ This release brings a multi repo source control view, WSL 2.0 for everyone on Windows, rounded tabs, a collapsible app rail, and image annotation in chat. - 🗂️ **Multi repo source control view:** Add a plain folder that holds several repositories as one project. Each workspace gets a worktree for every repository, one Source Control view across all of them, a combined pull request and CI badge, and project environment variables. - 🪟 **WSL 2.0:** WSL hosts are out of Experimental and on by default. WSL distros connect when Orca sta…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.19.3",
+      "latest_date": "2026-12-06",
+      "new": [
+        {
+          "date": "2026-12-06",
+          "version": "v0.19.3",
+          "text": "## 0.19.3 - 2026-12-06 ### Fixed - Fixed agents repeatedly waking each other with finish notifications when both wait for each other to finish ([#11969](https://github.com/getpaseo/paseo/pull/11969))"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.15",
+      "latest_date": "2026-12-05",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.26.2",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.14.1",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.5.0",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.20.0",
+      "latest_date": "2026-11-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.12",
+      "latest_date": "2026-12-06",
+      "new": [
+        {
+          "date": "2026-12-06",
+          "version": "v1.2.12",
+          "text": "**Before upgrading.** - **Seven migrations and no downtime.** The database goes from `0219_action_policy_rules`, where 1.2.11 left it, to `0226_close_moved_on_approvals`. Every one leaves a database that 1.2.11's server still works against, so servers roll one by one and 1.2.11 keeps serving while they do: - `0220_bot_runs_thread_created_index`: an index for a conversation's newest run, built concurrently, so writes go on while it builds. - `0221_windows_machine_names_json`: stores a Windows computer's names as an object rather than as text holding one. 1.2.11 reads both. - `0222_attachment_u…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    }
+  ],
+  "opened": 73,
+  "total": 73
+}
