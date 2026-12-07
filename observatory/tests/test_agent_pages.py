@@ -1,6 +1,7 @@
 """Agent pages: who_decides "unknown" (GTM-159, texts signed by Albert 2026-11-13)."""
 import html
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -157,3 +158,63 @@ class Families(unittest.TestCase):
             page = (out / "observatory" / fixture["agent"]["id"] / "index.html").read_text(encoding="utf-8")
             self.assertIn(f"<title>{want}</title>", page)
             self.assertIn(f"<h1>{want}</h1>", page)
+
+
+class DownloadButtonTwice(unittest.TestCase):
+    """GTM-278 (signed by Albert 2026-12-07): the download button also right below «In short», with from=...-top."""
+
+    def setUp(self):
+        self.agents = build.load_agents()
+        self.cats = build.load_catalogs()
+
+    def page(self, lang, aid):
+        return (ROOT / "site" / build.agent_path(lang, aid).strip("/") / "index.html").read_text(encoding="utf-8")
+
+    def test_top_button_once_below_in_short_on_every_published_page(self):
+        published = [a for a in self.agents if build.is_published(a)]
+        self.assertTrue(published)
+        for a in published:
+            aid = a["agent"]["id"]
+            for lang in ("en", "es", "ca"):
+                html_ = self.page(lang, aid)
+                url = self.cats[lang]["site.download_url"]
+                label = html.escape(self.cats[lang]["agent.cta_download"], quote=False)
+                top = (f'<div class="actions"><a class="btn primary" href="{url}?from=observatory-{aid}-top" '
+                       f'target="_blank" rel="nofollow noopener">{label}</a></div>')
+                bottom = (f'<div class="actions" data-star-block><a class="btn primary" href="{url}?from=observatory-{aid}" '
+                          f'target="_blank" rel="nofollow noopener">{label}</a></div>')
+                self.assertEqual(html_.count(f"from=observatory-{aid}-top"), 1, (aid, lang))
+                self.assertEqual(html_.count(top), 1, (aid, lang))
+                self.assertEqual(html_.count(bottom), 1, (aid, lang))  # the button in #rosmarops is unchanged
+                # right after the «In short» box, inside the first <section>; a page with no «In short» (nothing
+                # stored to summarise) has it right after the page's dates, where the box would be.
+                if '<div class="box panel summary">' in html_:
+                    after = html_[html_.index('<div class="box panel summary">'):]
+                    self.assertTrue(after.split("</div>\n", 1)[1].startswith(top), (aid, lang))
+                else:
+                    after = html_[html_.index('<p class="pagemeta">'):]
+                    self.assertTrue(after.split("</p>\n\n", 1)[1].startswith(top), (aid, lang))
+                self.assertLess(html_.index(top), html_.index("</section>"), (aid, lang))
+                self.assertLess(html_.index(top), html_.index('id="rosmarops"'), (aid, lang))
+
+    def test_unpublished_pages_link_without_parameter(self):
+        for a in self.agents:
+            if build.is_published(a):
+                continue
+            aid = a["agent"]["id"]
+            path = ROOT / "site" / build.agent_path("en", aid).strip("/") / "index.html"
+            if not path.exists():
+                continue
+            html_ = path.read_text(encoding="utf-8")
+            self.assertNotIn("from=observatory-", html_, aid)
+            self.assertEqual(html_.count(f'href="{self.cats["en"]["site.download_url"]}" target="_blank"'), 2, aid)
+
+    def test_plugin_list_has_both_values(self):
+        php = build.DL_PLUGIN.read_text(encoding="utf-8")
+        block = php.split(build.DL_START, 1)[1].split(build.DL_END, 1)[0]
+        values = re.findall(r"'([^']+)'", block)
+        expected = []
+        for aid in sorted(a["agent"]["id"] for a in self.agents if build.is_published(a)):
+            expected += [f"observatory-{aid}", f"observatory-{aid}-top"]
+        self.assertEqual(values, expected)
+        self.assertTrue(all(len(v) <= 40 for v in values))  # fits the counter's src column
