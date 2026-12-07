@@ -100,6 +100,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-29-5-sandbox",
+      "version": "v0.29.5",
+      "date": "2026-12-06",
+      "category": "sandbox",
+      "before": {
+        "en": "Before v0.29.5, the Qwen Code release notes listed no confined Shell profile for Hosted Agent Sessions.",
+        "es": "Antes de v0.29.5, las notas de versión de Qwen Code no recogían ningún perfil de Shell confinado para las Hosted Agent Sessions.",
+        "ca": "Abans de v0.29.5, les notes de versió de Qwen Code no recollien cap perfil de Shell confinat per a les Hosted Agent Sessions."
+      },
+      "after": {
+        "en": "From v0.29.5, an opt-in confined Shell profile for Hosted Agent Sessions runs commands with read-only images, private temporary storage and no network, according to the release notes.",
+        "es": "Desde v0.29.5, un perfil de Shell confinado y opcional para las Hosted Agent Sessions ejecuta los comandos con imágenes de solo lectura, almacenamiento temporal privado y sin red, según las notas de versión.",
+        "ca": "Des de v0.29.5, un perfil de Shell confinat i opcional per a les Hosted Agent Sessions executa les ordres amb imatges de només lectura, emmagatzematge temporal privat i sense xarxa, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+        "official": true,
+        "accessed_at": "2026-12-07"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-07",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

@@ -105,6 +105,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kilo-code-7-8-44-telemetry",
+          "version": "v7.8.44",
+          "date": "2026-12-06",
+          "category": "telemetry",
+          "before": {
+            "en": "Before v7.8.44, the Kilo Code release notes did not say that an organization's telemetry setting blocks PostHog uploads from the VS Code client.",
+            "es": "Antes de v7.8.44, las notas de versión de Kilo Code no decían que el ajuste de telemetría de una organización bloquee los envíos de PostHog del cliente de VS Code.",
+            "ca": "Abans de v7.8.44, les notes de versió de Kilo Code no deien que el paràmetre de telemetria d'una organització bloquegi els enviaments de PostHog del client de VS Code."
+          },
+          "after": {
+            "en": "From v7.8.44, all client PostHog uploads in VS Code are blocked when the active organization disables telemetry, without changing usage accounting, according to the release notes.",
+            "es": "Desde v7.8.44, todos los envíos de PostHog del cliente en VS Code se bloquean cuando la organización activa desactiva la telemetría, sin cambiar el recuento de uso, según las notas de versión.",
+            "ca": "Des de v7.8.44, tots els enviaments de PostHog del client a VS Code es bloquegen quan l'organització activa desactiva la telemetria, sense canviar el recompte d'ús, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/Kilo-Org/kilocode/releases/tag/v7.8.44",
+            "official": true,
+            "accessed_at": "2026-12-07"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-07",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6409,6 +6436,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-4-shared-chat",
+          "version": "v2026.12.4",
+          "date": "2026-12-06",
+          "category": "permissions",
+          "before": {
+            "en": "Before OpenClaw v2026.12.4, the release notes did not say which access resumes interrupted work in a shared chat when the original requester was not saved.",
+            "es": "Antes de OpenClaw v2026.12.4, las notas de versión no decían con qué acceso se reanuda el trabajo interrumpido de un chat compartido cuando no se guardó quién lo pidió.",
+            "ca": "Abans d'OpenClaw v2026.12.4, les notes de versió no deien amb quin accés es reprèn la feina interrompuda d'un xat compartit quan no es va desar qui la va demanar."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.4, if the original requester was not saved and someone else joined the session, interrupted work no longer resumes with the session owner's access, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.4, si no se guardó quién lo pidió y otra persona se unió a la sesión, el trabajo interrumpido ya no se reanuda con el acceso del propietario de la sesión, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.4, si no es va desar qui la va demanar i una altra persona es va unir a la sessió, la feina interrompuda ja no es reprèn amb l'accés del propietari de la sessió, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.4",
+            "official": true,
+            "accessed_at": "2026-12-07"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-07",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7014,6 +7068,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-11-30",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-29-5-sandbox",
+          "version": "v0.29.5",
+          "date": "2026-12-06",
+          "category": "sandbox",
+          "before": {
+            "en": "Before v0.29.5, the Qwen Code release notes listed no confined Shell profile for Hosted Agent Sessions.",
+            "es": "Antes de v0.29.5, las notas de versión de Qwen Code no recogían ningún perfil de Shell confinado para las Hosted Agent Sessions.",
+            "ca": "Abans de v0.29.5, les notes de versió de Qwen Code no recollien cap perfil de Shell confinat per a les Hosted Agent Sessions."
+          },
+          "after": {
+            "en": "From v0.29.5, an opt-in confined Shell profile for Hosted Agent Sessions runs commands with read-only images, private temporary storage and no network, according to the release notes.",
+            "es": "Desde v0.29.5, un perfil de Shell confinado y opcional para las Hosted Agent Sessions ejecuta los comandos con imágenes de solo lectura, almacenamiento temporal privado y sin red, según las notas de versión.",
+            "ca": "Des de v0.29.5, un perfil de Shell confinat i opcional per a les Hosted Agent Sessions executa les ordres amb imatges de només lectura, emmagatzematge temporal privat i sense xarxa, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+            "official": true,
+            "accessed_at": "2026-12-07"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-07",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
