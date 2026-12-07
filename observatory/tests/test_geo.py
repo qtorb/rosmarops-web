@@ -189,6 +189,11 @@ class Structured(unittest.TestCase):
             self.assertIn(d["name"], s.split("<h1")[1].split("</h1>")[0])
 
     def test_criterion_dataset_before_any_result(self):
+        import datetime
+        if minimum.published(minimum.load(), datetime.datetime.now(datetime.timezone.utc).date().isoformat()):
+            # GTM-280: from the day the first results are out, the Dataset has its distribution and its date
+            # (test_criterion_dataset, on a test build, checks that).
+            self.skipTest("results are published from their publish_after on")
         for lang, p in CRIT.items():
             s = read(p + "index.html")  # the committed site: nothing published yet
             (d,) = of_type(s, "Dataset")
