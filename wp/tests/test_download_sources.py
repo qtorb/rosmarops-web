@@ -44,7 +44,8 @@ class Sources(unittest.TestCase):
     def test_observatory_part_follows_the_published_pages(self):
         import build
         agents = build.load_agents()
-        want = {f"observatory-{a['agent']['id']}" for a in agents if build.is_published(a)}
+        # GTM-278: each published page sends two values, the button below «In short» (-top) and the one in #rosmarops.
+        want = {f"observatory-{a['agent']['id']}{sfx}" for a in agents if build.is_published(a) for sfx in ("", "-top")}
         have = {v for v in closed_list() if v.startswith("observatory-")} - {"observatory-map"}  # GTM-138: the map
         self.assertEqual(have, want)
 
