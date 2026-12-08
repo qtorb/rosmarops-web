@@ -208,6 +208,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-122-sandbox",
+      "version": "1.0.122",
+      "date": "2026-12-07",
+      "category": "sandbox",
+      "before": {
+        "en": "Before Copilot CLI 1.0.122, the changelog listed no organization option to permit allow-all mode only together with mandatory sandbox enforcement.",
+        "es": "Antes de Copilot CLI 1.0.122, el changelog no recogía ninguna opción de organización para admitir el modo allow-all solo junto con el sandbox obligatorio.",
+        "ca": "Abans de Copilot CLI 1.0.122, el changelog no recollia cap opció d'organització per admetre el mode allow-all només juntament amb el sandbox obligatori."
+      },
+      "after": {
+        "en": "From Copilot CLI 1.0.122, organizations can permit allow-all mode only with mandatory sandbox enforcement, while external tools stay separately authorized, according to the changelog.",
+        "es": "Desde Copilot CLI 1.0.122, las organizaciones pueden admitir el modo allow-all solo con el sandbox obligatorio, y las herramientas externas siguen autorizándose aparte, según el changelog.",
+        "ca": "Des de Copilot CLI 1.0.122, les organitzacions poden admetre el mode allow-all només amb el sandbox obligatori, i les eines externes continuen autoritzant-se a part, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-08"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-08",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

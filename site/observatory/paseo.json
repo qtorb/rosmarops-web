@@ -100,6 +100,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-paseo-0-20-2-cross-agent",
+      "version": "v0.20.2",
+      "date": "2026-12-08",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before v0.20.2, Paseo blocked agents in supervised modes, such as Claude auto, default or acceptEdits, from creating Pi or cross-provider agents through MCP tools, according to the changelog.",
+        "es": "Antes de la v0.20.2, Paseo impedía a los agentes en modos supervisados, como auto, default o acceptEdits de Claude, crear agentes Pi o de otro proveedor mediante herramientas MCP, según el changelog.",
+        "ca": "Abans de la v0.20.2, Paseo impedia als agents en modes supervisats, com auto, default o acceptEdits de Claude, crear agents Pi o d'un altre proveïdor amb eines MCP, segons el changelog."
+      },
+      "after": {
+        "en": "From v0.20.2, those agents can create Pi or cross-provider agents through MCP tools, the approval between agents is left to the calling harness and self-escalation stays blocked, according to the changelog.",
+        "es": "Desde la v0.20.2, esos agentes pueden crear agentes Pi o de otro proveedor mediante herramientas MCP, la aprobación entre agentes queda en manos del harness que los llama y la autoescalada sigue bloqueada, según el changelog.",
+        "ca": "Des de la v0.20.2, aquests agents poden crear agents Pi o d'un altre proveïdor amb eines MCP, l'aprovació entre agents queda en mans del harness que els crida i l'autoescalada continua bloquejada, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.20.2",
+        "official": true,
+        "accessed_at": "2026-12-08"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-08",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

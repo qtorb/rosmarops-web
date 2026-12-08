@@ -1777,6 +1777,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-122-sandbox",
+          "version": "1.0.122",
+          "date": "2026-12-07",
+          "category": "sandbox",
+          "before": {
+            "en": "Before Copilot CLI 1.0.122, the changelog listed no organization option to permit allow-all mode only together with mandatory sandbox enforcement.",
+            "es": "Antes de Copilot CLI 1.0.122, el changelog no recogía ninguna opción de organización para admitir el modo allow-all solo junto con el sandbox obligatorio.",
+            "ca": "Abans de Copilot CLI 1.0.122, el changelog no recollia cap opció d'organització per admetre el mode allow-all només juntament amb el sandbox obligatori."
+          },
+          "after": {
+            "en": "From Copilot CLI 1.0.122, organizations can permit allow-all mode only with mandatory sandbox enforcement, while external tools stay separately authorized, according to the changelog.",
+            "es": "Desde Copilot CLI 1.0.122, las organizaciones pueden admitir el modo allow-all solo con el sandbox obligatorio, y las herramientas externas siguen autorizándose aparte, según el changelog.",
+            "ca": "Des de Copilot CLI 1.0.122, les organitzacions poden admetre el mode allow-all només amb el sandbox obligatori, i les eines externes continuen autoritzant-se a part, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-08"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5032,6 +5059,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-antigravity-2-39-0-review-preset",
+          "version": "v2.39.0",
+          "date": "2026-12-08",
+          "category": "permissions",
+          "before": {
+            "en": "Before v2.39.0, the changelog listed no consolidated Request Review permission preset in Antigravity.",
+            "es": "Antes de v2.39.0, el changelog no recogía ningún ajuste de permisos Request Review unificado en Antigravity.",
+            "ca": "Abans de v2.39.0, el changelog no recollia cap ajust de permisos Request Review unificat a Antigravity."
+          },
+          "after": {
+            "en": "From v2.39.0, Antigravity has a consolidated Request Review permission preset, according to the changelog.",
+            "es": "Desde v2.39.0, Antigravity tiene un ajuste de permisos Request Review unificado, según el changelog.",
+            "ca": "Des de v2.39.0, Antigravity té un ajust de permisos Request Review unificat, segons el changelog."
+          },
+          "source": {
+            "url": "https://antigravity.google/docs/changelog",
+            "official": true,
+            "accessed_at": "2026-12-08"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6830,6 +6884,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paseo-0-20-2-cross-agent",
+          "version": "v0.20.2",
+          "date": "2026-12-08",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before v0.20.2, Paseo blocked agents in supervised modes, such as Claude auto, default or acceptEdits, from creating Pi or cross-provider agents through MCP tools, according to the changelog.",
+            "es": "Antes de la v0.20.2, Paseo impedía a los agentes en modos supervisados, como auto, default o acceptEdits de Claude, crear agentes Pi o de otro proveedor mediante herramientas MCP, según el changelog.",
+            "ca": "Abans de la v0.20.2, Paseo impedia als agents en modes supervisats, com auto, default o acceptEdits de Claude, crear agents Pi o d'un altre proveïdor amb eines MCP, segons el changelog."
+          },
+          "after": {
+            "en": "From v0.20.2, those agents can create Pi or cross-provider agents through MCP tools, the approval between agents is left to the calling harness and self-escalation stays blocked, according to the changelog.",
+            "es": "Desde la v0.20.2, esos agentes pueden crear agentes Pi o de otro proveedor mediante herramientas MCP, la aprobación entre agentes queda en manos del harness que los llama y la autoescalada sigue bloqueada, según el changelog.",
+            "ca": "Des de la v0.20.2, aquests agents poden crear agents Pi o d'un altre proveïdor amb eines MCP, l'aprovació entre agents queda en mans del harness que els crida i l'autoescalada continua bloquejada, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.20.2",
+            "official": true,
+            "accessed_at": "2026-12-08"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6962,6 +7043,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-05",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-1-107-sync",
+          "version": "1.1.107",
+          "date": "2026-12-07",
+          "category": "mcp",
+          "before": {
+            "en": "Before Qoder CLI 1.1.107, plugins, skills and MCP connectors distributed by the enterprise were checked for sync every 30 minutes, according to the changelog.",
+            "es": "Antes de Qoder CLI 1.1.107, los plugins, skills y conectores MCP distribuidos por la empresa se comprobaban para sincronizar cada 30 minutos, según el changelog.",
+            "ca": "Abans de Qoder CLI 1.1.107, els plugins, skills i connectors MCP distribuïts per l'empresa es comprovaven per sincronitzar cada 30 minuts, segons el changelog."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.1.107, the sync check for enterprise-distributed plugins, skills and MCP connectors runs every 10 minutes, according to the changelog.",
+            "es": "Desde Qoder CLI 1.1.107, la comprobación de sincronización de los plugins, skills y conectores MCP distribuidos por la empresa se hace cada 10 minutos, según el changelog.",
+            "ca": "Des de Qoder CLI 1.1.107, la comprovació de sincronització dels plugins, skills i connectors MCP distribuïts per l'empresa es fa cada 10 minuts, segons el changelog."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/cli",
+            "official": true,
+            "accessed_at": "2026-12-08"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-08",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
