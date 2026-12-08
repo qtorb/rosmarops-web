@@ -18,6 +18,12 @@ INTRO = {
     "es": "Los primeros resultados salen el {first}. Antes, cada fabricante ve su resultado y tiene 14 días para corregirlo. Estos son los fabricantes avisados:",
     "ca": "Els primers resultats surten el {first}. Abans, cada fabricant veu el seu resultat i té 14 dies per corregir-lo. Aquests són els fabricants avisats:",
 }
+# GTM-280: once results are out above the announcement, «the next results».
+INTRO_NEXT = {
+    "en": "The next results come out on {first}. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:",
+    "es": "Los próximos resultados salen el {first}. Antes, cada fabricante ve su resultado y tiene 14 días para corregirlo. Estos son los fabricantes avisados:",
+    "ca": "Els propers resultats surten el {first}. Abans, cada fabricant veu el seu resultat i té 14 dies per corregir-lo. Aquests són els fabricants avisats:",
+}
 ITEM = {
     "en": "{candidate}{plan} · notified on {notified} · published on {publish} · {notice}",
     "es": "{candidate}{plan} · avisado el {notified} · se publica el {publish} · {notice}",
@@ -39,6 +45,18 @@ def result(rid, name, publish, plan="Pro", via="github_issue", url="https://exam
 
 
 PLAN = {"en": " · {plan} plan", "es": " · plan {plan}", "ca": " · pla {plan}"}
+
+
+def waiting_today():
+    """The ids still waiting for their day on the committed site (built for today, UTC)."""
+    import datetime
+    today = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+    return {r["candidate"]["id"] for r in minimum.pending(minimum.load(), today)}
+
+
+def published_today():
+    import datetime
+    return minimum.published(minimum.load(), datetime.datetime.now(datetime.timezone.utc).date().isoformat())
 NOTIFIED = {"en": "notified on", "es": "avisado el", "ca": "avisat el"}
 
 
@@ -57,9 +75,10 @@ class Texts(unittest.TestCase):
         pages = {"en": ("site/observatory/control-baseline/index.html", "n8n · notified on"),
                  "es": ("site/es/observatorio/minimo-de-control/index.html", "n8n · avisado el"),
                  "ca": ("site/ca/observatori/minim-de-control/index.html", "n8n · avisat el")}
+        waiting = "n8n" in waiting_today()  # GTM-280: from its day on, n8n is in the table, not in the announcement
         for lang, (f, want) in pages.items():
             s = html.unescape((ROOT / f).read_text(encoding="utf-8"))
-            self.assertIn(want, s, lang)
+            (self.assertIn if waiting else self.assertNotIn)(want, s, lang)
             self.assertNotIn("self-hosted", s, lang)
 
     def test_candidate_names_with_brackets_get_no_second_pair(self):
@@ -67,18 +86,22 @@ class Texts(unittest.TestCase):
         want = {"es": ["Dify (cloud) · plan Professional", "n8n (Cloud) · plan Starter", "Microsoft Copilot Autopilot · plan Frontier (preview)"],
                 "en": ["Dify (cloud) · Professional plan", "n8n (Cloud) · Starter plan", "Microsoft Copilot Autopilot · Frontier (preview) plan"],
                 "ca": ["Dify (cloud) · pla Professional", "n8n (Cloud) · pla Starter", "Microsoft Copilot Autopilot · pla Frontier (preview)"]}
+        # GTM-280: each line is in the announcement only while its result waits; the same order in the three languages.
+        ids = ["dify-cloud", "n8n-cloud", "copilot-autopilot"]
+        waiting = waiting_today()
         pages = {"en": "site/observatory/control-baseline/index.html", "es": "site/es/observatorio/minimo-de-control/index.html",
                  "ca": "site/ca/observatori/minim-de-control/index.html"}
         for lang, f in pages.items():
             s = html.unescape((ROOT / f).read_text(encoding="utf-8"))
-            for w in want[lang]:
-                self.assertIn(w, s, lang)
+            for rid, w in zip(ids, want[lang]):
+                (self.assertIn if rid in waiting else self.assertNotIn)(w, s, lang)
             self.assertNotIn(") (", s, lang)
 
     def test_literal(self):
         for lang in ("en", "es", "ca"):
             c = cat(lang)
             self.assertEqual(c["minimum.upcoming.intro"], INTRO[lang])
+            self.assertEqual(c["minimum.upcoming.intro.next"], INTRO_NEXT[lang])
             self.assertEqual(c["minimum.upcoming.item"], ITEM[lang])
             self.assertEqual(c["minimum.upcoming.plan"], PLAN[lang])  # block 268: no second pair of brackets
             self.assertEqual((c["minimum.upcoming.notice.public"], c["minimum.upcoming.notice.email"]), NOTICE[lang])
@@ -131,7 +154,10 @@ class Section(unittest.TestCase):
             table = build.min_results_html(lang, t, [pub])
             out = build.min_criterion_results(lang, t, [pub], pend)
             self.assertTrue(out.startswith(table))
-            self.assertLess(out.index("<table"), out.index(html.escape(INTRO[lang])[:20]))
+            # GTM-280: under a table of results, «the next results», never «the first results»
+            self.assertIn("<p>" + html.escape(INTRO_NEXT[lang]).replace("{first}", t.date("2026-12-10")) + "</p>", out)
+            self.assertNotIn(html.escape(INTRO[lang]).split("{first}")[0], out)
+            self.assertLess(out.index("<table"), out.index(html.escape(INTRO_NEXT[lang])[:20]))
             self.assertIn("Qprod" + PLAN[lang].replace("{plan}", "Starter") + " · ", out)
             self.assertIn('<a href="https://example.org/issues/1">' + html.escape(NOTICE[lang][0]) + "</a>", out)
 
@@ -159,9 +185,13 @@ class BuiltPage(unittest.TestCase):
             for ld in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
                 self.assertNotIn('"met"', ld)
                 self.assertNotIn('"criteria"', ld)
-        for f in ("site/llms.txt", "site/llms-full.txt"):
-            s = (ROOT / f).read_text(encoding="utf-8")
+        # GTM-280: a count is in the full text only from the day its result is out; llms.txt never carries one.
+        self.assertNotRegex((ROOT / "site/llms.txt").read_text(encoding="utf-8"), r"\d of \d criteria")
+        s = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
+        if not published_today():
             self.assertNotRegex(s, r"\d of \d criteria")
+        for rid in waiting_today():
+            self.assertNotIn(f"/control-baseline/{rid}/", s)
 
 
 if __name__ == "__main__":

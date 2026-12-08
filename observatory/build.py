@@ -1649,10 +1649,11 @@ def min_results_html(lang, t, latest):
     return min_table([esc(x) for x in t.raw("minimum.r.th").split(" · ")], rows) + f'\n<p class="note">{k("r.note")}</p>'
 
 
-def min_upcoming_html(lang, t, pending):
+def min_upcoming_html(lang, t, pending, after_first=False):
     """GTM-244: the results still waiting for their publication day, announced with the vendor, the plan, when the
     vendor was told, the day it comes out and where the notice is. Nothing of the result itself (met, total, criteria,
-    answers) goes in."""
+    answers) goes in. GTM-280: with results already out above it (after_first), the line says «the next results»,
+    not «the first results»."""
     k = lambda key, **kw: t("minimum." + key, **kw)
     items = []
     for r in pending:
@@ -1670,7 +1671,7 @@ def min_upcoming_html(lang, t, pending):
                        plan=Markup(k("upcoming.plan", plan=plan)) if plan else "",
                        notified=t.date(v["notified_at"]), publish=t.date(v["publish_after"]), notice=notice))
     first = min(r["vendor"]["publish_after"] for r in pending)
-    return (f'<p>{k("upcoming.intro", first=t.date(first))}</p>\n'
+    return (f'<p>{k("upcoming.intro.next" if after_first else "upcoming.intro", first=t.date(first))}</p>\n'
             '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>")
 
 
@@ -1679,7 +1680,7 @@ def min_criterion_results(lang, t, latest, pending):
     results still waiting; with nothing waiting, as before."""
     if not pending:
         return min_results_html(lang, t, latest)
-    return ((min_results_html(lang, t, latest) + "\n") if latest else "") + min_upcoming_html(lang, t, pending)
+    return ((min_results_html(lang, t, latest) + "\n") if latest else "") + min_upcoming_html(lang, t, pending, bool(latest))
 
 
 def min_vendor_section(t):
