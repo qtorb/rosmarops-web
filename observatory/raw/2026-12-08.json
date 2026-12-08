@@ -1,0 +1,1028 @@
+{
+  "date": "2026-12-08",
+  "collected_at": "2026-12-08T05:34:24Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.339",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "2.1.339",
+          "text": "Added Added Haiku 5.5 to /model on Bedrock, Vertex and Foundry Added a prompt in the terminal before a conversation continues on a different account or organization than it started on, with options to exit, change login or continue in a copy Added a “don’t ask again” choice to the “This session belongs to another account” dialog, and CLAUDE_CODE_DISABLE_ACCOUNT_DIALOG=1 to turn the dialog off (anthropics/claude-code#113656) Added Remote Control, /background and /fork to Code Mode Added View live output to running commands in Remote Control sessions Added a warning that auto mode’s built-in sa…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "Multiplayer Agents Everywhere you Work",
+          "text": "Multiplayer Agents Everywhere you Work. Cloud Agents are now built for multiplayer teamwork and steering by default. Mention `@Build` in any Slack or Microsoft Teams channel or thread, or `@cursor` on GitHub PRs, and teammates can jump in, add context, or steer the agent as it works. Across shared surfaces like Slack, Microsoft Teams, Linear, GitHub, and Jira, agents run under team-owned service accounts and use each user's auth, attribution, and billing for the work. Personal credentials and resources are not exposed, allowing safe multiplayer steering by default. ## Faster, cleaner collabor…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.174.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.39.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v2.39.0",
+          "text": "### Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions This release introduces local conversation forking, personal Gemini API key support, a redesigned left sidebar, Settings Search, and a consolidated Request Review permission preset. It also adds desktop tools for remote conversations, Agent Plugins 1.1.0 support, built-in browser Save Image, OpenTelemetry export, and enterprise MCP Store allowlists, and includes 23 improvements and 21 fixes. Improvements(23) Enabled conversation forking for local desktop conversations. Open Fork Conversation o…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.72.1",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "v0.72.1",
+          "text": "## What's Changed * fix(patch): cherry-pick d2d10b9 to release/v0.72.0-pr-30415 to patch version v0.72.0 and create version 0.72.1 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30593 **Full Changelog**: https://github.com/google-gemini/gemini-cli/compare/v0.72.0...v0.72.1"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.122",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "1.0.122",
+          "text": "- Allow organizations to permit allow-all mode only with mandatory sandbox enforcement, while keeping external tools separately authorized - Set `workspaceIndependent: true` in your MCP config to make tools from eligible local MCP servers available faster across workspaces. - Local sessions keep the Copilot Fusion tier pinned by your organization when you attach from the Sessions tab. - When you stop a foreground subagent from /tasks, the transcript shows its active tool calls as interrupted rather than still running, even after resuming the session. - `/lsp list` shows the project-configured…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "## Claude Tag now supports read-only GitHub access Admins on Team and Enterprise plans can now let people in Slack ask Claude about a GitHub repository without letting Claude change it. Admin controlsClaudeClaude Tag+4"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "GHSA-5r4m-2pw8-7gvw express-restify-mongoose: express-restify-mongoose: NoSQL injection via unfiltered $where/$function/$accumulator in user-supplied query parameter"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "GHSA-x88r-fhx7-52h6 nextcloud-mcp-server: Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`)"
+        }
+      ],
+      "ids": [
+        "GHSA-5r4m-2pw8-7gvw",
+        "GHSA-x88r-fhx7-52h6"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-129345 [MCP]: Allocation of Resources Without Limits or Throttling vulnerability in BeamMCP.Schema in ScriptKittyOS beam_mcp allows an MCP client to exhaust server memory via a tools/call request whose arguments fail validation below a long key that the client chose. When arguments contain unknown properties or lack required properties, BeamMCP.Schema.validate/2 returns a refusal that names each of them. names/2 in lib/beam_mcp/schema.ex writes the path to the enclosing object again for every name. Below a schema-valued additionalProperties, a path segment is a key from the request,…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-142788 [MCP]: Pydantic AI's MCP capability can disclose credentials in an MCP server URL's last path segment to authenticated users of a chat frontend. This affects locally run MCP capabilities without an explicit identifier when the server exposes MCP Apps tools and the application streams runs through the AG-UI or Vercel AI adapter. The derived server identifier exposes the credential through frontend events and dumped message history. Direct MCPToolset instances, explicit identifiers, and the v1 line are unaffected. The affected pydantic-ai and pydantic-ai-slim versions are 2.57.0…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145884 [MCP]: A vulnerability was detected in samanhappy MCPHub up to 1.0.45. Impacted is the function createTransportFromConfig of the file src/services/mcpService.ts of the component MCP Server Configuration Expansion. The manipulation results in information disclosure. The attack can be executed remotely. Upgrading to version 1.0.46 is recommended to address this issue. The patch is identified as a5c224f90c8985b86b7f880a49268f86e998edbd. It is advisable to upgrade the affected component."
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145373 [MCP]: MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, attachment download/fetch tools pass attacker-supplied attachment URLs directly to the HTTP client without validation of the URL scheme or host. This can result in server-side request forgery enabling internal network reconnaissance and cloud metadata theft. This issue has been patched in version 0.22.0."
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145476 [MCP]: MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, Jira Query Language (JQL) strings are constructed by concatenating user-supplied input without parameterization. An attacker who can influence the JQL query (e.g. via a specially crafted Confluence page with LLM instructions) can break out of the intended query scope and exfiltrate arbitrary Jira data. This issue has been patched in version 0.22.0."
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145477 [MCP]: MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, content written to Confluence comments/pages is not sanitized before storage. An attacker can inject JavaScript via an AI agent session that creates/updates Confluence content, and the malicious script executes when a human views the Confluence page in a browser. This issue has been patched in version 0.22.0."
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-77245 [MCP]: MCP Atlassian is a Model Context Protocol (MCP) server for Atlassian products (Confluence and Jira). Prior to version 0.22.0, the icon_url parameter in Jira issue/project creation/update tools accepts a URL that is fetched server-side without validation. An attacker controlling the AI tool invocation (or a malicious MCP client) can supply an arbitrary http:// URL including internal/cloud-metadata endpoints, causing the server process to make outbound HTTP requests to attacker-controlled hosts. This issue has been patched in version 0.22.0."
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-108391 [MCP]: Mobile Next is an MCP server for mobile development and automation. Prior to 0.0.51, starting mobile-mcp in SSE mode using --port causes app.listen(port, callback) to bind to 0.0.0.0 without authentication or access controls while the log indicates localhost. An attacker on the same network can invoke the unauthenticated /mcp endpoints to access attached mobile devices, including capturing screenshots, installing apps, injecting keystrokes, and opening URLs. The default stdio transport is not affected. This issue is fixed in version 0.0.51."
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-77304 [MCP]: LLM Council is a multi-LLM council system with peer review and synthesis. From 0.22.0 until 0.39.0, verify() reads files from a Git snapshot and sends their contents in prompts to configured third-party LLM providers. When target_paths=None, the default verification and MCP verify path uses git diff-tree --name-only to select files without applying the text and garbage filters. Separately, the text allowlist included credential-bearing filenames such as .env, .npmrc, .yarnrc, and YAML secret files, so explicit file selection did not reliably prevent credential disclosure…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-129298 [MCP]: mcp-searxng is a Model Context Protocol server that gives AI assistants web search and URL-reading capabilities through SearXNG. Prior to 1.12.0, credentials embedded in SEARXNG_URL are included without redaction in stderr when the STDIO server starts and in MCP notifications/message logging notifications when a client connects. parseSearxngUrls() and getSearxngInstances() return raw values without applying redactSearxngInstanceUrl(). validateSearxngInstanceUrl() and validateEnvironment() construct and aggregate configuration errors that can expose the same values throu…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-62970 [MCP]: Nextcloud MCP Server is a production-ready MCP server that connects AI assistants to a Nextcloud instance. Prior to 0.126.4, the management endpoints PATCH /api/v1/users/{user_id}/scopes and GET /api/v1/users/{user_id}/access use _extract_basic_auth to compare the Basic authentication username to the requested user ID without validating the password. The update_user_scopes and get_user_access handlers then proceed without credential validation. An unauthenticated caller who knows a victim's username can rewrite that user's stored app-password scopes or read their provisi…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143537 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: ocfs2: advance locking_state through the live cursor locking_state copies each lock resource under ocfs2_dlm_tracking_lock so its containing inode or quota object can be freed during the dump. The copied l_debug_list pointers do not have that lifetime protection. Yet ocfs2_dlm_seq_next() follows them to find the next record. Remounting read-only can free a quota-info object while a debugfs read is between the snapshot and the next iterator callback: locking_state reader Quota suspension -------------…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143612 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: fgraph: Allocate shadow stacks inline with GFP_NOWAIT When ftrace graphing is turned on, all tasks in the system missing return stack page are assigned one. This is done in a simplistic multi-sweep loop of FTRACE_RETSTACK_ALLOC_SIZE (currently 32) tasks at a time as follows: start_graph_tracing() do { alloc_retstack_tasklist } while (-EAGAIN); alloc_retstack_tasklist() alloc x32 # GFP_KERNEL, may sleep rcu_read_lock() # preempt off for_each_process_thread walk N_total, no cond_resched t->ret_stack =…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143631 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: drm/vmwgfx: validate the framebuffer selected for cursor updates Cursor atomic checks select an update path and look up surfaces through vps->uo. That object is copied from the previous plane state and is only replaced with the new framebuffer's object in prepare_fb(). Switching between snooped surfaces and buffer objects therefore applies the old framebuffer's cursor limits to the new image. KMS clients can also submit a guest-backed surface without a backing BO. The check accepts it, but the MOB up…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-143636 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: drm/vmwgfx: keep cursor mappings and pins with each plane state Cursor plane states duplicate the user object reference without acquiring its mapping or pin. Preparing the duplicated state nevertheless unmaps that object, and only pins the new buffer if it is not already pinned. Cleanup of an older state can therefore remove a mapping or pin still needed by another cursor commit. Repeated cursor updates from KMS clients can then access an unmapped or movable buffer. Give each prepared state its own m…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145915 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: sched_ext: make DSQ iterator stay drained after NULL nldsq_cursor_next_task() unlinks the iteration cursor when it reaches the end of the DSQ. A later call sees list_empty(&cursor->node), starts from the DSQ head again, and returns the first task of the same iteration. The verifier relies on the iterator contract that once next() returns NULL it keeps returning NULL: process_iter_next_call() marks the iterator DRAINED and treats the result of later next() calls as the constant zero. A restarted DSQ i…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-130415 [Cursor]: Inefficient Algorithmic Complexity vulnerability in Absinthe.Relay.Connection in absinthe-graphql absinthe_relay allows an attacker to exhaust server CPU via a crafted after pagination cursor. cursor_to_offset/1 in lib/absinthe/relay/connection.ex parses the offset in a client-supplied cursor with Integer.parse/1, which accepts an integer of any size and sign. offset/1 does not clamp the after offset, unlike the before offset. from_list/3 then calls offset_to_cursor/1 for every returned edge, which converts the large negative offset back to decimal text in time quadr…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-145918 [Codex]: In the Linux kernel, the following vulnerability has been resolved: ksmbd: pin parent dentries in SMB2 CREATE ACL path smb2_open() and smb_inherit_dacl() read a child's d_parent without a dentry reference. A concurrent SMB request can move the child and remove the parent while CREATE uses its inode for permission, status, and ACL inheritance work. A remote SMB race with concurrent opener and mover connections on a writable KSMBD acl_xattr share triggered an 8-byte slab-use-after-free read in get_cached_acl on tmpfs and ext4 KASAN guests. With oops=panic, it also cause…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "CVE-2026-146656 [Codex]: CodexBar before 0.56.0 contains a local privilege escalation vulnerability in bin/install-codexbar-cli.sh that passes inherited BASH_ENV and ENV variables into an administrator shell. Local attackers who influence the installing user's environment can point BASH_ENV or ENV at a malicious script that runs as root after the user approves the administrator prompt."
+        }
+      ],
+      "ids": [
+        "CVE-2026-108391",
+        "CVE-2026-129298",
+        "CVE-2026-129345",
+        "CVE-2026-130415",
+        "CVE-2026-142788",
+        "CVE-2026-143537",
+        "CVE-2026-143612",
+        "CVE-2026-143631",
+        "CVE-2026-143636",
+        "CVE-2026-145373",
+        "CVE-2026-145476",
+        "CVE-2026-145477",
+        "CVE-2026-145884",
+        "CVE-2026-145915",
+        "CVE-2026-145918",
+        "CVE-2026-146656",
+        "CVE-2026-62970",
+        "CVE-2026-77245",
+        "CVE-2026-77304"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": false,
+      "reason": "new version without notes: v2.4.6",
+      "latest": "v2.4.6",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v2.4.6",
+          "text": "notes not available"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "0.14.2",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.16.16",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.62.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "## Sessions & Workspace ### Media files open directly in the embedded IDE Images, SVGs, PDFs, video, and audio files now render directly in session workspace IDE tabs instead of appearing as unreadable binary files. Other binary files offer a download action and can still be opened as text. ### Play audio attachments in the attachment viewer Audio files attached in a session transcript can open in the attachment viewer with an inline audio player instead of requiring a download. Playback keeps its position when expiring attachment URLs are refreshed. ## Devin Review ### Custom reviewers can r…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.4",
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.25",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.50",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.26.0",
+      "latest_date": "2026-11-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.149",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.07",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.25",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.5.4",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "n8n@3.5.4",
+          "text": "## [3.5.4](https://github.com/n8n-io/n8n/compare/n8n@3.5.3...n8n@3.5.4) (2026-12-07) ### Bug Fixes * **core:** Count only declared outputs for Always Output Data ([#46363](https://github.com/n8n-io/n8n/issues/46363)) ([c47f051](https://github.com/n8n-io/n8n/commit/c47f0515d4ac1053a7206c8189026acdd831a714)) * **core:** Point the Docker deployment notices to the one-line Docker install ([#46474](https://github.com/n8n-io/n8n/issues/46474)) ([2ec6ea5](https://github.com/n8n-io/n8n/commit/2ec6ea52951993edea6189d703d531a62b6e8f0c)) * **core:** Prevent trigger connections from leaking after a runti…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.6",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "v0.29.6",
+          "text": "<!-- qwen-release-notes:v2 --> ## Highlights - Extension subagents can declare a compile-time-validated maxTurns limit enforced as a per-Turn model-round cap. ([#19280](https://github.com/QwenLM/qwen-code/pull/19280)) - Hosted Harness reliability: dead session holders close queued prompts immediately, late replies are rejected, and recovered Turns count toward limits. ([#19302](https://github.com/QwenLM/qwen-code/pull/19302), [#19385](https://github.com/QwenLM/qwen-code/pull/19385), [#19313](https://github.com/QwenLM/qwen-code/pull/19313)) - Hosted streaming and journal performance: assistant…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.9.1",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "@moonshot-ai/kimi-code@2.9.1",
+          "text": "### Patch Changes - [#5871](https://github.com/MoonshotAI/kimi-code/pull/5871) [`b2f47b8`](https://github.com/MoonshotAI/kimi-code/commit/b2f47b810f34881ba036776bfe984ee42565dc5d) Thanks [@sailist](https://github.com/sailist)! - Fix follow-up requests failing with HTTP 400 after tool calls when OpenAI-compatible third-party providers return custom extension fields. - [#6070](https://github.com/MoonshotAI/kimi-code/pull/6070) [`4de5b72`](https://github.com/MoonshotAI/kimi-code/commit/4de5b7224b233e3a7419fabfbbc336c3bed30d39) Thanks [@github-actions](https://github.com/apps/github-actions)! - S…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.189.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.107",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "1.1.107",
+          "text": "CLI 1.1.107 ### 会话更稳定，长任务输出更顺畅 模型输出达到长度限制时，自动提高上限并续写，减少任务中断 修复了部分 SDK 和 ACP 渠道下会话启停导致内存持续增长的问题 修复 Headless output-format=json 模式下压缩摘要帧不透出的问题 企业下发的插件、技能和 MCP 连接器，同步检查间隔由 30 分钟缩短至 10 分钟 修复自定义 BYOK 模型的上下文窗口覆盖问题，并恢复输入上下文超限后的自动历史截短与重试"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.50.0",
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": "v1.50.0",
+          "text": "## 1.50.0 (2026-12-07) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Features * feat(settings): show running OpenHands package versions by @niebloomj in https://github.com/OpenHands/OpenHands/pull/19977 ### Bug Fixes * fix(chat): skip Web Speech dictation in the desktop app by @VascoSch92 in https://github.com/OpenHands/OpenHands/pull/20178 * fix(chat): raise hook event detail labels to AA contrast on dark themes by @enyst in https://github.com/OpenHands/OpenHands/pull/20005 * fix(runtime): suppress service restarts during stack shut…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.03",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.11.4",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.8.44",
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.13",
+      "latest_date": "2026-12-05",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": false,
+      "reason": "new version without notes: v1.4.298",
+      "latest": "v1.4.298",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v1.4.298",
+          "text": "notes not available"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v1.4.297",
+          "text": "## Smarter account switching, browser extension, history and cookie import, a better-placed activity bell and background uploads ✨ Automatic account switching now keeps usage-limited chats going, Orca's browser can import your Chrome extensions, browsing history and cookies, the activity bell sits beside the new workspace button when you don't use the app rail, and files upload to a paired host in the background while you keep chatting. Plus a choice of browser for sign-in, finished bot replies in group rooms, steadier Workspace Cleanup and a round of WSL fixes. **In case you missed it:** [v1…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": "v1.4.296",
+          "text": "## Cleaner left side panel, Pi chats that survive restarts and trackpad swipe navigation ✨ A cleaner left side panel that shows its controls only when you hover, Pi chats that keep going across restarts and updates, and swipe back and forward on a Mac trackpad. Plus bots linked to projects, Skills over MCP in Claude chats, phone chat upgrades, the Rust terminal host on by default and a big round of performance work. **In case you missed it:** [v1.4.295](https://github.com/stablyai/orca/releases/tag/v1.4.295) brought isolated Antigravity chats, a calmer sidebar, Claude usage resets and faster…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": "v1.4.295",
+          "text": "## Isolated Antigravity chats, a cleaner sidebar and more capable bots ✨ Antigravity chats now run on the latest Antigravity ACP, so each one is isolated and leaner. Plus a tidier sidebar and tabs, bots that keep you in the loop in Slack, Claude usage resets in Orca, faster cold starts on Windows and Linux, and fixes across chat, files, the browser and the phone app. **In case you missed it:** [v1.4.292](https://github.com/stablyai/orca/releases/tag/v1.4.292), [v1.4.293](https://github.com/stablyai/orca/releases/tag/v1.4.293) and [v1.4.294](https://github.com/stablyai/orca/releases/tag/v1.4.2…"
+        },
+        {
+          "date": "2026-12-07",
+          "version": "v1.4.294",
+          "text": "## Fixes and polish on top of today's two big releases ✨ This is our third release today. Earlier today we shipped [v1.4.292](https://github.com/stablyai/orca/releases/tag/v1.4.292) and [v1.4.293](https://github.com/stablyai/orca/releases/tag/v1.4.293), which brought most of the new features below. This release adds a few fixes and small improvements on top. ### Earlier today in [v1.4.292](https://github.com/stablyai/orca/releases/tag/v1.4.292) - 🗂️ **Multi repo source control view:** Add a plain folder that holds several repositories as one project, with a worktree for every repository, one…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.20.2",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v0.20.2",
+          "text": "## 0.20.2 - 2026-12-08 ### Fixed - Fixed agents in supervised modes (such as Claude `auto`, `default`, or `acceptEdits`) being blocked from creating Pi or cross-provider agents through MCP tools, leaving cross-agent approval to the caller's harness while keeping self-escalation blocked ([#12446](https://github.com/getpaseo/paseo/pull/12446))"
+        },
+        {
+          "date": "2026-12-07",
+          "version": "v0.20.1",
+          "text": "## 0.20.1 - 2026-12-07 ### Fixed - Fixed Docker installs failing to list Paseo MCP tools due to mismatched `zod` versions across published packages ([#12399](https://github.com/getpaseo/paseo/pull/12399))"
+        },
+        {
+          "date": "2026-12-07",
+          "version": "v0.20.0",
+          "text": "## 0.20.0 - 2026-12-07 - **LaTeX math formulas:** Inline and display LaTeX math now renders by default in chats, plans, file previews and pull requests on desktop, web and mobile. ([#11966](https://github.com/getpaseo/paseo/pull/11966)) - **Fast workspace switcher:** Tap `Ctrl+Tab` (`` Alt+` `` on web) to flip to your last workspace, or hold to pick from recent workspaces in an Arc-style floating switcher. ([#12116](https://github.com/getpaseo/paseo/pull/12116)) - **Live daemon passwords:** Set, change or remove a daemon password from Devices or the CLI without restarting, and re-enter a rota…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": false,
+      "reason": "new version without notes: desktop-v2.0.16",
+      "latest": "desktop-v2.0.16",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "desktop-v2.0.16",
+          "text": "notes not available"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.26.2",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [
+        {
+          "date": "2026-12-07",
+          "version": null,
+          "text": "PREVIOUS Release notes NEXT OpenAI GPT-5 and o3 deprecations, image model rerouting, Gemini 4 Neon, and other app updates Docs powered by Archbee Docs powered by Archbee ×"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.14.1",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.5.0",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.20.0",
+      "latest_date": "2026-11-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.13",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v1.2.13",
+          "text": "**Before upgrading.** - **Deprecated.** Each still works, answers with `Deprecation` and `Sunset` headers, and is removed no earlier than its sunset, and only once nothing uses it. - `PATCH /api/v2/organizations/{organizationId}/settings body modelSelection`: it changes nothing; set `modelAllowlist` (or a team's models) to limit which models people may pick. Sunset 2027-12-08. - `GET /api/v2/organizations/{organizationId}/settings response modelSelection`: it changes nothing; read `modelAllowlist` instead. Sunset 2027-12-08. - `PATCH /api/v2/organizations/{organizationId}/settings response mo…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    }
+  ],
+  "opened": 70,
+  "total": 73
+}
