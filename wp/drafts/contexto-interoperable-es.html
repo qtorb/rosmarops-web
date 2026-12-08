@@ -1,0 +1,33 @@
+<!-- wp:paragraph -->
+<p>El 7 de diciembre, una página llamada Interoperable Context publicó una carta abierta. Habla en nombre de «las empresas que construyen agentes y sistemas de contexto», y bajo «Collaborators» muestra los logos de OpenAI, Notion, Microsoft y NVIDIA. Promete más apoyo a los estándares que permiten que el contexto pase de un agente a otro (MCP, AGENTS.md, Agent Skills y Agent Plugins) y estándares nuevos donde no los haya.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>La idea es buena. La carta lo dice así: «el contexto interoperable da a los clientes la libertad de compartir su información entre las herramientas de IA que elijan». Nadie quiere explicarle a cada herramienta nueva cómo trabaja.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Lo que me llamó la atención son sus ejemplos: «una base de conocimiento compartida por muchos agentes; plugins, skills e instrucciones reutilizados desde una sola fuente en cualquier agente; y documentos y otros artefactos que un agente crea y otro puede usar». Para un agente, el contexto no es solo información. Es lo que lee antes de actuar. Unas instrucciones reutilizadas desde una sola fuente son, por definición, instrucciones que obedecen varios agentes.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>La carta cuida la privacidad: las memorias y los historiales de conversación pueden quedarse dentro de cada plataforma. No dice quién puede escribir el contexto compartido, y esa es la pregunta que importa. Si uno de tus agentes puede escribir en una carpeta de instrucciones compartida, cualquier cosa que consiga dirigir a ese agente puede dejarles instrucciones escritas a todos los demás. Puede ser una instrucción escondida en una página web, una issue o un fichero que lea.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Esto no es el futuro. Ya pasa en muchos ordenadores. Grok Build (ex Cursor), Codex y Antigravity CLI leen la misma carpeta de skills, ~/.agents/skills, y lo que haya ahí, los tres lo toman como instrucciones. Desde la versión 0.22, RosmarOps cuenta esa carpeta para los tres. Si otro agente puede escribir en ella, el informe nombra a ese agente y dice que «puede reescribir las instrucciones de tus otros agentes».</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El contexto interoperable llegará, y está bien que llegue. Pero cada fuente compartida es también un sitio donde quien escribe afecta a todos los que leen. Antes de conectar una, vale la pena saber cuál de tus agentes puede escribir en ella.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fuentes</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Interoperable Context, carta, 7-12-2026: <a href="https://interoperable-context.org/letter">https://interoperable-context.org/letter</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>RosmarOps v0.22.0, notas de versión: <a href="https://github.com/qtorb/rosmarops/releases/tag/v0.22.0">https://github.com/qtorb/rosmarops/releases/tag/v0.22.0</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

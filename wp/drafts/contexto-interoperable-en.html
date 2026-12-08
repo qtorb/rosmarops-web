@@ -1,0 +1,33 @@
+<!-- wp:paragraph -->
+<p>On 7 December, a page called Interoperable Context published an open letter. It speaks for "the companies building agents and context systems", and under "Collaborators" it shows the logos of OpenAI, Notion, Microsoft and NVIDIA. It promises more support for the standards that let context move between agents (MCP, AGENTS.md, Agent Skills and Agent Plugins) and new standards where there are none.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The idea is good. The letter puts it like this: "Interoperable context gives customers the freedom to share their information across the AI tools they choose." Nobody wants to explain to every new tool how they work.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>What caught my eye are its examples: "a knowledge base shared across many agents; plugins, skills, and instructions reused from a single source in any agent; and documents and other artifacts that one agent creates and another can use." For an agent, context isn't just information. It's what it reads before it acts. Instructions reused from a single source are, by definition, instructions that several agents follow.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The letter looks after privacy: memories and conversation histories may stay inside each platform. It doesn't say who can write the shared context, and that's the question that matters. If one of your agents can write to a shared instructions folder, anything that manages to steer that agent can leave written instructions for all the others. That could be an instruction hidden in a web page, an issue or a file it reads.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>This isn't the future. It already happens on many computers. Grok Build (ex Cursor), Codex and Antigravity CLI read the same skills folder, ~/.agents/skills, and whatever is there, all three take as instructions. Since version 0.22, RosmarOps counts that folder for all three. If another agent can write to it, the report names that agent and says it "can rewrite your other agents' instructions".</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Interoperable context is coming, and it's good that it is. But every shared source is also a place where whoever writes affects everyone who reads. Before you connect one, it's worth knowing which of your agents can write to it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sources</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Interoperable Context, letter, 7-12-2026: <a href="https://interoperable-context.org/letter">https://interoperable-context.org/letter</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>RosmarOps v0.22.0, release notes: <a href="https://github.com/qtorb/rosmarops/releases/tag/v0.22.0">https://github.com/qtorb/rosmarops/releases/tag/v0.22.0</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
