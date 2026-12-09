@@ -127,6 +127,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-29-7-runner-credentials",
+      "version": "v0.29.7",
+      "date": "2026-12-08",
+      "category": "credentials",
+      "before": {
+        "en": "Before Qwen Code v0.29.7, the release notes listed no remote Docker control over SSH for the ephemeral runner manager.",
+        "es": "Antes de Qwen Code v0.29.7, las notas de versión no recogían el control de un Docker remoto por SSH en el gestor de ejecutores efímeros.",
+        "ca": "Abans de Qwen Code v0.29.7, les notes de versió no recollien el control d'un Docker remot per SSH al gestor d'executors efímers."
+      },
+      "after": {
+        "en": "From Qwen Code v0.29.7, the ephemeral runner manager can control a remote Docker daemon over SSH and keeps GitHub credentials out of child environments, according to the release notes.",
+        "es": "Desde Qwen Code v0.29.7, el gestor de ejecutores efímeros puede controlar un daemon de Docker remoto por SSH y deja las credenciales de GitHub fuera de los entornos hijos, según las notas de versión.",
+        "ca": "Des de Qwen Code v0.29.7, el gestor d'executors efímers pot controlar un daemon de Docker remot per SSH i deixa les credencials de GitHub fora dels entorns fills, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7",
+        "official": true,
+        "accessed_at": "2026-12-09"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-09",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

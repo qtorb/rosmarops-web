@@ -295,6 +295,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-opencode-2-5-0-mcp-pool",
+          "version": "v2.5.0",
+          "date": "2026-12-09",
+          "category": "mcp",
+          "before": {
+            "en": "Before OpenCode v2.5.0, each open directory opened its own connection to a remote MCP server, according to the release notes.",
+            "es": "Antes de OpenCode v2.5.0, cada directorio abierto abría su propia conexión a un servidor MCP remoto, según las notas de versión.",
+            "ca": "Abans d'OpenCode v2.5.0, cada directori obert obria la seva pròpia connexió a un servidor MCP remot, segons les notes de versió."
+          },
+          "after": {
+            "en": "From OpenCode v2.5.0, remote MCP servers share one connection across all open directories, and pool: false on a server turns that off, according to the release notes.",
+            "es": "Desde OpenCode v2.5.0, los servidores MCP remotos comparten una conexión entre todos los directorios abiertos, y pool: false en un servidor lo desactiva, según las notas de versión.",
+            "ca": "Des d'OpenCode v2.5.0, els servidors MCP remots comparteixen una connexió entre tots els directoris oberts, i pool: false en un servidor ho desactiva, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -1801,6 +1828,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-123-programmatic-tools",
+          "version": "1.0.123",
+          "date": "2026-12-08",
+          "category": "default_value",
+          "before": {
+            "en": "Before Copilot CLI 1.0.123, the changelog listed no programmatic tool calling setting.",
+            "es": "Antes de Copilot CLI 1.0.123, el changelog no recogía ningún ajuste de llamada programática a herramientas.",
+            "ca": "Abans de Copilot CLI 1.0.123, el changelog no recollia cap ajust de crida programàtica a eines."
+          },
+          "after": {
+            "en": "From Copilot CLI 1.0.123, programmatic tool calling can be turned on in /settings; it is off by default and applies after a restart, according to the changelog.",
+            "es": "Desde Copilot CLI 1.0.123, la llamada programática a herramientas se puede activar en /settings; viene desactivada por defecto y se aplica tras reiniciar, según el changelog.",
+            "ca": "Des de Copilot CLI 1.0.123, la crida programàtica a eines es pot activar a /settings; ve desactivada per defecte i s'aplica després de reiniciar, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -3885,6 +3939,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-05",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-340-google-login",
+          "version": "2.1.340",
+          "date": "2026-12-08",
+          "category": "credentials",
+          "before": {
+            "en": "Before Claude Code 2.1.340, the changelog listed no Google sign-in in /login for organizations that use Vertex AI.",
+            "es": "Antes de Claude Code 2.1.340, el changelog no recogía inicio de sesión con Google en /login para organizaciones que usan Vertex AI.",
+            "ca": "Abans de Claude Code 2.1.340, el changelog no recollia inici de sessió amb Google a /login per a organitzacions que fan servir Vertex AI."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.340, organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console sign in with Google in /login instead of the person's own gcloud credentials, according to the changelog.",
+            "es": "Desde Claude Code 2.1.340, las organizaciones que usan Vertex AI y se gestionan en la Enterprise Admin Console de Anthropic inician sesión con Google en /login en lugar de con las credenciales de gcloud de la persona, según el changelog.",
+            "ca": "Des de Claude Code 2.1.340, les organitzacions que fan servir Vertex AI i es gestionen a l'Enterprise Admin Console d'Anthropic inicien sessió amb Google a /login en lloc de fer-ho amb les credencials de gcloud de la persona, segons el changelog."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-340",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -6173,6 +6254,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-3-10-0-shell-rules",
+          "version": "3.10.0",
+          "date": "2026-12-08",
+          "category": "permissions",
+          "before": {
+            "en": "Before Kiro CLI 3.10.0, fewer shell commands were checked against the permission rules, according to the changelog.",
+            "es": "Antes de Kiro CLI 3.10.0, se contrastaban menos comandos de shell con las reglas de permisos, según el changelog.",
+            "ca": "Abans de Kiro CLI 3.10.0, es contrastaven menys ordres de shell amb les regles de permisos, segons el changelog."
+          },
+          "after": {
+            "en": "From Kiro CLI 3.10.0, more shell commands are checked against the permission rules and each MCP server has its own sign-in, according to the changelog.",
+            "es": "Desde Kiro CLI 3.10.0, se contrastan más comandos de shell con las reglas de permisos y cada servidor MCP tiene su propio inicio de sesión, según el changelog.",
+            "ca": "Des de Kiro CLI 3.10.0, es contrasten més ordres de shell amb les regles de permisos i cada servidor MCP té el seu propi inici de sessió, segons el changelog."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/cli/",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6264,7 +6372,35 @@
         "reviewed_at": "2026-11-20"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-autogen-python-1-27-0-mcp-labels",
+          "version": "python-1.27.0",
+          "date": "2026-12-08",
+          "category": "mcp",
+          "before": {
+            "en": "Before Microsoft Agent Framework python-1.27.0, the release notes listed no preservation of MCP server information-flow labels on generated tool results.",
+            "es": "Antes de Microsoft Agent Framework python-1.27.0, las notas de versión no recogían que se conservaran las etiquetas de flujo de información de los servidores MCP en los resultados de herramientas.",
+            "ca": "Abans de Microsoft Agent Framework python-1.27.0, les notes de versió no recollien que es conservessin les etiquetes de flux d'informació dels servidors MCP als resultats d'eines."
+          },
+          "after": {
+            "en": "From Microsoft Agent Framework python-1.27.0, generated tool results keep MCP server information-flow labels, and their restrictions persist across retries, persistence and replay, according to the release notes.",
+            "es": "Desde Microsoft Agent Framework python-1.27.0, los resultados de herramientas conservan las etiquetas de flujo de información de los servidores MCP, y sus restricciones se mantienen en reintentos, persistencia y repetición, según las notas de versión.",
+            "ca": "Des de Microsoft Agent Framework python-1.27.0, els resultats d'eines conserven les etiquetes de flux d'informació dels servidors MCP, i les seves restriccions es mantenen en reintents, persistència i repetició, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.27.0",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -6514,6 +6650,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-07",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-5-session-policy",
+          "version": "v2026.12.5",
+          "date": "2026-12-08",
+          "category": "permissions",
+          "before": {
+            "en": "Before OpenClaw v2026.12.5, the release notes did not say that direct Gateway requests, MCP Apps, ACP agents and phone-call tools follow the session's policies.",
+            "es": "Antes de OpenClaw v2026.12.5, las notas de versión no decían que las peticiones directas al Gateway, las MCP Apps, los agentes ACP y las herramientas de llamada sigan las políticas de la sesión.",
+            "ca": "Abans d'OpenClaw v2026.12.5, les notes de versió no deien que les peticions directes al Gateway, les MCP Apps, els agents ACP i les eines de trucada segueixin les polítiques de la sessió."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.5, direct Gateway requests, MCP Apps, ACP agents and phone-call tools respect the policies of the sessions and agents that use them, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.5, las peticiones directas al Gateway, las MCP Apps, los agentes ACP y las herramientas de llamada respetan las políticas de las sesiones y agentes que los usan, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.5, les peticions directes al Gateway, les MCP Apps, els agents ACP i les eines de trucada respecten les polítiques de les sessions i agents que les fan servir, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.5",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -6779,7 +6942,35 @@
         "reviewed_at": "2026-11-20"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-paradev-desktop-2-0-16-sazabi",
+          "version": "desktop-v2.0.16",
+          "date": "2026-12-08",
+          "category": "data_destination",
+          "before": {
+            "en": "Before Paradev desktop-v2.0.16, the release notes listed no Sazabi destination for the host service's Sentry envelopes.",
+            "es": "Antes de Paradev desktop-v2.0.16, las notas de versión no recogían ningún destino Sazabi para los sobres de Sentry del servicio host.",
+            "ca": "Abans de Paradev desktop-v2.0.16, les notes de versió no recollien cap destinació Sazabi per als sobres de Sentry del servei host."
+          },
+          "after": {
+            "en": "From Paradev desktop-v2.0.16, the host service requires a Sazabi DSN and sends every Sentry envelope to both Sentry and Sazabi, according to the release notes.",
+            "es": "Desde Paradev desktop-v2.0.16, el servicio host exige un DSN de Sazabi y envía cada sobre de Sentry tanto a Sentry como a Sazabi, según las notas de versión.",
+            "ca": "Des de Paradev desktop-v2.0.16, el servei host exigeix un DSN de Sazabi i envia cada sobre de Sentry tant a Sentry com a Sazabi, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.16",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -7203,6 +7394,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-07",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-29-7-runner-credentials",
+          "version": "v0.29.7",
+          "date": "2026-12-08",
+          "category": "credentials",
+          "before": {
+            "en": "Before Qwen Code v0.29.7, the release notes listed no remote Docker control over SSH for the ephemeral runner manager.",
+            "es": "Antes de Qwen Code v0.29.7, las notas de versión no recogían el control de un Docker remoto por SSH en el gestor de ejecutores efímeros.",
+            "ca": "Abans de Qwen Code v0.29.7, les notes de versió no recollien el control d'un Docker remot per SSH al gestor d'executors efímers."
+          },
+          "after": {
+            "en": "From Qwen Code v0.29.7, the ephemeral runner manager can control a remote Docker daemon over SSH and keeps GitHub credentials out of child environments, according to the release notes.",
+            "es": "Desde Qwen Code v0.29.7, el gestor de ejecutores efímeros puede controlar un daemon de Docker remoto por SSH y deja las credenciales de GitHub fuera de los entornos hijos, según las notas de versión.",
+            "ca": "Des de Qwen Code v0.29.7, el gestor d'executors efímers pot controlar un daemon de Docker remot per SSH i deixa les credencials de GitHub fora dels entorns fills, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.7",
+            "official": true,
+            "accessed_at": "2026-12-09"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-09",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

@@ -18,6 +18,34 @@
     "reviewed_at": "2026-11-20"
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-paradev-desktop-2-0-16-sazabi",
+      "version": "desktop-v2.0.16",
+      "date": "2026-12-08",
+      "category": "data_destination",
+      "before": {
+        "en": "Before Paradev desktop-v2.0.16, the release notes listed no Sazabi destination for the host service's Sentry envelopes.",
+        "es": "Antes de Paradev desktop-v2.0.16, las notas de versión no recogían ningún destino Sazabi para los sobres de Sentry del servicio host.",
+        "ca": "Abans de Paradev desktop-v2.0.16, les notes de versió no recollien cap destinació Sazabi per als sobres de Sentry del servei host."
+      },
+      "after": {
+        "en": "From Paradev desktop-v2.0.16, the host service requires a Sazabi DSN and sends every Sentry envelope to both Sentry and Sazabi, according to the release notes.",
+        "es": "Desde Paradev desktop-v2.0.16, el servicio host exige un DSN de Sazabi y envía cada sobre de Sentry tanto a Sentry como a Sazabi, según las notas de versión.",
+        "ca": "Des de Paradev desktop-v2.0.16, el servei host exigeix un DSN de Sazabi i envia cada sobre de Sentry tant a Sentry com a Sazabi, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.0.16",
+        "official": true,
+        "accessed_at": "2026-12-09"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-09",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": []
 }

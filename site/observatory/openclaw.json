@@ -127,6 +127,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-12-5-session-policy",
+      "version": "v2026.12.5",
+      "date": "2026-12-08",
+      "category": "permissions",
+      "before": {
+        "en": "Before OpenClaw v2026.12.5, the release notes did not say that direct Gateway requests, MCP Apps, ACP agents and phone-call tools follow the session's policies.",
+        "es": "Antes de OpenClaw v2026.12.5, las notas de versión no decían que las peticiones directas al Gateway, las MCP Apps, los agentes ACP y las herramientas de llamada sigan las políticas de la sesión.",
+        "ca": "Abans d'OpenClaw v2026.12.5, les notes de versió no deien que les peticions directes al Gateway, les MCP Apps, els agents ACP i les eines de trucada segueixin les polítiques de la sessió."
+      },
+      "after": {
+        "en": "From OpenClaw v2026.12.5, direct Gateway requests, MCP Apps, ACP agents and phone-call tools respect the policies of the sessions and agents that use them, according to the release notes.",
+        "es": "Desde OpenClaw v2026.12.5, las peticiones directas al Gateway, las MCP Apps, los agentes ACP y las herramientas de llamada respetan las políticas de las sesiones y agentes que los usan, según las notas de versión.",
+        "ca": "Des d'OpenClaw v2026.12.5, les peticions directes al Gateway, les MCP Apps, els agents ACP i les eines de trucada respecten les polítiques de les sessions i agents que les fan servir, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.5",
+        "official": true,
+        "accessed_at": "2026-12-09"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-09",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

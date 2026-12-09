@@ -157,6 +157,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-opencode-2-5-0-mcp-pool",
+      "version": "v2.5.0",
+      "date": "2026-12-09",
+      "category": "mcp",
+      "before": {
+        "en": "Before OpenCode v2.5.0, each open directory opened its own connection to a remote MCP server, according to the release notes.",
+        "es": "Antes de OpenCode v2.5.0, cada directorio abierto abría su propia conexión a un servidor MCP remoto, según las notas de versión.",
+        "ca": "Abans d'OpenCode v2.5.0, cada directori obert obria la seva pròpia connexió a un servidor MCP remot, segons les notes de versió."
+      },
+      "after": {
+        "en": "From OpenCode v2.5.0, remote MCP servers share one connection across all open directories, and pool: false on a server turns that off, according to the release notes.",
+        "es": "Desde OpenCode v2.5.0, los servidores MCP remotos comparten una conexión entre todos los directorios abiertos, y pool: false en un servidor lo desactiva, según las notas de versión.",
+        "ca": "Des d'OpenCode v2.5.0, els servidors MCP remots comparteixen una connexió entre tots els directoris oberts, i pool: false en un servidor ho desactiva, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.5.0",
+        "official": true,
+        "accessed_at": "2026-12-09"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-09",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

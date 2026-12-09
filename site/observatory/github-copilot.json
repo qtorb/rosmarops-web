@@ -235,6 +235,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-123-programmatic-tools",
+      "version": "1.0.123",
+      "date": "2026-12-08",
+      "category": "default_value",
+      "before": {
+        "en": "Before Copilot CLI 1.0.123, the changelog listed no programmatic tool calling setting.",
+        "es": "Antes de Copilot CLI 1.0.123, el changelog no recogía ningún ajuste de llamada programática a herramientas.",
+        "ca": "Abans de Copilot CLI 1.0.123, el changelog no recollia cap ajust de crida programàtica a eines."
+      },
+      "after": {
+        "en": "From Copilot CLI 1.0.123, programmatic tool calling can be turned on in /settings; it is off by default and applies after a restart, according to the changelog.",
+        "es": "Desde Copilot CLI 1.0.123, la llamada programática a herramientas se puede activar en /settings; viene desactivada por defecto y se aplica tras reiniciar, según el changelog.",
+        "ca": "Des de Copilot CLI 1.0.123, la crida programàtica a eines es pot activar a /settings; ve desactivada per defecte i s'aplica després de reiniciar, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-09"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-09",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

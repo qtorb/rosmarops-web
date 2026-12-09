@@ -389,6 +389,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-340-google-login",
+      "version": "2.1.340",
+      "date": "2026-12-08",
+      "category": "credentials",
+      "before": {
+        "en": "Before Claude Code 2.1.340, the changelog listed no Google sign-in in /login for organizations that use Vertex AI.",
+        "es": "Antes de Claude Code 2.1.340, el changelog no recogía inicio de sesión con Google en /login para organizaciones que usan Vertex AI.",
+        "ca": "Abans de Claude Code 2.1.340, el changelog no recollia inici de sessió amb Google a /login per a organitzacions que fan servir Vertex AI."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.340, organizations that use Vertex AI and are managed in Anthropic's Enterprise Admin Console sign in with Google in /login instead of the person's own gcloud credentials, according to the changelog.",
+        "es": "Desde Claude Code 2.1.340, las organizaciones que usan Vertex AI y se gestionan en la Enterprise Admin Console de Anthropic inician sesión con Google en /login en lugar de con las credenciales de gcloud de la persona, según el changelog.",
+        "ca": "Des de Claude Code 2.1.340, les organitzacions que fan servir Vertex AI i es gestionen a l'Enterprise Admin Console d'Anthropic inicien sessió amb Google a /login en lloc de fer-ho amb les credencials de gcloud de la persona, segons el changelog."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-340",
+        "official": true,
+        "accessed_at": "2026-12-09"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-09",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
