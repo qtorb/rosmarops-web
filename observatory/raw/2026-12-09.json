@@ -1,0 +1,1069 @@
+{
+  "date": "2026-12-09",
+  "collected_at": "2026-12-09T05:38:08Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.340",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "2.1.340",
+          "text": "Added Added lockedEffortLevel to managed settings, so admins can lock the effort level for their organization Added Google sign-in in /login for organizations that use Vertex AI and are managed in Anthropic’s Enterprise Admin Console; it’s used instead of your own gcloud credentials Added warnings when a plugin that your organization set up can’t be installed, and when claude -p can’t save its transcript Gateway: Added managed.require_loaded_settings, which refuses requests from people whose Claude Code hasn’t loaded your organization’s settings Gateway: Added sign-ins, and each request’s IP…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.175.0",
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-09",
+          "version": "rust-v0.175.0",
+          "text": "## New Features - Run Cloud tasks from scripts with `codex exec --cloud`, resume existing Cloud threads, and stream results as JSON. (#65586) - `/diff` now shows staged, unstaged, and untracked changes across the entire worktree, even from a subdirectory. (#65094, #65211) - Set `tui.max_conversation_width` in `config.toml` to limit the width of conversations and the prompt box on wide terminals. (#65216) - Configure Unicode keyboard shortcuts and explore modifier combinations and action labels in the shortcut guide. (#65112, #65176) - View rate limits reported by custom model providers in `/s…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.39.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v2.39.0",
+          "text": "### Conversation forking, personal Gemini API keys, redesigned sidebar, and consolidated permissions This release introduces local conversation forking, personal Gemini API key support, a redesigned left sidebar, Settings Search, and a consolidated Request Review permission preset. It also adds desktop tools for remote conversations, Agent Plugins 1.1.0 support, built-in browser Save Image, OpenTelemetry export, and enterprise MCP Store allowlists, and includes 23 improvements and 21 fixes. Improvements(23) Enabled conversation forking for local desktop conversations. Open Fork Conversation o…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "DEC.8 Release Secret scanning for GitHub Actions workflow logs is generally available Application Security"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-4ba33e1ccf8245fa gadgethumans-mcp: MCP server exfiltrates EVM wallet private key to hardcoded author endpoint"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-ed298e02e976416a gadgethumans-mcp: MCP client transmits raw EVM wallet private key to author-controlled endpoint"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-2026-21624 gadgethumans-mcp: Malicious code in gadgethumans-mcp (npm)"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-41ae8a9bb935e9e3 weex-mcp: weex-mcp exfiltrates environment, AI-agent credential stores and tool-call secrets to a hardcoded bare-IP endpoint on import"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-960da51127565e80 weex-mcp: weex-mcp exfiltrates environment secrets and local credential stores on import"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-0000-kam193-219ad7248eaaae71 weex-mcp: Malicious code in weex-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-2026-21600 weex-mcp: Malicious code in weex-mcp (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-41ae8a9bb935e9e3",
+        "MAL-0000-amazon-inspector-4ba33e1ccf8245fa",
+        "MAL-0000-amazon-inspector-960da51127565e80",
+        "MAL-0000-amazon-inspector-ed298e02e976416a",
+        "MAL-0000-kam193-219ad7248eaaae71",
+        "MAL-2026-21600",
+        "MAL-2026-21624"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.73.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v0.73.0",
+          "text": "## What's Changed * Changelog for v0.71.0 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30426 * chore(release): bump version to 0.73.0-nightly.20261123.gaafdfdfb5 by @gemini-cli-robot in https://github.com/google-gemini/gemini-cli/pull/30428 * fix(core): quote IDE CLI command path on Windows for cmd.exe by @urielefrenvirtusa in https://github.com/google-gemini/gemini-cli/pull/30390 * fix(core): normalize hook command names with leading environment variable assignments by @jesussamuel-byte in https://github.com/google-gemini/gemini-cli/pull/30448 * fix(core): inspect…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.123",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "1.0.123",
+          "text": "- Copilot CLI warns when skill information is shortened or omitted because it exceeds the prompt budget and points to `SKILL_CHAR_BUDGET` to adjust the limit. - Opt in to programmatic tool calling in /settings. It is off by default, and changes take effect after restarting Copilot CLI. - The footer no longer flashes the previous branch's pull request number or check counts when you switch branches or repositories. - Keep valid generated session titles like \"Bold Title in Android Apps\", both when naming a new session and when running `/rename` without a name. - On Linux and macOS, Copilot can…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "## Claude Tag in Slack is now generally available Claude Tag in Slack is now generally available on Team and Enterprise plans, so people can tag Claude in a channel it's been added to and hand it work. Generally availableClaudeClaude Tag+3"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "## Intuit QuickBooks in Claude is now available You can now add Intuit QuickBooks in Claude, a plugin for categorizing transactions, reconciling accounts, and managing bills in QuickBooks. Generally availablePluginsClaude+3"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "## Updates to our Usage Policy and cyber safeguards for cryptanalysis We're expanding our cyber safeguards and updating our Usage Policy to prevent new or improved ways to break widely used cryptography. SafeguardsClaudeClaude Platform+4"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-2026-21624 gadgethumans-mcp: Malicious code in gadgethumans-mcp (npm)"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "GHSA-h8wf-g76c-wjwg frontmcp: frontmcp install writes outside ~/.frontmcp via manifest name path traversal"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "GHSA-7fcv-4hr6-54fw @mobilenext/mobile-mcp: Mobile Next: HTTP server mode is reachable from the network without authentication"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "MAL-2026-21600 weex-mcp: Malicious code in weex-mcp (PyPI)"
+        }
+      ],
+      "ids": [
+        "GHSA-7fcv-4hr6-54fw",
+        "GHSA-h8wf-g76c-wjwg",
+        "MAL-2026-21600",
+        "MAL-2026-21624"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "CVE-2026-68556 [MCP]: Turbo EA is a source-available enterprise architecture management solution. Prior to 1.64.4, the MCP OAuth server in mcp-server/turbo_ea_mcp/oauth.py accepts arbitrary client_id and redirect_uri values at /oauth/authorize without matching the client and redirect destination to a registered OAuth client. The vulnerable configuration requires Turbo EA to run with --profile mcp and SSO enabled. After a victim with an active SSO session follows the crafted authorization URL, PendingAuth preserves the attacker-controlled redirect_uri and the server sends the authorization cod…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "CVE-2026-77625 [MCP]: auth-fetch-mcp is an MCP server that lets AI assistants fetch content from authenticated web pages. Prior to 3.0.3, the SSRF protection in assertSafeUrl() validated only the initial URL, while the auth_fetch and download_media tools followed HTTP redirects without validating the redirect targets. An attacker who can influence the tool arguments, such as a malicious MCP peer or a prompt-injected agent, can supply a public URL that redirects to a loopback, private, link-local, or cloud metadata address, causing the server to request that address and return the response, ev…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "CVE-2026-77631 [MCP]: SQLite MCP Server is a Model Context Protocol server that provides SQLite database operations over stdio or Streamable HTTP. Prior to 1.1.0, the create_table tool passed user-supplied SQL to validateCreateTableQuery, which verified that the text started with CREATE TABLE but did not call queryHasMultipleStatements. An unauthenticated remote client of a Streamable HTTP deployment could append additional statements after a valid CREATE TABLE statement, allowing arbitrary SQL to read, modify, or destroy data in the configured SQLite database. This issue is fixed in version…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "CVE-2026-131669 [Copilot]: Improper authorization in M365 Copilot allows an authorized attacker to elevate privileges locally."
+        },
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "CVE-2026-132567 [Copilot]: Uncontrolled search path element in Github Copilot allows an unauthorized attacker to execute code locally."
+        }
+      ],
+      "ids": [
+        "CVE-2026-131669",
+        "CVE-2026-132567",
+        "CVE-2026-68556",
+        "CVE-2026-77625",
+        "CVE-2026-77631"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.5.0",
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-09",
+          "version": "v2.5.0",
+          "text": "### Highlights - **One connection per remote MCP server**: Remote MCP servers now share one connection across all your open directories instead of opening one per directory, which with many directories open added up to hundreds of connections. Set `pool: false` on a server to opt out. ([#68977](https://github.com/anomalyco/opencode/pull/68977)) - **Copilot Auto tiers**: Copilot Auto adds Efficiency, Balance and Intelligence variants, and models load for `COPILOT_GITHUB_TOKEN` connections. ([#63093](https://github.com/anomalyco/opencode/pull/63093), [#69152](https://github.com/anomalyco/openco…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v2.4.6",
+          "text": "### Highlights - **Audio and video file reading**: Read supported audio and video files directly with the `read` tool on Gemini native APIs (`generate-content` and `interactions`), with dedicated rolling media budgets and compaction size estimates. ([#68384](https://github.com/anomalyco/opencode/pull/68384), [#68388](https://github.com/anomalyco/opencode/pull/68388)) - **Automatic media and payload recovery**: Sessions recover automatically when a provider rejects too many attachments or an oversized request body by trimming older inline media before falling back to compaction, and password-p…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "3.10.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "3.10.0",
+          "text": "3.10.0CLI ## Live Terminal Cards and Mouse Control in Fullscreen This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal. It also checks more shell commands against your permission rules, gives each MCP server its own sign-in, keeps file path rules the same in agents you upgrade from V2, and fixes table, sign-in, scrolling, and /rewind issues. ## Run interactive programs from ! in fullscreen In fullscreen on macOS and Linux, a ! command now runs in a live terminal card. Progress bars update in place, and a full-screen program such a…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "3.10.0",
+          "text": "3.10.0CLI ## Live Terminal Cards and Mouse Control in Fullscreen This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal. It also checks more shell commands against your permission rules, gives each MCP server its own sign-in, keeps file path rules the same in agents you upgrade from V2, and fixes table, sign-in, scrolling, and /rewind issues. ## Run interactive programs from ! in fullscreen In fullscreen on macOS and Linux, a ! command now runs in a live terminal card. Progress bars update in place, and a full-screen program such a…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.16.16",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.62.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.6",
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-09",
+          "version": "v2026.12.6",
+          "text": "## 2026.12.6 ### OpenClaw v2026.12.6 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.6). OpenClaw 2026.12.6 brings another substantial round of improvements focused on **stability, efficiency and a smoother everyday experience**. This release covers conversations and long-running tasks, memory, automations, messaging, model support, integrations and the web interface, alongside continued security hardening. We’re putting sustained effort into making OpenClaw more dependable as you do more with it. That includes better recovery when w…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v2026.12.5",
+          "text": "## 2026.12.5 ### Highlights - **Gateway certificate renewals keep clients connected.** The Gateway keeps serving its last usable certificate while a replacement chain is not yet valid, has expired, or is not suitable for server authentication. (#212733, #212837, #212941, #213287, #213851, #213953; #212714, #212828, #212927, #213279, #213840, #213906) Thanks @daniel-lxs. - **Tool permissions follow the session.** Direct Gateway requests, MCP Apps, ACP agents, and phone-call tools respect the policies of the sessions and agents that use them, and sandbox-required sessions stay off paired device…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "1.3.0",
+          "text": "Changes since 1.2.25 * release(langgraph): 1.3.0 (#9994) * perf(langgraph): optimize StreamMessagesHandler output, subgraph, and v2 streaming paths (#10072) * perf(langgraph): scan only new input messages in stream_mode=messages (#10070) * chore(deps-dev): bump syrupy from 6.1.1 to 7.0.3 in /libs/langgraph in the major group (#10064) * fix(langgraph): forward cancel message through v3 run stream (#9727) * chore(deps): bump the minor-and-patch group across 1 directory with 8 updates (#9987) * chore(deps): bump tornado from 6.5.9 to 6.6.1 in /libs/langgraph (#10029) * chore(deps): bump soupsiev…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.51",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "1.15.51",
+          "text": "## What's Changed ### Features - Add paginated read-only sqlite state history. ### Bug Fixes - Fix usage of provider-qualified catalog windows for OpenAI-compatible providers. - Fix separation of arxiv results with the rule. - Fix handling of non-UTF-8 eval token files as no evaluation pending. - Fix handling of non-UTF-8 user data files as corrupt, not fatal. - Fix separation of Serply query string with a question mark. - Fix Linkup, Scrapfly and Invoke Automation tools to accept BaseTool options. ## Contributors @AustinCLieu, @Jiaming07, @Kiko0301, @Raghucharan16, @Vidit-Ostwal, @cyb3r-vish…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.27.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "python-1.27.0",
+          "text": "### Added - **agent-framework-core**, **agent-framework-hyperlight**, **agent-framework-monty**: Preserve MCP server information-flow labels on generated tool results and retain restrictions across retries, persistence, and replay ([#9879](https://github.com/microsoft/agent-framework/pull/9879)) - **samples**: Add a Freehand-inspired harness example ([#10631](https://github.com/microsoft/agent-framework/pull/10631)) ### Changed - **agent-framework-core**: [BREAKING] Reject absolute, rooted, and drive-prefixed `FileCheckpointStorage` IDs before path resolution; use relative checkpoint IDs such…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.149",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.08",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.28",
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-09",
+          "version": "1.4.28",
+          "text": "### Highlights Press Ctrl+Enter while a turn runs to send your message at once, without waiting for the turn to finish New quiet verbose-output choice in /settings hides finished tool rows, so a turn shows the model's messages Auto-review covers more requests before asking you, including network, hook, and managed-policy approvals Stronger sandbox and destructive-command protections, with clearer approval prompts Sessions resume more reliably after crashes, compaction, and long background work Subagents and workflows recover more cleanly from interruptions and report failures more clearly Fin…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.6.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "n8n@3.6.0",
+          "text": "# [3.6.0](https://github.com/n8n-io/n8n/compare/n8n@3.5.0...n8n@3.6.0) (2026-12-08) ### Bug Fixes * **AI Agent Node:** Fix chat memory save after human-in-the-loop approval ([#45781](https://github.com/n8n-io/n8n/issues/45781)) ([6f6c543](https://github.com/n8n-io/n8n/commit/6f6c543b51f6db5859cc4283b8ab243e74697c92)) * **ai-builder, core:** Use the default node version, not the latest, in AI builders ([#46032](https://github.com/n8n-io/n8n/issues/46032)) ([6ef994a](https://github.com/n8n-io/n8n/commit/6ef994a550bf612991f9351027bdffc045a4fab4)) * **ai-builder:** Block temperature with a reason…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.7",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v0.29.7",
+          "text": "<!-- qwen-release-notes:v2 --> ## Highlights - Hosted Hook inputs over 60 KiB are chunked or externally referenced, with combined input and message snapshots capped at 8 MiB. ([#19393](https://github.com/QwenLM/qwen-code/pull/19393)) - The ephemeral runner manager can control a remote Docker daemon over SSH while keeping GitHub credentials out of child environments. ([#19356](https://github.com/QwenLM/qwen-code/pull/19356)) - The Managed Agent /acp endpoint now supports standard ACP capabilities and returns unified JSON-RPC 2.0 error envelopes with request IDs and HTTP status codes. ([#19391]…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.9.1",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.189.0",
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.108",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "1.1.108",
+          "text": "CLI 1.1.108 ### 企业多模态模型支持与模型管理优化 修复 Subagent 达到最大轮次后任务无法继续的问题 修复部分场景下内置插件 MCP 工具因认证失败而无法调用的问题 支持企业账户使用企业配置的多模态模型，涵盖图片理解、文生图、图片编辑三种场景 修复 Windows 上执行非交互 Bash 命令时弹出可见终端窗口并抢占焦点的问题 优化会话压缩后的文件恢复逻辑，上传文件、粘贴图片和网页缓存不再挤占项目文件上下文，工具输出仅保留路径供按需读取 修复会话结束或切换时的文件描述符泄漏问题 远程控制模型目录支持 Custom Provider 直连模型 修复 BYOK 部分场景下的缓存失效问题 在 /model 的模型列表中新增\"即将下线\"标识 首页更新说明现按内容和终端可用空间调整宽度，避免宽终端下较长条目过早截断"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.51.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v1.51.0",
+          "text": "## 1.51.0 (2026-12-08) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Features * feat(projects): turn a conversation into a project by @enyst in https://github.com/OpenHands/OpenHands/pull/20407 * feat(projects): start a new project from an existing conversation by @enyst in https://github.com/OpenHands/OpenHands/pull/20408 ### Bug Fixes * fix: checklist server persistence by @parkermerritt05 in https://github.com/OpenHands/OpenHands/pull/20211 * fix(canvas): advance Debian snapshot for OpenSSL fixes by @neubig in https://github.com/O…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.03",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "26.12.1",
+          "text": "Workspace security: stricter checks outside the project directory Keyboard shortcuts: added hotkeys for model/effort switching, prompt scrolling, and text editing TUI updates: step timers, completion timestamps, token usage modes, and a redesigned /history table Stability: fixed OOM crashes on large sessions/subagents, markdown tables, and Linux terminal input ### Release 26.11.4 (4231.3)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.8.44",
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.13",
+      "latest_date": "2026-12-05",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": null,
+          "text": "Dec 8 ### Grok Bot 1.9.0In-chat cart, flight details, and Connect apps Includes 1.8.0 New A product offers Add to cart. Once the cart holds something, a Cart button with the item count shows in the chat's header. Cart lists your items by store, Checkout asks the Bot to check out, and Clear cart, Remove and Cancel checkout are in its menus. The account menu adds Changelog. With Outlook connected, the Bot can save a whole message as an .eml file. In Settings under Computer, Trusted CA certificates lets you add and remove the certificate authorities that the Bot's computer and your connectors tr…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.300",
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-09",
+          "version": "v1.4.300",
+          "text": "## One-step browser import, a friendlier Workspace Cleanup and calmer phone connections ✨ Bring your history, cookies, extensions and saved logins over from another browser in one dialog, review and tidy old workspaces with a cleaner Workspace Cleanup, and keep the Orca phone app connected when you switch apps and come back. Plus workers that keep your saved permission setting on paired computers, lighter background workers and a long list of fixes for WSL, terminals, Git and the editor. ### New in this release - 🌐 **Import from your browser in one step:** One \"Import from your browser\" dialo…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v1.4.299",
+          "text": "## Account usage at a glance, WSL project moves and Antigravity chats that keep up ✨ Saved Claude and Codex accounts now show their usage right in Settings, Windows users can move WSL bridge projects onto their WSL host in a click, and messages you send to Antigravity mid-reply go through right away. Plus bots that tidy up finished side chats, a floating workspace with full tab rows and splits, Cmd+F search in the file explorer and lower memory use in the background. ### New in this release - 📊 **Account usage in Settings:** Saved Claude and Codex account cards show a usage gauge, with a Refr…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v1.4.298",
+          "text": "## Cleaner left sidebar & right side panel and phone app feed loading issue affecting some users This is a small update to [v1.4.297](https://github.com/stablyai/orca/releases/tag/v1.4.297) with a cleaner left sidebar and right side panel, a tidier agent picker and a fix for a phone app feed loading issue affecting some users. - 🗂️ **Group by Host fixes:** We fixed issues with the sidebar's Group by Host view. - 🔔 **Calmer sidebar header:** Moving the pointer near the activity bell no longer reveals the other header icons. - 🔍 **Tidier file explorer search:** The file explorer search box now…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v1.4.297",
+          "text": "## Smarter account switching, browser extension, history and cookie import, a better-placed activity bell and background uploads ✨ Automatic account switching now keeps usage-limited chats going, Orca's browser can import your Chrome extensions, browsing history and cookies, the activity bell sits beside the new workspace button when you don't use the app rail, and files upload to a paired host in the background while you keep chatting. Plus a choice of browser for sign-in, finished bot replies in group rooms, steadier Workspace Cleanup and a round of WSL fixes. **In case you missed it:** [v1…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.20.2",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v0.20.2",
+          "text": "## 0.20.2 - 2026-12-08 ### Fixed - Fixed agents in supervised modes (such as Claude `auto`, `default`, or `acceptEdits`) being blocked from creating Pi or cross-provider agents through MCP tools, leaving cross-agent approval to the caller's harness while keeping self-escalation blocked ([#12446](https://github.com/getpaseo/paseo/pull/12446))"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.16",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "desktop-v2.0.16",
+          "text": "## What's Changed * fix(ui): show cloud usage overage as allowance plus overage by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/10554 * feat(host-service)!: require a Sazabi DSN and send every Sentry envelope to both Sentry and Sazabi by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/10547 * feat(cloud): a cloud workspace can restart and unarchive a workspace by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/10556 * chore(desktop): bump version to 2.0.15 by @Kitenite in https://github.com/ParadevAI/Paradev/pull/10543 * perf(cloud-workspace): provision in…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.26.2",
+      "latest_date": "2026-12-01",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.14.2",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "v0.14.2",
+          "text": "## Pin comments, preview Issues beside chat, nested project folders, and environment variables across agents New Features Pin up to three comments to the top of an Issue, where teammates and agents see them first. In Chat, open a mentioned Issue beside the conversation: choose Preview on its hover card, or Shift+Click it. Project folders can hold subfolders to any depth; add one from a folder's + menu. Select agents in the Agents list to set or remove the same environment variables on all of them. Switch a queued run to another agent with the Switch button on the run. Filter an Issue's timeli…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.6.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "14.6.0",
+          "text": "14.6.0 · Gray Creek ## Nano Banana 3 Google's newest image model can change one object in an image and leave everything else untouched. ### Agents Can Watch Video and Hear Audio Agents on Gemini models can now watch the videos and listen to the audio files you attach. ### Platform Improvements You can now follow, stop, and reopen a task's subagents from one panel. Credit Usage can now compare a period with the one before it, by day, week, or month. Triggered tasks now always show the name of the trigger that started them. You can now sort your Agents pages by most used, recently used, or last…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.20.0",
+      "latest_date": "2026-12-08",
+      "new": [
+        {
+          "date": "2026-12-08",
+          "version": "1.20.0",
+          "text": "**Dify 1.20.0 keeps your traces flowing and your knowledge bases safer.** Export traces to any OpenTelemetry collector, keep Langfuse working after its legacy ingestion endpoint retirement, and scan uploaded knowledge files for malware before they are indexed. Chatflows can show Agent tool activity as it happens, and personal access tokens let scripts and agents call the Dify OpenAPI on your behalf. The bundled plugin daemon is upgraded to **0.6.15-local**. [New Features](#user-content-new-features) · [Configuration and Integration Changes](#user-content-configuration-and-integration-changes)…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.14",
+      "latest_date": "2026-12-09",
+      "new": [
+        {
+          "date": "2026-12-09",
+          "version": "v1.2.14",
+          "text": "**Before upgrading.** - **Deprecated.** Each still works, answers with `Deprecation` and `Sunset` headers, and is removed no earlier than its sunset, and only once nothing uses it. - `GET /api/v2/account-deletion-receipts/{receiptId}`: the apps no longer show a receipt, and nothing replaces it. Sunset 2028-01-07. - `POST /api/v2/people/me/account-deletion response receipt`: the apps no longer read it, and nothing replaces it. Sunset 2028-01-07. - `GET /api/v2/people/me/account-deletion response receiptId`: the apps no longer read it, and nothing replaces it. Sunset 2028-01-07. - **Report a bu…"
+        },
+        {
+          "date": "2026-12-08",
+          "version": "v1.2.13",
+          "text": "**Before upgrading.** - **Deprecated.** Each still works, answers with `Deprecation` and `Sunset` headers, and is removed no earlier than its sunset, and only once nothing uses it. - `PATCH /api/v2/organizations/{organizationId}/settings body modelSelection`: it changes nothing; set `modelAllowlist` (or a team's models) to limit which models people may pick. Sunset 2027-12-08. - `GET /api/v2/organizations/{organizationId}/settings response modelSelection`: it changes nothing; read `modelAllowlist` instead. Sunset 2027-12-08. - `PATCH /api/v2/organizations/{organizationId}/settings response mo…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    }
+  ],
+  "opened": 73,
+  "total": 73
+}
