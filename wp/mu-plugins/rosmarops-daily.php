@@ -22,6 +22,7 @@ const ROSMAROPS_DAILY_HOSTS = [
 	'help.make.com', 'multica.ai', 'lindy.ai', 'relevanceai.com', // F68-F71 (GTM-208)
 	'gumloop.com', // F72 (GTM-212); F73 Dify is on github.com
 	'docs.grok.com', // F46 Grok Bot: docs.x.ai answers 301 to docs.grok.com (GTM-263)
+	'workspaceupdates.googleblog.com', // F76 Google Workspace Updates (GTM-283)
 ];
 const ROSMAROPS_DAILY_PREFIX = ['en' => '/observatory/daily/', 'es' => '/es/observatorio/diario/', 'ca' => '/ca/observatori/diari/'];
 const ROSMAROPS_DAILY_FEED_ITEMS = 30;

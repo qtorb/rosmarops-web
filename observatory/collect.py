@@ -455,6 +455,7 @@ def index_entries(spec, since):
 
 
 CONTENT_NS = "{http://purl.org/rss/1.0/modules/content/}encoded"
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
 REPO_ADVISORIES = "https://api.github.com/repos/{repo}/security-advisories?state=published&per_page=20"
 
 
@@ -492,7 +493,10 @@ def repo_advisories(repo):
 def rss_entries(body):
     """Entries of an RSS 2.0 feed (GTM-158, Cursor's changelog since it dropped version numbers): one per <item>, dated
     by pubDate, titled by <title> (also used as its version label, since the feed has no versions), text from
-    content:encoded or description. A feed that declares a DOCTYPE or entities is refused, not parsed."""
+    content:encoded or description. A feed that declares a DOCTYPE or entities is refused, not parsed.
+
+    GTM-283 (F76 Google Workspace Updates): an Atom feed is read the same way, one per <entry>, dated by <published>
+    (or <updated>), text from <content> or <summary>."""
     if re.search(r"<!DOCTYPE|<!ENTITY", body[:4000], re.I):
         raise ReadError("feed declares a DOCTYPE or entities; not parsed")
     try:
@@ -507,6 +511,17 @@ def rss_entries(body):
             continue
         title = (it.findtext("title") or "").strip()
         body_html = it.findtext(CONTENT_NS) or it.findtext("description") or ""
+        text = " ".join(page_lines(body_html)) if body_html else ""
+        out.append({"date": date, "version": title[:60] or None, "title": title, "labels": [],
+                    "text": (title + ". " + text).strip()})
+    for it in root.iter(ATOM_NS + "entry"):
+        m = re.match(r"\d{4}-\d{2}-\d{2}", it.findtext(ATOM_NS + "published") or it.findtext(ATOM_NS + "updated") or "")
+        try:
+            date = datetime.date.fromisoformat(m.group(0)).isoformat()
+        except (AttributeError, ValueError):
+            continue
+        title = " ".join((it.findtext(ATOM_NS + "title") or "").split())
+        body_html = it.findtext(ATOM_NS + "content") or it.findtext(ATOM_NS + "summary") or ""
         text = " ".join(page_lines(body_html)) if body_html else ""
         out.append({"date": date, "version": title[:60] or None, "title": title, "labels": [],
                     "text": (title + ". " + text).strip()})

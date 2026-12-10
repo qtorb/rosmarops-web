@@ -43,6 +43,7 @@ ALLOWED_HOSTS = [
     "help.make.com", "multica.ai", "lindy.ai", "relevanceai.com",  # F68-F71 (GTM-208)
     "gumloop.com",  # F72 (GTM-212); F73 Dify is on github.com
     "docs.grok.com",  # F46 Grok Bot: docs.x.ai answers 301 to docs.grok.com (GTM-263)
+    "workspaceupdates.googleblog.com",  # F76 Google Workspace Updates (GTM-283)
 ]
 ID_RE = re.compile(r"MAL-\d{4}-\d+|GHSA(?:-[23456789cfghjmpqrvwx]{4}){3}|CVE-\d{4}-\d{4,}")
 VERSION_RE = re.compile(r"\d+(?:\.\d+)+")

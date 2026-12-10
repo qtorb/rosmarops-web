@@ -1291,6 +1291,20 @@
       "public_url": "https://github.com/raia-live/amfs/tags",
       "fragile": false,
       "notes": "GTM-260 (signed by Albert 01-12 06:03; kinds by the advisor 01-12 06:20). Read from the git tags vN.N.N: its GitHub releases stop at v0.2.0 while the tags go on (v0.3.0, v0.3.6), so the public link is the tags page."
+    },
+    {
+      "id": "F76",
+      "name": "Google Workspace: agents (Gemini agent, personal and coworker agents)",
+      "scope": "Gemini agent y minis (Google Workspace)",
+      "method": "changelog-web",
+      "read": {
+        "rss": "https://workspaceupdates.googleblog.com/feeds/posts/default?max-results=50",
+        "only_entries_with": "agent",
+        "match_summary": true
+      },
+      "public_url": "https://workspaceupdates.googleblog.com/",
+      "fragile": true,
+      "notes": "GTM-283 (signed by Albert 10-12; source chosen by the advisor 10-12 after the reading). Fragile: Google Workspace's general release-notes blog (Workspace Updates), not a changelog of the minis; Google has no official page that lists their changes by date. Fixed rule: only posts whose title contains «agent» (any case; it covers «Gemini agent», «personal and coworker agents» and «agentic»); the body does not count. Read from the blog's own Atom feed, post by post, because the page groups the posts by day and shows only the latest few. No agent file: it never gives items to the daily."
     }
   ]
 }
