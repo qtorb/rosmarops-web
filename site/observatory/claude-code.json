@@ -375,6 +375,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-341-headers-helper",
+      "version": "2.1.341",
+      "date": "2026-12-09",
+      "category": "credentials",
+      "before": {
+        "en": "Before Claude Code 2.1.341, the changelog listed no customHeadersHelper setting.",
+        "es": "Antes de Claude Code 2.1.341, el changelog no recogía ningún ajuste customHeadersHelper.",
+        "ca": "Abans de Claude Code 2.1.341, el changelog no recollia cap ajust customHeadersHelper."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.341, the customHeadersHelper setting runs a command that adds headers to model requests, for gateways that need a short-lived token, according to the changelog.",
+        "es": "Desde Claude Code 2.1.341, el ajuste customHeadersHelper ejecuta un comando que añade cabeceras a las peticiones al modelo, para pasarelas que necesitan un token de corta duración, según el changelog.",
+        "ca": "Des de Claude Code 2.1.341, l'ajust customHeadersHelper executa una ordre que afegeix capçaleres a les peticions al model, per a passarel·les que necessiten un token de curta durada, segons el changelog."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-341",
+        "official": true,
+        "accessed_at": "2026-12-10"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-10",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

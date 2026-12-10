@@ -262,6 +262,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-124-sandbox-platforms",
+      "version": "1.0.124",
+      "date": "2026-12-09",
+      "category": "sandbox",
+      "before": {
+        "en": "Before Copilot CLI 1.0.124, the changelog listed no way to set sandbox filesystem rules separately for each operating system.",
+        "es": "Antes de Copilot CLI 1.0.124, el changelog no recogía ninguna forma de fijar reglas de sistema de archivos del sandbox por separado para cada sistema operativo.",
+        "ca": "Abans de Copilot CLI 1.0.124, el changelog no recollia cap manera de fixar regles de sistema de fitxers del sandbox per separat per a cada sistema operatiu."
+      },
+      "after": {
+        "en": "From Copilot CLI 1.0.124, sandbox filesystem rules can be set separately for Windows, Linux and macOS with sandbox.userPolicy.filesystem.platforms, and remote MCP servers accept oauthScopes without an oauthClientId, according to the changelog.",
+        "es": "Desde Copilot CLI 1.0.124, las reglas de sistema de archivos del sandbox se pueden fijar por separado para Windows, Linux y macOS con sandbox.userPolicy.filesystem.platforms, y los servidores MCP remotos aceptan oauthScopes sin oauthClientId, según el changelog.",
+        "ca": "Des de Copilot CLI 1.0.124, les regles de sistema de fitxers del sandbox es poden fixar per separat per a Windows, Linux i macOS amb sandbox.userPolicy.filesystem.platforms, i els servidors MCP remots accepten oauthScopes sense oauthClientId, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-10"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-10",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

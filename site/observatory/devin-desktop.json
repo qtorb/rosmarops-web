@@ -100,6 +100,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-devin-desktop-3-17-16-session-title-hook",
+      "version": "v3.17.16",
+      "date": "2026-12-09",
+      "category": "hooks",
+      "before": {
+        "en": "Before v3.17.16, the changelog lists no SessionTitle hook event in Devin Desktop.",
+        "es": "Antes de v3.17.16, el changelog no recoge en Devin Desktop ningún evento de hook SessionTitle.",
+        "ca": "Abans de v3.17.16, el changelog no recull a Devin Desktop cap esdeveniment de hook SessionTitle."
+      },
+      "after": {
+        "en": "From v3.17.16, a SessionTitle hook event runs when a new session's generated title is ready, so hooks can change the title, according to the changelog.",
+        "es": "Desde v3.17.16, un evento de hook SessionTitle se ejecuta cuando el título generado de una sesión nueva está listo, y los hooks pueden cambiarlo, según el changelog.",
+        "ca": "Des de v3.17.16, un esdeveniment de hook SessionTitle s'executa quan el títol generat d'una sessió nova és a punt, i els hooks el poden canviar, segons el changelog."
+      },
+      "source": {
+        "url": "https://docs.devin.ai/desktop/changelog",
+        "official": true,
+        "accessed_at": "2026-12-10"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-10",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

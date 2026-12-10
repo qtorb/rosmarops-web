@@ -1858,6 +1858,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-124-sandbox-platforms",
+          "version": "1.0.124",
+          "date": "2026-12-09",
+          "category": "sandbox",
+          "before": {
+            "en": "Before Copilot CLI 1.0.124, the changelog listed no way to set sandbox filesystem rules separately for each operating system.",
+            "es": "Antes de Copilot CLI 1.0.124, el changelog no recogía ninguna forma de fijar reglas de sistema de archivos del sandbox por separado para cada sistema operativo.",
+            "ca": "Abans de Copilot CLI 1.0.124, el changelog no recollia cap manera de fixar regles de sistema de fitxers del sandbox per separat per a cada sistema operatiu."
+          },
+          "after": {
+            "en": "From Copilot CLI 1.0.124, sandbox filesystem rules can be set separately for Windows, Linux and macOS with sandbox.userPolicy.filesystem.platforms, and remote MCP servers accept oauthScopes without an oauthClientId, according to the changelog.",
+            "es": "Desde Copilot CLI 1.0.124, las reglas de sistema de archivos del sandbox se pueden fijar por separado para Windows, Linux y macOS con sandbox.userPolicy.filesystem.platforms, y los servidores MCP remotos aceptan oauthScopes sin oauthClientId, según el changelog.",
+            "ca": "Des de Copilot CLI 1.0.124, les regles de sistema de fitxers del sandbox es poden fixar per separat per a Windows, Linux i macOS amb sandbox.userPolicy.filesystem.platforms, i els servidors MCP remots accepten oauthScopes sense oauthClientId, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-10"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-10",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -3969,6 +3996,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-341-headers-helper",
+          "version": "2.1.341",
+          "date": "2026-12-09",
+          "category": "credentials",
+          "before": {
+            "en": "Before Claude Code 2.1.341, the changelog listed no customHeadersHelper setting.",
+            "es": "Antes de Claude Code 2.1.341, el changelog no recogía ningún ajuste customHeadersHelper.",
+            "ca": "Abans de Claude Code 2.1.341, el changelog no recollia cap ajust customHeadersHelper."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.341, the customHeadersHelper setting runs a command that adds headers to model requests, for gateways that need a short-lived token, according to the changelog.",
+            "es": "Desde Claude Code 2.1.341, el ajuste customHeadersHelper ejecuta un comando que añade cabeceras a las peticiones al modelo, para pasarelas que necesitan un token de corta duración, según el changelog.",
+            "ca": "Des de Claude Code 2.1.341, l'ajust customHeadersHelper executa una ordre que afegeix capçaleres a les peticions al model, per a passarel·les que necessiten un token de curta durada, segons el changelog."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-341",
+            "official": true,
+            "accessed_at": "2026-12-10"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-10",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5577,6 +5631,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-devin-desktop-3-17-16-session-title-hook",
+          "version": "v3.17.16",
+          "date": "2026-12-09",
+          "category": "hooks",
+          "before": {
+            "en": "Before v3.17.16, the changelog lists no SessionTitle hook event in Devin Desktop.",
+            "es": "Antes de v3.17.16, el changelog no recoge en Devin Desktop ningún evento de hook SessionTitle.",
+            "ca": "Abans de v3.17.16, el changelog no recull a Devin Desktop cap esdeveniment de hook SessionTitle."
+          },
+          "after": {
+            "en": "From v3.17.16, a SessionTitle hook event runs when a new session's generated title is ready, so hooks can change the title, according to the changelog.",
+            "es": "Desde v3.17.16, un evento de hook SessionTitle se ejecuta cuando el título generado de una sesión nueva está listo, y los hooks pueden cambiarlo, según el changelog.",
+            "ca": "Des de v3.17.16, un esdeveniment de hook SessionTitle s'executa quan el títol generat d'una sessió nova és a punt, i els hooks el poden canviar, segons el changelog."
+          },
+          "source": {
+            "url": "https://docs.devin.ai/desktop/changelog",
+            "official": true,
+            "accessed_at": "2026-12-10"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-10",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6278,6 +6359,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-1-7-2-variable-commands",
+          "version": "1.7.2",
+          "date": "2026-12-09",
+          "category": "permissions",
+          "before": {
+            "en": "Before Kiro IDE 1.7.2, the changelog listed no prompt before commands that set variables.",
+            "es": "Antes de Kiro IDE 1.7.2, el changelog no recogía ninguna pregunta antes de los comandos que fijan variables.",
+            "ca": "Abans de Kiro IDE 1.7.2, el changelog no recollia cap pregunta abans de les ordres que fixen variables."
+          },
+          "after": {
+            "en": "From Kiro IDE 1.7.2, Kiro asks before commands that set variables, and MCP servers that need a client secret can sign in, according to the changelog.",
+            "es": "Desde Kiro IDE 1.7.2, Kiro pregunta antes de los comandos que fijan variables, y los servidores MCP que necesitan un secreto de cliente pueden iniciar sesión, según el changelog.",
+            "ca": "Des de Kiro IDE 1.7.2, Kiro pregunta abans de les ordres que fixen variables, i els servidors MCP que necessiten un secret de client poden iniciar sessió, segons el changelog."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/",
+            "official": true,
+            "accessed_at": "2026-12-10"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-10",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -7261,6 +7369,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-1-109-plugin-rules",
+          "version": "1.1.109",
+          "date": "2026-12-09",
+          "category": "instructions",
+          "before": {
+            "en": "Before Qoder CLI 1.1.109, the changelog listed no loading of Rules from plugins.",
+            "es": "Antes de Qoder CLI 1.1.109, el changelog no recogía la carga de Rules desde plugins.",
+            "ca": "Abans de Qoder CLI 1.1.109, el changelog no recollia la càrrega de Rules des de plugins."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.1.109, Rules supplied by plugins are loaded, according to the changelog.",
+            "es": "Desde Qoder CLI 1.1.109, se cargan las Rules que aportan los plugins, según el changelog.",
+            "ca": "Des de Qoder CLI 1.1.109, es carreguen les Rules que aporten els plugins, segons el changelog."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/",
+            "official": true,
+            "accessed_at": "2026-12-10"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-10",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
