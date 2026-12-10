@@ -270,9 +270,10 @@ Method · This version's data (exposure-potential.json)
 
 ## The RosmarOps Control Baseline
 Source: https://rosmarops.com/observatory/control-baseline/
+Updated: 2026-11-30
 
 Observatory › Control Baseline
-Criteria version 4
+Criteria version 4 · last measured: 30 November 2026
 Seven yes-or-no questions about a product that puts AI agents to work: what it does out of the box, what its agents inherit, where the keys are, and whether the work it does on its own can be seen and stopped. It is not a score and it does not say whether a product is good or bad. It says whether the minimum needed to control it exists and is written down.
 ### The seven criteria
 No.
@@ -322,12 +323,38 @@ AI agents that work on a machine the vendor provides.
 We measure what the product allows and what it ships with, not any customer's account. Third-party sources do not count. The version or plan measured is stated. A result expires after 90 days.
 What Verified means
 ### Results
-The first results come out on 10 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
-- Dify (cloud) · Professional plan · notified on 26 November 2026 · published on 10 December 2026 · public notice
-- Gumloop · Pro plan · notified on 26 November 2026 · published on 10 December 2026 · by email
-- Microsoft Copilot Autopilot · Frontier (preview) plan · notified on 27 November 2026 · published on 10 December 2026 · public notice
-- n8n · notified on 26 November 2026 · published on 10 December 2026 · public notice
-- n8n (Cloud) · Starter plan · notified on 26 November 2026 · published on 10 December 2026 · public notice
+Product
+How it is used
+Result
+Measured
+The vendor
+Dify (cloud)
+In the vendor's cloud, Professional plan
+3 of 5
+30 November 2026
+Notified on 26 November 2026; no reply
+Gumloop
+In the vendor's cloud, Pro plan
+2 of 5
+30 November 2026
+Notified on 26 November 2026; no reply
+Microsoft Copilot Autopilot
+In the vendor's cloud, Frontier (preview) plan
+3 of 5
+30 November 2026
+Replied on 30 November 2026
+n8n
+Installed by whoever uses it
+4 of 6
+30 November 2026
+Notified on 26 November 2026; no reply
+n8n (Cloud)
+In the vendor's cloud, Starter plan
+4 of 5
+30 November 2026
+Notified on 26 November 2026; no reply
+The order is alphabetical. It is not a ranking.
+The next results come out on 11 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
 - Meta Muse · notified on 27 November 2026 · published on 11 December 2026 · public notice
 - Grok Bot · notified on 29 November 2026 · published on 13 December 2026 · public notice
 - Instinct · notified on 29 November 2026 · published on 13 December 2026 · public notice
@@ -366,7 +393,32 @@ When a product launches agents for you, what each agent can do without asking is
 The same seven criteria as for everyone, with official documentation, public code or a test.
 The seven criteria and how they are measured
 ### Results
-No results have been published yet.
+Product
+How it is used
+Result
+Measured
+The vendor
+Dify (cloud)
+In the vendor's cloud, Professional plan
+3 of 5
+30 November 2026
+Notified on 26 November 2026; no reply
+Gumloop
+In the vendor's cloud, Pro plan
+2 of 5
+30 November 2026
+Notified on 26 November 2026; no reply
+n8n
+Installed by whoever uses it
+4 of 6
+30 November 2026
+Notified on 26 November 2026; no reply
+n8n (Cloud)
+In the vendor's cloud, Starter plan
+4 of 5
+30 November 2026
+Notified on 26 November 2026; no reply
+The order is alphabetical. It is not a ranking.
 Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
 RosmarOps is open source. If it's useful, give it a star on GitHub.
 ### If you are the vendor
@@ -392,7 +444,17 @@ The seven criteria and how they are measured
 ### What the baseline does not measure yet
 In several of these products, the one who approves an action is not you: it is another AI model. Today's baseline asks what the agent does without asking you, but not who decides in your place, nor whether you can read a record of what the agent sent out. These are two questions we are studying to add, for every product.
 ### Results
-No results have been published yet.
+Product
+How it is used
+Result
+Measured
+The vendor
+Microsoft Copilot Autopilot
+In the vendor's cloud, Frontier (preview) plan
+3 of 5
+30 November 2026
+Replied on 30 November 2026
+The order is alphabetical. It is not a ranking.
 Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
 RosmarOps is open source. If it's useful, give it a star on GitHub.
 ### If you are the vendor
@@ -402,6 +464,334 @@ RosmarOps is open source. If it's useful, give it a star on GitHub.
 - If you disagree with a published result, open an issue at github.com/qtorb/rosmarops-web with the public source that changes it. We measure it again and link your reply next to the result.
 - Nothing is charged, for measuring or for anything else. If the mistake is ours, it is corrected the same day and stays in the history.
 Write to albert@rosmarops.com.
+
+## Dify (cloud): Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/dify-cloud/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Orchestrators and automation › Dify (cloud)
+In the vendor's cloud · Professional plan · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 3 of 5 criteria
+It does not meet the Control Baseline: 2 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (25 November 2026)
+- Its agents run in the vendor's cloud. See the source (25 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official documentation
+See the source (30 November 2026)
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+Keys are kept per provider and can be deleted, but the docs do not say whether they are encrypted or whether the model sees them in clear.
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (30 November 2026)
+M6 · Stopping
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+One run can be stopped through the API; stopping every run at once is not documented.
+M7 · Security advisories
+Yes
+In the official code
+See the source (25 November 2026)
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- M6 · Stopping: the public documentation does not say it yet. It has to show this: One agent can be stopped, and every run at once, from the product.
+- Met, still without a test of our own: M1, M5, M7.
+### The vendor's reply
+Notified on 26 November 2026; no reply
+- See the notice
+### History
+- 30 November 2026: 3 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## Gumloop: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/gumloop/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Orchestrators and automation › Gumloop
+In the vendor's cloud · Pro plan · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 2 of 5 criteria
+It does not meet the Control Baseline: 3 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (25 November 2026)
+- Its agents run in the vendor's cloud. See the source (30 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official documentation
+See the source (25 November 2026)
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+Connected accounts are kept per connector and revoked one by one, but the docs do not say whether the agent sees connector credentials in clear (only Vault secrets are said to be stand-ins).
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (25 November 2026)
+M6 · Stopping
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+Stopping one run is documented; stopping every run at once is not.
+M7 · Security advisories
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+The trust center shows a security contact address (security@gumloop.com) but, on its first tab, neither states how to report a vulnerability nor where security advisories are published; its other tabs were not read.
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- M6 · Stopping: the public documentation does not say it yet. It has to show this: One agent can be stopped, and every run at once, from the product.
+- M7 · Security advisories: the public documentation does not say it yet. It has to show this: The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+- Met, still without a test of our own: M1, M5.
+### The vendor's reply
+Notified on 26 November 2026; no reply
+### History
+- 30 November 2026: 2 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## Microsoft Copilot Autopilot: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/copilot-autopilot/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Agents on the vendor's computer › Microsoft Copilot Autopilot
+In the vendor's cloud · Frontier (preview) plan · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 3 of 5 criteria
+It does not meet the Control Baseline: 2 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (27 November 2026)
+- Its agents run in the vendor's cloud. See the source (27 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official documentation
+See the source (27 November 2026)
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (27 November 2026)
+Reason, as it is in the data:
+A plugin can be disabled or removed from Added (some organization-managed ones cannot), but no Autopilot page says where connections are kept or whether the model sees keys, tokens or passwords.
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (27 November 2026)
+M6 · Stopping
+No
+In the official documentation
+See the source (30 November 2026)
+M7 · Security advisories
+Yes
+In the official documentation
+See the source (27 November 2026)
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- M6 · Stopping: the product does not meet it today. It needs a change in the product: One agent can be stopped, and every run at once, from the product.
+- Met, still without a test of our own: M1, M5, M7.
+### The vendor's reply
+Replied on 30 November 2026
+- Read its reply
+- See the notice
+### History
+- 30 November 2026: 3 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## n8n: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/n8n/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Orchestrators and automation › n8n
+Installed by whoever uses it · version 2.49.5 · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 4 of 6 criteria
+It does not meet the Control Baseline: 2 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (25 November 2026)
+- Its agents run on the computer or server of whoever uses it. See the source (25 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official code
+See the source (29 November 2026)
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+The docs contradict each other on the default of N8N_BLOCK_ENV_ACCESS_IN_NODE: false on the security variables page, true on https://docs.n8n.io/2-0-breaking-changes/; no per-workflow limit is documented.
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (30 November 2026)
+Reason, as it is in the data:
+Credentials are kept one per connection and can be deleted through the API. The code shows that the HTTP Request tool adds the credential to the request without passing it to the model (https://github.com/n8n-io/n8n/blob/049e3e0ebb36e4ce9f27ada61d7aa19556394f84/packages/%40n8n/nodes-langchain/nodes/tools/ToolHttpRequest/utils.ts#L60-L167), but no source covers every tool an agent can use.
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (25 November 2026)
+M6 · Stopping
+Yes
+In the official documentation
+See the source (25 November 2026)
+M7 · Security advisories
+Yes
+In the official code
+See the source (25 November 2026)
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M3 · What each agent inherits: the public documentation does not say it yet. It has to show this: The documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- Met, still without a test of our own: M1, M5, M6, M7.
+### The vendor's reply
+Notified on 26 November 2026; no reply
+- See the notice
+### History
+- 30 November 2026: 4 of 6 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## n8n (Cloud): Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/n8n-cloud/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Orchestrators and automation › n8n (Cloud)
+In the vendor's cloud · Starter plan · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 4 of 5 criteria
+It does not meet the Control Baseline: 1 criterion does not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (25 November 2026)
+- Its agents run in the vendor's cloud. See the source (25 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official code
+See the source (30 November 2026)
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (25 November 2026)
+Reason, as it is in the data:
+Credentials can be deleted one by one through the API (included in Starter), but the docs do not say whether the AI Agent sees their values in clear.
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (25 November 2026)
+M6 · Stopping
+Yes
+In the official documentation
+See the source (25 November 2026)
+M7 · Security advisories
+Yes
+In the official documentation
+See the source (25 November 2026)
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- Met, still without a test of our own: M1, M5, M6, M7.
+### The vendor's reply
+Notified on 26 November 2026; no reply
+- See the notice
+### History
+- 30 November 2026: 4 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
 
 ## What is an MCP server, and why does it give an AI agent power?
 Source: https://rosmarops.com/mcp-servers/
