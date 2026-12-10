@@ -259,6 +259,60 @@ class ChangelogWeb(Base):
         self.assertTrue(r["opened"])
         self.assertTrue(any("404" in e for e in collect.API_ERRORS))
 
+    # GTM-283 (F76): Google Workspace Updates, read from the blog's Atom feed, post by post. Two posts on the same day:
+    # the page would give one entry for the day; the feed gives both, and only the one whose title says «agent» stays.
+    WORKSPACE_ATOM = """<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns='http://www.w3.org/2005/Atom'><title type='text'>Google Workspace Updates</title>
+<entry><id>1</id><published>2026-01-13T10:53:00.000-08:00</published><updated>2026-01-14T09:00:00.000-08:00</updated>
+<title type='text'>Take notes for me expands to 25 languages</title>
+<content type='html'>&lt;p&gt;Google Meet is expanding. An agent is mentioned only here, in the body.&lt;/p&gt;</content></entry>
+<entry><id>2</id><published>2026-01-13T08:10:00.000-08:00</published><updated>2026-01-13T08:10:00.000-08:00</updated>
+<title type='text'>Now in beta: personal and coworker
+ agents in Google Workspace</title>
+<content type='html'>&lt;p&gt;Admins can turn the beta on.&lt;/p&gt;&lt;p&gt;Rollout: gradual.&lt;/p&gt;</content></entry>
+<entry><id>3</id><published>2026-01-12T07:00:00.000-08:00</published><updated>2026-01-12T07:00:00.000-08:00</updated>
+<title type='text'>The Gemini Agent comes to Google Sheets</title><summary type='text'>Sheets gets it.</summary></entry>
+<entry><id>4</id><published>not a date</published><title type='text'>An agent post with no date</title></entry>
+<entry><id>5</id><published>2025-12-30T07:00:00.000-08:00</published><title type='text'>Agentic search in Drive</title>
+<content type='html'>&lt;p&gt;Older than L.&lt;/p&gt;</content></entry>
+</feed>"""
+
+    def test_workspace_updates_atom_feed_only_posts_about_agents(self):
+        f76 = src("F76")
+        self.assertEqual((f76["name"], f76["scope"], f76["method"], f76["fragile"]),
+                         ("Google Workspace: agents (Gemini agent, personal and coworker agents)",
+                          "Gemini agent y minis (Google Workspace)", "changelog-web", True))
+        self.assertEqual(f76["read"], {"rss": "https://workspaceupdates.googleblog.com/feeds/posts/default?max-results=50",
+                                       "only_entries_with": "agent", "match_summary": True})
+        self.assertEqual(f76["public_url"], "https://workspaceupdates.googleblog.com/")
+        self.assertTrue(daily_check.host_allowed(f76["public_url"]))
+        self.assertFalse((ROOT / "observatory" / "data" / "agents" / f"{f76['scope']}.json").is_file())  # no agent file
+        every = collect.rss_entries(self.WORKSPACE_ATOM)
+        self.assertEqual([(e["date"], e["title"]) for e in every], [
+            ("2026-01-13", "Take notes for me expands to 25 languages"),
+            ("2026-01-13", "Now in beta: personal and coworker agents in Google Workspace"),
+            ("2026-01-12", "The Gemini Agent comes to Google Sheets"),
+            ("2025-12-30", "Agentic search in Drive")])
+        with self.web({f76["read"]["rss"]: self.WORKSPACE_ATOM}):
+            r = collect.read_changelog_web(f76, L, TERMS)
+        self.assertTrue(r["opened"])
+        self.assertIsNone(r["reason"])
+        beta = "Now in beta: personal and coworker agents in Google Workspace"[:60]  # the label is the title, cut at 60
+        self.assertEqual((r["latest"], r["latest_date"]), (beta, "2026-01-13"))
+        self.assertEqual([(e["date"], e["version"]) for e in r["new"]], [
+            ("2026-01-13", beta), ("2026-01-12", "The Gemini Agent comes to Google Sheets")])
+        self.assertIn("Now in beta: personal and coworker agents in Google Workspace.", r["new"][0]["text"])
+        self.assertIn("Admins can turn the beta on.", r["new"][0]["text"])
+        self.assertIn("Sheets gets it.", r["new"][1]["text"])
+
+    def test_workspace_updates_with_no_post_about_agents_stays_open(self):
+        feed = self.WORKSPACE_ATOM.replace("agents in Google Workspace", "people in Google Workspace").replace("Gemini Agent", "Gemini app") \
+            .replace("An agent post", "A post").replace("Agentic", "Faster")
+        with self.web({src("F76")["read"]["rss"]: feed}):
+            r = collect.read_changelog_web(src("F76"), L, TERMS)
+        self.assertTrue(r["opened"])
+        self.assertEqual((r["new"], r["latest"], r["latest_date"]), ([], None, None))
+
     def test_rss_with_doctype_is_refused(self):
         with self.assertRaises(collect.ReadError):
             collect.rss_entries('<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "b">]><rss><channel></channel></rss>')
@@ -1029,17 +1083,19 @@ class SourcesFile(unittest.TestCase):
                          + ["F63", "F64", "F65", "F66", "F67"]  # GTM-191: the orchestrators
                          + ["F68", "F69", "F70", "F71"]  # GTM-208: Make, Multica, Lindy, Relevance AI
                          + ["F72", "F73"]  # GTM-212: Gumloop, Dify
-                         + ["F74", "F75"])  # GTM-260: OpenBot, SenseLab
+                         + ["F74", "F75"]  # GTM-260: OpenBot, SenseLab
+                         + ["F76"])  # GTM-283: Google Workspace Updates, only posts about agents
         for s in SOURCES["sources"]:
             self.assertEqual(set(s) - {"paused"}, {"id", "name", "scope", "method", "read", "public_url", "fragile", "notes"}, s["id"])
             self.assertIn(s["method"], collect.METHODS, s["id"])
-            self.assertEqual(s["fragile"], s["id"] in ("F8", "F19", "F43"), s["id"])
+            self.assertEqual(s["fragile"], s["id"] in ("F8", "F19", "F43", "F76"), s["id"])
             self.assertNotIn("raw.githubusercontent.com", s["public_url"], s["id"])
             if s["name"] not in ("Hermes Agent", "Muse Code", "n8n", "TRAE", "Qwen Code", "Kimi Code", "CodeBuddy", "Qoder CN",
                                  "Aider", "OpenHands", "Amp", "Warp", "Junie", "Kilo Code", "Comet", "Grok Build", "Grok Bot",
                                  "Grok Bot: xAI documentation index", "Grok Bot: Cursor API documentation",
                                  "Orca", "Paseo", "Claude Squad", "Paradev", "OpenAI Agents SDK",
-                                 "Make", "Multica", "Lindy", "Relevance AI", "Gumloop", "Dify", "OpenBot", "SenseLab") \
+                                 "Make", "Multica", "Lindy", "Relevance AI", "Gumloop", "Dify", "OpenBot", "SenseLab",
+                                 "Google Workspace: agents (Gemini agent, personal and coworker agents)") \
                     and not s["name"].startswith("Sandbox template: "):  # GTM-175: watch only, never in the daily
                 self.assertEqual(s["public_url"], checked[s["name"]], s["id"])
         self.assertEqual(len(set(SOURCES["scope_terms"])), len(SOURCES["scope_terms"]))
