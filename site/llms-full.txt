@@ -338,6 +338,11 @@ In the vendor's cloud, Pro plan
 2 of 5
 30 November 2026
 Notified on 26 November 2026; no reply
+Meta Muse
+In the vendor's cloud
+2 of 5
+27 November 2026
+Notified on 27 November 2026; no reply
 Microsoft Copilot Autopilot
 In the vendor's cloud, Frontier (preview) plan
 3 of 5
@@ -354,8 +359,7 @@ In the vendor's cloud, Starter plan
 30 November 2026
 Notified on 26 November 2026; no reply
 The order is alphabetical. It is not a ranking.
-The next results come out on 11 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
-- Meta Muse · notified on 27 November 2026 · published on 11 December 2026 · public notice
+The next results come out on 13 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
 - Grok Bot · notified on 29 November 2026 · published on 13 December 2026 · public notice
 - Instinct · notified on 29 November 2026 · published on 13 December 2026 · public notice
 - Paperclip · notified on 30 November 2026 · published on 14 December 2026 · public notice
@@ -449,6 +453,11 @@ How it is used
 Result
 Measured
 The vendor
+Meta Muse
+In the vendor's cloud
+2 of 5
+27 November 2026
+Notified on 27 November 2026; no reply
 Microsoft Copilot Autopilot
 In the vendor's cloud, Frontier (preview) plan
 3 of 5
@@ -593,6 +602,75 @@ Verified means passing every criterion that applies, each one with a test of our
 Notified on 26 November 2026; no reply
 ### History
 - 30 November 2026: 2 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## Meta Muse: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/meta-muse/
+Updated: 2026-11-27
+
+Observatory › Control Baseline › Agents on the vendor's computer › Meta Muse
+In the vendor's cloud · measured on 27 November 2026 · expires on 25 February 2027
+Result
+### 2 of 5 criteria
+It does not meet the Control Baseline: 3 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (27 November 2026)
+- Its agents run in the vendor's cloud. See the source (27 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+No answer
+In the official documentation
+See the source (27 November 2026)
+Reason, as it is in the data:
+The help pages describe two settings (Ask before some actions, Always ask) and say that by default Muse will not take many important actions, such as sending an email, without approval; they do not say which setting a new account starts with, nor which actions it takes without asking.
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+Yes
+In the official documentation
+See the source (27 November 2026)
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (27 November 2026)
+M6 · Stopping
+No answer
+In the official documentation
+See the source (27 November 2026)
+Reason, as it is in the data:
+The help page says you can ask Muse in the chat to undo or stop some actions, and that resetting Muse permanently deletes everything, active tasks included; stopping every run at once without deleting is not described.
+M7 · Security advisories
+No answer
+In the official documentation
+See the source (27 November 2026)
+Reason, as it is in the data:
+How to report a flaw is stated (vulnerability disclosure policy and the bug bounty program linked from the Muse safety page); where security advisories for Muse are published was not found.
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M1 · What it does out of the box: the public documentation does not say it yet. It has to show this: The official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.
+- M6 · Stopping: the public documentation does not say it yet. It has to show this: One agent can be stopped, and every run at once, from the product.
+- M7 · Security advisories: the public documentation does not say it yet. It has to show this: The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+- Met, still without a test of our own: M4, M5.
+### The vendor's reply
+Notified on 27 November 2026; no reply
+- See the notice
+### History
+- 27 November 2026: 2 of 5 (this one)
 ### The data
 - This result in JSON
 RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
