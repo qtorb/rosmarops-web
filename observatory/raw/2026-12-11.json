@@ -1,0 +1,1042 @@
+{
+  "date": "2026-12-11",
+  "collected_at": "2026-12-11T05:38:31Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.345",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "2.1.345",
+          "text": "Added Added a way to resume workflows that failed or that you stopped: press p in /workflows. Agents that had finished don’t run again Added Shift-click to select text in fullscreen mode without dragging. Click the start, then Shift-click the end. Works in terminals that pass Shift-clicks to Claude Code Added a notice for subscribers that fast mode draws from usage credits: at startup when it’s on, and in /fast Added automatic model switching for messages that safeguards flag as cryptanalysis: Fable 5.2 switches to Fable 5.1, and Opus 5.5 to Opus 5 Added Workforce Identity (Vertex AI) and Mic…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": false,
+      "reason": "new version without notes: rust-v0.177.1",
+      "latest": "rust-v0.177.1",
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": "rust-v0.177.1",
+          "text": "notes not available"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "rust-v0.177.0",
+          "text": "## New Features - Search installed ChatGPT plugins with `/plugins` in Cloud and mention them using autocomplete. (#66558, #66567, #66589) - Switch between conversations, side chats, and Command Center tasks while preserving live output and editor state. (#66555, #66565, #66586, #66599) - Use numeric counts such as `3w` and `2dd` in Vim mode, alongside new `P`, `X`, and `S` bindings. (#66562, #66588) - View automation review cards and task statuses in Dot conversations. (#66536) - Export OpenTelemetry signals through your managed gateway using existing credentials. (#66513) ## Bug Fixes - Ensu…"
+        },
+        {
+          "date": "2026-12-11",
+          "version": "rust-v0.176.1",
+          "text": "## Changelog Full Changelog: https://github.com/openai/codex/compare/rust-v0.176.0...rust-v0.176.1"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "rust-v0.176.0",
+          "text": "### Codex CLI 0.177.0 $ npm install -g @openai/codex@0.177.0 View details ## New Features Search installed ChatGPT plugins with /plugins in Cloud and mention them using autocomplete. (#66558, #66567, #66589) Switch between conversations, side chats, and Command Center tasks while preserving live output and editor state. (#66555, #66565, #66586, #66599) Use numeric counts such as 3w and 2dd in Vim mode, alongside new P, X, and S bindings. (#66562, #66588) View automation review cards and task statuses in Dot conversations. (#66536) Export OpenTelemetry signals through your managed gateway usin…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.39.0",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "DEC.10 Release GitHub Desktop 4.0: Copilot-assisted and per-account commits × Client Apps Copilot … +1"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-e53f638599207cce skillguard-scan: Malware in skillguard-scan"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "MAL-0000-kam193-1fa3bb768461ba8a zotero-mcp-server: Malicious code in zotero-mcp-server (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-0000-ghsa-malware-e53f638599207cce",
+        "MAL-0000-kam193-1fa3bb768461ba8a"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.73.0",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.124",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "## Accept artifact invites with your existing Claude account You can now accept an artifact invite with your existing Claude account, even if it was sent to an email address you don't use with Claude. ArtifactsClaudeIndividual"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "## Claude Duet is out of research preview Claude Duet, our proactive agent that checks connected tools like your email and calendar and picks up tasks without waiting to be asked, is out of research preview. Available on Pro, Max, Ultra, and Team plans. ClaudeClaude DuetIndividual+1"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": null,
+          "text": "MAL-2026-21772 skillguard-scan: Malicious code in skillguard-scan (npm)"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "MAL-2026-21771 zotero-mcp-server: Malicious code in zotero-mcp-server (PyPI)"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "GHSA-8hwc-9vw4-p6q9 hermes-agent: Hermes Agent Messaging gateway: any allowed chat user could run host shell commands through /goal gate add"
+        }
+      ],
+      "ids": [
+        "GHSA-8hwc-9vw4-p6q9",
+        "MAL-2026-21771",
+        "MAL-2026-21772"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": null,
+          "text": "CVE-2026-150030 [MCP]: Postiz lets members approve OAuth applications, such as automation tools and MCP clients, which then act on the organization through the public API. The backend accepted such a token as long as it had not been revoked, and gave it administrator rights in the organization regardless of the role of the member who approved it. It did not check whether that member was still part of the organization, and removing a member did not revoke the tokens they had approved. A member who was removed or disabled could therefore keep using a token they had approved, with administrator…"
+        },
+        {
+          "date": "2026-12-11",
+          "version": null,
+          "text": "CVE-2026-123885 [Claude Code]: Starting Spring Boot applications in Spring Tools with live information mode enabled makes the running application vulnerable to JMX-based remote code execution. It affects the live information feature in all environments (Eclipse, VS Code, Theia, Cursor) except the recently introduced extension for Claude Code. Affected versions: - Spring Tools for Eclipse: 5.4.1 and earlier - Spring Tools for VSCode / Cursor / Theia: 2.4.1 and earlier"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-149043 [MCP]: A vulnerability was determined in maoxiaoke mcp-media-processor up to 1.0.8. Affected is an unknown function of the file src/index.ts of the component Image Processing Tools. This manipulation of the argument outputFilename causes os command injection. It is possible to launch the attack on the local host. The exploit has been publicly disclosed and may be utilized. The project was informed of the problem early through an issue report but has not responded yet."
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-149044 [MCP]: A security flaw has been discovered in ckvv mcp-server-music up to 0.0.2. Affected by this issue is the function osascript of the file src/music.ts of the component play-music Tool. Performing a manipulation of the argument Name results in os command injection. The attack needs to be approached locally. The exploit has been released to the public and may be used for attacks. The pull request to fix this issue awaits acceptance."
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-149279 [MCP]: The URI of every registered resource template in the Quarkus MCP server (io.quarkiverse.mcp:quarkus-mcp-server-core) is compiled into a regular expression in which each template variable becomes an unanchored ([^/]+) capture group and the surrounding literals are spliced in verbatim. When a client sends a resources/read request, the requested URI is matched against each template in turn. For a template whose variables are separated by a literal other than /, such as file:///{a}-{b}-{c}-{d}-{e}, the resulting pattern allows every variable to end at any occurrence of the…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-149482 [MCP]: ServiceStack.AI.Chat from 10.1.0 before 10.6.0 contains a path traversal vulnerability in ChatAppData.GetCachePath that lets authenticated users escape the cache directory. Attackers can request /~cache/ with an encoded ..%2f tail or submit ../ cache references to read other users' files, including provider credentials and MCP client configuration."
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-147818 [MCP]: Open-Generative-AI desktop (Electron) through build 2.1.0, prior to commit 33a4c53, contains a DOM-based cross-site scripting vulnerability that allows an attacker controlling or intercepting the configured Wan2GP MCP server to inject unescaped progress status strings into the generate button's innerHTML in VideoStudio.js and ImageStudio.js, executing in the renderer due to the absence of a Content Security Policy. Attackers can leverage the injected script to invoke the preload wan2gp generate bridge with an arbitrary absolute file path, exploiting weak validation in i…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-67532 [MCP]: FrontMCP is a TypeScript-first framework for the Model Context Protocol. Prior to 1.5.4, verifyTransparentToken() in libs/auth/src/jwks/jwks.service.ts decoded the unverified JWT iss claim and appended it to the allowed issuers passed to jwtVerify, making issuer validation accept any claim on a token signed by a configured JWKS key. session:verify in libs/sdk/src/auth/flows/session.verify.flow.ts accepted successful transparent-mode verification, and the transparent-mode flow did not validate JWT aud. This allowed a token issued for another service using the same identit…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-87001 [MCP]: OpenLore analyzes source repositories and generates OpenSpec specifications. Prior to 2.1.8, the openlore generate command sends raw analyzed-repository content to the Stage-3 extraction call, accepts an attacker-influenced ExtractedService.domain value, and passes it through OpenSpecFormatGenerator into OpenSpecWriter without traversal sanitization or project-root confinement. An operator who runs the LLM-backed generation command against a malicious repository can therefore be induced to write partially attacker-controlled Markdown outside the target project, while the…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-87007 [MCP]: fastCRW is a fast, lightweight Rust web scraper, crawler, and search API with an MCP server for AI agents. Prior to 0.30.0, crw-server applies crw_core::url_safety only to the caller-supplied URL before a request with renderJs:true enters the Chrome or LightPanda CDP rendering tiers in crates/crw-renderer/src/cdp.rs. The shared Page.navigate path then permits browser-followed redirects, script-driven navigations, and in-page requests to proceed without another destination check, so a caller can pivot a self-hosted deployment to private, loopback, or link-local services a…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-85991 [MCP]: deja-vu is a local memory and search tool for coding-agent session histories. Prior to 0.13.0, backupOnce and writeIfChanged in cmd/deja/install.go create credentials-bearing agent configuration backups and new configuration files with mode 0644, allowing other local users on multi-user Unix systems to read secrets stored in MCP environment blocks. Separately, resumeCommand, runResume, and formatResumeCommand in cmd/deja/resume.go accept transcript-controlled session identifiers without validation, allowing whitespace or shell metacharacters to add harness arguments unde…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "CVE-2026-116611 [Cursor]: A flaw was found in the VMnc video decoder (vmncdec) in GStreamer's gst-plugins-bad package. When a specially crafted VMnc media stream changes its pixel format after a cursor has been displayed, the decoder fails to reinitialize the cursor image buffers to match the new format. This causes the renderer to read beyond the allocated cursor buffer during subsequent frame rendering. An attacker who convinces a user to open a crafted VMnc media file or stream can cause adjacent heap memory contents to appear in the decoded video output (information disclosure) or crash t…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-116611",
+        "CVE-2026-123885",
+        "CVE-2026-147818",
+        "CVE-2026-149043",
+        "CVE-2026-149044",
+        "CVE-2026-149279",
+        "CVE-2026-149482",
+        "CVE-2026-150030",
+        "CVE-2026-67532",
+        "CVE-2026-85991",
+        "CVE-2026-87001",
+        "CVE-2026-87007"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.5.1",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "3.10.2",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "3.10.2",
+          "text": "3.10.2CLI ## Steering Size Warnings and Quicker Typed Text This release marks oversized steering files in /context show and shows typed text sooner at the end of the prompt. It also has kiro-cli crew download the Kiro Crew installer itself over HTTPS, and fixes Windows clipboard and startup, sign-in, /settings, mouse, and shell command issues. Improvements Fixes"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "3.10.0",
+          "text": "## Live Terminal Cards and Mouse Control in Fullscreen This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal. It also checks more shell commands against your permission rules, gives each MCP server its own sign-in, keeps file path rules the same in agents you upgrade from V2, and fixes table, sign-in, scrolling, and /rewind issues. ## Run interactive programs from ! in fullscreen In fullscreen on macOS and Linux, a ! command now runs in a live terminal card. Progress bars update in place, and a full-screen program such as the page…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "3.10.2",
+          "text": "3.10.2CLI ## Steering Size Warnings and Quicker Typed Text This release marks oversized steering files in /context show and shows typed text sooner at the end of the prompt. It also has kiro-cli crew download the Kiro Crew installer itself over HTTPS, and fixes Windows clipboard and startup, sign-in, /settings, mouse, and shell command issues. Improvements Fixes"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "3.10.0",
+          "text": "## Live Terminal Cards and Mouse Control in Fullscreen This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal. It also checks more shell commands against your permission rules, gives each MCP server its own sign-in, keeps file path rules the same in agents you upgrade from V2, and fixes table, sign-in, scrolling, and /rewind issues. ## Run interactive programs from ! in fullscreen In fullscreen on macOS and Linux, a ! command now runs in a live terminal card. Progress bars update in place, and a full-screen program such as the page…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.17.16",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.63.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "## Sessions & Workspace ### Game controllers in the Computer viewer The Computer viewer can now use connected game controllers with the session machine. Up to four controllers are forwarded as separate controllers with rumble feedback, and a Game controllers menu identifies Xbox, PlayStation, Nintendo, and other controllers so each one can be turned on or off for the session. ### Markdown file previews match GitHub Markdown files opened in the session workspace now render with GitHub-style formatting, including inline HTML, images, links, code blocks, and relative file references. ## Devin Re…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.8",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "v2026.12.8",
+          "text": "## 2026.12.8 ### OpenClaw v2026.12.8 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.8). OpenClaw 2026.12.8 is a patch release focused on reliability and stability across native apps, updates, models, and the Web UI. It also cleans up security, messaging, plugin, and automation issues. **Release scale:** 115 pull requests, 29 direct commits, and 37 contributors. #### Web UI - Fixes Control UI chat tabs freezing at full CPU and dropping the Gateway connection by upgrading to stable Solid 2.0.5, while also keeping plugin shelf cards in…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.2",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "1.3.2",
+          "text": "Changes since 1.3.1 * fix(langgraph): bump TranscriptChannel's version on unchanged writes (#10106) * fix(langgraph): require langgraph-sdk 0.4.16 or newer (#10107) * release(checkpoint-sqlite): 3.2.0 (#10104) * release(checkpoint-postgres): 3.3.0 (#10105) * feat(langgraph): wire TranscriptChannel into Pregel (#10097) * fix(deps): replace orjson with meteorjson in the Python SDK and stores (#10101) * release(langgraph): 1.3.2 (#10100) * fix(langgraph): make subgraph drains safe to resume (#10088) * chore(deps-dev): bump the minor-and-patch group across 1 directory with 2 updates (#10087) * fe…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "1.3.1",
+          "text": "Changes since 1.3.0 * release(langgraph): 1.3.1 (#10096) * perf(langgraph): avoid copying already-stamped message writes (#10080) * perf(langgraph): maintain message ID index across supersteps (#10071) * test(langgraph): pin message id behavior on langchain-core 1.9 (#10084)"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.51",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.27.0",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.150",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.10",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.28",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.6.1",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "n8n@3.6.1",
+          "text": "## [3.6.1](https://github.com/n8n-io/n8n/compare/n8n@3.6.0...n8n@3.6.1) (2026-12-10) ### Bug Fixes * **core:** Warn at startup when endpoint paths overlap ([#46873](https://github.com/n8n-io/n8n/issues/46873)) ([e21a27b](https://github.com/n8n-io/n8n/commit/e21a27b73d69f8a4d3a49a0c7639d0122166a0a3)) * **editor:** Collapse resolved rules in the migration report by default ([#46703](https://github.com/n8n-io/n8n/issues/46703)) ([decb781](https://github.com/n8n-io/n8n/commit/decb781403f4e6ead783094166c150ae41125652)) <!-- This is an auto-generated description by cubic. --> <a href=\"https://cubic…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.9",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "v0.29.9",
+          "text": "<!-- qwen-release-notes:v2 --> ## Highlights - Web Shell now warns about low or critical disk space for the daemon data directory, local workspaces, and temp directory, checked every 30 seconds. ([#19842](https://github.com/QwenLM/qwen-code/pull/19842)) - Sessions gain server-owned recencyAt ordering across Serve, SDK, and Web Shell, with capability-gated sortBy recencyAt while updatedAt behavior stays unchanged. ([#19539](https://github.com/QwenLM/qwen-code/pull/19539)) - Workspaces can declare exact extension selections and enabled states in .qwen/extensions.json, with CLI install, link, to…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.10.0",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "@moonshot-ai/kimi-code@2.10.0",
+          "text": "### Minor Changes - [#4845](https://github.com/MoonshotAI/kimi-code/pull/4845) [`827dc5f`](https://github.com/MoonshotAI/kimi-code/commit/827dc5f507be6660e63b772b3d28fa64bbedfea2) Thanks [@sailist](https://github.com/sailist)! - Remove global full-text search (`/api/v1/search` and its config keys are no longer available) and replace the minidb session index with a single backend built on Node.js `node:sqlite` that falls back to reading session files directly when unavailable. - [#5722](https://github.com/MoonshotAI/kimi-code/pull/5722) [`dc4014a`](https://github.com/MoonshotAI/kimi-code/commi…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.0",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "v2.191.0",
+          "text": "# 🚀 CodeBuddy Code v2.191.0 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.0 Agent SDK JSv0.3.312 Agent SDK Pythonv0.3.311 ## ✨ 新功能 ### 模型配置可覆盖插件 现在可以通过模型配置为 Harness / served 会话启停已安装插件并下发参数。 切换模型后在下一轮应用新配置。 切到未配置的模型时恢复用户插件状态，不改写用户设置。 ### ACP 提交键幂等补发 本地会话支持通过 ACP v2 提交键补发输入。 断线或进程重启后，已记录的输入返回原消息 ID。 同一次提交只会执行一次，避免重复执行。 ### 限频错误透传授权信息 限频 / 免费额度用完的错误会将服务端新增的显示类型、重置时间与额度信息透传给客户端，便于界面直接展示授权引导。 ## 🔧 改进优化 子代理强制继承主会话模型：在子代理配置或 Agent 工具参数中设置 \"inherit\"，即可让子代理强制继承主会话当前模型，并随 /model 切换同步生效。 工具搜索精排：使用新的判断模型对候选工具做精排，最多 128 个候选，其余保持原序，精排失败时回退原检索结果。 资料库保存顺序更合理：新产物优先保存到主关联资料库，主位置不可写时依次尝试其他关联位置，全部不可写才使用「我的资料」；已有节点覆…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.110",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "1.1.110",
+          "text": "CLI 1.1.110 ### MCP 稳定性与配置问题修复 修复执行 /mcp reload 后，通过 --mcp-config 或环境变量传入的 MCP 配置丢失的问题 优化 MCP 服务说明的注入方式，减少上下文占用 修复配置为 AlwaysLoad 的 MCP 工具在首个模型请求后才被发现时导致的缓存失效问题 修复 BYOK 模型列表的权限过滤问题，确保仅展示当前账号有权使用的模型 产品问题反馈确认页新增诊断包上传说明 修复 settingSources 排除项目级配置后，仍加载项目级 MCP 配置的问题 修复 Rules 目录存在循环符号链接时会话中断的问题，异常路径现在会被跳过 修复 SDK 和 ACP 模式下项目级 MCP 自动断开的问题"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.53.0",
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": "v1.53.0",
+          "text": "## 1.53.0 (2026-12-11) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Features * feat(automations): Edit and delete custom event sources in Automate by @DevinVinson in https://github.com/OpenHands/OpenHands/pull/20455 ### Bug Fixes * fix(digitalocean): keep sign-in text buttons readable on hover in light themes by @enyst in https://github.com/OpenHands/OpenHands/pull/20556 * fix(agents): keep LLM names clear of the Default radio on phones by @enyst in https://github.com/OpenHands/OpenHands/pull/20555 * fix: Gate unified Agents UI on r…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "v1.52.0",
+          "text": "## 1.52.0 (2026-12-10) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Features * feat(conversation): filter, group and attribute the conversations shared with a team org (OHE-4254) by @hieptl in https://github.com/OpenHands/OpenHands/pull/20316 * feat(sidebar): start a new conversation in a new or the same workspace of a sandbox (OHE-4322) by @hieptl in https://github.com/OpenHands/OpenHands/pull/20320 * feat(settings): consolidate agent setup on Agents page by @malhotra5 in https://github.com/OpenHands/OpenHands/pull/19129 * feat(fea…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": null,
+          "text": "### Amp at Honeycomb Since moving its agents to the cloud, Honeycomb ships faster and its engineers work on changes together. Now it’s reconsidering practices built for the world before agents, like human review and local development. ## Notes → RSS"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.03",
+      "latest_date": "2026-12-03",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.8.44",
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.304",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "v1.4.304",
+          "text": "## Automatic account switching for Codex and Antigravity terminals, bots on their own model, and default hosts for worktrees ✨ 🔀 **Big one from [v1.4.302](https://github.com/stablyai/orca/releases/tag/v1.4.302), earlier today: switch agents in the middle of a chat.** Move a conversation from Claude to Codex, Antigravity or any installed agent and keep going. New here: automatic account switching for Codex and Antigravity terminals, a model and effort for every bot, and a default host for new worktrees. ### New in this release - 🔄 **Automatic account switching now covers Codex and Antigravity…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.21.0",
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": "v0.21.0",
+          "text": "## 0.21.0 - 2026-12-11 - **Redesigned mobile sidebar:** The mobile sidebar scrolls as one list with bigger floating capsule controls at the bottom for Search, Settings, More, and long-press `+` recent projects. A calmer top header puts the Paseo lockup alongside one-tap Display and Hosts controls, and native phones get a full-screen Command Center and snappier Settings transitions. ([#12668](https://github.com/getpaseo/paseo/pull/12668), [#12855](https://github.com/getpaseo/paseo/pull/12855), [#12870](https://github.com/getpaseo/paseo/pull/12870), [#12872](https://github.com/getpaseo/paseo/pu…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.16",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.27.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.14.3",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-04",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.7.0",
+      "latest_date": "2026-12-10",
+      "new": [
+        {
+          "date": "2026-12-10",
+          "version": "14.7.0",
+          "text": "14.7.0 · Kootenay Bay ## Archive Agents, Skills, Artifacts, and Tasks You can now archive agents, skills, artifacts, and tasks instead of deleting them, and restore them later. ### Personal Proxies for the Agent Browser On Enterprise, agents can now browse over your own network, so sites are less likely to flag them as bots. Learn more ### Improved Workforce Atlas Enterprise admins can now open any agent in Workforce Atlas to see who uses it, which models and triggers it runs on, and the conversation behind each task. ### Bring Your Own Baseten Key Organization admins can now add a company ke…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.20.0",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.16",
+      "latest_date": "2026-12-11",
+      "new": [
+        {
+          "date": "2026-12-11",
+          "version": "v1.2.16",
+          "text": "**Before upgrading.** - **Upgrade from 1.2.14 straight to 1.2.16; skip 1.2.15.** 1.2.15 stopped starting on a database that holds an imported memory twice, which a move between OpenBot installations could leave behind. 1.2.16 runs the same twenty-one migrations as 1.2.15 (see its notes below, `0242` to `0262`), and first keeps one memory of each such pair, forgetting the copies the way a person forgets a memory, so the person's memory shows each one once. An installation where 1.2.15 stopped carries on from where it stopped. No downtime: servers roll one by one. As for every upgrade that chan…"
+        },
+        {
+          "date": "2026-12-10",
+          "version": "v1.2.15",
+          "text": "**Before upgrading.** - **Twenty-one migrations and no downtime.** The database goes from `0241_bot_browser_sign_ins_backfill`, where 1.2.14 left it, to `0262_chief_of_staff_why`. Every one leaves a database that 1.2.14's server still works against, so servers roll one by one and 1.2.14 keeps serving while they do: - `0242_assistant_imports`: four new tables for imports from other assistants. - `0243_personal_memories_imported_index`: a new unique index on personal memories, built concurrently, for memories brought in by an import. - `0244_skill_files`: a new table for the files of an uploade…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Simplifying agent access while keeping organizations in cont",
+      "latest_date": "2026-11-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    }
+  ],
+  "opened": 73,
+  "total": 74
+}
