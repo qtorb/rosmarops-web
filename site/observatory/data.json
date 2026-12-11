@@ -4023,6 +4023,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-345-sandbox-exclusions",
+          "version": "2.1.345",
+          "date": "2026-12-10",
+          "category": "sandbox",
+          "before": {
+            "en": "Before Claude Code 2.1.345, the changelog listed no managed setting that limits sandbox command exclusions to admins.",
+            "es": "Antes de Claude Code 2.1.345, el changelog no recogía ningún ajuste gestionado que limite a los administradores las exclusiones de comandos del sandbox.",
+            "ca": "Abans de Claude Code 2.1.345, el changelog no recollia cap ajust gestionat que limiti als administradors les exclusions d'ordres del sandbox."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.345, the managed setting sandbox.allowManagedExcludedCommandsOnly makes admins the only ones who can exclude commands from the sandbox, according to the changelog.",
+            "es": "Desde Claude Code 2.1.345, el ajuste gestionado sandbox.allowManagedExcludedCommandsOnly hace que solo los administradores puedan excluir comandos del sandbox, según el changelog.",
+            "ca": "Des de Claude Code 2.1.345, l'ajust gestionat sandbox.allowManagedExcludedCommandsOnly fa que només els administradors puguin excloure ordres del sandbox, segons el changelog."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-345",
+            "official": true,
+            "accessed_at": "2026-12-11"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-11",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -6011,6 +6038,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-gumloop-14-7-0-baseten-key",
+          "version": "14.7.0",
+          "date": "2026-12-10",
+          "category": "credentials",
+          "before": {
+            "en": "Before Gumloop 14.7.0, the changelog listed no way for organization admins to add a company Baseten key.",
+            "es": "Antes de Gumloop 14.7.0, el changelog no recogía ninguna forma de que los administradores de la organización añadieran una clave de Baseten de la empresa.",
+            "ca": "Abans de Gumloop 14.7.0, el changelog no recollia cap manera que els administradors de l'organització afegissin una clau de Baseten de l'empresa."
+          },
+          "after": {
+            "en": "From Gumloop 14.7.0, organization admins can add a company Baseten key so open models run on the organization's own account, according to the changelog.",
+            "es": "Desde Gumloop 14.7.0, los administradores de la organización pueden añadir una clave de Baseten de la empresa para que los modelos abiertos se ejecuten en la cuenta propia de la organización, según el changelog.",
+            "ca": "Des de Gumloop 14.7.0, els administradors de l'organització poden afegir una clau de Baseten de l'empresa perquè els models oberts s'executin al compte propi de l'organització, segons el changelog."
+          },
+          "source": {
+            "url": "https://gumloop.com/changelog",
+            "official": true,
+            "accessed_at": "2026-12-11"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-11",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7399,6 +7453,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-1-110-project-mcp",
+          "version": "1.1.110",
+          "date": "2026-12-10",
+          "category": "mcp",
+          "before": {
+            "en": "Before Qoder CLI 1.1.110, project-level MCP configuration still loaded when settingSources left out project settings, according to the changelog.",
+            "es": "Antes de Qoder CLI 1.1.110, la configuración MCP del proyecto se seguía cargando cuando settingSources excluía los ajustes del proyecto, según el changelog.",
+            "ca": "Abans de Qoder CLI 1.1.110, la configuració MCP del projecte es continuava carregant quan settingSources excloïa els ajustos del projecte, segons el changelog."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.1.110, project-level MCP configuration no longer loads when settingSources leaves out project settings, according to the changelog.",
+            "es": "Desde Qoder CLI 1.1.110, la configuración MCP del proyecto ya no se carga cuando settingSources excluye los ajustes del proyecto, según el changelog.",
+            "ca": "Des de Qoder CLI 1.1.110, la configuració MCP del projecte ja no es carrega quan settingSources exclou els ajustos del projecte, segons el changelog."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/",
+            "official": true,
+            "accessed_at": "2026-12-11"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-11",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7556,6 +7637,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-29-9-extensions-file",
+          "version": "v0.29.9",
+          "date": "2026-12-10",
+          "category": "config_path_or_format",
+          "before": {
+            "en": "Before Qwen Code v0.29.9, the release notes listed no workspace file for declaring selected and enabled extensions.",
+            "es": "Antes de Qwen Code v0.29.9, las notas de versión no recogían ningún fichero del espacio de trabajo para declarar las extensiones seleccionadas y activadas.",
+            "ca": "Abans de Qwen Code v0.29.9, les notes de versió no recollien cap fitxer de l'espai de treball per declarar les extensions seleccionades i activades."
+          },
+          "after": {
+            "en": "From Qwen Code v0.29.9, a workspace can declare its selected and enabled extensions in .qwen/extensions.json, according to the release notes.",
+            "es": "Desde Qwen Code v0.29.9, un espacio de trabajo puede declarar sus extensiones seleccionadas y activadas en .qwen/extensions.json, según las notas de versión.",
+            "ca": "Des de Qwen Code v0.29.9, un espai de treball pot declarar les seves extensions seleccionades i activades a .qwen/extensions.json, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9",
+            "official": true,
+            "accessed_at": "2026-12-11"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-11",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

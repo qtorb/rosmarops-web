@@ -443,6 +443,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-345-sandbox-exclusions",
+      "version": "2.1.345",
+      "date": "2026-12-10",
+      "category": "sandbox",
+      "before": {
+        "en": "Before Claude Code 2.1.345, the changelog listed no managed setting that limits sandbox command exclusions to admins.",
+        "es": "Antes de Claude Code 2.1.345, el changelog no recogía ningún ajuste gestionado que limite a los administradores las exclusiones de comandos del sandbox.",
+        "ca": "Abans de Claude Code 2.1.345, el changelog no recollia cap ajust gestionat que limiti als administradors les exclusions d'ordres del sandbox."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.345, the managed setting sandbox.allowManagedExcludedCommandsOnly makes admins the only ones who can exclude commands from the sandbox, according to the changelog.",
+        "es": "Desde Claude Code 2.1.345, el ajuste gestionado sandbox.allowManagedExcludedCommandsOnly hace que solo los administradores puedan excluir comandos del sandbox, según el changelog.",
+        "ca": "Des de Claude Code 2.1.345, l'ajust gestionat sandbox.allowManagedExcludedCommandsOnly fa que només els administradors puguin excloure ordres del sandbox, segons el changelog."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-345",
+        "official": true,
+        "accessed_at": "2026-12-11"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-11",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

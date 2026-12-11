@@ -183,6 +183,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-1-110-project-mcp",
+      "version": "1.1.110",
+      "date": "2026-12-10",
+      "category": "mcp",
+      "before": {
+        "en": "Before Qoder CLI 1.1.110, project-level MCP configuration still loaded when settingSources left out project settings, according to the changelog.",
+        "es": "Antes de Qoder CLI 1.1.110, la configuración MCP del proyecto se seguía cargando cuando settingSources excluía los ajustes del proyecto, según el changelog.",
+        "ca": "Abans de Qoder CLI 1.1.110, la configuració MCP del projecte es continuava carregant quan settingSources excloïa els ajustos del projecte, segons el changelog."
+      },
+      "after": {
+        "en": "From Qoder CLI 1.1.110, project-level MCP configuration no longer loads when settingSources leaves out project settings, according to the changelog.",
+        "es": "Desde Qoder CLI 1.1.110, la configuración MCP del proyecto ya no se carga cuando settingSources excluye los ajustes del proyecto, según el changelog.",
+        "ca": "Des de Qoder CLI 1.1.110, la configuració MCP del projecte ja no es carrega quan settingSources exclou els ajustos del projecte, segons el changelog."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/",
+        "official": true,
+        "accessed_at": "2026-12-11"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-11",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

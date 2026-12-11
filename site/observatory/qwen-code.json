@@ -154,6 +154,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-29-9-extensions-file",
+      "version": "v0.29.9",
+      "date": "2026-12-10",
+      "category": "config_path_or_format",
+      "before": {
+        "en": "Before Qwen Code v0.29.9, the release notes listed no workspace file for declaring selected and enabled extensions.",
+        "es": "Antes de Qwen Code v0.29.9, las notas de versión no recogían ningún fichero del espacio de trabajo para declarar las extensiones seleccionadas y activadas.",
+        "ca": "Abans de Qwen Code v0.29.9, les notes de versió no recollien cap fitxer de l'espai de treball per declarar les extensions seleccionades i activades."
+      },
+      "after": {
+        "en": "From Qwen Code v0.29.9, a workspace can declare its selected and enabled extensions in .qwen/extensions.json, according to the release notes.",
+        "es": "Desde Qwen Code v0.29.9, un espacio de trabajo puede declarar sus extensiones seleccionadas y activadas en .qwen/extensions.json, según las notas de versión.",
+        "ca": "Des de Qwen Code v0.29.9, un espai de treball pot declarar les seves extensions seleccionades i activades a .qwen/extensions.json, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9",
+        "official": true,
+        "accessed_at": "2026-12-11"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-11",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
