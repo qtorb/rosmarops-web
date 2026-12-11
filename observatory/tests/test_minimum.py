@@ -190,34 +190,42 @@ class Published(unittest.TestCase):
         Meta Muse stays on 11-12.
         GTM-257: the reviewed results of 30-11 (CTO-81) supersede the earlier files, which stay on disk; a file corrected
         before its publish_after never comes out (minimum.superseded_before_publication). Paperclip was notified again on
-        30-11 and moves to 14-12."""
+        30-11 and moves to 14-12.
+        GTM-284: the Gemini minis of Google Workspace, an agent on the vendor's computer measured and notified on 10-12,
+        are published on 24-12-2026."""
         res = minimum.load()
         first = ["dify-cloud", "gumloop", "n8n", "n8n-cloud"]
         second = ["copilot-autopilot", "meta-muse"]
         third = ["grok-bot-cloud", "instinct"]
         fourth = ["paperclip"]
+        fifth = ["gemini-minis"]
         on_disk = sorted(r["candidate"]["id"] for _, r in res)
-        self.assertEqual(sorted(set(on_disk)), sorted(first + second + third + fourth))
+        self.assertEqual(sorted(set(on_disk)), sorted(first + second + third + fourth + fifth))
         n8n = sorted((r for _, r in res if r["candidate"]["id"] == "n8n"), key=lambda r: r["measured_at"])
         self.assertEqual([(r["measured_at"], r["supersedes"]) for r in n8n],
                          [("2026-11-25", ""), ("2026-11-29", "2026-11-25"), ("2026-11-30", "2026-11-29")])
         shown = minimum.shown(res)
         # one file per candidate is left: the latest; meta-muse has only its file of 27-11
-        self.assertEqual(sorted(r["candidate"]["id"] for _, r in shown), sorted(first + second + third + fourth))
-        self.assertEqual({r["measured_at"] for _, r in shown if r["candidate"]["id"] != "meta-muse"}, {"2026-11-30"})
+        self.assertEqual(sorted(r["candidate"]["id"] for _, r in shown), sorted(first + second + third + fourth + fifth))
+        self.assertEqual({r["measured_at"] for _, r in shown if r["candidate"]["id"] not in ["meta-muse"] + fifth},
+                         {"2026-11-30"})
         after = {r["candidate"]["id"]: r["vendor"]["publish_after"] for _, r in shown}
         self.assertEqual({after[i] for i in first + ["copilot-autopilot"]}, {"2026-12-10"})
         self.assertEqual(after["meta-muse"], "2026-12-11")
         self.assertEqual({after[i] for i in third}, {"2026-12-13"})
         self.assertEqual(after["paperclip"], "2026-12-14")
+        self.assertEqual(after["gemini-minis"], "2026-12-24")
         self.assertEqual(minimum.published(res, "2026-12-09"), {})
         self.assertEqual(sorted(minimum.published(res, "2026-12-10")), sorted(first + ["copilot-autopilot"]))
         self.assertEqual(sorted(minimum.published(res, "2026-12-11")), sorted(first + second))
         self.assertEqual(sorted(minimum.published(res, "2026-12-12")), sorted(first + second))
         self.assertEqual(sorted(minimum.published(res, "2026-12-13")), sorted(first + second + third))
         self.assertEqual(sorted(minimum.published(res, "2026-12-14")), sorted(first + second + third + fourth))
+        self.assertEqual(sorted(minimum.published(res, "2026-12-23")), sorted(first + second + third + fourth))
+        self.assertEqual(sorted(minimum.published(res, "2026-12-24")),
+                         sorted(first + second + third + fourth + fifth))
         fam = {i: minimum.family_of(r, minimum.families())["id"] for i, r in ((r["candidate"]["id"], r) for _, r in res)}
-        self.assertEqual({fam[i] for i in second + third}, {"agents-on-the-vendors-computer"})
+        self.assertEqual({fam[i] for i in second + third + fifth}, {"agents-on-the-vendors-computer"})
         self.assertEqual({fam[i] for i in first}, {"orchestrators-and-automation"})
 
 

@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "criteria_version": 4,
+  "candidate": {
+    "id": "gemini-minis",
+    "name": "Google Workspace Gemini agent minis (personal and coworker agents)"
+  },
+  "kind": "hosted_agent",
+  "tested_plan": "Preview, organizations headquartered in the United States",
+  "measured_at": "2026-12-10",
+  "expires_at": "2027-03-10",
+  "measured_by": "rosmarops",
+  "reviewed_by": "cto",
+  "reviewed_at": "2026-12-10",
+  "applies": {
+    "third_party_agents": {
+      "value": "no",
+      "evidence_url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "accessed_at": "2026-12-10"
+    },
+    "runs_on": {
+      "value": "vendor_cloud",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/safeguards-and-access-scopes-for-agents",
+      "accessed_at": "2026-12-10"
+    }
+  },
+  "criteria": [
+    {
+      "id": "M1",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/safeguards-and-access-scopes-for-agents",
+      "accessed_at": "2026-12-10",
+      "unknown_reason": "The help pages say which Workspace actions ask for approval, but not whether commands in the agent's cloud computer ask (the activity log lists \"Run Bash command\"), and they disagree on browsing: the announcement says web browsing runs in isolated sandboxes, the limitations page lists browser and computer use as currently unsupported."
+    },
+    {
+      "id": "M2",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M3",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M4",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/custom-agent-limitations-and-known-issues",
+      "accessed_at": "2026-12-10",
+      "unknown_reason": "Connector traffic goes through an agent gateway and sign-in needs user approval, but no page that could be read says where connector tokens are kept, whether they can be revoked one by one, or whether the model sees them."
+    },
+    {
+      "id": "M5",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/manage-custom-agents",
+      "accessed_at": "2026-12-10",
+      "unknown_reason": "Agents run scheduled and email-triggered tasks; the admin pages let you suspend, delete or pause data access for a whole agent, but do not describe listing and turning off its tasks one by one."
+    },
+    {
+      "id": "M6",
+      "result": "no",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/p/gemini-agent-beta",
+      "accessed_at": "2026-12-10"
+    },
+    {
+      "id": "M7",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://bughunters.google.com/report",
+      "accessed_at": "2026-12-10",
+      "unknown_reason": "How to report a flaw is stated (Google Bug Hunters); a fixed place where security advisories for Workspace agents are published was not found. The Gemini Enterprise security bulletins cover the Cloud platform, not Workspace."
+    }
+  ],
+  "met": 0,
+  "total": 5,
+  "passes": false,
+  "vendor": {
+    "notified_at": "2026-12-10",
+    "notified_via": "github_issue",
+    "publish_after": "2026-12-24",
+    "reply": "none",
+    "reply_at": "",
+    "notice_url": "https://github.com/qtorb/rosmarops/issues/213"
+  },
+  "supersedes": ""
+}
