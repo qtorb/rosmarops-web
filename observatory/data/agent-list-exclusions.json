@@ -151,17 +151,32 @@
   },
   {
     "page": "site/index.html",
-    "contains": "Claude Code, Codex, Grok Build, Gemini: see what they can do on your computer.",
-    "reason": "Home header (GTM-261, signed by Albert 01-12): its h1 names four agents as examples; not a list of agents RosmarOps scores or detects."
+    "contains": "Out of the box, Claude Code, Codex, Grok Build and Gemini CLI read the files in your projects without asking you",
+    "reason": "Home header (GTM-286, signed by Albert 12-12): its h1 names four agents as examples of what they read as they come; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "site/index.html",
+    "contains": "Claude Code, Codex, Grok Build and Gemini CLI read your project files without asking",
+    "reason": "Home meta description and JSON-LD (GTM-286, signed by Albert 12-12): the same four agents as the h1, as examples; not a list of agents RosmarOps scores or detects."
   },
   {
     "page": "site/es/index.html",
-    "contains": "Claude Code, Codex, Grok Build, Gemini: mira qué pueden hacer en tu ordenador.",
-    "reason": "Home header (GTM-261, signed by Albert 01-12): its h1 names four agents as examples; not a list of agents RosmarOps scores or detects."
+    "contains": "Tal como vienen, Claude Code, Codex, Grok Build y Gemini CLI leen los ficheros de tus proyectos sin preguntarte",
+    "reason": "Home header (GTM-286, signed by Albert 12-12): its h1 names four agents as examples of what they read as they come; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "site/es/index.html",
+    "contains": "Claude Code, Codex, Grok Build y Gemini CLI leen los ficheros de tus proyectos sin preguntar",
+    "reason": "Home meta description and JSON-LD (GTM-286, signed by Albert 12-12): the same four agents as the h1, as examples; not a list of agents RosmarOps scores or detects."
   },
   {
     "page": "site/ca/index.html",
-    "contains": "Claude Code, Codex, Grok Build, Gemini: mira què poden fer al teu ordinador.",
-    "reason": "Home header (GTM-261, signed by Albert 01-12): its h1 names four agents as examples; not a list of agents RosmarOps scores or detects."
+    "contains": "Tal com vénen, Claude Code, Codex, Grok Build i Gemini CLI llegeixen els fitxers dels teus projectes sense preguntar-te",
+    "reason": "Home header (GTM-286, signed by Albert 12-12): its h1 names four agents as examples of what they read as they come; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "site/ca/index.html",
+    "contains": "Claude Code, Codex, Grok Build i Gemini CLI llegeixen els fitxers dels teus projectes sense preguntar",
+    "reason": "Home meta description and JSON-LD (GTM-286, signed by Albert 12-12): the same four agents as the h1, as examples; not a list of agents RosmarOps scores or detects."
   }
 ]

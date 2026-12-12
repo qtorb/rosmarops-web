@@ -194,6 +194,7 @@ Signed by Albert on 01-12, with the second adjustment from block 306; brief in v
 - **Styles:** the `GTM-261` block in each home's stylesheet, scoped to `.hero`.
 - **The repository line:** `observatory/github_line.py` leaves the header out. The block with `data-hero-row` gets no line; the band gets the full one.
 - **Agent lists:** the h1 names four agents as examples, so each h1 is in `observatory/data/agent-list-exclusions.json`.
+- **A more direct message (GTM-286, signed by Albert on 12-12):** the homes' title, h1, first line under it and description now say that, as they come, Claude Code, Codex, Grok Build and Gemini CLI read the files in your projects without asking (Codex and Grok Build, any file), and that RosmarOps tells you which keys they reach, who decides what they send out and what to fix first. The same texts are in `og:title`, `og:description` and the page's JSON-LD; `site/llms-full.txt` picks them up when it is rebuilt. The description also names the four agents, so it is in `agent-list-exclusions.json` too.
 - **Tests:**
   - `wp/tests/test_download_os.py`, with `download-os-layout.js` in Chromium, checks the header's HTML and that every asset it uses is uploaded by `deploy.yml`.
   - In Chromium it checks the row with five systems, the star card after each of the three, the column at 390 px and the band.
