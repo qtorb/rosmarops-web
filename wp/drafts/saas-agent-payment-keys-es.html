@@ -1,0 +1,101 @@
+<!-- wp:paragraph -->
+<p>Con un kit de inicio y un agente, un producto de pago funciona en pocos días: el inicio de sesión, el cobro y el correo ya vienen conectados. Eso suele querer decir una clave secreta de Stripe en un fichero <code>.env</code>, dentro del proyecto donde trabaja tu agente.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Dónde la ponen los kits</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Así lo hacen las guías de instalación de cuatro kits:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Gravity guarda «las claves de API y los tokens» en un fichero <code>.env</code>, entre ellas <code>STRIPE_SECRET_API_KEY</code> y <code>STRIPE_WEBHOOK_SECRET</code>. Además trae ficheros de reglas para que los agentes trabajen dentro del proyecto: <code>.cursorrules</code>, <code>claude.md</code>, <code>agents.md</code>, <code>copilot-instructions.md</code> y <code>windsurf.rules</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShipFast te pide añadir <code>STRIPE_SECRET_KEY</code> y <code>STRIPE_PUBLIC_KEY</code> a <code>.env.local</code> para el desarrollo en local.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Makerkit pone <code>STRIPE_SECRET_KEY</code> en <code>.env.local</code>; su ejemplo usa una clave de prueba.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>El Next.js SaaS Starter crea el fichero <code>.env</code> con su script de instalación.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Nada de esto es un error: cuando no hay un gestor de secretos, la propia Stripe dice que se usen variables de entorno. Lo que importa es que tu agente trabaja en esa misma carpeta, y lee los ficheros que hay en ella.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué puede hacer la clave</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Stripe tiene dos tipos de claves. La clave publicable (<code>pk_</code>) está pensada para ser pública. La clave secreta (<code>sk_</code> o <code>rk_</code>) identifica las peticiones de tu servidor y tiene que quedar en secreto. Una clave de acceso total empieza por <code>sk_</code>; una con permisos limitados empieza por <code>rk_</code>. El aviso de la propia Stripe: si expones una clave de acceso total, «toda tu cuenta está en riesgo».</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué recomienda Stripe</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>No pongas claves en el código ni en ficheros de configuración guardados en el control de versiones. Da a cada clave solo los permisos que necesita, y una clave por servicio. Para un agente de IA que trabaja con tu cuenta, Stripe tiene su propio tipo de clave: al crearla la marcas como de un agente, y las acciones delicadas, como los pagos salientes y los reembolsos, esperan entonces a que las apruebe una persona.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué te dice RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Desde la versión 0.23 reconoce las claves secretas y restringidas de Stripe en modo real (<code>sk_live_</code>, <code>rk_live_</code>) y los secretos de firma de webhooks de Stripe (<code>whsec_</code>). Reconoce las claves de PayPal, Adyen, Square y Braintree por el nombre de la variable que las guarda. De cada clave que encuentra te dice qué agentes pueden leerla sin preguntarte y si está guardada en git.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>No marca las claves de prueba (<code>sk_test_</code>), las que usan estos kits mientras construyes: no pueden mover dinero de verdad. Lo que marca es una clave real que acaba en el mismo fichero. Solo lee: nunca usa la clave, y su valor nunca sale de tu ordenador.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué hacer si aparece</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Si la clave está en git, cámbiala en el panel de Stripe: la vieja ya está en el historial.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Cambia una clave de acceso total por una restringida, con solo los permisos que usa tu código.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Si un agente tiene que trabajar con tu cuenta, dale su propia clave de agente, para que los pagos salientes y los reembolsos te esperen.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Saca la clave de las carpetas que lee tu agente, o bloquea ese fichero en los ajustes del agente.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fuentes</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Stripe, claves de API: <a href="https://docs.stripe.com/keys">https://docs.stripe.com/keys</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gravity, variables de entorno: <a href="https://usegravity.app/docs/gravity-server/environment-variables/">https://usegravity.app/docs/gravity-server/environment-variables/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gravity, reglas para IA: <a href="https://docs.usegravity.app/rules-for-ai">https://docs.usegravity.app/rules-for-ai</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShipFast, pagos: <a href="https://shipfa.st/docs/features/payments">https://shipfa.st/docs/features/payments</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Makerkit, configuración de Stripe: <a href="https://makerkit.dev/docs/tanstack-drizzle/billing/stripe-setup">https://makerkit.dev/docs/tanstack-drizzle/billing/stripe-setup</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Next.js SaaS Starter: <a href="https://github.com/nextjs/saas-starter">https://github.com/nextjs/saas-starter</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

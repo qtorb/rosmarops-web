@@ -50,6 +50,7 @@ It stays red while any urgent warning is left. It leaves red when there are none
 - At your next check it tells you what you fixed. It only counts a finding as fixed if it checked the whole place.
 - If you already use a RosmarOps template in Claude Code, Grok Build or Cursor, it tells you and stops offering it. See the templates
 - It tells you when an MCP server starts without a fixed version, or when Claude Code automatically approves every MCP server in a project. What is an MCP server?
+- With the Claude Code plugin, each time you open a session it tells you in one line what changed in what your agents can do. It never starts a review or uses the network. See the plugin
 See the full report
 Can I trust it?
 ### Three promises you can check

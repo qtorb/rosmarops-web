@@ -1,0 +1,101 @@
+<!-- wp:paragraph -->
+<p>Starter kits and agents get a paid product running in days: sign-in, billing and email come already wired. That usually means a Stripe secret key in a <code>.env</code> file inside the project your agent works in.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Where the kits put it</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>This is how the setup guides of four kits do it:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Gravity keeps "API keys and tokens" in a <code>.env</code> file, including <code>STRIPE_SECRET_API_KEY</code> and <code>STRIPE_WEBHOOK_SECRET</code>. It also ships rules files so that agents work inside the project: <code>.cursorrules</code>, <code>claude.md</code>, <code>agents.md</code>, <code>copilot-instructions.md</code> and <code>windsurf.rules</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShipFast has you add <code>STRIPE_SECRET_KEY</code> and <code>STRIPE_PUBLIC_KEY</code> to <code>.env.local</code> for local development.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Makerkit puts <code>STRIPE_SECRET_KEY</code> in <code>.env.local</code>; its example uses a test key.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>The Next.js SaaS Starter creates the <code>.env</code> file with its setup script.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>None of this is a mistake: when there is no secrets vault, Stripe itself says to use environment variables. The point is that your coding agent works in that same folder, and the agent reads the files there.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the key can do</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Stripe has two kinds of keys. A publishable key (<code>pk_</code>) is meant to be public. A secret key (<code>sk_</code> or <code>rk_</code>) authenticates requests from your server and must stay confidential. A full-access key starts with <code>sk_</code>; a key with limited permissions starts with <code>rk_</code>. Stripe's own warning: if you expose a full-access key, "your entire account is at risk".</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What Stripe recommends</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Don't put keys in source code or in configuration files checked into version control. Give each key only the permissions it needs, and one key per service. For an AI agent that operates your account, Stripe has its own kind of key: you mark it as belonging to an agent when you create it, and sensitive actions such as payouts and refunds then wait for a person's approval.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What RosmarOps tells you</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Since version 0.23, it recognises Stripe secret and restricted live keys (<code>sk_live_</code>, <code>rk_live_</code>) and Stripe webhook signing secrets (<code>whsec_</code>). It recognises PayPal, Adyen, Square and Braintree keys by the name of the variable that holds them. For each key it finds, it tells you which of your agents can read it without asking you, and whether it is saved in git.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>It does not flag test keys (<code>sk_test_</code>), the ones these kits use while you build: they cannot move real money. What it flags is a live key that ends up in the same file. It only reads: it never uses the key, and the key's value never leaves your computer.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What to do if it shows up</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>If the key is in git, rotate it in the Stripe Dashboard: the old one is already in the history.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Replace a full-access key with a restricted one that has only the permissions your code uses.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>If an agent needs to work with your account, give it its own agent key, so that payouts and refunds wait for you.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Keep the key out of the folders your coding agent reads, or block that file in the agent's settings.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sources</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Stripe, API keys: <a href="https://docs.stripe.com/keys">https://docs.stripe.com/keys</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gravity, environment variables: <a href="https://usegravity.app/docs/gravity-server/environment-variables/">https://usegravity.app/docs/gravity-server/environment-variables/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gravity, rules for AI: <a href="https://docs.usegravity.app/rules-for-ai">https://docs.usegravity.app/rules-for-ai</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShipFast, payments: <a href="https://shipfa.st/docs/features/payments">https://shipfa.st/docs/features/payments</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Makerkit, Stripe setup: <a href="https://makerkit.dev/docs/tanstack-drizzle/billing/stripe-setup">https://makerkit.dev/docs/tanstack-drizzle/billing/stripe-setup</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Next.js SaaS Starter: <a href="https://github.com/nextjs/saas-starter">https://github.com/nextjs/saas-starter</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
