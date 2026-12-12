@@ -206,3 +206,8 @@ Each post carries two blocks of structured data: the one from The SEO Framework 
 `rosmarops_tsf_founder()`, on the filter `the_seo_framework_schema_graph_data`, now replaces Albert in that graph with the same `#founder` Person used everywhere else: his site, LinkedIn and X. It replaces him both as the WebPage author and as an entity. Other people and entities are not touched. `wp/tests/seo-check.php` checks it.
 
 The same day, `observatory/data/llms.txt` gained the OpenBot guide (title and excerpt as published, with its Spanish and Catalan addresses).
+
+## The payment-keys guide and the Claude Code plugin on the homes (12-12)
+
+- **The guide** «Built your SaaS with an agent? Check which payment keys it can read» comes out on 16-12 at 11:00 Madrid, in EN, ES and CA. It is in `wp/drafts/saas-agent-payment-keys-{en,es,ca}`, with its featured images, and `observatory/data/llms.txt` lists it like the OpenBot guide. The texts are literal from vigil `docs/research/guia-claves-pago/`. In the body, file names, variables and key prefixes are in `<code>`.
+- **The homes:** in the section after the sample report (`h-3`, list `ul.got`), a last point says what the Claude Code plugin does, with a link to its repository, https://github.com/qtorb/rosmarops-claude-code.

@@ -1,0 +1,21 @@
+{
+ "id": "saas-agent-payment-keys",
+ "lang": "es",
+ "slug": "saas-agente-claves-de-pago",
+ "title": "¿Has montado tu SaaS con un agente? Mira qué claves de pago puede leer",
+ "excerpt": "Kits como Gravity, ShipFast o Makerkit guardan la clave secreta de Stripe en un .env, dentro de la carpeta donde trabaja tu agente. Qué puede hacer esa clave, qué recomienda Stripe y qué te dice RosmarOps.",
+ "content": "saas-agent-payment-keys-es.html",
+ "seo_title": "Tu kit de SaaS, tu agente y tu clave de Stripe",
+ "seo_description": "Gravity, ShipFast y Makerkit guardan la clave secreta de Stripe en .env, donde trabaja tu agente. Qué puede hacer la clave y qué recomienda Stripe.",
+ "translations": {
+  "en": "https://rosmarops.com/blog/saas-agent-payment-keys/",
+  "ca": "https://rosmarops.com/ca/blog/saas-agent-claus-de-pagament/"
+ },
+ "category": "novedades-de-rosmarops",
+ "tags": {
+  "observatorio": "Observatorio"
+ },
+ "image": "saas-agente-claves-de-pago-es.jpg",
+ "alt": "Tu kit de SaaS, tu agente, tu clave de Stripe. Lo que tu agente puede leer en la carpeta del proyecto: .env, STRIPE_SECRET_KEY, sk_live_, rk_live_, whsec_.",
+ "publish_at": "2026-12-16T11:00:00+01:00"
+}

@@ -1,0 +1,101 @@
+<!-- wp:paragraph -->
+<p>Amb un kit d'inici i un agent, un producte de pagament funciona en pocs dies: l'inici de sessió, el cobrament i el correu ja vénen connectats. Això sol voler dir una clau secreta de Stripe en un fitxer <code>.env</code>, dins del projecte on treballa el teu agent.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">On la posen els kits</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Així ho fan les guies d'instal·lació de quatre kits:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Gravity guarda «les claus d'API i els tokens» en un fitxer <code>.env</code>, entre elles <code>STRIPE_SECRET_API_KEY</code> i <code>STRIPE_WEBHOOK_SECRET</code>. A més, porta fitxers de regles perquè els agents treballin dins del projecte: <code>.cursorrules</code>, <code>claude.md</code>, <code>agents.md</code>, <code>copilot-instructions.md</code> i <code>windsurf.rules</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShipFast et demana afegir <code>STRIPE_SECRET_KEY</code> i <code>STRIPE_PUBLIC_KEY</code> a <code>.env.local</code> per al desenvolupament en local.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Makerkit posa <code>STRIPE_SECRET_KEY</code> a <code>.env.local</code>; el seu exemple fa servir una clau de prova.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>El Next.js SaaS Starter crea el fitxer <code>.env</code> amb el seu script d'instal·lació.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Res d'això és un error: quan no hi ha un gestor de secrets, la mateixa Stripe diu que es facin servir variables d'entorn. El que importa és que el teu agent treballa en aquesta mateixa carpeta, i en llegeix els fitxers.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què pot fer la clau</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Stripe té dos tipus de claus. La clau publicable (<code>pk_</code>) està pensada per ser pública. La clau secreta (<code>sk_</code> o <code>rk_</code>) identifica les peticions del teu servidor i s'ha de mantenir en secret. Una clau d'accés total comença per <code>sk_</code>; una amb permisos limitats comença per <code>rk_</code>. L'avís de la mateixa Stripe: si exposes una clau d'accés total, «tot el teu compte està en risc».</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què recomana Stripe</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>No posis claus al codi ni en fitxers de configuració desats al control de versions. Dona a cada clau només els permisos que necessita, i una clau per servei. Per a un agent d'IA que treballa amb el teu compte, Stripe té un tipus de clau propi: en crear-la la marques com d'un agent, i les accions delicades, com els pagaments sortints i els reemborsaments, esperen llavors que les aprovi una persona.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què et diu RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Des de la versió 0.23 reconeix les claus secretes i restringides de Stripe en mode real (<code>sk_live_</code>, <code>rk_live_</code>) i els secrets de signatura de webhooks de Stripe (<code>whsec_</code>). Reconeix les claus de PayPal, Adyen, Square i Braintree pel nom de la variable que les guarda. De cada clau que troba et diu quins agents la poden llegir sense preguntar-te i si està desada a git.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>No marca les claus de prova (<code>sk_test_</code>), les que fan servir aquests kits mentre construeixes: no poden moure diners de veritat. El que marca és una clau real que acaba al mateix fitxer. Només llegeix: mai no fa servir la clau, i el seu valor mai no surt del teu ordinador.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què fer si apareix</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Si la clau és a git, canvia-la al tauler de Stripe: la vella ja és a l'historial.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Canvia una clau d'accés total per una de restringida, amb només els permisos que fa servir el teu codi.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Si un agent ha de treballar amb el teu compte, dona-li la seva pròpia clau d'agent, perquè els pagaments sortints i els reemborsaments t'esperin.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Treu la clau de les carpetes que llegeix el teu agent, o bloqueja aquest fitxer als ajustos de l'agent.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fonts</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Stripe, claus d'API: <a href="https://docs.stripe.com/keys">https://docs.stripe.com/keys</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gravity, variables d'entorn: <a href="https://usegravity.app/docs/gravity-server/environment-variables/">https://usegravity.app/docs/gravity-server/environment-variables/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Gravity, regles per a IA: <a href="https://docs.usegravity.app/rules-for-ai">https://docs.usegravity.app/rules-for-ai</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>ShipFast, pagaments: <a href="https://shipfa.st/docs/features/payments">https://shipfa.st/docs/features/payments</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Makerkit, configuració de Stripe: <a href="https://makerkit.dev/docs/tanstack-drizzle/billing/stripe-setup">https://makerkit.dev/docs/tanstack-drizzle/billing/stripe-setup</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Next.js SaaS Starter: <a href="https://github.com/nextjs/saas-starter">https://github.com/nextjs/saas-starter</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
