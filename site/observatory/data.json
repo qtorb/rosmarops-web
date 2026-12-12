@@ -1885,6 +1885,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-125-mach-services",
+          "version": "1.0.125",
+          "date": "2026-12-11",
+          "category": "sandbox",
+          "before": {
+            "en": "Before Copilot CLI 1.0.125, the changelog listed no macOS sandbox settings for Mach service lookups by prefix.",
+            "es": "Antes de Copilot CLI 1.0.125, el changelog no recogía ajustes del sandbox de macOS para búsquedas de servicios Mach por prefijo.",
+            "ca": "Abans de Copilot CLI 1.0.125, el changelog no recollia ajustos del sandbox de macOS per a cerques de serveis Mach per prefix."
+          },
+          "after": {
+            "en": "From Copilot CLI 1.0.125, macOS sandbox settings can allow Mach service lookups by prefix and global Mach service registration by name or prefix, according to the changelog.",
+            "es": "Desde Copilot CLI 1.0.125, los ajustes del sandbox de macOS pueden permitir búsquedas de servicios Mach por prefijo y su registro global por nombre o prefijo, según el changelog.",
+            "ca": "Des de Copilot CLI 1.0.125, els ajustos del sandbox de macOS poden permetre cerques de serveis Mach per prefix i el seu registre global per nom o prefix, segons el changelog."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -4050,6 +4077,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-346-new-repositories",
+          "version": "2.1.346",
+          "date": "2026-12-11",
+          "category": "sandbox",
+          "before": {
+            "en": "Before Claude Code 2.1.346, the changelog listed no sandbox setting for cloning or creating git repositories on macOS.",
+            "es": "Antes de Claude Code 2.1.346, el changelog no recogía ningún ajuste del sandbox para clonar o crear repositorios git en macOS.",
+            "ca": "Abans de Claude Code 2.1.346, el changelog no recollia cap ajust del sandbox per clonar o crear repositoris git a macOS."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.346, sandbox.allowNewRepositories lets sandboxed commands on macOS clone or create git repositories in the project, according to the changelog.",
+            "es": "Desde Claude Code 2.1.346, sandbox.allowNewRepositories permite a los comandos del sandbox en macOS clonar o crear repositorios git en el proyecto, según el changelog.",
+            "ca": "Des de Claude Code 2.1.346, sandbox.allowNewRepositories permet a les ordres del sandbox a macOS clonar o crear repositoris git al projecte, segons el changelog."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-346",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5708,7 +5762,35 @@
         "reviewed_at": "2026-11-25"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-dify-1-21-0-mcp-openapi",
+          "version": "1.21.0",
+          "date": "2026-12-11",
+          "category": "mcp",
+          "before": {
+            "en": "Before Dify 1.21.0, the release notes listed no direct connection from MCP hosts to Dify's OpenAPI endpoints.",
+            "es": "Antes de Dify 1.21.0, las notas de versión no recogían ninguna conexión directa de hosts MCP a los endpoints OpenAPI de Dify.",
+            "ca": "Abans de Dify 1.21.0, les notes de versió no recollien cap connexió directa d'amfitrions MCP als endpoints OpenAPI de Dify."
+          },
+          "after": {
+            "en": "From Dify 1.21.0, MCP hosts can connect directly to Dify's OpenAPI endpoints, and Chatflow Agents get per-tool call limits, according to the release notes.",
+            "es": "Desde Dify 1.21.0, los hosts MCP pueden conectarse directamente a los endpoints OpenAPI de Dify, y los Agents de Chatflow tienen límites de llamadas por herramienta, según las notas de versión.",
+            "ca": "Des de Dify 1.21.0, els amfitrions MCP es poden connectar directament als endpoints OpenAPI de Dify, i els Agents de Chatflow tenen límits de crides per eina, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -5886,6 +5968,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-04",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-grok-bot-1-11-1-purchase-auto-approve",
+          "version": "1.11.1",
+          "date": "2026-12-11",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before Grok Bot 1.11.1, the changelog listed no way to switch purchase auto-approve by asking a Bot in chat.",
+            "es": "Antes de Grok Bot 1.11.1, el changelog no recogía ninguna forma de cambiar la aprobación automática de compras pidiéndoselo a un Bot en el chat.",
+            "ca": "Abans de Grok Bot 1.11.1, el changelog no recollia cap manera de canviar l'aprovació automàtica de compres demanant-ho a un Bot al xat."
+          },
+          "after": {
+            "en": "From Grok Bot 1.11.1, people can switch purchase auto-approve on or off, or approve one order on the spot, by asking a Bot in chat, according to the changelog.",
+            "es": "Desde Grok Bot 1.11.1, se puede activar o desactivar la aprobación automática de compras, o aprobar un pedido al momento, pidiéndoselo a un Bot en el chat, según el changelog.",
+            "ca": "Des de Grok Bot 1.11.1, es pot activar o desactivar l'aprovació automàtica de compres, o aprovar una comanda al moment, demanant-ho a un Bot al xat, segons el changelog."
+          },
+          "source": {
+            "url": "https://x.ai/changelog/bot",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -6443,6 +6552,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-0-15-0-crew-hooks",
+          "version": "0.15.0",
+          "date": "2026-12-11",
+          "category": "hooks",
+          "before": {
+            "en": "Before Kiro Crew 0.15.0, the changelog lists agents as able to change the user's hooks.",
+            "es": "Antes de Kiro Crew 0.15.0, el changelog indica que los agentes podían cambiar los hooks del usuario.",
+            "ca": "Abans de Kiro Crew 0.15.0, el changelog indica que els agents podien canviar els hooks de l'usuari."
+          },
+          "after": {
+            "en": "From Kiro Crew 0.15.0, agents can no longer change the user's hooks, according to the changelog.",
+            "es": "Desde Kiro Crew 0.15.0, los agentes ya no pueden cambiar los hooks del usuario, según el changelog.",
+            "ca": "Des de Kiro Crew 0.15.0, els agents ja no poden canviar els hooks de l'usuari, segons el changelog."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6609,7 +6745,35 @@
         "reviewed_at": "2026-11-25"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-multica-0-15-0-multica-mcp",
+          "version": "v0.15.0",
+          "date": "2026-12-11",
+          "category": "mcp",
+          "before": {
+            "en": "Before Multica v0.15.0, the changelog listed no Multica MCP server for outside AI tools.",
+            "es": "Antes de Multica v0.15.0, el changelog no recogía ningún servidor Multica MCP para herramientas de IA externas.",
+            "ca": "Abans de Multica v0.15.0, el changelog no recollia cap servidor Multica MCP per a eines d'IA externes."
+          },
+          "after": {
+            "en": "From Multica v0.15.0, Claude Code, Codex, Cursor or any MCP client can connect to Multica MCP after approval in the browser and read, create and update Issues and docs, according to the changelog.",
+            "es": "Desde Multica v0.15.0, Claude Code, Codex, Cursor o cualquier cliente MCP puede conectarse a Multica MCP tras aprobarlo en el navegador y leer, crear y actualizar Issues y documentos, según el changelog.",
+            "ca": "Des de Multica v0.15.0, Claude Code, Codex, Cursor o qualsevol client MCP es pot connectar a Multica MCP després d'aprovar-ho al navegador i llegir, crear i actualitzar Issues i documents, segons el changelog."
+          },
+          "source": {
+            "url": "https://multica.ai/changelog",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -7664,6 +7828,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-11",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-29-10-extension-defaults",
+          "version": "v0.29.10",
+          "date": "2026-12-12",
+          "category": "config_path_or_format",
+          "before": {
+            "en": "Before Qwen Code v0.29.10, the release notes listed no defaults in workspace extension declarations.",
+            "es": "Antes de Qwen Code v0.29.10, las notas de versión no recogían valores por defecto en las declaraciones de extensiones del espacio de trabajo.",
+            "ca": "Abans de Qwen Code v0.29.10, les notes de versió no recollien valors per defecte a les declaracions d'extensions de l'espai de treball."
+          },
+          "after": {
+            "en": "From Qwen Code v0.29.10, workspace extension declarations can include non-sensitive defaults, applied on first load and kept on reinstall, with user settings taking precedence, according to the release notes.",
+            "es": "Desde Qwen Code v0.29.10, las declaraciones de extensiones del espacio de trabajo pueden incluir valores por defecto no sensibles, aplicados en la primera carga y conservados al reinstalar, con prioridad para los ajustes del usuario, según las notas de versión.",
+            "ca": "Des de Qwen Code v0.29.10, les declaracions d'extensions de l'espai de treball poden incloure valors per defecte no sensibles, aplicats a la primera càrrega i conservats en reinstal·lar, amb prioritat per als ajustos de l'usuari, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+            "official": true,
+            "accessed_at": "2026-12-12"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-12",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

@@ -181,6 +181,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-29-10-extension-defaults",
+      "version": "v0.29.10",
+      "date": "2026-12-12",
+      "category": "config_path_or_format",
+      "before": {
+        "en": "Before Qwen Code v0.29.10, the release notes listed no defaults in workspace extension declarations.",
+        "es": "Antes de Qwen Code v0.29.10, las notas de versión no recogían valores por defecto en las declaraciones de extensiones del espacio de trabajo.",
+        "ca": "Abans de Qwen Code v0.29.10, les notes de versió no recollien valors per defecte a les declaracions d'extensions de l'espai de treball."
+      },
+      "after": {
+        "en": "From Qwen Code v0.29.10, workspace extension declarations can include non-sensitive defaults, applied on first load and kept on reinstall, with user settings taking precedence, according to the release notes.",
+        "es": "Desde Qwen Code v0.29.10, las declaraciones de extensiones del espacio de trabajo pueden incluir valores por defecto no sensibles, aplicados en la primera carga y conservados al reinstalar, con prioridad para los ajustes del usuario, según las notas de versión.",
+        "ca": "Des de Qwen Code v0.29.10, les declaracions d'extensions de l'espai de treball poden incloure valors per defecte no sensibles, aplicats a la primera càrrega i conservats en reinstal·lar, amb prioritat per als ajustos de l'usuari, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+        "official": true,
+        "accessed_at": "2026-12-12"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-12",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

@@ -61,7 +61,35 @@
     ]
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-multica-0-15-0-multica-mcp",
+      "version": "v0.15.0",
+      "date": "2026-12-11",
+      "category": "mcp",
+      "before": {
+        "en": "Before Multica v0.15.0, the changelog listed no Multica MCP server for outside AI tools.",
+        "es": "Antes de Multica v0.15.0, el changelog no recogía ningún servidor Multica MCP para herramientas de IA externas.",
+        "ca": "Abans de Multica v0.15.0, el changelog no recollia cap servidor Multica MCP per a eines d'IA externes."
+      },
+      "after": {
+        "en": "From Multica v0.15.0, Claude Code, Codex, Cursor or any MCP client can connect to Multica MCP after approval in the browser and read, create and update Issues and docs, according to the changelog.",
+        "es": "Desde Multica v0.15.0, Claude Code, Codex, Cursor o cualquier cliente MCP puede conectarse a Multica MCP tras aprobarlo en el navegador y leer, crear y actualizar Issues y documentos, según el changelog.",
+        "ca": "Des de Multica v0.15.0, Claude Code, Codex, Cursor o qualsevol client MCP es pot connectar a Multica MCP després d'aprovar-ho al navegador i llegir, crear i actualitzar Issues i documents, segons el changelog."
+      },
+      "source": {
+        "url": "https://multica.ai/changelog",
+        "official": true,
+        "accessed_at": "2026-12-12"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-12",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "surfaces": [
     {

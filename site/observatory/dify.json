@@ -17,6 +17,34 @@
     "reviewed_at": "2026-11-25"
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-dify-1-21-0-mcp-openapi",
+      "version": "1.21.0",
+      "date": "2026-12-11",
+      "category": "mcp",
+      "before": {
+        "en": "Before Dify 1.21.0, the release notes listed no direct connection from MCP hosts to Dify's OpenAPI endpoints.",
+        "es": "Antes de Dify 1.21.0, las notas de versión no recogían ninguna conexión directa de hosts MCP a los endpoints OpenAPI de Dify.",
+        "ca": "Abans de Dify 1.21.0, les notes de versió no recollien cap connexió directa d'amfitrions MCP als endpoints OpenAPI de Dify."
+      },
+      "after": {
+        "en": "From Dify 1.21.0, MCP hosts can connect directly to Dify's OpenAPI endpoints, and Chatflow Agents get per-tool call limits, according to the release notes.",
+        "es": "Desde Dify 1.21.0, los hosts MCP pueden conectarse directamente a los endpoints OpenAPI de Dify, y los Agents de Chatflow tienen límites de llamadas por herramienta, según las notas de versión.",
+        "ca": "Des de Dify 1.21.0, els amfitrions MCP es poden connectar directament als endpoints OpenAPI de Dify, i els Agents de Chatflow tenen límits de crides per eina, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/langgenius/dify/releases/tag/1.21.0",
+        "official": true,
+        "accessed_at": "2026-12-12"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-12",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": []
 }

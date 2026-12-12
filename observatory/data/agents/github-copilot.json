@@ -289,6 +289,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-125-mach-services",
+      "version": "1.0.125",
+      "date": "2026-12-11",
+      "category": "sandbox",
+      "before": {
+        "en": "Before Copilot CLI 1.0.125, the changelog listed no macOS sandbox settings for Mach service lookups by prefix.",
+        "es": "Antes de Copilot CLI 1.0.125, el changelog no recogía ajustes del sandbox de macOS para búsquedas de servicios Mach por prefijo.",
+        "ca": "Abans de Copilot CLI 1.0.125, el changelog no recollia ajustos del sandbox de macOS per a cerques de serveis Mach per prefix."
+      },
+      "after": {
+        "en": "From Copilot CLI 1.0.125, macOS sandbox settings can allow Mach service lookups by prefix and global Mach service registration by name or prefix, according to the changelog.",
+        "es": "Desde Copilot CLI 1.0.125, los ajustes del sandbox de macOS pueden permitir búsquedas de servicios Mach por prefijo y su registro global por nombre o prefijo, según el changelog.",
+        "ca": "Des de Copilot CLI 1.0.125, els ajustos del sandbox de macOS poden permetre cerques de serveis Mach per prefix i el seu registre global per nom o prefix, segons el changelog."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-12"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-12",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
