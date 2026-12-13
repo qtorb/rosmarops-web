@@ -196,6 +196,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-307-mcp-apps",
+      "version": "v1.4.307",
+      "date": "2026-12-12",
+      "category": "mcp",
+      "before": {
+        "en": "Before v1.4.307, the Orca release notes did not list MCP Apps opening inside Claude and Codex chats.",
+        "es": "Antes de la v1.4.307, las notas de versión de Orca no recogían que las MCP Apps se abrieran dentro de los chats de Claude y Codex.",
+        "ca": "Abans de la v1.4.307, les notes de versió d'Orca no recollien que les MCP Apps s'obrissin dins dels xats de Claude i Codex."
+      },
+      "after": {
+        "en": "From v1.4.307, MCP Apps open inside Claude and Codex chats in Orca, according to the release notes.",
+        "es": "Desde la v1.4.307, las MCP Apps se abren dentro de los chats de Claude y Codex en Orca, según las notas de versión.",
+        "ca": "Des de la v1.4.307, les MCP Apps s'obren dins dels xats de Claude i Codex a Orca, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.307",
+        "official": true,
+        "accessed_at": "2026-12-13"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-13",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
