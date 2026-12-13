@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>Home Assistant tiene un servidor MCP oficial: con él, Claude, ChatGPT, Codex o Claude Code pueden encender luces, leer sensores o abrir puertas. Antes de conectarlo, conviene saber qué le das tal como viene.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Lo que viene de serie</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Según la documentación de Home Assistant, al configurarlo «la dirección principal expone todos los conjuntos de herramientas de IA y exige una cuenta de administrador». También los que añadan después otras integraciones. El modo de solo lectura existe, pero viene apagado.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Uno de esos conjuntos, el que se llama «Home Assistant», «puede controlar cualquier entidad y cambiar el propio Home Assistant. No te pregunta antes de actuar», y no se limita a lo que expusiste a los asistentes de voz.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Las puertas de garaje</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Las cerraduras y las alarmas no se exponen solas. Las puertas de garaje sí: la documentación dice que las persianas y cubiertas «incluyen puertas de garaje y portones, así que Home Assistant también las expone automáticamente». Home Assistant no pide ninguna confirmación extra para abrirlas: la que haya la pone el agente.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Claude y ChatGPT se conectan desde la nube</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Si lo añades como conector en Claude o en ChatGPT, se conectan a tu Home Assistant desde sus servidores, también desde la app de escritorio. Tu Home Assistant tiene que ser accesible desde internet, y la conexión queda guardada en tu cuenta de esa empresa, no en tu ordenador.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Cómo dejarlo en lo justo</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Usa la dirección <code>/api/mcp/assist</code> en lugar de <code>/api/mcp</code>: solo llega a los dispositivos que expusiste a los asistentes de voz.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Inicia sesión con un usuario de Home Assistant que no sea administrador. Con <code>/api/mcp/assist</code> se puede; con la dirección principal, de serie, no.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Revisa qué tienes expuesto y quita lo que el agente no necesite, empezando por las puertas de garaje.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Si solo quieres que lea, activa el modo de solo lectura en la dirección principal (las direcciones de cada conjunto nunca son de solo lectura).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Actualiza a la 2026.12.2 o posterior: corrige fallos críticos en una biblioteca de JSON que usa Home Assistant, y Home Assistant Link ya no da acceso remoto a las versiones anteriores.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Qué te dice RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Lee la configuración de los agentes de tu ordenador. En una próxima versión reconocerá el servidor MCP de Home Assistant cuando lo hayas añadido a Claude Code, Codex, OpenCode o Cursor, y te dirá qué agente puede controlar tu casa sin preguntarte. No ve los conectores de Claude ni de ChatGPT, que viven en tu cuenta, ni si tienes activado el solo lectura. Solo lee: nunca se conecta a tu Home Assistant.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fuentes</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Home Assistant, servidor MCP: <a href="https://www.home-assistant.io/integrations/mcp_server/">https://www.home-assistant.io/integrations/mcp_server/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, herramientas de IA: <a href="https://www.home-assistant.io/integrations/llm/">https://www.home-assistant.io/integrations/llm/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, actualización 2026.12.2: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

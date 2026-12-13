@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>Home Assistant has an official MCP server: with it, Claude, ChatGPT, Codex or Claude Code can turn on lights, read sensors or open doors. Before you connect it, it helps to know what you are giving out of the box.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What comes out of the box</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>According to Home Assistant's documentation, when you set it up "the main URL exposes all sets of AI tools and requires an administrator account". That includes sets that other integrations add later. A read-only mode exists, but it is off by default.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>One of those sets, called "Home Assistant", "can control every entity and change Home Assistant itself. It doesn't ask you before it acts", and it isn't limited to what you exposed to voice assistants.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Garage doors</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Locks and alarms are not exposed on their own. Garage doors are: the documentation says covers "include garage doors and gates, so Home Assistant exposes them automatically too". Home Assistant asks for no extra confirmation to open them: any confirmation comes from the agent.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Claude and ChatGPT connect from the cloud</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>If you add it as a connector in Claude or ChatGPT, they connect to your Home Assistant from their servers, also from the desktop app. Your Home Assistant has to be reachable from the internet, and the connection is stored in your account with that company, not on your computer.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">How to keep it to what's needed</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Use the <code>/api/mcp/assist</code> address instead of <code>/api/mcp</code>: it only reaches the devices you exposed to voice assistants.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Sign in with a Home Assistant user that is not an administrator. With <code>/api/mcp/assist</code> you can; with the main address, out of the box, you can't.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Check what you have exposed and remove what the agent doesn't need, starting with garage doors.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>If you only want it to read, turn on read-only mode on the main address (the address of each set is never read-only).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Update to 2026.12.2 or later: it fixes critical flaws in a JSON library Home Assistant uses, and Home Assistant Link no longer gives remote access to earlier versions.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What RosmarOps tells you</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>It reads the configuration of the agents on your computer. In an upcoming version, it will recognise Home Assistant's MCP server when you have added it to Claude Code, Codex, OpenCode or Cursor, and tell you which agent can control your home without asking you. It doesn't see Claude's or ChatGPT's connectors, which live in your account, or whether read-only is on. It only reads: it never connects to your Home Assistant.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sources</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Home Assistant, MCP server: <a href="https://www.home-assistant.io/integrations/mcp_server/">https://www.home-assistant.io/integrations/mcp_server/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, AI tools: <a href="https://www.home-assistant.io/integrations/llm/">https://www.home-assistant.io/integrations/llm/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, 2026.12.2 update: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
