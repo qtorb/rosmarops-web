@@ -1,0 +1,93 @@
+<!-- wp:paragraph -->
+<p>Circulen repositoris amb desenes de subagents, skills i servidors MCP a punt per copiar. Es copien a la carpeta del projecte i ja funcionen. Copiar-ne un és com instal·lar un programa: el que porti ho farà el teu agent, de vegades sense preguntar-te. Ho mirem amb Claude Code, que és on més se'n comparteixen, i amb el que diu la seva pròpia documentació.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Subagents</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Un subagent és un fitxer a la carpeta <code>.claude/agents/</code> del teu projecte. Si no diu quines eines pot fer servir, la documentació és clara: «hereta totes les eines», també les dels teus servidors MCP. Un subagent pensat per revisar textos llavors pot esborrar fitxers o enviar coses fora.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>A la capçalera també hi pot portar un mode de permisos propi (inclosos modes que no pregunten), hooks propis, que són ordres que s'executen al teu ordinador, i servidors MCP propis. Claude Code no permet aquests tres camps als subagents que vénen dins d'un plugin, «per seguretat». En un fitxer que copies tu a la teva carpeta, sí.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Skills</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Una skill és una carpeta a <code>.claude/skills/</code> amb un fitxer <code>SKILL.md</code>, i es carrega a les sessions d'aquell repositori. Pot portar scripts propis. I una línia que comença per «<code>!</code>» és una ordre: segons la documentació, «Claude Code executa l'ordre i substitueix la línia pel seu resultat abans que Claude vegi el contingut de la skill». Si no vols que passi, l'ajust <code>disableSkillShellExecution</code> ho desactiva.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Una skill també es pot donar permís per fer servir eines sense preguntar-te mentre està activa: és el camp <code>allowed-tools</code>. Claude Code l'aplica fins i tot en una execució amb <code>-p</code> en una carpeta en què no has confiat mai, i la documentació ho diu clar: «una skill es pot donar a si mateixa un accés ampli a les eines, així que revisa l'<code>allowed-tools</code> de les skills que vénen en un repositori abans d'executar-hi Claude Code».</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Servidors MCP</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Un repositori pot portar els seus servidors en un fitxer <code>.mcp.json</code>. Claude Code et demana que els aprovis abans de fer-los servir, i la documentació ho diu així: «un repositori clonat no pot aprovar els seus propis servidors». Però si tens activat l'ajust que aprova tots els servidors dels projectes, els arrenca sense preguntar-te per cadascun, també els que s'hi afegeixin després.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Un servidor que s'arrenca amb <code>npx</code> sense versió fixa baixa l'última versió cada vegada. I l'avís de la mateixa documentació: «comprova que confies en cada servidor abans de connectar-lo; els servidors que porten contingut de fora et poden exposar a la injecció d'instruccions».</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Plugins</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Un plugin ajunta tot l'anterior. La documentació de Claude Code comença així: un plugin que instal·les «pot executar codi arbitrari al teu ordinador amb els teus permisos d'usuari». Els seus hooks són ordres que s'executen soles, «amb tots els teus permisos d'usuari». I quan el plugin s'actualitza, els fitxers que vas revisar poden canviar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Abans de copiar</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Obre el fitxer i llegeix-lo sencer. Si no l'entens, no el copiïs.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>En un subagent, que la línia <code>tools</code> digui només les eines que necessita la seva tasca, i que no porti hooks, servidors MCP ni un mode de permisos propi.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>En una skill, mira les línies que comencen per «<code>!</code>», els scripts de la seva carpeta i el camp <code>allowed-tools</code>.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>En un servidor MCP, fixa la versió i no activis l'aprovació de tots els servidors del projecte.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>En un plugin, revisa <code>hooks/hooks.json</code>, <code>.mcp.json</code> i <code>bin/</code> abans d'instal·lar-lo, i un altre cop quan s'actualitzi.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què et diu RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Llegeix la configuració dels teus agents i t'avisa quan un subagent no limita les seves eines, treballa en un mode que no pregunta, executa ordres pròpies o es connecta a servidors MCP definits dins del seu fitxer. També quan un projecte fa que el teu agent executi un dels seus scripts, quan Claude Code aprova tots els servidors MCP d'un projecte i quan un servidor s'arrenca sense versió fixa. Només llegeix: no executa res del que troba, i res no surt del teu ordinador.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fonts</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Claude Code, subagents: <a href="https://code.claude.com/docs/en/sub-agents">https://code.claude.com/docs/en/sub-agents</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Claude Code, skills: <a href="https://code.claude.com/docs/en/skills">https://code.claude.com/docs/en/skills</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Claude Code, MCP: <a href="https://code.claude.com/docs/en/mcp">https://code.claude.com/docs/en/mcp</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Claude Code, seguretat dels plugins: <a href="https://code.claude.com/docs/en/plugins/security">https://code.claude.com/docs/en/plugins/security</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Claude Code, hooks: <a href="https://code.claude.com/docs/en/hooks">https://code.claude.com/docs/en/hooks</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

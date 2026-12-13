@@ -1,0 +1,21 @@
+{
+ "id": "before-cloning-subagents-skills-mcp",
+ "lang": "en",
+ "slug": "before-cloning-subagents-skills-mcp",
+ "title": "Before you clone third-party subagents, skills and MCP servers: what they can do without asking",
+ "excerpt": "Copying a subagent, a skill or an MCP server from another repository into your project means installing code your agent will use. What each can do without asking you, according to Claude Code's documentation, and what to check first.",
+ "content": "before-cloning-subagents-skills-mcp-en.html",
+ "seo_title": "Before cloning subagents, skills and MCP servers",
+ "seo_description": "A subagent, skill or MCP server copied from another repository can act without asking you. What Claude Code's documentation says and what to check first.",
+ "translations": {
+  "es": "https://rosmarops.com/es/blog/antes-de-clonar-subagentes-skills-mcp/",
+  "ca": "https://rosmarops.com/ca/blog/abans-de-clonar-subagents-skills-mcp/"
+ },
+ "category": "field-notes",
+ "tags": {
+  "observatory": "Observatory"
+ },
+ "image": "before-cloning-subagents-skills-mcp-en.jpg",
+ "alt": "What you copy into your project, your agent does. What each one can do without asking you: .claude/agents/, tools, .claude/skills/, allowed-tools, !, .mcp.json, hooks.",
+ "publish_at": "2026-12-15T11:00:00+01:00"
+}

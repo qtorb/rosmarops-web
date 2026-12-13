@@ -217,6 +217,7 @@ The same day, `observatory/data/llms.txt` gained the OpenBot guide (title and ex
 ## The payment-keys guide and the Claude Code plugin on the homes (12-12)
 
 - **The guide** «Built your SaaS with an agent? Check which payment keys it can read» comes out on 16-12 at 11:00 Madrid, in EN, ES and CA. It is in `wp/drafts/saas-agent-payment-keys-{en,es,ca}`, with its featured images, and `observatory/data/llms.txt` lists it like the OpenBot guide. The texts are literal from vigil `docs/research/guia-claves-pago/`. In the body, file names, variables and key prefixes are in `<code>`.
+- **The guide** «Before you clone third-party subagents, skills and MCP servers: what they can do without asking» comes out on 15-12 at 11:00 Madrid, in EN, ES and CA. It is in `wp/drafts/before-cloning-subagents-skills-mcp-{en,es,ca}`, with its featured images, and `observatory/data/llms.txt` lists it. The texts are literal from vigil `docs/research/guia-clonar-terceros/`. In the body, folder, file, field, setting and command names are in `<code>`. Like the payment-keys guide, it has no download button.
 - **The homes:** in the section after the sample report (`h-3`, list `ul.got`), a last point says what the Claude Code plugin does, with a link to its repository, https://github.com/qtorb/rosmarops-claude-code.
 
 ## Pending deploys in the daily alerts (13-12)
