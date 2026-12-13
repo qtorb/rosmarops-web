@@ -17,7 +17,7 @@
   "rosmarops": {
    "status": "not_supported"
   },
-  "reviewed_at": "2026-11-13",
+  "reviewed_at": "2026-12-13",
   "sources": [
    {
     "field": "vendor",
@@ -123,9 +123,9 @@
   "name": "ask_every_time",
   "who_decides": "unknown",
   "source": {
-   "url": "https://docs.x.ai/grok-bot/approvals-security-and-privacy",
+   "url": "https://docs.grok.com/grok-bot/approvals-security-and-privacy",
    "official": true,
-   "accessed_at": "2026-11-13"
+   "accessed_at": "2026-12-13"
   },
   "basis": "documented_default",
   "note": {
@@ -141,9 +141,9 @@
    "scope": "any_path",
    "default": "ask",
    "source": {
-    "url": "https://docs.x.ai/grok-bot/security",
+    "url": "https://docs.grok.com/grok-bot/security/approvals-and-auto-review#local-execution",
     "official": true,
-    "accessed_at": "2026-11-13"
+    "accessed_at": "2026-12-13"
    },
    "note": {
     "en": "Only on your own computer, through the desktop app, and only while «Execution on this computer» allows it. The default is «Ask every time»; SpaceX recommends «Never allow» unless a Bot needs your local files.",
@@ -157,9 +157,9 @@
    "scope": "all_commands",
    "default": "ask",
    "source": {
-    "url": "https://docs.x.ai/grok-bot/security",
+    "url": "https://docs.grok.com/grok-bot/security/approvals-and-auto-review#local-execution",
     "official": true,
-    "accessed_at": "2026-11-13"
+    "accessed_at": "2026-12-13"
    },
    "note": {
     "en": "Only on your own computer, through the desktop app, and only while «Execution on this computer» allows it. The default is «Ask every time»; SpaceX recommends «Never allow» unless a Bot needs your local files.",
@@ -173,9 +173,9 @@
    "scope": "any_path",
    "default": "ask",
    "source": {
-    "url": "https://docs.x.ai/grok-bot/security",
+    "url": "https://docs.grok.com/grok-bot/security/approvals-and-auto-review#local-execution",
     "official": true,
-    "accessed_at": "2026-11-13"
+    "accessed_at": "2026-12-13"
    },
    "note": {
     "en": "It moves files between its cloud computer and yours, under the same «Execution on this computer» setting.",
@@ -191,9 +191,9 @@
    "path_windows": "%LOCALAPPDATA%\\Programs",
    "secrets": "unknown",
    "source": {
-    "url": "https://docs.x.ai/grok-bot/deployment",
+    "url": "https://docs.grok.com/grok-bot/deployment",
     "official": true,
-    "accessed_at": "2026-11-13"
+    "accessed_at": "2026-12-13"
    },
    "note": {
     "en": "Where the desktop app installs, per user. Where it keeps its settings and session is not documented.",
@@ -207,14 +207,14 @@
    "path_windows": "Cursor's backend (not on this computer)",
    "secrets": "none",
    "source": {
-    "url": "https://docs.x.ai/grok-bot/security-faq",
+    "url": "https://docs.grok.com/grok-bot/security#faq",
     "official": true,
-    "accessed_at": "2026-11-13"
+    "accessed_at": "2026-12-13"
    },
    "note": {
-    "en": "Connector tokens stay on Cursor's backend, according to SpaceX; tokens are never stored on the computer.",
-    "es": "Los tokens de los conectores se quedan en el backend de Cursor, según SpaceX; nunca se guardan en el ordenador.",
-    "ca": "Els tokens dels connectors es queden al backend de Cursor, segons SpaceX; mai no es desen a l'ordinador."
+    "en": "Connector tokens are stored on SpaceXSI's servers, according to SpaceX, and never reach the Bot or its computer.",
+    "es": "Los tokens de los conectores se guardan en los servidores de SpaceXSI, según SpaceX, y nunca llegan al Bot ni a su ordenador.",
+    "ca": "Els tokens dels connectors es guarden als servidors de SpaceXSI, segons SpaceX, i no arriben mai al Bot ni al seu ordinador."
    }
   }
  ]
