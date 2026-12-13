@@ -1,0 +1,73 @@
+<!-- wp:paragraph -->
+<p>Home Assistant té un servidor MCP oficial: amb ell, Claude, ChatGPT, Codex o Claude Code poden encendre llums, llegir sensors o obrir portes. Abans de connectar-lo, val la pena saber què li dones tal com ve.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">El que ve de sèrie</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Segons la documentació de Home Assistant, quan el configures «l'adreça principal exposa tots els conjunts d'eines d'IA i exigeix un compte d'administrador». També els que hi afegeixin després altres integracions. El mode de només lectura existeix, però ve apagat.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Un d'aquests conjunts, el que es diu «Home Assistant», «pot controlar qualsevol entitat i canviar el mateix Home Assistant. No et pregunta abans d'actuar», i no es limita al que vas exposar als assistents de veu.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Les portes de garatge</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Els panys i les alarmes no s'exposen sols. Les portes de garatge sí: la documentació diu que les persianes i cobertes «inclouen portes de garatge i portalades, així que Home Assistant també les exposa automàticament». Home Assistant no demana cap confirmació de més per obrir-les: la que hi hagi la posa l'agent.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Claude i ChatGPT es connecten des del núvol</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Si l'afegeixes com a connector a Claude o a ChatGPT, es connecten al teu Home Assistant des dels seus servidors, també des de l'app d'escriptori. El teu Home Assistant ha de ser accessible des d'internet, i la connexió queda guardada al teu compte d'aquella empresa, no al teu ordinador.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Com deixar-ho en el just</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Fes servir l'adreça <code>/api/mcp/assist</code> en lloc de <code>/api/mcp</code>: només arriba als aparells que vas exposar als assistents de veu.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Inicia sessió amb un usuari de Home Assistant que no sigui administrador. Amb <code>/api/mcp/assist</code> es pot; amb l'adreça principal, de sèrie, no.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Revisa què tens exposat i treu el que l'agent no necessiti, començant per les portes de garatge.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Si només vols que llegeixi, activa el mode de només lectura a l'adreça principal (les adreces de cada conjunt no són mai de només lectura).</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Actualitza a la 2026.12.2 o posterior: corregeix errors crítics en una biblioteca de JSON que fa servir Home Assistant, i Home Assistant Link ja no dona accés remot a les versions anteriors.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què et diu RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Llegeix la configuració dels agents del teu ordinador. En una propera versió reconeixerà el servidor MCP de Home Assistant quan l'hagis afegit a Claude Code, Codex, OpenCode o Cursor, i et dirà quin agent pot controlar casa teva sense preguntar-te. No veu els connectors de Claude ni de ChatGPT, que viuen al teu compte, ni si tens activat el només lectura. Només llegeix: no es connecta mai al teu Home Assistant.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fonts</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Home Assistant, servidor MCP: <a href="https://www.home-assistant.io/integrations/mcp_server/">https://www.home-assistant.io/integrations/mcp_server/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, eines d'IA: <a href="https://www.home-assistant.io/integrations/llm/">https://www.home-assistant.io/integrations/llm/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, actualització 2026.12.2: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
