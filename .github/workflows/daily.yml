@@ -16,6 +16,8 @@ on:
 
 permissions:
   contents: read
+  actions: read # GEO second reading (13-12): read the «Deploy to OVH» runs for the pending-deploy alert
+  deployments: read
 
 concurrency:
   group: daily
@@ -68,6 +70,10 @@ jobs:
             cat "$RUNNER_TEMP/agent-lists.txt"
             c=$(python observatory/daily_alert.py consistency "$today" "$RUNNER_TEMP/agent-lists.txt")
             n=$((n + c))
+            # GEO second reading (signed by Albert 13-12): a deploy waiting for approval for more than 2 hours, or the
+            # last good deploy older than 24 hours with commits to deploy after it. The production approval stays.
+            d=$(python observatory/daily_alert.py deploys "$today" || echo 0)
+            n=$((n + d))
           fi
           echo "alerts: $n"
           echo "count=$n" >> "$GITHUB_OUTPUT"

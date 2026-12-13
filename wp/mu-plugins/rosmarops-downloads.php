@@ -526,6 +526,8 @@ const ROSMAROPS_VISITS_REFS      = [
 	['doubao', '/^doubao\.com$/'],
 	['qwen', '/^(chat\.qwen\.ai|tongyi\.aliyun\.com)$/'],
 	['copilot', '/^copilot\.microsoft\.com$/'],
+	// GEO second reading (signed by Albert 13-12): Grok is one of the assistants of the monthly panel.
+	['grok', '/^grok\.com$/'],
 ];
 // GTM-220: the channel a link was shared on, from ?via= (or ?utm_source=) in the address of the page. Closed list,
 // decided by Albert on 26-11 (block 201). Any other value is "other"; no parameter is ''. The referrer domain above is

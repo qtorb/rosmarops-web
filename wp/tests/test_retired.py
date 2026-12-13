@@ -151,3 +151,30 @@ class PostMoves(unittest.TestCase):
     def test_other_addresses_untouched(self):
         t = targets(["/blog/mcp-seguridad-agentes-cadena-suministro-confianza/", "/es/blog/mcp-seguridad-agentes-x/"])
         self.assertEqual(set(t.values()), {None})
+
+
+def old_pages(uris):
+    code = (
+        "define('ABSPATH', '/');"
+        "function add_action(...$a) {}"
+        f"require '{PLUGIN}';"
+        "$out = [];"
+        "foreach (json_decode(stream_get_contents(STDIN), true) as $u) { $out[$u] = rosmarops_old_page_move($u); }"
+        "echo json_encode($out);"
+    )
+    p = subprocess.run(["php", "-r", code], input=json.dumps(uris), capture_output=True, text=True, check=True)
+    return json.loads(p.stdout)
+
+
+class OldPageMoves(unittest.TestCase):
+    """GEO second reading (13-12): the old site's about page goes to the Spanish «Qué es RosmarOps» page."""
+
+    def test_moves(self):
+        m = old_pages(["/sobre-rosmarops/", "/sobre-rosmarops", "/sobre-rosmarops/feed/", "/sobre-rosmarops/?x=1",
+                       "/que-es-rosmarops/", "/que-es-rosmarops"])
+        self.assertEqual(set(m.values()), {"/es/blog/que-es-rosmarops/"})
+
+    def test_untouched(self):
+        m = old_pages(["/es/blog/que-es-rosmarops/", "/ca/blog/que-es-rosmarops/", "/blog/about/", "/es/",
+                       "/sobre-rosmarops-x/", "/es/sobre-rosmarops/", "/"])
+        self.assertEqual(set(m.values()), {None})
