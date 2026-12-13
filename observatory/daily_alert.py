@@ -9,6 +9,11 @@
   python3 observatory/daily_alert.py consistency YYYY-MM-DD FILE
                                                            alert with a FOCO line if FILE (the output of
                                                            agent_lists.py check) lists problems (GTM-99)
+  python3 observatory/daily_alert.py deploys YYYY-MM-DD    alert if a «Deploy to OVH» run has waited for approval in
+                                                           production for more than 2 hours, or if the last deploy
+                                                           that finished well is older than 24 hours and main has
+                                                           commits to deploy after it (reads the GitHub API with
+                                                           $GH_TOKEN; GEO second reading, signed by Albert 13-12)
 
 Writes one JSON message per alert to the folder in $ALERT_DIR (default: ./alerts) and prints how many.
 Sending is done by the workflow with curl. The recipient is fixed here; nothing else is ever addressed.
@@ -18,6 +23,7 @@ import datetime
 import json
 import os
 import sys
+import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -160,8 +166,79 @@ def for_consistency(date, report):
                   + ["", "Si es una versión nueva del programa, el PR automático de esa versión lo arregla al fusionarlo."])]
 
 
+# GEO second reading (signed by Albert 13-12): from 10-12 to 13-12 nothing reached rosmarops.com, because every
+# «Deploy to OVH» run waited for Albert's approval in the production environment and was then cancelled. The approval
+# stays; this only tells him, by the same channel, when a run is waiting or when main has gone a day without a deploy.
+REPO = "qtorb/rosmarops-web"
+DEPLOY_WORKFLOW = "deploy.yml"
+DEPLOY_PATHS = ("site/", "wp/", ".github/workflows/deploy.yml")  # the paths that trigger a deploy (deploy.yml «on: push»)
+WAIT_LIMIT = datetime.timedelta(hours=2)
+STALE_LIMIT = datetime.timedelta(hours=24)
+
+
+def _when(s):
+    return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def for_deploys(date, now, waiting, last_success, undeployed):
+    """waiting: [{"url", "created_at", "environments": [...]}] for the deploy runs that are not completed;
+    last_success: {"url", "updated_at", "head_sha"} of the latest deploy run that finished with success, or None;
+    undeployed: [{"sha", "date", "message"}], the commits on main after it that touch the deploy paths."""
+    now = _when(now) if isinstance(now, str) else now
+    lines = []
+    for r in waiting:
+        if "production" in r.get("environments", []) and now - _when(r["created_at"]) > WAIT_LIMIT:
+            hours = int((now - _when(r["created_at"])).total_seconds() // 3600)
+            lines.append(f"- Esperando tu aprobación en production desde hace {hours} h: {r['url']}")
+    if last_success is not None and undeployed and now - _when(last_success["updated_at"]) > STALE_LIMIT:
+        hours = int((now - _when(last_success["updated_at"])).total_seconds() // 3600)
+        lines.append(f"- El último despliegue que acabó bien es de hace {hours} h ({last_success['updated_at']}): "
+                     f"{last_success['url']}")
+        lines.append(f"  Después hay {len(undeployed)} commit(s) en main que tocan lo que se despliega, por ejemplo:")
+        for c in undeployed[:5]:
+            lines.append(f"  · {c['date']} {c['sha'][:7]} {c['message']}")
+    if not lines:
+        return []
+    return [plain(f"Web: despliegue pendiente ({date})",
+                  [f"Fecha: {date}", "rosmarops.com no tiene lo último de main:"] + lines
+                  + ["", "Lo que no se despliega no está en línea, aunque esté fusionado: páginas, resultados del mínimo "
+                         "de control y portadas."])]
+
+
+def _api(path):
+    req = urllib.request.Request("https://api.github.com/repos/" + REPO + path,
+                                 headers={"Accept": "application/vnd.github+json", "User-Agent": "RosmarOps-daily-alert"})
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", "Bearer " + token)
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def deploy_state():
+    """Read from the GitHub API what for_deploys needs."""
+    runs = _api(f"/actions/workflows/{DEPLOY_WORKFLOW}/runs?per_page=30")["workflow_runs"]
+    waiting = []
+    for r in runs:
+        if r["status"] != "completed":
+            envs = [d["environment"]["name"] for d in _api(f"/actions/runs/{r['id']}/pending_deployments")]
+            waiting.append({"url": r["html_url"], "created_at": r["created_at"], "environments": envs})
+    ok = _api(f"/actions/workflows/{DEPLOY_WORKFLOW}/runs?status=success&per_page=1")["workflow_runs"]
+    if not ok:
+        return waiting, None, []
+    last = {"url": ok[0]["html_url"], "updated_at": ok[0]["updated_at"], "head_sha": ok[0]["head_sha"]}
+    cmp = _api(f"/compare/{last['head_sha']}...main")
+    undeployed = []
+    for c in cmp.get("commits", []):
+        files = _api(f"/commits/{c['sha']}").get("files", [])
+        if any(f["filename"].startswith(DEPLOY_PATHS) for f in files):
+            undeployed.append({"sha": c["sha"], "date": c["commit"]["committer"]["date"],
+                               "message": c["commit"]["message"].splitlines()[0][:100]})
+    return waiting, last, undeployed[::-1]  # newest first
+
+
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("push", "missing", "repeat", "consistency"):
+    if len(argv) < 2 or argv[0] not in ("push", "missing", "repeat", "consistency", "deploys"):
         sys.exit(__doc__)
     msgs = []
     if argv[0] == "push":
@@ -170,6 +247,9 @@ def main(argv):
     elif argv[0] == "repeat":
         msgs += for_repeat(argv[1])
         msgs += for_templates(argv[1])
+    elif argv[0] == "deploys":
+        waiting, last, undeployed = deploy_state()
+        msgs += for_deploys(argv[1], datetime.datetime.now(datetime.timezone.utc), waiting, last, undeployed)
     elif argv[0] == "consistency":
         msgs += for_consistency(argv[1], Path(argv[2]).read_text(encoding="utf-8") if len(argv) > 2 else "")
     else:

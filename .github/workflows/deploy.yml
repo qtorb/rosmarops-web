@@ -858,6 +858,9 @@ jobs:
           [ "$loc" = "301 https://rosmarops.com/es/blog/" ] && echo "retired post redirects" || (echo "retired post: $loc"; exit 1)
           code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/es/blog/mi-maquina-saco-un-18-de-100/?deploy=${GITHUB_SHA::7}")
           [ "$code" = "200" ] && echo "product post 200" || (echo "product post: $code"; exit 1)
+          # The old site's about page (GEO second reading, 13-12): 301 to the Spanish «Qué es RosmarOps».
+          loc=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "https://rosmarops.com/sobre-rosmarops/?deploy=${GITHUB_SHA::7}")
+          [ "$loc" = "301 https://rosmarops.com/es/blog/que-es-rosmarops/" ] && echo "old about page redirects" || (echo "old about page: $loc"; exit 1)
           # Daily synopsis (GTM-23): index pages, RSS and the slash redirect, served by the rosmarops-daily mu-plugin.
           check_page() {
             out=$(curl -s -w '\n%{http_code}' "https://rosmarops.com$1?deploy=${GITHUB_SHA::7}")

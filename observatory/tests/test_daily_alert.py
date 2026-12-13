@@ -122,5 +122,43 @@ class Repeat(unittest.TestCase):
         self.assertEqual(m["Subject"], "Observatorio: sin datos del recolector (2026-11-05)")
 
 
+class Deploys(unittest.TestCase):
+    """GEO second reading (13-12): a deploy waiting for approval, or main a day ahead of the last deploy."""
+    NOW = "2026-12-13T14:30:00Z"
+    LAST = {"url": "https://github.com/qtorb/rosmarops-web/actions/runs/1", "updated_at": "2026-12-10T22:50:00Z",
+            "head_sha": "a" * 40}
+    COMMIT = [{"sha": "b" * 40, "date": "2026-12-12T09:32:44Z", "message": "Merge pull request #303"}]
+
+    def test_waiting_more_than_two_hours(self):
+        w = [{"url": "https://github.com/qtorb/rosmarops-web/actions/runs/2", "created_at": "2026-12-13T07:17:21Z",
+              "environments": ["production"]}]
+        m = daily_alert.for_deploys("2026-12-13", self.NOW, w, None, [])
+        self.assertEqual([x["Subject"] for x in m], ["Web: despliegue pendiente (2026-12-13)"])
+        self.assertIn("desde hace 7 h: https://github.com/qtorb/rosmarops-web/actions/runs/2", m[0]["TextBody"])
+        self.assertEqual(m[0]["To"], "albert@rosmarops.com")
+
+    def test_waiting_less_than_two_hours_or_not_production(self):
+        w = [{"url": "u1", "created_at": "2026-12-13T13:00:00Z", "environments": ["production"]},
+             {"url": "u2", "created_at": "2026-12-13T07:00:00Z", "environments": []}]
+        self.assertEqual(daily_alert.for_deploys("2026-12-13", self.NOW, w, None, []), [])
+
+    def test_last_deploy_old_with_commits_after(self):
+        m = daily_alert.for_deploys("2026-12-13", self.NOW, [], self.LAST, self.COMMIT)
+        self.assertEqual(len(m), 1)
+        self.assertIn("hace 63 h", m[0]["TextBody"])
+        self.assertIn("bbbbbbb Merge pull request #303", m[0]["TextBody"])
+
+    def test_last_deploy_old_without_commits_or_recent(self):
+        self.assertEqual(daily_alert.for_deploys("2026-12-13", self.NOW, [], self.LAST, []), [])
+        recent = dict(self.LAST, updated_at="2026-12-13T08:00:00Z")
+        self.assertEqual(daily_alert.for_deploys("2026-12-13", self.NOW, [], recent, self.COMMIT), [])
+
+    def test_both_in_one_message(self):
+        w = [{"url": "u", "created_at": "2026-12-13T07:17:21Z", "environments": ["production"]}]
+        m = daily_alert.for_deploys("2026-12-13", self.NOW, w, self.LAST, self.COMMIT)
+        self.assertEqual(len(m), 1)
+        self.assertEqual(m[0]["TextBody"].count("\n- "), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

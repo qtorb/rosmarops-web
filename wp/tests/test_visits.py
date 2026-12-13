@@ -188,6 +188,8 @@ class Visits(unittest.TestCase):
                 "chat.deepseek.com": "deepseek", "kimi.com": "kimi", "kimi.moonshot.cn": "kimi", "doubao.com": "doubao",
                 "www.doubao.com": "doubao", "chat.qwen.ai": "qwen", "tongyi.aliyun.com": "qwen",
                 "copilot.microsoft.com": "copilot", "deepseek.com": "other", "qwen.ai": "other",
+                # GEO second reading (13-12)
+                "grok.com": "grok", "x.ai": "other", "grok.com.evil.example": "other",
                 "google.evil.example": "other", "bad host!": "other", "GITHUB.COM": "github"}
         for r in refs:
             self.visit("/methodology/", r)

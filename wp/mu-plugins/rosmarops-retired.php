@@ -148,9 +148,33 @@ function rosmarops_category_move($request_uri) {
 	return null;
 }
 
+// GEO second reading (signed by Albert 13-12): the old site's «about» page lived at /sobre-rosmarops/ (and
+// /que-es-rosmarops/ sent there). Both answer 404 today and search engines still list /sobre-rosmarops/. The old site
+// was only in Spanish, so both go to the Spanish «Qué es RosmarOps» page. Only on a 404, so a page that exists is
+// never shadowed.
+const ROSMAROPS_OLD_PAGE_MOVES = [
+	'/sobre-rosmarops/' => '/es/blog/que-es-rosmarops/',
+	'/que-es-rosmarops/' => '/es/blog/que-es-rosmarops/',
+];
+
+/** Target of a request URI if it is an old page address of the previous site (or a sub-path such as its feed), else null. */
+function rosmarops_old_page_move($request_uri) {
+	$path = parse_url((string) $request_uri, PHP_URL_PATH);
+	if (!is_string($path)) {
+		return null;
+	}
+	$path = rtrim($path, '/') . '/';
+	foreach (ROSMAROPS_OLD_PAGE_MOVES as $old => $new) {
+		if (strpos($path, $old) === 0) {
+			return $new;
+		}
+	}
+	return null;
+}
+
 add_action('template_redirect', function () {
 	if (is_404()) {
-		$moved = rosmarops_category_move($_SERVER['REQUEST_URI'] ?? '');
+		$moved = rosmarops_category_move($_SERVER['REQUEST_URI'] ?? '') ?? rosmarops_old_page_move($_SERVER['REQUEST_URI'] ?? '');
 		if ($moved !== null) {
 			wp_redirect(rosmarops_retired_root() . $moved, 301, 'RosmarOps');
 			exit;
