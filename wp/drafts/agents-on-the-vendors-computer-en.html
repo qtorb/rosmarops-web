@@ -1,0 +1,134 @@
+<!-- wp:paragraph -->
+<p>Google, Microsoft and Meta now offer agents that work for you while you do something else: the Gemini minis in Google Workspace, Copilot Autopilot and Muse. They don't live on your computer. They run on a computer the vendor owns, in its cloud, and they act with your accounts: your email, your documents, your calendars and the services you connect to them.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>That changes what you can check yourself. There is no configuration file on your disk to review: what they do without asking, where they keep your keys and how they stop is the vendor's decision, and you only know it if their documentation says so. These are the five questions we ask of each one, and what the documentation of all three answers today. Autopilot and the minis are previews, so this will change.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">1. What does it do without asking me, out of the box?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Copilot Autopilot reads, searches and drafts without interrupting you. Sending, sharing, deleting or changing content is not your call: «a second AI model» reviews Autopilot's actions «before they run». Payments and sensitive browser steps always need your approval. And Microsoft puts it this way: «There are no user or administrator settings for the automatic review system in this release.»</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Muse has two settings, «Ask for some actions» (it asks before every write action and important read actions) and «Always ask» (it asks before any action). Its help page doesn't say which one is set by default.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>For the Gemini minis, Google doesn't document whether the commands the agent runs on its cloud computer need approval.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">2. Where are my keys, and does the model see them?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>This is where they differ most. Meta is the only one that explains it: tokens for connected services are «stored in your VM, not in centralized Meta infrastructure», and «the agent never sees real tokens»; another process adds them as each request goes out. For Autopilot, Microsoft doesn't say where plugin credentials are kept or whether the model sees them. Google doesn't document it for the minis' connectors either.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">3. What does it do when I'm not there?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>All three can work on their own: routines, scheduled tasks, tasks that start when an email arrives. The question is whether you can see the list and turn one off without touching the rest. Autopilot has a routines panel with a switch for each one. With Muse, you tell it which scheduled task to remove and it removes it; pausing one isn't mentioned in its help. For the minis, Google doesn't document how to list scheduled tasks and turn them off one by one.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">4. How do I stop everything, now?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>None of them has a good answer here.</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Gemini minis:</strong> «During beta, there is no single setting to turn off or temporarily suspend all existing agents at once.» Turning off the beta isn't enough: existing agents keep working.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Copilot Autopilot:</strong> you stop them one at a time, and blocking a person can take about an hour, «so don't rely on it for an immediate stop». Also, «A stop request doesn't prove cancellation or rollback.»</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Muse:</strong> you can ask it to stop «some actions». What stops everything is «Reset», which «permanently deletes all information, chat history, files, and active tasks», and «This cannot be undone.»</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">5. Where do they announce it if something goes wrong?</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>If a security flaw is found in the agent, where does the vendor publish it? Microsoft has a fixed place for its security notices. Google and Meta have a channel to report a flaw to them, but no fixed place where they publish notices for the minis or for Muse.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">One more: who else can see your data</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Meta says it on its Muse security page: its current architecture restricts access to your data by Meta personnel through operational policies, but «It does not prevent Meta from accessing data when necessary to support, secure or operate the service.» It announces a confidential virtual machine for later. The other two don't cover this in the pages we read.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Before you turn it on</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Find out what it does without asking you out of the box, and whether you can change it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Connect only the services it needs for its task, and check you can disconnect each one separately.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Find where you will see its scheduled tasks and how to turn each one off.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Before you need it, check how to stop everything and how long it takes.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>If the documentation doesn't answer one of these questions, ask the vendor in writing.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What RosmarOps tells you</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>These agents aren't on your computer, so RosmarOps can't read them there. What we do is measure them with the Control Baseline: seven criteria, the same for everyone, with the source of each answer and a right of reply for the vendor. Today, of the criteria that apply to them, Copilot Autopilot meets 3 of 5 and Muse 2 of 5. The Gemini minis' result comes out on 24 December, when the time we gave Google to reply ends. Almost everything they lack is not a «no» but a «not stated»: a documentation page would fix it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sources</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Microsoft, How Autopilot reviews actions: <a href="https://learn.microsoft.com/en-us/copilot/autopilot/approval">https://learn.microsoft.com/en-us/copilot/autopilot/approval</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Microsoft, Configure Autopilot (Frontier) for your organization: <a href="https://learn.microsoft.com/en-us/copilot/autopilot/admin-configure">https://learn.microsoft.com/en-us/copilot/autopilot/admin-configure</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Microsoft, Application card: Autopilot (Frontier): <a href="https://learn.microsoft.com/en-us/copilot/autopilot/microsoft-autopilot-application-card">https://learn.microsoft.com/en-us/copilot/autopilot/microsoft-autopilot-application-card</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Google, About the beta: personal and coworker agent features of Gemini in Workspace: <a href="https://knowledge.workspace.google.com/p/gemini-agent-beta">https://knowledge.workspace.google.com/p/gemini-agent-beta</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Google, Workspace Admin Help, agents: <a href="https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents">https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Meta, Security and safety for AI agents: our approach with Muse: <a href="https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse">https://muse.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Meta, How Muse works with your guidance and approval: <a href="https://www.meta.com/help/superintelligence/1385290430137537/">https://www.meta.com/help/superintelligence/1385290430137537/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Meta, How to manage reminders and scheduled tasks with Muse: <a href="https://www.meta.com/help/superintelligence/1484325780075655/">https://www.meta.com/help/superintelligence/1484325780075655/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>RosmarOps, Control Baseline, agents on the vendor's computer: <a href="https://rosmarops.com/observatory/control-baseline/agents-on-the-vendors-computer/">https://rosmarops.com/observatory/control-baseline/agents-on-the-vendors-computer/</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
