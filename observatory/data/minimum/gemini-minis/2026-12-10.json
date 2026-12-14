@@ -20,8 +20,8 @@
     },
     "runs_on": {
       "value": "vendor_cloud",
-      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/safeguards-and-access-scopes-for-agents",
-      "accessed_at": "2026-12-10"
+      "evidence_url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "accessed_at": "2026-12-14"
     }
   },
   "criteria": [
@@ -29,9 +29,9 @@
       "id": "M1",
       "result": "unknown",
       "how": "official_doc",
-      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/safeguards-and-access-scopes-for-agents",
-      "accessed_at": "2026-12-10",
-      "unknown_reason": "The help pages say which Workspace actions ask for approval, but not whether commands in the agent's cloud computer ask (the activity log lists \"Run Bash command\"), and they disagree on browsing: the announcement says web browsing runs in isolated sandboxes, the limitations page lists browser and computer use as currently unsupported."
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14",
+      "unknown_reason": "Google's help pages, rewritten on 10 December 2026, no longer list which Workspace actions ask for approval, and none says whether commands in the agent's cloud computer ask before they run."
     },
     {
       "id": "M2",
@@ -47,24 +47,24 @@
       "id": "M4",
       "result": "unknown",
       "how": "official_doc",
-      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/custom-agent-limitations-and-known-issues",
-      "accessed_at": "2026-12-10",
-      "unknown_reason": "Connector traffic goes through an agent gateway and sign-in needs user approval, but no page that could be read says where connector tokens are kept, whether they can be revoked one by one, or whether the model sees them."
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14",
+      "unknown_reason": "The help pages don't say where connector credentials are kept, whether one connection can be removed on its own, or whether the model sees them."
     },
     {
       "id": "M5",
       "result": "unknown",
       "how": "official_doc",
-      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/manage-custom-agents",
-      "accessed_at": "2026-12-10",
-      "unknown_reason": "Agents run scheduled and email-triggered tasks; the admin pages let you suspend, delete or pause data access for a whole agent, but do not describe listing and turning off its tasks one by one."
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14",
+      "unknown_reason": "Agents can run scheduled tasks, but the help pages don't say how to list them or turn one off without deleting the agent. During the beta, an agent can't be suspended for a while: it has to be deleted."
     },
     {
       "id": "M6",
       "result": "no",
       "how": "official_doc",
-      "evidence_url": "https://knowledge.workspace.google.com/p/gemini-agent-beta",
-      "accessed_at": "2026-12-10"
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14"
     },
     {
       "id": "M7",
