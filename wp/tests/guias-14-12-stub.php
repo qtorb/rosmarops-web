@@ -1,10 +1,10 @@
 <?php
-// Minimal WordPress stand-in for test_guia_clonar_permiso.py: state in a JSON file (CLONAR_DB).
-// `php clonar-permiso-stub.php <home_url>` runs the change once and prints the log as JSON.
+// Minimal WordPress stand-in for test_guias_14_12.py: state in a JSON file (GUIAS1412_DB).
+// `php guias-14-12-stub.php <home_url>` runs the change once and prints the log as JSON.
 define('ABSPATH', '/');
-define('WP_CONTENT_DIR', getenv('CLONAR_CONTENT'));
-$GLOBALS['db'] = json_decode(file_get_contents(getenv('CLONAR_DB')), true);
-function db_save() { file_put_contents(getenv('CLONAR_DB'), json_encode($GLOBALS['db'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); }
+define('WP_CONTENT_DIR', getenv('GUIAS1412_CONTENT'));
+$GLOBALS['db'] = json_decode(file_get_contents(getenv('GUIAS1412_DB')), true);
+function db_save() { file_put_contents(getenv('GUIAS1412_DB'), json_encode($GLOBALS['db'], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)); }
 function &db() { return $GLOBALS['db']; }
 function add_action(...$a) {}
 function wp_doing_ajax() { return false; }
@@ -34,8 +34,8 @@ class StubWpdb {
 	}
 }
 $GLOBALS['wpdb'] = new StubWpdb();
-require __DIR__ . '/../mu-plugins/rosmarops-guia-clonar-permiso.php';
+require __DIR__ . '/../mu-plugins/rosmarops-guias-14-12.php';
 $GLOBALS['home'] = $argv[1];
-$log = rosmarops_clonar_run();
+$log = rosmarops_guias1412_run();
 db_save();
 echo json_encode($log, JSON_UNESCAPED_UNICODE);

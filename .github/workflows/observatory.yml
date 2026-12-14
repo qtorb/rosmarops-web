@@ -160,8 +160,8 @@ jobs:
           python -m unittest wp/tests/test_gtm246_n8n.py
           php -l wp/mu-plugins/rosmarops-gtm256-n8n.php
           python -m unittest wp/tests/test_gtm256_n8n.py
-          php -l wp/mu-plugins/rosmarops-guia-clonar-permiso.php
-          python -m unittest wp/tests/test_guia_clonar_permiso.py
+          php -l wp/mu-plugins/rosmarops-guias-14-12.php
+          python -m unittest wp/tests/test_guias_14_12.py
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           python -m unittest wp/tests/test_gtm247_mapa.py
           php -l wp/mu-plugins/rosmarops-schedule-novedades-0-11.php
