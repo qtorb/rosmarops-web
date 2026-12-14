@@ -159,7 +159,7 @@ jobs:
           -mkdir ca/clau-del-testimoni
           put site/ca/clau-del-testimoni/index.html ca/clau-del-testimoni/index.html
           -mkdir .well-known
-          put site/.well-known/rosmarops-witness-key.txt .well-known/rosmarops-witness-key.txt
+          put site/.well-known/rosmarops-witness-keys.json .well-known/rosmarops-witness-keys.json
           -mkdir terms
           put site/terms/index.html terms/index.html
           -mkdir es/terminos
@@ -1379,16 +1379,22 @@ jobs:
           else
             echo "::warning::rosmarops-guias-14-12.php left on the server: a site has not logged its run yet"
           fi
-          # GTM-295: the witness key. The file, the three pages and the app must say the same key; anything else fails the deploy.
-          wk_file=$(curl -s "https://rosmarops.com/.well-known/rosmarops-witness-key.txt?rosmarops_internal=1" | tr -d '\r\n')
-          wk_app=$(curl -s https://app.rosmarops.com/api/v1/witness/keys | python3 -c 'import json,sys; print(" ".join(k["public_key"] for k in json.load(sys.stdin)["keys"]))')
-          wk_repo=$(tr -d '\n' < site/.well-known/rosmarops-witness-key.txt)
-          echo "witness key: repository $wk_repo, file $wk_file, app $wk_app"
-          [ "$wk_file" = "$wk_repo" ] || { echo "::error::/.well-known/rosmarops-witness-key.txt does not serve the repository's key"; exit 1; }
-          case " $wk_app " in *" $wk_repo "*) ;; *) echo "::error::app.rosmarops.com does not serve the witness key the site publishes"; exit 1;; esac
-          for p in witness-key es/clave-del-testigo ca/clau-del-testimoni; do
-            curl -s "https://rosmarops.com/$p/?rosmarops_internal=1" | grep -q "<code data-witness-key>$wk_repo</code>" \
-              && echo "witness key on /$p/" || { echo "::error::/$p/ does not show the witness key"; exit 1; }
+          # GTM-295 (addendum 1): /.well-known/rosmarops-witness-keys.json must answer 200, with no redirect, as application/json,
+          # with exactly the bytes the app serves and the repository holds; the three pages must show every key. Anything else
+          # fails the deploy.
+          curl -s -D /tmp/wk.h -o /tmp/wk.site "https://rosmarops.com/.well-known/rosmarops-witness-keys.json?rosmarops_internal=1"
+          curl -s -o /tmp/wk.app https://app.rosmarops.com/api/v1/witness/keys
+          head -1 /tmp/wk.h; grep -i '^content-type' /tmp/wk.h || true
+          head -1 /tmp/wk.h | grep -q ' 200' || { echo "::error::rosmarops-witness-keys.json does not answer 200 (no redirect allowed)"; exit 1; }
+          grep -iq '^content-type: application/json' /tmp/wk.h || { echo "::error::rosmarops-witness-keys.json is not served as application/json"; exit 1; }
+          cmp -s /tmp/wk.site site/.well-known/rosmarops-witness-keys.json || { echo "::error::rosmarops-witness-keys.json does not serve the repository's bytes"; exit 1; }
+          cmp -s /tmp/wk.site /tmp/wk.app || { echo "::error::rosmarops-witness-keys.json differs from what app.rosmarops.com serves"; exit 1; }
+          echo "rosmarops-witness-keys.json: 200, application/json, same bytes as the app"
+          for k in $(python3 -c 'import json; print(" ".join(k["public_key"] for k in json.load(open("site/.well-known/rosmarops-witness-keys.json"))["keys"]))'); do
+            for p in witness-key es/clave-del-testigo ca/clau-del-testimoni; do
+              curl -s "https://rosmarops.com/$p/?rosmarops_internal=1" | grep -q "<code data-witness-key>$k</code>" \
+                && echo "witness key $k on /$p/" || { echo "::error::/$p/ does not show the witness key $k"; exit 1; }
+            done
           done
           # GTM-247 (signed by Albert 29-11 12:22): rosmarops-gtm247-mapa.php takes «safe» out of one paragraph of the
           # published AI agent map posts (EN 1241, ES 1233, CA 85), only if that paragraph is there once, once per site.

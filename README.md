@@ -230,12 +230,14 @@ Signed by Albert on 13-12, after three days in which nothing reached rosmarops.c
 
 It reads the GitHub API with the workflow's token (`actions: read`). It changes nothing: the approval in `production` stays as it is. Tests: `observatory/tests/test_daily_alert.py` (`Deploys`).
 
-## The witness key (14-12)
+## The witness keys (14-12)
 
-The public key that signs the receipts app.rosmarops.com gives the RosmarOps mediator, published so that anyone can check a receipt (vigil `docs/briefs/GTM-295.md`; CTO-88 F2, signed by Albert on 13-12).
+The public keys that sign the receipts app.rosmarops.com gives the RosmarOps mediator, published so that anyone can check a receipt (vigil `docs/briefs/GTM-295.md` and its addendum 1; CTO-88 F2, signed by Albert on 13-12).
 
-- **Where:** `/witness-key/`, `/es/clave-del-testigo/` and `/ca/clau-del-testimoni/` show the key as the app serves it (unpadded base64url), its algorithm, its key id, the SHA-256 of its 32 bytes and the date it is valid from. `/.well-known/rosmarops-witness-key.txt` holds the key and nothing else.
-- **Source:** `tools/witness-key/key.json`, copied exactly as `https://app.rosmarops.com/api/v1/witness/keys` serves it. To change the key, change that file and run `python3 tools/witness-key/build.py`, which writes the three pages (with the legal notice's shell of each language) and the file.
+- **For the mediator:** `/.well-known/rosmarops-witness-keys.json` (contract witness.v1 §2). It holds, byte for byte, what `https://app.rosmarops.com/api/v1/witness/keys` serves, and is served as `application/json` with no redirect.
+- **For people:** `/witness-key/`, `/es/clave-del-testigo/` and `/ca/clau-del-testimoni/` show each key as the app serves it (unpadded base64url), its algorithm, key id, the SHA-256 of its 32 bytes and the dates it is valid from and, once it has one, until.
+- **Source:** `tools/witness-key/keys.json`, the app's answer saved as it is (`curl -s https://app.rosmarops.com/api/v1/witness/keys > tools/witness-key/keys.json`). Then run `python3 tools/witness-key/build.py`, which copies it to `.well-known` and writes the three pages, each with the legal notice's shell of its language.
+- **Rotation (contract §2):** the app adds a new key and gives the old one a `valid_to`. Save its new answer and rebuild. A published key is never removed.
 - **Checks:**
-  - `tools/witness-key/test_witness_key.py` checks that the file and the three pages say the key of `key.json`, that the pages are up to date and in `sitemap-pages.xml`, and that the app serves the same key. Only an unreachable network skips that last test, never a different key.
-  - After uploading, the deploy reads the file, the three pages and the app, and fails if they don't say the same key.
+  - `tools/witness-key/test_witness_key.py` checks that the `.well-known` file is the bytes of `keys.json` and of the app, that the three pages show its keys, and that pages and file are up to date and in `sitemap-pages.xml`. Only an unreachable network skips the app check.
+  - After uploading, the deploy checks 200 with no redirect, `application/json`, the same bytes as the repository and the app, and every key on the three pages.
