@@ -229,3 +229,13 @@ Signed by Albert on 13-12, after three days in which nothing reached rosmarops.c
 - the last deploy that finished well is more than 24 hours old, and main has commits after it that touch what is deployed (`site/`, `wp/` or `deploy.yml`). The email gives the age, the link to that deploy and up to five of those commits.
 
 It reads the GitHub API with the workflow's token (`actions: read`). It changes nothing: the approval in `production` stays as it is. Tests: `observatory/tests/test_daily_alert.py` (`Deploys`).
+
+## The witness key (14-12)
+
+The public key that signs the receipts app.rosmarops.com gives the RosmarOps mediator, published so that anyone can check a receipt (vigil `docs/briefs/GTM-295.md`; CTO-88 F2, signed by Albert on 13-12).
+
+- **Where:** `/witness-key/`, `/es/clave-del-testigo/` and `/ca/clau-del-testimoni/` show the key as the app serves it (unpadded base64url), its algorithm, its key id, the SHA-256 of its 32 bytes and the date it is valid from. `/.well-known/rosmarops-witness-key.txt` holds the key and nothing else.
+- **Source:** `tools/witness-key/key.json`, copied exactly as `https://app.rosmarops.com/api/v1/witness/keys` serves it. To change the key, change that file and run `python3 tools/witness-key/build.py`, which writes the three pages (with the legal notice's shell of each language) and the file.
+- **Checks:**
+  - `tools/witness-key/test_witness_key.py` checks that the file and the three pages say the key of `key.json`, that the pages are up to date and in `sitemap-pages.xml`, and that the app serves the same key. Only an unreachable network skips that last test, never a different key.
+  - After uploading, the deploy reads the file, the three pages and the app, and fails if they don't say the same key.
