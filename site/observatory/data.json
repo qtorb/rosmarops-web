@@ -5456,6 +5456,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-codebuddy-2-191-1-device-login",
+          "version": "v2.191.1",
+          "date": "2026-12-13",
+          "category": "credentials",
+          "before": {
+            "en": "Before v2.191.1, the CodeBuddy Code release notes list no persistent device identifier for the standalone CLI login.",
+            "es": "Antes de v2.191.1, las notas de versión de CodeBuddy Code no recogen ningún identificador de dispositivo persistente para el inicio de sesión de la CLI independiente.",
+            "ca": "Abans de v2.191.1, les notes de versió de CodeBuddy Code no recullen cap identificador de dispositiu persistent per a l'inici de sessió de la CLI independent."
+          },
+          "after": {
+            "en": "From v2.191.1, the standalone CLI keeps a persistent device identifier, revokes the server session on every sign-out and unmanaged short-lived commands send nothing, according to the release notes.",
+            "es": "Desde v2.191.1, la CLI independiente guarda un identificador de dispositivo persistente, revoca la sesión del servidor en cada cierre de sesión y los comandos breves no gestionados no envían nada, según las notas de versión.",
+            "ca": "Des de v2.191.1, la CLI independent desa un identificador de dispositiu persistent, revoca la sessió del servidor a cada tancament de sessió i les ordres breus no gestionades no envien res, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.1",
+            "official": true,
+            "accessed_at": "2026-12-14"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-14",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6847,7 +6874,35 @@
         "reviewed_at": "2026-12-01"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-openbot-1-2-22-confirm",
+          "version": "v1.2.22",
+          "date": "2026-12-13",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before OpenBot v1.2.22, a Bot's key, an AI connection, a credential or a saved login was revoked, disconnected or deleted on one press, according to the release notes.",
+            "es": "Antes de OpenBot v1.2.22, la clave de un Bot, una conexión de IA, una credencial o un inicio de sesión guardado se revocaba, desconectaba o borraba con una sola pulsación, según las notas de versión.",
+            "ca": "Abans d'OpenBot v1.2.22, la clau d'un Bot, una connexió d'IA, una credencial o un inici de sessió desat es revocava, desconnectava o esborrava amb una sola pulsació, segons les notes de versió."
+          },
+          "after": {
+            "en": "From OpenBot v1.2.22, revoking, disconnecting, removing, signing out of a site or deleting asks first in a dialog that says what stops working, according to the release notes.",
+            "es": "Desde OpenBot v1.2.22, revocar, desconectar, quitar, cerrar sesión en un sitio o borrar pide confirmación en un diálogo que dice qué deja de funcionar, según las notas de versión.",
+            "ca": "Des d'OpenBot v1.2.22, revocar, desconnectar, treure, tancar la sessió en un lloc o esborrar demana confirmació en un diàleg que diu què deixa de funcionar, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.22",
+            "official": true,
+            "accessed_at": "2026-12-14"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-14",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -7882,6 +7937,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-12",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-30-0-hooks",
+          "version": "v0.30.0",
+          "date": "2026-12-13",
+          "category": "hooks",
+          "before": {
+            "en": "Before Qwen Code v0.30.0, the release notes listed no persistent per-hook disabling or session circuit breaking for hooks.",
+            "es": "Antes de Qwen Code v0.30.0, las notas de versión no recogían la desactivación persistente de un hook concreto ni el corte por sesión de hooks.",
+            "ca": "Abans de Qwen Code v0.30.0, les notes de versió no recollien la desactivació persistent d'un hook concret ni el tall per sessió de hooks."
+          },
+          "after": {
+            "en": "From Qwen Code v0.30.0, a single hook can be disabled persistently, hooks get session-scoped circuit breaking with recovery, and status surfaces show a read-only hook health diagnosis, according to the release notes.",
+            "es": "Desde Qwen Code v0.30.0, un hook concreto se puede desactivar de forma persistente, los hooks tienen un corte por sesión con recuperación y las vistas de estado muestran un diagnóstico de salud de los hooks en solo lectura, según las notas de versión.",
+            "ca": "Des de Qwen Code v0.30.0, un hook concret es pot desactivar de manera persistent, els hooks tenen un tall per sessió amb recuperació i les vistes d'estat mostren un diagnòstic de salut dels hooks només de lectura, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0",
+            "official": true,
+            "accessed_at": "2026-12-14"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-14",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

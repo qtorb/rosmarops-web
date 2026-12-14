@@ -48,6 +48,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-codebuddy-2-191-1-device-login",
+      "version": "v2.191.1",
+      "date": "2026-12-13",
+      "category": "credentials",
+      "before": {
+        "en": "Before v2.191.1, the CodeBuddy Code release notes list no persistent device identifier for the standalone CLI login.",
+        "es": "Antes de v2.191.1, las notas de versión de CodeBuddy Code no recogen ningún identificador de dispositivo persistente para el inicio de sesión de la CLI independiente.",
+        "ca": "Abans de v2.191.1, les notes de versió de CodeBuddy Code no recullen cap identificador de dispositiu persistent per a l'inici de sessió de la CLI independent."
+      },
+      "after": {
+        "en": "From v2.191.1, the standalone CLI keeps a persistent device identifier, revokes the server session on every sign-out and unmanaged short-lived commands send nothing, according to the release notes.",
+        "es": "Desde v2.191.1, la CLI independiente guarda un identificador de dispositivo persistente, revoca la sesión del servidor en cada cierre de sesión y los comandos breves no gestionados no envían nada, según las notas de versión.",
+        "ca": "Des de v2.191.1, la CLI independent desa un identificador de dispositiu persistent, revoca la sessió del servidor a cada tancament de sessió i les ordres breus no gestionades no envien res, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.1",
+        "official": true,
+        "accessed_at": "2026-12-14"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-14",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
