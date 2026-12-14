@@ -47,6 +47,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm195-voz.php
           php -l wp/mu-plugins/rosmarops-gtm246-n8n.php
           php -l wp/mu-plugins/rosmarops-gtm256-n8n.php
+          php -l wp/mu-plugins/rosmarops-guia-clonar-permiso.php
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
@@ -612,6 +613,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm195-voz.php wp-content/mu-plugins/rosmarops-gtm195-voz.php
           put wp/mu-plugins/rosmarops-gtm246-n8n.php wp-content/mu-plugins/rosmarops-gtm246-n8n.php
           put wp/mu-plugins/rosmarops-gtm256-n8n.php wp-content/mu-plugins/rosmarops-gtm256-n8n.php
+          put wp/mu-plugins/rosmarops-guia-clonar-permiso.php wp-content/mu-plugins/rosmarops-guia-clonar-permiso.php
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
@@ -1335,6 +1337,38 @@ jobs:
               "$SFTP_USER@$SFTP_HOST" && echo "GTM-256 plugin removed from the server" || echo "::warning::rosmarops-gtm256-n8n.php could not be removed from the server"
           else
             echo "::warning::rosmarops-gtm256-n8n.php left on the server: a site has not logged its run yet"
+          fi
+          # «Before cloning» guide (Albert, 14-12): rosmarops-guia-clonar-permiso.php makes the scheduled guide say «and nothing
+          # leaves your computer without your permission» in its three languages, once per site. It must run before 15-12
+          # 11:00 Madrid; if it runs later, it changes the published post. Once the three logs are read it is removed.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?clonar=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/clonar
+          printf 'cd %s/wp-content/rosmarops-private\n-get clonar-permiso-en.log /tmp/clonar/\n-get clonar-permiso-es.log /tmp/clonar/\n-get clonar-permiso-ca.log /tmp/clonar/\n' "$SFTP_PATH" > /tmp/bclonar
+          sshpass -e sftp -o BatchMode=no -b /tmp/bclonar \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in clonar-permiso-en clonar-permiso-es clonar-permiso-ca; do
+            if [ -f "/tmp/clonar/$f.log" ]; then echo "--- $f.log"; cat "/tmp/clonar/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/clonar/*.log 2>/dev/null; then echo "::warning::the before-cloning guide was left alone on a site; see the logs"; fi
+          if [ -f /tmp/clonar/clonar-permiso-en.log ] && [ -f /tmp/clonar/clonar-permiso-es.log ] && [ -f /tmp/clonar/clonar-permiso-ca.log ]; then
+            printf 'cd %s/wp-content/mu-plugins\n-rm rosmarops-guia-clonar-permiso.php\n' "$SFTP_PATH" > /tmp/bclonarrm
+            sshpass -e sftp -o BatchMode=no -b /tmp/bclonarrm \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              -o PreferredAuthentications=password,keyboard-interactive \
+              -o PubkeyAuthentication=no \
+              "$SFTP_USER@$SFTP_HOST" && echo "before-cloning plugin removed from the server" || echo "::warning::rosmarops-guia-clonar-permiso.php could not be removed from the server"
+          else
+            echo "::warning::rosmarops-guia-clonar-permiso.php left on the server: a site has not logged its run yet"
           fi
           # GTM-247 (signed by Albert 29-11 12:22): rosmarops-gtm247-mapa.php takes «safe» out of one paragraph of the
           # published AI agent map posts (EN 1241, ES 1233, CA 85), only if that paragraph is there once, once per site.
