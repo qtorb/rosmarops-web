@@ -369,9 +369,13 @@ In the vendor's cloud, Starter plan
 4 of 5
 30 November 2026
 Notified on 26 November 2026; no reply
+Paperclip
+Installed by whoever uses it
+4 of 7
+30 November 2026
+Notified on 30 November 2026; no reply
 The order is alphabetical. It is not a ranking.
-The next results come out on 14 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
-- Paperclip · notified on 30 November 2026 · published on 14 December 2026 · public notice
+The next results come out on 24 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
 - Google Workspace Gemini agent minis (personal and coworker agents) · Preview, organizations headquartered in the United States plan · notified on 10 December 2026 · published on 24 December 2026 · public notice
 Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
 RosmarOps is open source. If it's useful, give it a star on GitHub.
@@ -432,6 +436,11 @@ In the vendor's cloud, Starter plan
 4 of 5
 30 November 2026
 Notified on 26 November 2026; no reply
+Paperclip
+Installed by whoever uses it
+4 of 7
+30 November 2026
+Notified on 30 November 2026; no reply
 The order is alphabetical. It is not a ranking.
 Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
 RosmarOps is open source. If it's useful, give it a star on GitHub.
@@ -1028,6 +1037,72 @@ Notified on 26 November 2026; no reply
 - See the notice
 ### History
 - 30 November 2026: 4 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## Paperclip: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/paperclip/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Orchestrators and automation › Paperclip
+Installed by whoever uses it · version v2026.1117.0 · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 4 of 7 criteria
+It does not meet the Control Baseline: 3 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It launches agents made by others. See the source (25 November 2026)
+- Its agents run on the computer or server of whoever uses it. See the source (25 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+No
+In the official code
+See the source (30 November 2026)
+M2 · The agents' questions
+No
+In the official code
+See the source (30 November 2026)
+M3 · What each agent inherits
+No
+In the official code
+See the source (30 November 2026)
+M4 · The keys of connected services
+Yes
+In the official documentation
+See the source (25 November 2026)
+Own test · 5 December 2026 · How it was tested
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (25 November 2026)
+Own test · 5 December 2026 · How it was tested
+M6 · Stopping
+Yes
+With a test
+See the source (25 November 2026)
+Own test · 5 December 2026 · How it was tested
+M7 · Security advisories
+Yes
+In the official code
+See the source (25 November 2026)
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M1 · What it does out of the box: the product does not meet it today. It needs a change in the product: The official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.
+- M2 · The agents' questions: the product does not meet it today. It needs a change in the product: The documentation says whether the product removes the approval questions from the agents it launches, and there is a documented way to keep them.
+- M3 · What each agent inherits: the product does not meet it today. It needs a change in the product: The documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.
+- Met, still without a test of our own: M7.
+### The vendor's reply
+Notified on 30 November 2026; no reply
+- See the notice
+### History
+- 30 November 2026: 4 of 7 (this one)
 ### The data
 - This result in JSON
 RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
