@@ -48,7 +48,7 @@
       },
       {
        "ul": [
-        "**It sends nothing unless you approve it first.** Without your permission it connects to nothing, not even to check for updates.",
+        "**By default it only sends usage statistics, and you can turn them off.** Anything else, only if you approve it first: without your permission it doesn't even check for updates.",
         "**It never changes your files, settings, keys or agents.** The report tells you what to change; you make the change.",
         "**It never shows a key in full:** only its first and last four characters.",
         "**It only writes in its own folder** (`~/.rosmarops/`) and in the reports folder you choose."
@@ -57,16 +57,16 @@
      ]
     },
     {
-     "h": "What does leave your computer, with your permission",
+     "h": "What does leave your computer",
      "parts": [
       {
-       "p": "With your permission, and always only to app.rosmarops.com, it can send three things. All three are data that leave your computer, and that's why each one needs you to say yes:"
+       "p": "Always only to app.rosmarops.com, it can send three things. All three are data that leave your computer: two need you to say yes, and usage statistics go by default, until you turn them off:"
       },
       {
        "ul": [
         "**Your results, encrypted, to your space**, if you connect this computer to your space. After each check. You can disconnect it whenever you want.",
         "**The list of errors when something fails**, if you press “Send”: codes, version, system and day, never files, paths, names or keys. You can tick that it sends the next ones without asking, and untick it.",
-        "**Usage statistics, if you turn them on:** after each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with `rosmarops usage off`."
+        "**Usage statistics, unless you turn them off.** Before the first one, it tells you what they carry. After each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with `rosmarops usage off`."
        ]
       },
       {
@@ -122,8 +122,8 @@
     [
      "Read the first seal, the network one.",
      [
-      "Promises: without your permission it connects to nothing.",
-      "Watched by: a test that checks the program's code for Windows, macOS and Linux, and fails if anything other than the one part in charge of sending can use the network. On Linux, it also runs the program watching every connection attempt: without permission, a single one makes the test fail. With permission, it can only connect to app.rosmarops.com.",
+      "Promises: it connects only to app.rosmarops.com, and without your permission only to send usage statistics, which you can turn off.",
+      "Watched by: a test that checks the program's code for Windows, macOS and Linux, and fails if anything other than the one part in charge of sending can use the network. On Linux, it also runs the program watching every connection attempt: in that run nothing may connect, and a single attempt makes the test fail. With permission, it can only connect to app.rosmarops.com.",
       "Doesn't cover: the part that watches the program while it works only runs on Linux. On Windows and macOS only the code is checked."
      ]
     ],
@@ -150,7 +150,7 @@
     [
      "Each promise has a test in the public code, which runs on every change, on Linux and on Windows.",
      "Each test has a limit, and it's written down.",
-     "What leaves with your permission isn't watched by a test that stops it: you decide it, and it's recorded."
+     "What leaves isn't watched by a test that stops it: usage statistics you can turn off, the rest you decide, and every send is recorded."
     ]
    ]
   },
@@ -348,7 +348,7 @@
   "take": {
    "items": [
     "Each of RosmarOps's promises has a public test that fails if it's broken.",
-    "Each test has a written limit, and there are three sends that only leave with your permission.",
+    "Each test has a written limit, and there are three sends: usage statistics, by default and with a switch to turn them off, and two that only leave with your permission.",
     "You can check yourself that the program you have comes from the public code."
    ],
    "terms_label": "New terms",
@@ -426,7 +426,7 @@
       },
       {
        "ul": [
-        "**No envía nada sin que tú lo apruebes antes.** Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones.",
+        "**De serie solo envía estadísticas de uso, y puedes apagarlas.** Lo demás, solo si tú lo apruebas antes: sin tu permiso ni siquiera busca actualizaciones.",
         "**Nunca cambia tus ficheros, ajustes, claves ni agentes.** El informe te dice qué cambiar; el cambio lo haces tú.",
         "**Nunca muestra una clave entera:** solo sus cuatro primeros y cuatro últimos caracteres.",
         "**Solo escribe en su propia carpeta** (`~/.rosmarops/`) y en la carpeta de informes que elijas."
@@ -435,16 +435,16 @@
      ]
     },
     {
-     "h": "Lo que sí sale de tu ordenador, con tu permiso",
+     "h": "Lo que sí sale de tu ordenador",
      "parts": [
       {
-       "p": "Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas. Las tres son datos que salen de tu ordenador, y por eso cada una necesita que digas que sí:"
+       "p": "Siempre solo a app.rosmarops.com, puede enviar tres cosas. Las tres son datos que salen de tu ordenador: dos necesitan que digas que sí, y las estadísticas de uso salen de serie, hasta que las apagas:"
       },
       {
        "ul": [
         "**Tus resultados, cifrados, a tu espacio**, si conectas este ordenador a tu espacio. Después de cada revisión. Puedes desconectarlo cuando quieras.",
         "**La lista de errores cuando algo falla**, si pulsas «Enviar»: códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves. Puedes marcar que mande los siguientes sin preguntar, y desmarcarlo.",
-        "**Estadísticas de uso, si las activas:** después de cada revisión, un resumen con la versión, el sistema, los agentes que encontró, la nota, la clase y los códigos de los avisos. Nunca rutas, nombres, claves ni el contenido de tus ajustes. Se apagan con `rosmarops usage off`."
+        "**Estadísticas de uso, salvo que las apagues.** Antes de la primera, te dice lo que llevan. Después de cada revisión, un resumen con la versión, el sistema, los agentes que encontró, la nota, la clase y los códigos de los avisos. Nunca rutas, nombres, claves ni el contenido de tus ajustes. Se apagan con `rosmarops usage off`."
        ]
       },
       {
@@ -500,8 +500,8 @@
     [
      "Lee el primer precinto, el de la red.",
      [
-      "Promete: sin tu permiso no se conecta a nada.",
-      "Lo vigila: una prueba que revisa el código del programa para Windows, macOS y Linux, y falla si algo que no sea la única parte encargada de los envíos puede usar la red. En Linux, además, ejecuta el programa mirando cada intento de conexión: sin permiso, uno solo hace fallar la prueba. Con permiso, solo puede conectarse a app.rosmarops.com.",
+      "Promete: solo se conecta a app.rosmarops.com y, sin tu permiso, solo para enviar las estadísticas de uso, que puedes apagar.",
+      "Lo vigila: una prueba que revisa el código del programa para Windows, macOS y Linux, y falla si algo que no sea la única parte encargada de los envíos puede usar la red. En Linux, además, ejecuta el programa mirando cada intento de conexión: en esa ejecución nada puede conectarse, y uno solo hace fallar la prueba. Con permiso, solo puede conectarse a app.rosmarops.com.",
       "No cubre: la parte que mira el programa mientras trabaja solo se hace en Linux. En Windows y en macOS solo se revisa el código."
      ]
     ],
@@ -528,7 +528,7 @@
     [
      "Cada promesa tiene una prueba en el código público, que se pasa en cada cambio, en Linux y en Windows.",
      "Cada prueba tiene un límite, y está escrito.",
-     "Lo que sale con tu permiso no lo vigila una prueba que lo impida: lo decides tú, y queda apuntado."
+     "Lo que sale no lo vigila una prueba que lo impida: las estadísticas de uso las puedes apagar, lo demás lo decides tú, y cada envío queda apuntado."
     ]
    ]
   },
@@ -726,7 +726,7 @@
   "take": {
    "items": [
     "Cada promesa de RosmarOps tiene una prueba pública que falla si se rompe.",
-    "Cada prueba tiene un límite escrito, y hay tres envíos que salen solo con tu permiso.",
+    "Cada prueba tiene un límite escrito, y hay tres envíos: las estadísticas de uso, de serie y con interruptor para apagarlas, y dos que salen solo con tu permiso.",
     "Puedes comprobar tú que el programa que tienes sale del código público."
    ],
    "terms_label": "Términos nuevos",
@@ -804,7 +804,7 @@
       },
       {
        "ul": [
-        "**No envia res sense que tu ho aprovis abans.** Sense el teu permís no es connecta a res, ni tan sols per buscar actualitzacions.",
+        "**De sèrie només envia estadístiques d'ús, i les pots apagar.** La resta, només si tu ho aproves abans: sense el teu permís ni tan sols busca actualitzacions.",
         "**No canvia mai els teus fitxers, ajustos, claus ni agents.** L'informe et diu què canviar; el canvi el fas tu.",
         "**No mostra mai una clau sencera:** només els seus quatre primers i quatre últims caràcters.",
         "**Només escriu a la seva pròpia carpeta** (`~/.rosmarops/`) i a la carpeta d'informes que triïs."
@@ -813,16 +813,16 @@
      ]
     },
     {
-     "h": "El que sí que surt del teu ordinador, amb el teu permís",
+     "h": "El que sí que surt del teu ordinador",
      "parts": [
       {
-       "p": "Amb el teu permís, i sempre només a app.rosmarops.com, pot enviar tres coses. Totes tres són dades que surten del teu ordinador, i per això cadascuna necessita que diguis que sí:"
+       "p": "Sempre només a app.rosmarops.com, pot enviar tres coses. Totes tres són dades que surten del teu ordinador: dues necessiten que diguis que sí, i les estadístiques d'ús surten de sèrie, fins que les apagues:"
       },
       {
        "ul": [
         "**Els teus resultats, xifrats, al teu espai**, si connectes aquest ordinador al teu espai. Després de cada revisió. El pots desconnectar quan vulguis.",
         "**La llista d'errors quan alguna cosa falla**, si prems «Enviar»: codis, versió, sistema i dia, mai fitxers, camins, noms ni claus. Pots marcar que enviï les següents sense preguntar, i desmarcar-ho.",
-        "**Estadístiques d'ús, si les actives:** després de cada revisió, un resum amb la versió, el sistema, els agents que va trobar, la nota, la classe i els codis dels avisos. Mai camins, noms, claus ni el contingut dels teus ajustos. S'apaguen amb `rosmarops usage off`."
+        "**Estadístiques d'ús, tret que les apaguis.** Abans de la primera, et diu el que porten. Després de cada revisió, un resum amb la versió, el sistema, els agents que va trobar, la nota, la classe i els codis dels avisos. Mai camins, noms, claus ni el contingut dels teus ajustos. S'apaguen amb `rosmarops usage off`."
        ]
       },
       {
@@ -878,8 +878,8 @@
     [
      "Llegeix el primer precinte, el de la xarxa.",
      [
-      "Promet: sense el teu permís no es connecta a res.",
-      "Ho vigila: una prova que revisa el codi del programa per a Windows, macOS i Linux, i falla si alguna cosa que no sigui l'única part encarregada dels enviaments pot fer servir la xarxa. A Linux, a més, executa el programa mirant cada intent de connexió: sense permís, un de sol fa fallar la prova. Amb permís, només es pot connectar a app.rosmarops.com.",
+      "Promet: només es connecta a app.rosmarops.com i, sense el teu permís, només per enviar les estadístiques d'ús, que pots apagar.",
+      "Ho vigila: una prova que revisa el codi del programa per a Windows, macOS i Linux, i falla si alguna cosa que no sigui l'única part encarregada dels enviaments pot fer servir la xarxa. A Linux, a més, executa el programa mirant cada intent de connexió: en aquesta execució res no s'hi pot connectar, i un de sol fa fallar la prova. Amb permís, només es pot connectar a app.rosmarops.com.",
       "No cobreix: la part que mira el programa mentre treballa només es fa a Linux. A Windows i a macOS només es revisa el codi."
      ]
     ],
@@ -906,7 +906,7 @@
     [
      "Cada promesa té una prova al codi públic, que es passa a cada canvi, a Linux i a Windows.",
      "Cada prova té un límit, i està escrit.",
-     "El que surt amb el teu permís no ho vigila una prova que ho impedeixi: ho decideixes tu, i queda apuntat."
+     "El que surt no ho vigila una prova que ho impedeixi: les estadístiques d'ús les pots apagar, la resta ho decideixes tu, i cada enviament queda apuntat."
     ]
    ]
   },
@@ -1104,7 +1104,7 @@
   "take": {
    "items": [
     "Cada promesa de RosmarOps té una prova pública que falla si es trenca.",
-    "Cada prova té un límit escrit, i hi ha tres enviaments que només surten amb el teu permís.",
+    "Cada prova té un límit escrit, i hi ha tres enviaments: les estadístiques d'ús, de sèrie i amb interruptor per apagar-les, i dos que només surten amb el teu permís.",
     "Pots comprovar tu que el programa que tens surt del codi públic."
    ],
    "terms_label": "Termes nous",

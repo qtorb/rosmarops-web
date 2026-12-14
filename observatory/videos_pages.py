@@ -33,6 +33,17 @@ DOWNLOAD = {"en": "/download", "es": "/es/descargar/", "ca": "/ca/descarregar/"}
 SANDBOX = {"en": "/sandbox/", "es": "/es/sandbox/", "ca": "/ca/sandbox/"}
 FORBIDDEN = re.compile(r"\b(safe|safely|secure|securely|protects?|protected|seguro|segura|protege|protegido|segur|protegeix|no telemetry|sin telemetr\w*|sense telemetr\w*)\b", re.I)
 YT_ID = re.compile(r"^[A-Za-z0-9_-]{11}$")
+# A video whose narration says that nothing leaves your computer was recorded before version 0.24.0, which sends usage
+# statistics by default. The video and its transcript stay as recorded; its page carries this dated line under the player
+# («stats_update»: true in its JSON). Signed by Albert on 14-12 (rosmarops-vigil docs/research/2026-12-14-gtm-294-textos.md §11).
+STATS_UPDATE = {
+    "en": ("Update, 16-12-2026: from version 0.24.0, RosmarOps sends usage statistics by default, after telling you once what they carry; turn them off with <code>rosmarops usage off</code>. Your results and the problem list still leave only with your permission, and your keys never do. What exactly it sends: ",
+           "the program's privacy policy", "/privacy/app/"),
+    "es": ("Actualización del 16-12-2026: desde la versión 0.24.0, RosmarOps envía estadísticas de uso de serie, después de avisarte una vez de lo que llevan; se apagan con <code>rosmarops usage off</code>. Tus resultados y la lista de problemas siguen saliendo solo con tu permiso, y tus claves nunca. Qué envía exactamente: ",
+           "política de privacidad del programa", "/es/privacidad/app/"),
+    "ca": ("Actualització del 16-12-2026: des de la versió 0.24.0, RosmarOps envia estadístiques d'ús de sèrie, després d'avisar-te un cop del que porten; s'apaguen amb <code>rosmarops usage off</code>. Els teus resultats i la llista de problemes continuen sortint només amb el teu permís, i les teves claus mai. Què envia exactament: ",
+           "política de privadesa del programa", "/ca/privadesa/app/"),
+}
 
 L = {
     "en": {"ai": "AI-generated presenter", "watch": "Watch on YouTube", "play": "Play the video", "spanish": "The video is in Spanish.",
@@ -263,6 +274,9 @@ def shell(lang, paths, title, desc, url, ld, body):
 def video_page(k, v, lang):
     url = BASE + path(v, lang)
     out = [f'<article class="doc"><h1>{esc(v["title"][lang])}</h1>', f'<p class="tp-first">{esc(v["answer"][lang])}</p>', player(v, lang)]
+    if v.get("stats_update"):
+        text, link, href = STATS_UPDATE[lang]
+        out.append(f'<p class="tp-update"><em>{text}<a href="{href}">{esc(link)}</a>.</em></p>')
     if v["how_to"][lang]:
         out.append(f'<h2>{esc(L[lang]["how"])}</h2><ol>' + "".join(f"<li>{esc(x)}</li>" for x in v["how_to"][lang]) + "</ol>")
     if v["transcript"].get(lang):

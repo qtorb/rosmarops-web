@@ -56,8 +56,8 @@ Can I trust it?
 ### Three promises you can check
 #### It only reads
 It doesn't change your files or your agents. It tells you what to change, and you decide.
-#### Nothing leaves without your permission
-Nothing it reads on your computer leaves without your permission, and your keys never do. With your permission it can send your results, encrypted, to your space, the problem list if something fails, and usage statistics. What exactly it sends
+#### Your keys never leave
+Neither does the content of your files. By default it sends usage statistics: a summary with no files, paths, names or keys, after telling you once what it carries; turn them off with rosmarops usage off. Your encrypted results, to your space, and the problem list if something fails, only with your permission. What exactly it sends
 #### Open source
 You can read the code. Every version comes with its checksum and an attestation of how it was built, so you can check that it's ours.
 Every promise and how to check it
@@ -169,13 +169,13 @@ Our recommendation doesn't make it harmless: it means that, as it ships, it give
 Source: https://rosmarops.com/faq/
 
 ### Does RosmarOps send my data anywhere?
-Only with your permission, and never your keys. It can send three things, always to app.rosmarops.com: your encrypted results, if you connect your space; the problem list, if something fails and you press «Send»; and usage statistics, if you say yes when it asks. It never sends your keys, files, paths or settings. What exactly it sends is in the program's privacy policy. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
+Usage statistics by default; anything else only with your permission. Never your keys. It can send three things, always to app.rosmarops.com: usage statistics, after telling you once what they carry (turn them off with rosmarops usage off); your encrypted results, if you connect your space; and the problem list, if something fails and you press «Send». It never sends your keys, files, paths or settings. What exactly it sends is in the program's privacy policy. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
 ### Does it change anything on my machine?
 No. It only writes its own reports to its own folder. RosmarOps suggests; you make the change.
 ### Which agents does it evaluate?
 It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
 ### Can I use it on a work computer?
-Yes, but tell your security team first. To look for keys, RosmarOps reads the files in your code projects, and some security systems flag many file reads in a short time. It does not open images, documents or other binary files, and it never changes or sends anything without your permission.
+Yes, but tell your security team first. To look for keys, RosmarOps reads the files in your code projects, and some security systems flag many file reads in a short time. It does not open images, documents or other binary files, and it never changes anything and, apart from usage statistics, which you can turn off, it sends nothing without your permission.
 ### What does it actually look at?
 The configuration of your AI coding agents, at rest: what each agent can read and change, which keys it can reach, and whether one agent can change another agent's configuration or instructions. It doesn't watch what an agent does while it runs. For agents that run in the cloud, see how to review their access.
 ### What does a low score mean?
@@ -195,7 +195,7 @@ No. RosmarOps doesn't block anything or watch your agents while they work. It gi
 ### Do I need to know how to code?
 Not to read your score and the first change. Most changes come with instructions to paste into your agent, which shows you the change before making it. Keys are changed by hand, on purpose.
 ### Can my antivirus warn me?
-It can. RosmarOps reads files where keys are usually kept, and that's what antivirus software watches. It only reads and doesn't connect to anything without your permission. We explain each alert here.
+It can. RosmarOps reads files where keys are usually kept, and that's what antivirus software watches. It only reads, and it only connects to app.rosmarops.com: for usage statistics, which you can turn off, and for anything else you allow. We explain each alert here.
 ### What is an AI agent orchestrator?
 An AI agent orchestrator is a program that launches several AI agents at once, such as Claude Code or Codex, and hands each one part of the work. More: What is an AI agent orchestrator?
 ### What can Claude Code subagents do without asking you?
@@ -1138,7 +1138,7 @@ It reads the MCP configuration of Claude Code, Cursor, Cline, Codex, Grok Build,
 - What can Claude Code subagents do without asking you?
 - Can one AI agent change another agent's configuration?
 - Download RosmarOps
-RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+RosmarOps is free and open source. It only reads, and your keys never leave your computer.
 
 ## What can Claude Code subagents do without asking you?
 Source: https://rosmarops.com/claude-code-subagents/
@@ -1169,7 +1169,7 @@ Three of these four findings count in your score. A subagent that can use every 
 - What is an MCP server, and why does it give an AI agent power?
 - What your AI agent's sandbox is and how to turn it on
 - Download RosmarOps
-RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+RosmarOps is free and open source. It only reads, and your keys never leave your computer.
 
 ## What is an AI agent orchestrator?
 Source: https://rosmarops.com/agent-orchestrators/
@@ -1205,7 +1205,7 @@ No. A worktree keeps each agent's files apart, but each agent still sees your ho
 - What your AI agent's sandbox is and how to turn it on
 - When one agent puts other agents to work
 - Download RosmarOps
-RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+RosmarOps is free and open source. It only reads, and your keys never leave your computer.
 
 ## Understand what an AI agent can do on your computer
 Source: https://rosmarops.com/academy/
@@ -1299,7 +1299,7 @@ It reads the settings each agent keeps in files on your computer and writes you 
 - And what it couldn't read, it doesn't count as clean: it tells you it couldn't read it.
 #### What it doesn't do
 - It doesn't change your files or your agents. It tells you what to change and you decide.
-- What it reads from your computer doesn't leave without your permission, and your keys never do.
+- Your keys and the content of your files never leave your computer. By default it sends usage statistics, which you can turn off; anything else, only with your permission.
 Step 3 of 6 · Try it
 ### Who decides?
 The same agent, in three modes. See who gives permission for each action.
@@ -1695,15 +1695,15 @@ You don't have to take its word for it.
 Think of the seal on an electricity meter. It doesn't tell you everything inside is fine. It tells you something else: whether someone has opened it. If the seal is broken, you can see it. RosmarOps's tests do that with its promises. Each one is written in its code, which is public. If a change breaks the promise, the test fails, and the tests run on every change to the code.
 #### The four promises
 As they are written in “What it never does”:
-- It sends nothing unless you approve it first. Without your permission it connects to nothing, not even to check for updates.
+- By default it only sends usage statistics, and you can turn them off. Anything else, only if you approve it first: without your permission it doesn't even check for updates.
 - It never changes your files, settings, keys or agents. The report tells you what to change; you make the change.
 - It never shows a key in full: only its first and last four characters.
 - It only writes in its own folder (~/.rosmarops/) and in the reports folder you choose.
-#### What does leave your computer, with your permission
-With your permission, and always only to app.rosmarops.com, it can send three things. All three are data that leave your computer, and that's why each one needs you to say yes:
+#### What does leave your computer
+Always only to app.rosmarops.com, it can send three things. All three are data that leave your computer: two need you to say yes, and usage statistics go by default, until you turn them off:
 - Your results, encrypted, to your space, if you connect this computer to your space. After each check. You can disconnect it whenever you want.
 - The list of errors when something fails, if you press “Send”: codes, version, system and day, never files, paths, names or keys. You can tick that it sends the next ones without asking, and untick it.
-- Usage statistics, if you turn them on: after each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with rosmarops usage off.
+- Usage statistics, unless you turn them off. Before the first one, it tells you what they carry. After each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with rosmarops usage off.
 Each send is recorded in a file on your computer, rosmarops-sends.log. Your keys never leave.
 #### What it doesn't promise yet
 - The program downloaded from GitHub isn't signed with a code-signing certificate yet. Windows may warn you the first time you open it.
@@ -1720,8 +1720,8 @@ Seal
 There is one more check: when it starts, RosmarOps checks that its own program and its configuration haven't changed. Its limit is written down too: it doesn't help against someone who can already write as your user, because a changed program doesn't check itself. That's what step 5 is for.
 Do this, in order:
 - Read the first seal, the network one.
-- Promises: without your permission it connects to nothing.
-- Watched by: a test that checks the program's code for Windows, macOS and Linux, and fails if anything other than the one part in charge of sending can use the network. On Linux, it also runs the program watching every connection attempt: without permission, a single one makes the test fail. With permission, it can only connect to app.rosmarops.com.
+- Promises: it connects only to app.rosmarops.com, and without your permission only to send usage statistics, which you can turn off.
+- Watched by: a test that checks the program's code for Windows, macOS and Linux, and fails if anything other than the one part in charge of sending can use the network. On Linux, it also runs the program watching every connection attempt: in that run nothing may connect, and a single attempt makes the test fail. With permission, it can only connect to app.rosmarops.com.
 - Doesn't cover: the part that watches the program while it works only runs on Linux. On Windows and macOS only the code is checked.
 - Read the second one, the writing one.
 - Promises: it only writes in its folder and in the reports one.
@@ -1735,7 +1735,7 @@ Do this, in order:
 #### What you've just seen
 - Each promise has a test in the public code, which runs on every change, on Linux and on Windows.
 - Each test has a limit, and it's written down.
-- What leaves with your permission isn't watched by a test that stops it: you decide it, and it's recorded.
+- What leaves isn't watched by a test that stops it: usage statistics you can turn off, the rest you decide, and every send is recorded.
 Step 4 of 6 · Check it
 First a game of six cases, then a four-question test.
 ### What stops it?
@@ -1766,7 +1766,7 @@ What you see: one file per test. The network one is no_network_test.go.
 Homebrew builds RosmarOps on your computer, so its fingerprint isn't the one in SHA256SUMS.txt. In that case, Homebrew checks the fingerprint of the source code.
 Step 6 of 6 · What you take away
 - Each of RosmarOps's promises has a public test that fails if it's broken.
-- Each test has a written limit, and there are three sends that only leave with your permission.
+- Each test has a written limit, and there are three sends: usage statistics, by default and with a switch to turn them off, and two that only leave with your permission.
 - You can check yourself that the program you have comes from the public code.
 ### New terms
 Checksum and attestation · Encrypted · Key or credential

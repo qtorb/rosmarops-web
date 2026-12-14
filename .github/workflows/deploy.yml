@@ -47,6 +47,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm195-voz.php
           php -l wp/mu-plugins/rosmarops-gtm246-n8n.php
           php -l wp/mu-plugins/rosmarops-gtm256-n8n.php
+          php -l wp/mu-plugins/rosmarops-gtm294-estadisticas.php
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
@@ -612,6 +613,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm195-voz.php wp-content/mu-plugins/rosmarops-gtm195-voz.php
           put wp/mu-plugins/rosmarops-gtm246-n8n.php wp-content/mu-plugins/rosmarops-gtm246-n8n.php
           put wp/mu-plugins/rosmarops-gtm256-n8n.php wp-content/mu-plugins/rosmarops-gtm256-n8n.php
+          put wp/mu-plugins/rosmarops-gtm294-estadisticas.php wp-content/mu-plugins/rosmarops-gtm294-estadisticas.php
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
@@ -1335,6 +1337,38 @@ jobs:
               "$SFTP_USER@$SFTP_HOST" && echo "GTM-256 plugin removed from the server" || echo "::warning::rosmarops-gtm256-n8n.php could not be removed from the server"
           else
             echo "::warning::rosmarops-gtm256-n8n.php left on the server: a site has not logged its run yet"
+          fi
+          # GTM-294 (signed by Albert 14-12): rosmarops-gtm294-estadisticas.php makes the program's privacy policy, the dated
+          # line of 18-11 and a few sentences in the posts say that, from 0.24.0, usage statistics are on by default.
+          # It goes out the day 0.24.0 is published, once per site. Once the three logs are read it is removed from the server.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm294=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/gtm294
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtm294-en.log /tmp/gtm294/\n-get gtm294-es.log /tmp/gtm294/\n-get gtm294-ca.log /tmp/gtm294/\n' "$SFTP_PATH" > /tmp/b294
+          sshpass -e sftp -o BatchMode=no -b /tmp/b294 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtm294-en gtm294-es gtm294-ca; do
+            if [ -f "/tmp/gtm294/$f.log" ]; then echo "--- $f.log"; cat "/tmp/gtm294/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/gtm294/*.log 2>/dev/null; then echo "::warning::GTM-294 left something alone; see the logs"; fi
+          if [ -f /tmp/gtm294/gtm294-en.log ] && [ -f /tmp/gtm294/gtm294-es.log ] && [ -f /tmp/gtm294/gtm294-ca.log ]; then
+            printf 'cd %s/wp-content/mu-plugins\n-rm rosmarops-gtm294-estadisticas.php\n' "$SFTP_PATH" > /tmp/b294rm
+            sshpass -e sftp -o BatchMode=no -b /tmp/b294rm \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              -o PreferredAuthentications=password,keyboard-interactive \
+              -o PubkeyAuthentication=no \
+              "$SFTP_USER@$SFTP_HOST" && echo "GTM-294 plugin removed from the server" || echo "::warning::rosmarops-gtm294-estadisticas.php could not be removed from the server"
+          else
+            echo "::warning::rosmarops-gtm294-estadisticas.php left on the server: a site has not logged its run yet"
           fi
           # GTM-247 (signed by Albert 29-11 12:22): rosmarops-gtm247-mapa.php takes «safe» out of one paragraph of the
           # published AI agent map posts (EN 1241, ES 1233, CA 85), only if that paragraph is there once, once per site.

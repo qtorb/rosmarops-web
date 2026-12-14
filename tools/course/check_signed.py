@@ -29,7 +29,8 @@ ACADEMY = ROOT / "observatory" / "data" / "academy.json"
 ACADEMY_SPEC = ["docs/research/2026-11-27-academy-portada-y-menu.md"]
 DATA = DIR / "the-chain.json"
 TEXTS = ["docs/research/2026-11-26-curso-publico-textos-finales.md",
-         "docs/research/2026-12-06-curso-lecciones-3-4-5.md"]  # GTM-274: lessons 3 to 5, Academy §5, lesson 2 §6
+         "docs/research/2026-12-06-curso-lecciones-3-4-5.md",  # GTM-274: lessons 3 to 5, Academy §5, lesson 2 §6
+         "docs/research/2026-12-14-gtm-294-textos.md"]  # usage statistics on by default from 0.24.0 (§9)
 DESIGN = ["docs/research/2026-11-26-curso-diseno-entrada-y-seis-pasos.md"]
 RETOUCHES_DOC = ["docs/briefs/GTM-217.md"]
 # (path, new part from GTM-217.md, the part it replaced in the lesson documents). Where the brief changes a whole
@@ -87,6 +88,40 @@ CORRECTED_AT = [("try", "piece", "detail", 1, 2, 1), ("check", "game", "items", 
 REVIEWED = {("how-its-measured", "en", "idea", "para", 0): (
     "Think of a driving licence with points, as in Spain or France: you start with a set of points, each offence takes some away, and serious ones take more.",
     "Think of a driving licence with points. Each offence takes points away, and serious ones take more.")}
+# Usage statistics on by default from 0.24.0 (docs/research/2026-12-14-gtm-294-textos.md §9): three sentences of
+# lesson 5 change only in part. (path): (new part as on the page, the part it replaced, the new part as signed).
+REVIEWED.update({
+    ("why-trust-it", "en", "idea", "sections", 1, "parts", 1, "ul", 2): (
+        "**Usage statistics, unless you turn them off.** Before the first one, it tells you what they carry. After",
+        "**Usage statistics, if you turn them on:** after",
+        "Usage statistics, unless you turn them off. Before the first one, it tells you what they carry."),
+    ("why-trust-it", "es", "idea", "sections", 1, "parts", 1, "ul", 2): (
+        "**Estadísticas de uso, salvo que las apagues.** Antes de la primera, te dice lo que llevan. Después",
+        "**Estadísticas de uso, si las activas:** después",
+        "Estadísticas de uso, salvo que las apagues. Antes de la primera, te dice lo que llevan."),
+    ("why-trust-it", "ca", "idea", "sections", 1, "parts", 1, "ul", 2): (
+        "**Estadístiques d'ús, tret que les apaguis.** Abans de la primera, et diu el que porten. Després",
+        "**Estadístiques d'ús, si les actives:** després",
+        "Estadístiques d'ús, tret que les apaguis. Abans de la primera, et diu el que porten."),
+    ("why-trust-it", "en", "try", "do", 0, 1, 1): (
+        "in that run nothing may connect, and a single attempt makes the test fail.",
+        "without permission, a single one makes the test fail."),
+    ("why-trust-it", "es", "try", "do", 0, 1, 1): (
+        "en esa ejecución nada puede conectarse, y uno solo hace fallar la prueba.",
+        "sin permiso, uno solo hace fallar la prueba."),
+    ("why-trust-it", "ca", "try", "do", 0, 1, 1): (
+        "en aquesta execució res no s'hi pot connectar, i un de sol fa fallar la prova.",
+        "sense permís, un de sol fa fallar la prova."),
+    ("why-trust-it", "en", "take", "items", 1): (
+        "there are three sends: usage statistics, by default and with a switch to turn them off, and two that only leave with your permission.",
+        "there are three sends that only leave with your permission."),
+    ("why-trust-it", "es", "take", "items", 1): (
+        "hay tres envíos: las estadísticas de uso, de serie y con interruptor para apagarlas, y dos que salen solo con tu permiso.",
+        "hay tres envíos que salen solo con tu permiso."),
+    ("why-trust-it", "ca", "take", "items", 1): (
+        "hi ha tres enviaments: les estadístiques d'ús, de sèrie i amb interruptor per apagar-les, i dos que només surten amb el teu permís.",
+        "hi ha tres enviaments que només surten amb el teu permís."),
+})
 SKIP_KEYS = {"answer", "exclusive", "states", "checked", "button_to", "path", "_source", "name"}
 
 
@@ -129,8 +164,8 @@ def missing(vigil, files):
                     # GTM-274: course.meta and the lessons' lines come from the lessons 3-5 document (§5)
                     where = texts if path[2:3] in (("ex.p",), ("course.lessons",), ("course.meta",)) else spec
                 if path in REVIEWED:
-                    new, old = REVIEWED[path]
-                    if norm(new) not in texts:
+                    new, old, *signed = REVIEWED[path]
+                    if norm(signed[0] if signed else new) not in texts:
                         out.append((path, new))
                     s = s.replace(new, old)
                 # {name} placeholders: the signed text may use another name ({fuente}, {aciertos})

@@ -33,6 +33,22 @@ class Pages(unittest.TestCase):
             for lang in videos_pages.LANGS:
                 self.assertEqual(videos_pages.path(v, lang) in self.pages, bool(v["public"] and not v.get("post")), (k, lang))
 
+    def test_dated_stats_line_only_where_marked(self):
+        # Videos recorded before 0.24.0 that say nothing leaves your computer keep their narration and transcript,
+        # and their page says, under the player, that usage statistics are on by default from 0.24.0.
+        marked = {k for k, v in self.public if v.get("stats_update")}
+        self.assertEqual(marked, {"worktree", "paperclip"})
+        for k, v in self.public:
+            for lang in videos_pages.LANGS:
+                html = self.pages[videos_pages.path(v, lang)]
+                self.assertEqual('class="tp-update"' in html, k in marked, (k, lang))
+                if k in marked:
+                    text, link, href = videos_pages.STATS_UPDATE[lang]
+                    self.assertIn(f'<p class="tp-update"><em>{text}<a href="{href}">', html)
+                    self.assertLess(html.index('class="vp"'), html.index('class="tp-update"'))
+                    self.assertIn("0.24.0", text)
+                    self.assertIn("rosmarops usage off", text)
+
     def test_nothing_from_google_loads_before_play(self):
         for p, html in self.pages.items():
             self.assertNotIn("<iframe", html, p)
