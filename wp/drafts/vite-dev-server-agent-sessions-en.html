@@ -1,0 +1,90 @@
+<!-- wp:paragraph -->
+<p>If you run a Vite dev server that other machines can reach, update it today. A bug in Vite lets someone on the network run code on your computer, and malware that uses it goes first for the sessions of your coding agents.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Who is affected</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Only dev servers open to the network: started with <code>vite --host</code>, with <code>server.host</code> in the config, or in a container or preview environment that publishes the port. A dev server that only listens on your own computer is not affected. Vite says so in its advisory of 10 November.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Affected: Vite 4.0.0 to 6.4.5, 7.0.0 to 7.3.7, 8.0.0 to 8.1.6, 8.2.0 to 8.2.4 and 8.3.0 to 8.3.6, and vite-plus up to 1.5.0. Fixed in 6.4.6, 7.3.8, 8.1.7, 8.2.5 and 8.3.7, and vite-plus 1.5.1.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What the malware goes for</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>On 13 December, Lupovis published malware that gets in through this bug. Among the first files it reads:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Claude Code: <code>~/.claude/.credentials.json</code>, <code>~/.claude.json</code> and, on macOS, the Keychain item "Claude Code-credentials";</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Codex: <code>~/.codex/auth.json</code>;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Antigravity, Gemini CLI and opencode session files.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>After that, it looks for <code>.env</code> files and cloud keys. Lupovis saw it on its own decoy servers; it does not give a number of real victims.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>A stolen session is not the same as a stolen API key: whoever has it can use your agent's account until you sign out.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What to do</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Check your version: <code>npm ls vite</code> in each project.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Update to a fixed version.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Stop exposing the dev server: remove <code>--host</code> and <code>server.host</code>, or put it behind a VPN or a proxy that asks for a password.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>If your server was open to a network you don't control while it ran an affected version:<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>sign out and sign in again in Claude Code, Codex, Gemini CLI and Antigravity, so the old sessions stop working;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>rotate the keys in your <code>.env</code> files and your cloud credentials;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>check <code>~/.ssh/authorized_keys</code> and <code>/etc/sudoers.d/</code> for entries you did not add.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">What RosmarOps does and doesn't do here</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>RosmarOps does not detect this attack and does not read Vite's settings. What it does: it tells you which keys on your computer your agents can read without asking you, so you know what a stolen session or a malicious program would find.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Sources</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Vite, security advisory GHSA-p4f5-76q4-ffq7: <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Lupovis, the malware: <a href="https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity">https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
