@@ -49,6 +49,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm256-n8n.php
           php -l wp/mu-plugins/rosmarops-guias-14-12.php
           php -l wp/mu-plugins/rosmarops-gtm296-casa.php
+          php -l wp/mu-plugins/rosmarops-gtm297-vite.php
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
@@ -634,6 +635,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm256-n8n.php wp-content/mu-plugins/rosmarops-gtm256-n8n.php
           put wp/mu-plugins/rosmarops-guias-14-12.php wp-content/mu-plugins/rosmarops-guias-14-12.php
           put wp/mu-plugins/rosmarops-gtm296-casa.php wp-content/mu-plugins/rosmarops-gtm296-casa.php
+          put wp/mu-plugins/rosmarops-gtm297-vite.php wp-content/mu-plugins/rosmarops-gtm297-vite.php
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
@@ -1422,6 +1424,38 @@ jobs:
               "$SFTP_USER@$SFTP_HOST" && echo "GTM-296 plugin removed from the server" || echo "::warning::rosmarops-gtm296-casa.php could not be removed from the server"
           else
             echo "::warning::rosmarops-gtm296-casa.php left on the server: a site has not logged its run yet"
+          fi
+          # GTM-297 (correction signed by Albert on 15-12): rosmarops-gtm297-vite.php corrects the sentence about Lupovis in the
+          # Vite guide already scheduled for 16-12 18:00 Madrid, in the three languages, once per site. If it runs later, it
+          # corrects the published post. Once the three logs are read it is removed from the server.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm297=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/gtm297
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtm297-en.log /tmp/gtm297/\n-get gtm297-es.log /tmp/gtm297/\n-get gtm297-ca.log /tmp/gtm297/\n' "$SFTP_PATH" > /tmp/b297
+          sshpass -e sftp -o BatchMode=no -b /tmp/b297 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtm297-en gtm297-es gtm297-ca; do
+            if [ -f "/tmp/gtm297/$f.log" ]; then echo "--- $f.log"; cat "/tmp/gtm297/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/gtm297/*.log 2>/dev/null; then echo "::warning::GTM-297 left the Vite guide alone on a site; see the logs"; fi
+          if [ -f /tmp/gtm297/gtm297-en.log ] && [ -f /tmp/gtm297/gtm297-es.log ] && [ -f /tmp/gtm297/gtm297-ca.log ]; then
+            printf 'cd %s/wp-content/mu-plugins\n-rm rosmarops-gtm297-vite.php\n' "$SFTP_PATH" > /tmp/b297rm
+            sshpass -e sftp -o BatchMode=no -b /tmp/b297rm \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              -o PreferredAuthentications=password,keyboard-interactive \
+              -o PubkeyAuthentication=no \
+              "$SFTP_USER@$SFTP_HOST" && echo "GTM-297 plugin removed from the server" || echo "::warning::rosmarops-gtm297-vite.php could not be removed from the server"
+          else
+            echo "::warning::rosmarops-gtm297-vite.php left on the server: a site has not logged its run yet"
           fi
           # GTM-295 (addendum 1): /.well-known/rosmarops-witness-keys.json must answer 200, with no redirect, as application/json,
           # with exactly the bytes the app serves and the repository holds; the three pages must show every key. Anything else
