@@ -1,0 +1,90 @@
+<!-- wp:paragraph -->
+<p>Si tens un servidor de desenvolupament de Vite al qual arriben altres màquines, actualitza'l avui. Un error de Vite permet a algú de la xarxa executar codi al teu ordinador, i un programa maliciós que l'aprofita va primer a buscar les sessions dels teus agents de programació.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">A qui afecta</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Només als servidors de desenvolupament oberts a la xarxa: engegats amb <code>vite --host</code>, amb <code>server.host</code> a la configuració, o en un contenidor o un entorn de vista prèvia que publica el port. Un servidor que només escolta al teu propi ordinador no està afectat. Ho diu Vite en el seu avís del 10 de novembre.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Afectades: Vite 4.0.0 a 6.4.5, 7.0.0 a 7.3.7, 8.0.0 a 8.1.6, 8.2.0 a 8.2.4 i 8.3.0 a 8.3.6, i vite-plus fins a la 1.5.0. Corregides: 6.4.6, 7.3.8, 8.1.7, 8.2.5 i 8.3.7, i vite-plus 1.5.1.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què busca el programa maliciós</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>El 13 de desembre, Lupovis va publicar un programa maliciós que entra per aquest error. Entre els primers fitxers que llegeix:</p>
+<!-- /wp:paragraph -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Claude Code: <code>~/.claude/.credentials.json</code>, <code>~/.claude.json</code> i, a macOS, l'element del clauer «Claude Code-credentials»;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Codex: <code>~/.codex/auth.json</code>;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>els fitxers de sessió d'Antigravity, Gemini CLI i opencode.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:paragraph -->
+<p>Després busca fitxers <code>.env</code> i claus del núvol. Lupovis el va veure als seus propis servidors esquer; no dona cap xifra de víctimes reals.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Una sessió robada no és el mateix que una clau d'API robada: qui la té pot fer servir el compte del teu agent fins que tanquis la sessió.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què cal fer</h2>
+<!-- /wp:heading -->
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Mira la teva versió: <code>npm ls vite</code> a cada projecte.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Actualitza a una versió corregida.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Deixa d'exposar el servidor: treu <code>--host</code> i <code>server.host</code>, o posa'l darrere d'una VPN o d'un servidor intermediari que demani contrasenya.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Si el teu servidor va estar obert a una xarxa que no controles mentre tenia una versió afectada:<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>tanca la sessió i torna a entrar a Claude Code, Codex, Gemini CLI i Antigravity, perquè les sessions velles deixin de valer;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>canvia les claus dels teus fitxers <code>.env</code> i les teves credencials del núvol;</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>revisa <code>~/.ssh/authorized_keys</code> i <code>/etc/sudoers.d/</code> per si hi ha entrades que no hi has posat tu.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què fa i què no fa RosmarOps aquí</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>RosmarOps no detecta aquest atac i no llegeix la configuració de Vite. El que fa: et diu quines claus del teu ordinador poden llegir els teus agents sense preguntar-te, perquè sàpigues què trobaria una sessió robada o un programa maliciós.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fonts</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Vite, avís de seguretat GHSA-p4f5-76q4-ffq7: <a href="https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7">https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Lupovis, el programa maliciós: <a href="https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity">https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->

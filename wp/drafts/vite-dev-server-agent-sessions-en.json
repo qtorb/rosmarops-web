@@ -1,0 +1,21 @@
+{
+ "id": "vite-dev-server-agent-sessions",
+ "lang": "en",
+ "slug": "vite-dev-server-agent-sessions",
+ "title": "Your dev server can hand over your agent's session",
+ "excerpt": "A Vite dev server open to the network can be used to run code on your computer. Malware seen on 13 December goes first for the session files of Claude Code, Codex, Gemini CLI and Antigravity. Who is affected and what to do.",
+ "content": "vite-dev-server-agent-sessions-en.html",
+ "seo_title": "Vite dev server bug: your coding agent sessions",
+ "seo_description": "A Vite dev server exposed to the network can run code on your computer. Malware goes for Claude Code, Codex and Gemini sessions. What to check and close.",
+ "translations": {
+  "es": "https://rosmarops.com/es/blog/servidor-vite-sesiones-de-agentes/",
+  "ca": "https://rosmarops.com/ca/blog/servidor-vite-sessions-d-agents/"
+ },
+ "category": "field-notes",
+ "tags": {
+  "observatory": "Observatory"
+ },
+ "image": "vite-dev-server-agent-sessions.jpg",
+ "alt": "Your dev server can hand over your agent's session. What the malware reads first: ~/.claude/.credentials.json, ~/.claude.json, ~/.codex/auth.json, .env.",
+ "publish_at": "2026-12-16T18:00:00+01:00"
+}

@@ -1,0 +1,21 @@
+{
+ "id": "vite-dev-server-agent-sessions",
+ "lang": "es",
+ "slug": "servidor-vite-sesiones-de-agentes",
+ "title": "Tu servidor de desarrollo puede entregar la sesión de tu agente",
+ "excerpt": "Un servidor de desarrollo de Vite abierto a la red sirve para ejecutar código en tu ordenador. Un programa malicioso visto el 13 de diciembre va primero a por las sesiones de Claude Code, Codex, Gemini CLI y Antigravity. A quién afecta y qué hacer.",
+ "content": "vite-dev-server-agent-sessions-es.html",
+ "seo_title": "Fallo del servidor de Vite: las sesiones de tus agentes",
+ "seo_description": "Un servidor de desarrollo de Vite abierto a la red puede ejecutar código en tu ordenador. El malware va a por las sesiones de Claude Code, Codex y Gemini.",
+ "translations": {
+  "en": "https://rosmarops.com/blog/vite-dev-server-agent-sessions/",
+  "ca": "https://rosmarops.com/ca/blog/servidor-vite-sessions-d-agents/"
+ },
+ "category": "novedades-de-rosmarops",
+ "tags": {
+  "observatorio": "Observatorio"
+ },
+ "image": "servidor-vite-sesiones-de-agentes.jpg",
+ "alt": "Tu servidor de desarrollo puede entregar la sesión de tu agente. Lo primero que lee el programa malicioso: ~/.claude/.credentials.json, ~/.claude.json, ~/.codex/auth.json, .env.",
+ "publish_at": "2026-12-16T18:00:00+01:00"
+}
