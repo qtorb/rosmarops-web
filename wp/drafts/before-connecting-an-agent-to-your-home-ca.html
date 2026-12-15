@@ -31,7 +31,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Inicia sessió amb un usuari de Home Assistant que no sigui administrador. Amb <code>/api/mcp/assist</code> es pot; amb l'adreça principal, de sèrie, no.</li>
+<li>Fes servir un usuari de Home Assistant que no sigui administrador, amb <code>/api/mcp/assist</code>. Això limita el que l'agent fa pel servidor MCP, i res més: per disseny de Home Assistant, qualsevol usuari pot controlar totes les entitats, i «Exposar» només s'aplica als assistents. Amb el token als seus ajustos, un agent pot obrir per l'API de Home Assistant un pany que no has exposat mai; ho vam comprovar a Home Assistant 2026.12.2. Tracta qualsevol token que donis a un agent com una clau de tota la casa.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -69,5 +69,13 @@
 
 <!-- wp:list-item -->
 <li>Home Assistant, actualització 2026.12.2: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, permisos d'usuari (documentació per a desenvolupadors): <a href="https://contributors.home-assistant.io/core/internals/permissions/">https://contributors.home-assistant.io/core/internals/permissions/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, exposar entitats als assistents: <a href="https://www.home-assistant.io/voice_control/voice_remote_expose_devices/">https://www.home-assistant.io/voice_control/voice_remote_expose_devices/</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->

@@ -31,7 +31,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Inicia sesión con un usuario de Home Assistant que no sea administrador. Con <code>/api/mcp/assist</code> se puede; con la dirección principal, de serie, no.</li>
+<li>Usa un usuario de Home Assistant que no sea administrador, con <code>/api/mcp/assist</code>. Eso limita lo que el agente hace por el servidor MCP, y nada más: por diseño de Home Assistant, cualquier usuario puede controlar todas las entidades, y «Exponer» solo se aplica a los asistentes. Con el token en sus ajustes, un agente puede abrir por la API de Home Assistant un cerrojo que nunca expusiste; lo comprobamos en Home Assistant 2026.12.2. Trata cualquier token que le des a un agente como una llave de toda la casa.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -69,5 +69,13 @@
 
 <!-- wp:list-item -->
 <li>Home Assistant, actualización 2026.12.2: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, permisos de usuario (documentación para desarrolladores): <a href="https://contributors.home-assistant.io/core/internals/permissions/">https://contributors.home-assistant.io/core/internals/permissions/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, exponer entidades a los asistentes: <a href="https://www.home-assistant.io/voice_control/voice_remote_expose_devices/">https://www.home-assistant.io/voice_control/voice_remote_expose_devices/</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
