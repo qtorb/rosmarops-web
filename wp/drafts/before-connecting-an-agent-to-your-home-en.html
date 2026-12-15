@@ -31,7 +31,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Sign in with a Home Assistant user that is not an administrator. With <code>/api/mcp/assist</code> you can; with the main address, out of the box, you can't.</li>
+<li>Use a Home Assistant user that is not an administrator, with <code>/api/mcp/assist</code>. That limits what the agent does through the MCP server, and nothing else: by Home Assistant's design, every user can control every entity, and «Expose» only applies to assistants. With the token in its settings, an agent can open a lock you never exposed through Home Assistant's API; we checked it on Home Assistant 2026.12.2. Treat any token you give an agent as a key to the whole house.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -69,5 +69,13 @@
 
 <!-- wp:list-item -->
 <li>Home Assistant, 2026.12.2 update: <a href="https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/">https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, user permissions (developer documentation): <a href="https://contributors.home-assistant.io/core/internals/permissions/">https://contributors.home-assistant.io/core/internals/permissions/</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Home Assistant, exposing entities to assistants: <a href="https://www.home-assistant.io/voice_control/voice_remote_expose_devices/">https://www.home-assistant.io/voice_control/voice_remote_expose_devices/</a></li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
