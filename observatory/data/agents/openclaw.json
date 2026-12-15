@@ -154,6 +154,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-12-11-channel-plugins",
+      "version": "v2026.12.11",
+      "date": "2026-12-14",
+      "category": "permissions",
+      "before": {
+        "en": "Before OpenClaw v2026.12.11, official channel setup could automatically install plugins from an unrelated local checkout, according to the release notes.",
+        "es": "Antes de OpenClaw v2026.12.11, la configuración de canales oficiales podía instalar automáticamente plugins desde una copia local de código ajena, según las notas de versión.",
+        "ca": "Abans d'OpenClaw v2026.12.11, la configuració de canals oficials podia instal·lar automàticament plugins des d'una còpia local de codi aliena, segons les notes de versió."
+      },
+      "after": {
+        "en": "From OpenClaw v2026.12.11, official channel setup no longer installs plugins automatically from an unrelated local checkout, and the directory is shown when choosing a local plugin, according to the release notes.",
+        "es": "Desde OpenClaw v2026.12.11, la configuración de canales oficiales ya no instala automáticamente plugins desde una copia local de código ajena, y se muestra el directorio al elegir un plugin local, según las notas de versión.",
+        "ca": "Des d'OpenClaw v2026.12.11, la configuració de canals oficials ja no instal·la automàticament plugins des d'una còpia local de codi aliena, i es mostra el directori en triar un plugin local, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.11",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-15",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

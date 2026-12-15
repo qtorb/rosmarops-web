@@ -210,6 +210,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-kiro-3-10-3-hook-findings",
+      "version": "3.10.3",
+      "date": "2026-12-14",
+      "category": "hooks",
+      "before": {
+        "en": "Before Kiro CLI 3.10.3, the changelog did not list postToolUse hooks sending findings back to the model.",
+        "es": "Antes de Kiro CLI 3.10.3, el registro de cambios no recogía que los hooks postToolUse enviaran hallazgos al modelo.",
+        "ca": "Abans de Kiro CLI 3.10.3, el registre de canvis no recollia que els hooks postToolUse enviessin troballes al model."
+      },
+      "after": {
+        "en": "From Kiro CLI 3.10.3, in a V3 session a postToolUse hook can tell the model what it found after a tool call succeeds, and the model reads it on its next step, according to the changelog.",
+        "es": "Desde Kiro CLI 3.10.3, en una sesión V3 un hook postToolUse puede contar al modelo lo que encontró después de una llamada a herramienta correcta, y el modelo lo lee en su siguiente paso, según el registro de cambios.",
+        "ca": "Des de Kiro CLI 3.10.3, en una sessió V3 un hook postToolUse pot explicar al model què ha trobat després d'una crida a eina correcta, i el model ho llegeix al pas següent, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://kiro.dev/changelog/cli/",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-15",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

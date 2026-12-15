@@ -316,6 +316,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-126-mcp-oauth",
+      "version": "1.0.126",
+      "date": "2026-12-14",
+      "category": "credentials",
+      "before": {
+        "en": "Before Copilot CLI 1.0.126, the changelog did not list MCP OAuth sign-ins being reused across headless server processes.",
+        "es": "Antes de Copilot CLI 1.0.126, el registro de cambios no recogía que los inicios de sesión OAuth de MCP se reutilizaran entre procesos de servidor sin interfaz.",
+        "ca": "Abans de Copilot CLI 1.0.126, el registre de canvis no recollia que els inicis de sessió OAuth d'MCP es reutilitzessin entre processos de servidor sense interfície."
+      },
+      "after": {
+        "en": "From Copilot CLI 1.0.126, headless server mode reuses MCP OAuth sign-ins across processes that share the same COPILOT_HOME, according to the changelog.",
+        "es": "Desde Copilot CLI 1.0.126, el modo servidor sin interfaz reutiliza los inicios de sesión OAuth de MCP entre procesos que comparten el mismo COPILOT_HOME, según el registro de cambios.",
+        "ca": "Des de Copilot CLI 1.0.126, el mode servidor sense interfície reutilitza els inicis de sessió OAuth d'MCP entre processos que comparteixen el mateix COPILOT_HOME, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-15",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

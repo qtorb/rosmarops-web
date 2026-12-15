@@ -235,6 +235,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-30-1-approval-modes",
+      "version": "v0.30.1",
+      "date": "2026-12-15",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Qwen Code v0.30.1, the release notes did not describe Managed Agent approval modes as consistent across session creation, readback and policy changes.",
+        "es": "Antes de Qwen Code v0.30.1, las notas de versión no describían los modos de aprobación de Managed Agent como coherentes entre la creación de la sesión, su consulta y los cambios de política.",
+        "ca": "Abans de Qwen Code v0.30.1, les notes de versió no descrivien els modes d'aprovació de Managed Agent com a coherents entre la creació de la sessió, la consulta i els canvis de política."
+      },
+      "after": {
+        "en": "From Qwen Code v0.30.1, Managed Agent approval modes are consistent across session creation, readback and policy changes, and an unsupported mode returns the list of available ones, according to the release notes.",
+        "es": "Desde Qwen Code v0.30.1, los modos de aprobación de Managed Agent son coherentes entre la creación de la sesión, su consulta y los cambios de política, y un modo no admitido devuelve la lista de los disponibles, según las notas de versión.",
+        "ca": "Des de Qwen Code v0.30.1, els modes d'aprovació de Managed Agent són coherents entre la creació de la sessió, la consulta i els canvis de política, i un mode no admès retorna la llista dels disponibles, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-15",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

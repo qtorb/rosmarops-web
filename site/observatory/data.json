@@ -1912,6 +1912,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-126-mcp-oauth",
+          "version": "1.0.126",
+          "date": "2026-12-14",
+          "category": "credentials",
+          "before": {
+            "en": "Before Copilot CLI 1.0.126, the changelog did not list MCP OAuth sign-ins being reused across headless server processes.",
+            "es": "Antes de Copilot CLI 1.0.126, el registro de cambios no recogía que los inicios de sesión OAuth de MCP se reutilizaran entre procesos de servidor sin interfaz.",
+            "ca": "Abans de Copilot CLI 1.0.126, el registre de canvis no recollia que els inicis de sessió OAuth d'MCP es reutilitzessin entre processos de servidor sense interfície."
+          },
+          "after": {
+            "en": "From Copilot CLI 1.0.126, headless server mode reuses MCP OAuth sign-ins across processes that share the same COPILOT_HOME, according to the changelog.",
+            "es": "Desde Copilot CLI 1.0.126, el modo servidor sin interfaz reutiliza los inicios de sesión OAuth de MCP entre procesos que comparten el mismo COPILOT_HOME, según el registro de cambios.",
+            "ca": "Des de Copilot CLI 1.0.126, el mode servidor sense interfície reutilitza els inicis de sessió OAuth d'MCP entre processos que comparteixen el mateix COPILOT_HOME, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -4104,6 +4131,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-347-blocked-action-prompt",
+          "version": "2.1.347",
+          "date": "2026-12-14",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before Claude Code 2.1.347, the changelog did not list a prompt to allow an action that auto mode had blocked.",
+            "es": "Antes de Claude Code 2.1.347, el registro de cambios no recogía un aviso para permitir una acción que el modo automático había bloqueado.",
+            "ca": "Abans de Claude Code 2.1.347, el registre de canvis no recollia cap avís per permetre una acció que el mode automàtic havia bloquejat."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.347, when Claude stops without an action that auto mode blocked, a prompt lets the user allow it; for terminal commands, once or always, according to the changelog.",
+            "es": "Desde Claude Code 2.1.347, cuando Claude se detiene sin una acción que el modo automático bloqueó, un aviso deja permitirla; en comandos del terminal, una vez o siempre, según el registro de cambios.",
+            "ca": "Des de Claude Code 2.1.347, quan Claude s'atura sense una acció que el mode automàtic ha bloquejat, un avís deixa permetre-la; en ordres del terminal, una vegada o sempre, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-347",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5114,7 +5168,35 @@
         "reviewed_at": "2026-11-20"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-n8n-3-6-3-wait-headers",
+          "version": "3.6.3",
+          "date": "2026-12-14",
+          "category": "credentials",
+          "before": {
+            "en": "Before n8n 3.6.3, the resume output of the Wait node could show headers used by built-in authentication, according to the release notes.",
+            "es": "Antes de n8n 3.6.3, la salida de reanudación del nodo Wait podía mostrar cabeceras usadas por la autenticación integrada, según las notas de versión.",
+            "ca": "Abans d'n8n 3.6.3, la sortida de represa del node Wait podia mostrar capçaleres usades per l'autenticació integrada, segons les notes de versió."
+          },
+          "after": {
+            "en": "From n8n 3.6.3, headers used by built-in authentication are hidden in the resume output of the Wait node, according to the release notes.",
+            "es": "Desde n8n 3.6.3, las cabeceras usadas por la autenticación integrada se ocultan en la salida de reanudación del nodo Wait, según las notas de versión.",
+            "ca": "Des d'n8n 3.6.3, les capçaleres usades per l'autenticació integrada s'amaguen a la sortida de represa del node Wait, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.3",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -5299,6 +5381,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-antigravity-2-41-0-url-allowlists",
+          "version": "v2.41.0",
+          "date": "2026-12-15",
+          "category": "permissions",
+          "before": {
+            "en": "Before Antigravity v2.41.0, the changelog did not list enforcement of enterprise URL allowlists in the browser.",
+            "es": "Antes de Antigravity v2.41.0, el registro de cambios no recogía que el navegador aplicara las listas de URL permitidas de la empresa.",
+            "ca": "Abans d'Antigravity v2.41.0, el registre de canvis no recollia que el navegador apliqués les llistes d'URL permeses de l'empresa."
+          },
+          "after": {
+            "en": "From Antigravity v2.41.0, enterprise browser URL allowlists are enforced, according to the changelog.",
+            "es": "Desde Antigravity v2.41.0, se aplican las listas de URL permitidas de la empresa para el navegador, según el registro de cambios.",
+            "ca": "Des d'Antigravity v2.41.0, s'apliquen les llistes d'URL permeses de l'empresa per al navegador, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://antigravity.google/docs/changelog",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -6025,6 +6134,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-grok-bot-1-11-3-onenote",
+          "version": "1.11.3",
+          "date": "2026-12-14",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before Grok Bot 1.11.3, the changelog did not list a OneNote connection for Bots.",
+            "es": "Antes de Grok Bot 1.11.3, el registro de cambios no recogía una conexión con OneNote para los Bots.",
+            "ca": "Abans de Grok Bot 1.11.3, el registre de canvis no recollia cap connexió amb OneNote per als Bots."
+          },
+          "after": {
+            "en": "From Grok Bot 1.11.3, people can connect OneNote so that a Bot can read and write their notebooks, sections and pages, according to the changelog.",
+            "es": "Desde Grok Bot 1.11.3, se puede conectar OneNote para que un Bot lea y escriba en los cuadernos, secciones y páginas, según el registro de cambios.",
+            "ca": "Des de Grok Bot 1.11.3, es pot connectar OneNote perquè un Bot llegeixi i escrigui als quaderns, seccions i pàgines, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://x.ai/changelog/bot",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -6606,6 +6742,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-3-10-3-hook-findings",
+          "version": "3.10.3",
+          "date": "2026-12-14",
+          "category": "hooks",
+          "before": {
+            "en": "Before Kiro CLI 3.10.3, the changelog did not list postToolUse hooks sending findings back to the model.",
+            "es": "Antes de Kiro CLI 3.10.3, el registro de cambios no recogía que los hooks postToolUse enviaran hallazgos al modelo.",
+            "ca": "Abans de Kiro CLI 3.10.3, el registre de canvis no recollia que els hooks postToolUse enviessin troballes al model."
+          },
+          "after": {
+            "en": "From Kiro CLI 3.10.3, in a V3 session a postToolUse hook can tell the model what it found after a tool call succeeds, and the model reads it on its next step, according to the changelog.",
+            "es": "Desde Kiro CLI 3.10.3, en una sesión V3 un hook postToolUse puede contar al modelo lo que encontró después de una llamada a herramienta correcta, y el modelo lo lee en su siguiente paso, según el registro de cambios.",
+            "ca": "Des de Kiro CLI 3.10.3, en una sessió V3 un hook postToolUse pot explicar al model què ha trobat després d'una crida a eina correcta, i el model ho llegeix al pas següent, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/cli/",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7058,6 +7221,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-11-channel-plugins",
+          "version": "v2026.12.11",
+          "date": "2026-12-14",
+          "category": "permissions",
+          "before": {
+            "en": "Before OpenClaw v2026.12.11, official channel setup could automatically install plugins from an unrelated local checkout, according to the release notes.",
+            "es": "Antes de OpenClaw v2026.12.11, la configuración de canales oficiales podía instalar automáticamente plugins desde una copia local de código ajena, según las notas de versión.",
+            "ca": "Abans d'OpenClaw v2026.12.11, la configuració de canals oficials podia instal·lar automàticament plugins des d'una còpia local de codi aliena, segons les notes de versió."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.11, official channel setup no longer installs plugins automatically from an unrelated local checkout, and the directory is shown when choosing a local plugin, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.11, la configuración de canales oficiales ya no instala automáticamente plugins desde una copia local de código ajena, y se muestra el directorio al elegir un plugin local, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.11, la configuració de canals oficials ja no instal·la automàticament plugins des d'una còpia local de codi aliena, i es mostra el directori en triar un plugin local, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.11",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -7964,6 +8154,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-14",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-30-1-approval-modes",
+          "version": "v0.30.1",
+          "date": "2026-12-15",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before Qwen Code v0.30.1, the release notes did not describe Managed Agent approval modes as consistent across session creation, readback and policy changes.",
+            "es": "Antes de Qwen Code v0.30.1, las notas de versión no describían los modos de aprobación de Managed Agent como coherentes entre la creación de la sesión, su consulta y los cambios de política.",
+            "ca": "Abans de Qwen Code v0.30.1, les notes de versió no descrivien els modes d'aprovació de Managed Agent com a coherents entre la creació de la sessió, la consulta i els canvis de política."
+          },
+          "after": {
+            "en": "From Qwen Code v0.30.1, Managed Agent approval modes are consistent across session creation, readback and policy changes, and an unsupported mode returns the list of available ones, according to the release notes.",
+            "es": "Desde Qwen Code v0.30.1, los modos de aprobación de Managed Agent son coherentes entre la creación de la sesión, su consulta y los cambios de política, y un modo no admitido devuelve la lista de los disponibles, según las notas de versión.",
+            "ca": "Des de Qwen Code v0.30.1, els modes d'aprovació de Managed Agent són coherents entre la creació de la sessió, la consulta i els canvis de política, i un mode no admès retorna la llista dels disponibles, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.1",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-15",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

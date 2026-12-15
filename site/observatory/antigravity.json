@@ -183,6 +183,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-antigravity-2-41-0-url-allowlists",
+      "version": "v2.41.0",
+      "date": "2026-12-15",
+      "category": "permissions",
+      "before": {
+        "en": "Before Antigravity v2.41.0, the changelog did not list enforcement of enterprise URL allowlists in the browser.",
+        "es": "Antes de Antigravity v2.41.0, el registro de cambios no recogía que el navegador aplicara las listas de URL permitidas de la empresa.",
+        "ca": "Abans d'Antigravity v2.41.0, el registre de canvis no recollia que el navegador apliqués les llistes d'URL permeses de l'empresa."
+      },
+      "after": {
+        "en": "From Antigravity v2.41.0, enterprise browser URL allowlists are enforced, according to the changelog.",
+        "es": "Desde Antigravity v2.41.0, se aplican las listas de URL permitidas de la empresa para el navegador, según el registro de cambios.",
+        "ca": "Des d'Antigravity v2.41.0, s'apliquen les llistes d'URL permeses de l'empresa per al navegador, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://antigravity.google/docs/changelog",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-15",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

@@ -36,7 +36,35 @@
     ]
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-n8n-3-6-3-wait-headers",
+      "version": "3.6.3",
+      "date": "2026-12-14",
+      "category": "credentials",
+      "before": {
+        "en": "Before n8n 3.6.3, the resume output of the Wait node could show headers used by built-in authentication, according to the release notes.",
+        "es": "Antes de n8n 3.6.3, la salida de reanudación del nodo Wait podía mostrar cabeceras usadas por la autenticación integrada, según las notas de versión.",
+        "ca": "Abans d'n8n 3.6.3, la sortida de represa del node Wait podia mostrar capçaleres usades per l'autenticació integrada, segons les notes de versió."
+      },
+      "after": {
+        "en": "From n8n 3.6.3, headers used by built-in authentication are hidden in the resume output of the Wait node, according to the release notes.",
+        "es": "Desde n8n 3.6.3, las cabeceras usadas por la autenticación integrada se ocultan en la salida de reanudación del nodo Wait, según las notas de versión.",
+        "ca": "Des d'n8n 3.6.3, les capçaleres usades per l'autenticació integrada s'amaguen a la sortida de represa del node Wait, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.3",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-15",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "surfaces": [
     {
