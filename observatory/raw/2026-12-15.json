@@ -1,0 +1,994 @@
+{
+  "date": "2026-12-15",
+  "collected_at": "2026-12-15T05:39:28Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.347",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "2.1.347",
+          "text": "Added Added /eval-builder (beta on paid Claude plans) to test /code-review on your past pull requests and see if a REVIEW.md change helps Added a prompt to allow an action that auto mode blocked, shown when Claude stops without it. For a command in the terminal, press ctrl+x y to always allow it or ctrl+x o to allow it once Added a prompt in VS Code and background sessions before a conversation continues on a different account or organization than it started on (rolling out) Added a check on macOS, Linux and WSL that refuses to rm your home folder, the whole disk or a top-level system folder,…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.177.4",
+      "latest_date": "2026-12-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.41.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v2.41.0",
+          "text": "### Manual plan refresh, Overview browser launcher, and new partner plugins This release adds manual plan and quota refresh across settings and menus, a built-in browser launcher in the Overview panel, and four new partner plugins in the Marketplace. It also enforces enterprise browser URL allowlists and adds Add to Chat quoting in inline widgets, and includes 13 improvements and 24 fixes. Improvements(13) Fixes(24)"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "v2.40.1",
+          "text": "### Reduces excessive background disk writes. This releases reduces background disk I/O during active sessions and long-running background commands. Fixes(2)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "DEC.14 Retired npm to end direct publishing with bypass-2FA tokens Supply Chain Security"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-194d3a8402006c59 claude-code-privacy-guard: Malware in claude-code-privacy-guard"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-2f26bb0d8bc0af8e gate-local-mcp: Malware in gate-local-mcp"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-c7abdecd47889974 netvein-mcp: Malware in netvein-mcp"
+        }
+      ],
+      "ids": [
+        "MAL-0000-ghsa-malware-194d3a8402006c59",
+        "MAL-0000-ghsa-malware-2f26bb0d8bc0af8e",
+        "MAL-0000-ghsa-malware-c7abdecd47889974"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.73.0",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.126",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "1.0.126",
+          "text": "- Add GPT-6.3 Astra to the model picker for accounts with access. - Use the `reasoningSummary` setting to choose automatic, concise, detailed, or no reasoning summaries in Copilot CLI. - Copilot CLI in headless server mode reuses MCP OAuth sign-ins across processes that share the same COPILOT_HOME. - When you hit an account-wide request limit, Copilot CLI asks you to wait instead of offering to switch or automatically switching to Auto. - On Windows, /sandbox rejects new Enumerate-only path overlaps at save time, names the covering folder, and keeps your edits open. Existing overlaps no longe…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "## Claude Design is now built into Claude You can now go from an idea to a design in the same Claude conversation, so we closed the separate site at claude.ai/design on December 14, 2026. ArtifactsDesignClaude+3"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "## Home is now available in Organization settings Home puts next steps for your organization on one page. Admin controlsClaudeTeam+1"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "## Plugins API is now generally available Claude Enterprise admins can now manage their organization's plugins from their own tools and release pipelines with the generally available Plugins API. Generally availableAdmin controlsPlugins+2"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "## Move chats into projects You can now move your own chats into your private projects, in beta on Pro, Max, and Ultra plans. BetaProjectsClaude+1"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "## Ask Claude for a Home Screen widget In the Claude app for iPhone, iPad, and Android, you can now ask Claude for a personal Home Screen widget, in beta on Pro, Max, and Ultra plans. BetaClaudeMobile+1"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "## Model router now available in beta Admins at eligible Claude Enterprise organizations can now turn on Auto, a model router in beta that picks the model and effort level for each new chat in the unified Claude experience. BetaAdmin controlsUsage and billing+2"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "MAL-2026-21885 claude-code-privacy-guard: Malicious code in claude-code-privacy-guard (npm)"
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "MAL-2026-21848 netvein-mcp: Malicious code in netvein-mcp (npm)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-21848",
+        "MAL-2026-21885"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "CVE-2026-151186 [MCP]: mcp-memory-service 12.4.0 before 12.11.0 contains an incorrect authorization vulnerability that allows store-scoped write clients to modify memories in ungranted stores via auto_extract. Attackers can call memory_store on their own store with auto_extract=true to insert memories into the default store or supersede existing memories with attacker content."
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "CVE-2026-115487 [MCP]: Missing authentication for critical function in Google MCP Toolbox (genai-toolbox) versions 0.26.0 through 1.14.0 allows unauthenticated remote attackers to execute privileged tools and modify downstream Google Cloud resources via tool-level Authorized() method overrides when UseClientOAuth is disabled."
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "CVE-2026-151922 [MCP]: BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability that allows intercept rules on deferred custom or MCP tools to be skipped because guard.applyIntercept matches only the ExecuteExtraTool wrapper name. Attackers, including via prompt injection, can invoke a restricted deferred tool through ExecuteExtraTool to run it without the operator's configured deny or approval rules."
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "CVE-2026-151926 [MCP]: BaaRai ARTEX before 0.7.1 contains an authorization bypass vulnerability because ExecuteExtraTool and Monitor tools are omitted from defaultEnabledTools and rule loading fails open. Prompt-injected agents can run MCP, deferred and Monitor tool calls, or any tool during rule or settings load failures, bypassing operator deny and approval rules."
+        },
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "CVE-2026-151902 [MCP]: CountBot through 1.1.0 contains an authentication bypass vulnerability in RemoteAuthMiddleware.dispatch() that allows remote attackers to act as local administrator by exploiting loopback trust without Host or Origin validation. Attackers can lure users to a DNS-rebound page and POST a stdio MCP server configuration to /api/mcp/test, bypassing the McpConfigValidator blocklist to execute commands as the user."
+        }
+      ],
+      "ids": [
+        "CVE-2026-115487",
+        "CVE-2026-151186",
+        "CVE-2026-151902",
+        "CVE-2026-151922",
+        "CVE-2026-151926"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.5.1",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "3.10.3",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "3.10.3",
+          "text": "3.10.3CLI ## Hook Findings for the Model and Parallel Subagents This release lets postToolUse hooks send findings back to the model and runs consecutive subagent calls at the same time. It also refuses recursive deletes of your root or home folder, warns when always-on steering is too large, and fixes stopped turns, sign-in errors, and Windows background updates. ## Send hook findings back to the model In a V3 session, a postToolUse hook can now tell the model what it found after a tool call succeeds. The model reads the finding on its next step, so a linter or test hook can point it at the f…"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "20263.10.1",
+          "text": "## Live Terminal Cards and Mouse Control in Fullscreen This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal. It also checks more shell commands against your permission rules, gives each MCP server its own sign-in, keeps file path rules the same in agents you upgrade from V2, and fixes table, sign-in, scrolling, and /rewind issues. ## Run interactive programs from ! in fullscreen In fullscreen on macOS and Linux, a ! command now runs in a live terminal card. Progress bars update in place, and a full-screen program such as the page…"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "3.10.3",
+          "text": "3.10.3CLI ## Hook Findings for the Model and Parallel Subagents This release lets postToolUse hooks send findings back to the model and runs consecutive subagent calls at the same time. It also refuses recursive deletes of your root or home folder, warns when always-on steering is too large, and fixes stopped turns, sign-in errors, and Windows background updates. ## Send hook findings back to the model In a V3 session, a postToolUse hook can now tell the model what it found after a tool call succeeds. The model reads the finding on its next step, so a linter or test hook can point it at the f…"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "20263.10.1",
+          "text": "## Live Terminal Cards and Mouse Control in Fullscreen This release runs ! commands in a live terminal card in fullscreen and lets you hand the mouse back to your terminal. It also checks more shell commands against your permission rules, gives each MCP server its own sign-in, keeps file path rules the same in agents you upgrade from V2, and fixes table, sign-in, scrolling, and /rewind issues. ## Run interactive programs from ! in fullscreen In fullscreen on macOS and Linux, a ! command now runs in a live terminal card. Progress bars update in place, and a full-screen program such as the page…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.17.19",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "v3.17.19",
+          "text": "New Added support for Devin Outcomes in Devin Desktop, including the Outcomes tab on the Bots page, one-step creation, dollar budgets, and approving an Outcome budget from its chat card. Archived Bots now open a read-only view of their conversation so you can inspect past messages without unarchiving them. Fixed Navigating to a session in a Devin Desktop window tab now scrolls the active session into view in the sidebar. Creating your first Bot from the Bots page now opens the new Bot’s chat instead of the Bots list."
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.63.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.11",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "v2026.12.11",
+          "text": "## 2026.12.11 ### OpenClaw v2026.12.11 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.11). OpenClaw 2026.12.11 is a patch release focused on stability across chats, updates, models, and automations. It also fixes problems with message delivery, plugins, and sandbox setup. **Release scale:** 164 pull requests, 62 direct commits, and 67 contributors. #### Installation and Onboarding - Stops official channel setup from automatically installing plugins from an unrelated local checkout and shows the directory when you choose a local plug…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.3",
+      "latest_date": "2026-12-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.52",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.27.0",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.150",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.11",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.28",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.6.4",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "n8n@3.6.4",
+          "text": "## [3.6.4](https://github.com/n8n-io/n8n/compare/n8n@3.6.3...n8n@3.6.4) (2026-12-14) ### Bug Fixes * **ai-builder:** Let the Assistant continue after the user connects an MCP server ([#47521](https://github.com/n8n-io/n8n/issues/47521)) ([cea6d72](https://github.com/n8n-io/n8n/commit/cea6d72e0cf69d410453b45c1dbe67b6a6b3fda2)) * **ai-builder:** Use the agents runtime by default for new Assistant chats ([#47526](https://github.com/n8n-io/n8n/issues/47526)) ([23c1ec6](https://github.com/n8n-io/n8n/commit/23c1ec6069e460fed999046f8b4667cdd979606b)) * **core:** Reject HTTP 200 OAuth2 token response…"
+        },
+        {
+          "date": "2026-12-14",
+          "version": "n8n@3.6.3",
+          "text": "## [3.6.3](https://github.com/n8n-io/n8n/compare/n8n@3.6.2...n8n@3.6.3) (2026-12-14) ### Bug Fixes * **core:** Hide headers used by built-in authentication in resume output of the Wait node ([#47196](https://github.com/n8n-io/n8n/issues/47196)) ([d9a97c9](https://github.com/n8n-io/n8n/commit/d9a97c90e80f6a34e276c0cfc74421b75bbbc7a9)) * **core:** Let the verified Brave Search package install again ([#47297](https://github.com/n8n-io/n8n/issues/47297)) ([3b4b535](https://github.com/n8n-io/n8n/commit/3b4b535dcaa35e97d03ab966ba051a0ee2f1e1ba)) * **Custom Model Endpoint Node:** Show the node in se…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.1",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v0.30.1",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - Managed Agent approval modes are now consistent across session creation, readback, and policy changes, with unsupported modes returning the available list. ([#20341](https://github.com/QwenLM/qwen-code/pull/20341), [#20371](https://github.com/QwenLM/qwen-code/pull/20371)) - Web Shell adds stacked sub-session worktrees with PR lineage, batch cleanup wizard, and a Live Monitor Wall for watching 12-20+ sessions at once. ([#20296](https://github.com/QwenLM/qwen-code/pull/20296), [#20427](https://github.com/QwenLM/qwen-code/pull/20427), [#20440](https…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.10.0",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.1",
+      "latest_date": "2026-12-13",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.112",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "1.1.112",
+          "text": "CLI 1.1.112 ### Headless 记忆提取、customContext 透传与多项稳定性修复 修复 SDK 获取 BYOK 上下文窗口档位及默认值异常，完善团队直连配置的组织隔离 新增生图/生视频及辅助推理请求的 customContext 透传支持 为 headless 模式下的记忆提取增加可配置项，通过设置 QODER_MEMORY_HEADLESS_EXTRACTION_EVERY_N_TURNS 为正整数可以调整自动提取记忆的提取轮次间隔 修复企业账号下 AI 代码行统计因工作区失效导致后台 CPU 占用过高的问题 修复 Windows 网络共享盘工作区缺少配置目录时，后台文件监听导致同一进程内历史会话恢复缓慢或超时的问题 修复在 Windows 平台读取企业 MDM 策略时不合理退登的问题"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.54.0",
+      "latest_date": "2026-12-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.10",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.8.44",
+      "latest_date": "2026-12-06",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": null,
+          "text": "Dec 14 ### Grok Bot 1.11.3Apps, Outlook mail routines, and OneNote New Bots can build and publish web apps from your chat, with a Publish card, an App secrets card, and an Apps section in the Library. Routines can start when new mail reaches a connected Outlook account, and they run as soon as the message arrives. You can connect OneNote so a Bot can read and write your notebooks, sections, and pages. People on the X Premium plan get a Bot computer and routines with a weekly allowance, and can upgrade to SuperGrok when they reach it. A personal Bot can learn and keep its own skills without a…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": [
+        "failIfUnavailable",
+        "allowUnsandboxedCommands",
+        "strictAllowlist",
+        "allowedDomains",
+        "denyRead",
+        "allowRead",
+        "excludedCommands",
+        "autoAllowBashIfSandboxed",
+        "runs commands unsandboxed",
+        "The sandbox covers shell commands only",
+        "doesn't stop the Read tool",
+        "status line command",
+        "shell-mode prompt runs unsandboxed",
+        "bubblewrap",
+        "socat",
+        "start Claude Code with --settings",
+        "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+      ]
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.310",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "v1.4.310",
+          "text": "## Multi-window is here 🪟! Plus Antigravity's new sign-in support, Telegram connector and performance improvements Orca now runs in multiple windows, so you can spread your work across your screens. Also in this release: - Antigravity's new sign-in works right inside Orca - The agent CLI update notice no longer keeps coming back - Telegram connector is available now - Orca stays fast with many agents and workspaces Plus one tidy list for AI provider accounts, instant video previews on your phone, and hundreds of fixes. > Windows ARM64 stays on version 1.4.308 in this release. > > The New Home…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.21.4",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v0.21.4",
+          "text": "## 0.21.4 - 2026-12-14 ### Improved - Started MCP-enabled Pi sessions in a single launch without a throwaway pre-probe process ([#13301](https://github.com/getpaseo/paseo/pull/13301) by @VladimirGVP) - Stopped re-reading unchanged schedule files on every scheduler tick ([#13287](https://github.com/getpaseo/paseo/pull/13287)) ### Plugins - Fixed the model picker in plugin `<AgentChat>` views staying stuck on **Loading...** after the provider catalog loads ([#13198](https://github.com/getpaseo/paseo/pull/13198) by @NightWatcher314) - Fixed plugins failing with `Unknown agent` when appending tim…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.16",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.27.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.15.1",
+      "latest_date": "2026-12-14",
+      "new": [
+        {
+          "date": "2026-12-14",
+          "version": "v0.15.1",
+          "text": "## Faster search everywhere, workflow steps routed by their instructions, and a round of Telegram fixes New Features Workflow steps can route By instructions: the agent decides where the Issue goes next, guided by the step's instructions. Type # in a step's instructions to reference another step; references follow renames and flag removed steps. Where Connected Apps is enabled, connect a personal Feishu or Lark account by QR code; team accounts are coming soon. Open full log now appears on every comment a run posts, not only its latest one. New in the CLI: project create --workflow and workfl…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.7.0",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.0",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.22",
+      "latest_date": "2026-12-13",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    }
+  ],
+  "opened": 74,
+  "total": 74
+}
