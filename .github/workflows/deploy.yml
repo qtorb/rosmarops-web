@@ -50,6 +50,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-guias-14-12.php
           php -l wp/mu-plugins/rosmarops-gtm296-casa.php
           php -l wp/mu-plugins/rosmarops-gtm297-vite.php
+          php -l wp/mu-plugins/rosmarops-gtm297b-vite-en.php
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
@@ -636,6 +637,7 @@ jobs:
           put wp/mu-plugins/rosmarops-guias-14-12.php wp-content/mu-plugins/rosmarops-guias-14-12.php
           put wp/mu-plugins/rosmarops-gtm296-casa.php wp-content/mu-plugins/rosmarops-gtm296-casa.php
           put wp/mu-plugins/rosmarops-gtm297-vite.php wp-content/mu-plugins/rosmarops-gtm297-vite.php
+          put wp/mu-plugins/rosmarops-gtm297b-vite-en.php wp-content/mu-plugins/rosmarops-gtm297b-vite-en.php
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
@@ -1456,6 +1458,36 @@ jobs:
               "$SFTP_USER@$SFTP_HOST" && echo "GTM-297 plugin removed from the server" || echo "::warning::rosmarops-gtm297-vite.php could not be removed from the server"
           else
             echo "::warning::rosmarops-gtm297-vite.php left on the server: a site has not logged its run yet"
+          fi
+          # GTM-297, block 456 (signed by Albert on 15-12): rosmarops-gtm297b-vite-en.php compares the English Vite guide, scheduled
+          # for 16-12 18:00 Madrid, with its draft and logs each difference. Only if the visible text, a link or code differs, the
+          # content becomes the draft's. English site only, once. Once its log is read it is removed from the server.
+          curl -s -o /dev/null -w "%{http_code} https://rosmarops.com/blog/\n" "https://rosmarops.com/blog/?gtm297b=${GITHUB_SHA::7}"
+          sleep 5
+          mkdir -p /tmp/gtm297b
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtm297b-en.log /tmp/gtm297b/\n' "$SFTP_PATH" > /tmp/b297b
+          sshpass -e sftp -o BatchMode=no -b /tmp/b297b \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtm297b-en.log gtm297b-before.html; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f")
+            [ "$code" != "200" ] && echo "$f closed to the web ($code)" || (echo "::error::$f is reachable from the web"; exit 1)
+          done
+          if [ -f /tmp/gtm297b/gtm297b-en.log ]; then
+            echo "--- gtm297b-en.log"; cat /tmp/gtm297b/gtm297b-en.log
+            if grep -q '^\(skipped\|failed\):' /tmp/gtm297b/gtm297b-en.log; then echo "::warning::GTM-297 left the English Vite guide alone; see the log"; fi
+            printf 'cd %s/wp-content/mu-plugins\n-rm rosmarops-gtm297b-vite-en.php\n' "$SFTP_PATH" > /tmp/b297brm
+            sshpass -e sftp -o BatchMode=no -b /tmp/b297brm \
+              -o StrictHostKeyChecking=yes \
+              -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+              -o PreferredAuthentications=password,keyboard-interactive \
+              -o PubkeyAuthentication=no \
+              "$SFTP_USER@$SFTP_HOST" && echo "GTM-297 English comparison plugin removed from the server" || echo "::warning::rosmarops-gtm297b-vite-en.php could not be removed from the server"
+          else
+            echo "::warning::gtm297b-en.log not found; rosmarops-gtm297b-vite-en.php left on the server"
           fi
           # GTM-295 (addendum 1): /.well-known/rosmarops-witness-keys.json must answer 200, with no redirect, as application/json,
           # with exactly the bytes the app serves and the repository holds; the three pages must show every key. Anything else

@@ -166,6 +166,8 @@ jobs:
           python -m unittest wp/tests/test_gtm296_casa.py
           php -l wp/mu-plugins/rosmarops-gtm297-vite.php
           python -m unittest wp/tests/test_gtm297_vite.py
+          php -l wp/mu-plugins/rosmarops-gtm297b-vite-en.php
+          python -m unittest wp/tests/test_gtm297b_vite_en.py
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           python -m unittest wp/tests/test_gtm247_mapa.py
           php -l wp/mu-plugins/rosmarops-schedule-novedades-0-11.php
