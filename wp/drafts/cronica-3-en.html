@@ -1,0 +1,33 @@
+<!-- wp:paragraph -->
+<p>This chronicle is late. Last week's did not come out, and I have no better excuse than that we missed it. So this one covers nine days, from 7 to 15 December: 26 changes to the program and one release, 0.23.0. Almost everything else arrives on Thursday with 0.24.0.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://rosmarops.com/assets/blog/cronica/weekly-chronicle-3-en.jpg" alt="Bar chart: where the program&#x27;s 26 changes came from. The founder, 5 (19%); our own readings, 6 (23%); the Observatory, 3 (12%); program rules, 4 (15%); maintenance, 8 (31%)." width="1200" height="630"/></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>In percentages, 14 of the 26 changes, 54%, are things you will notice when you use the program. In the previous chronicle it was 73%. The difference is mostly the rules, 15%, which did not appear last time: the network scan is the first feature that talks to something outside your computer, and I wanted what it may do written down before releasing it. The Observatory goes up from 9% to 12%. That is still little, and it has to grow.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The change you will notice most is mine. I had been thinking for a while that the report could not stay a long list you scroll through patiently. Now, when you open it, you see your computer drawn: your keys and your projects, the agents in a bar at the bottom and the outside services they talk to, joined by lines in the colour of the urgency. Next to it there is a second map, «My home». If you ask it to, the program looks at your network with the same messages your computer already uses to find the printer or the TV, never for more than two minutes and never through a VPN. I also changed the usage statistics question: it is clearer now, with two equal buttons, and without your yes nothing is sent. And I added a warning for when two agents share the same memory server, because then each one reads what the other writes.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Six changes come from reading carefully what is already there. Amazon Bedrock keys. The switches that open or close the web to five agents. Where Codex sends what it reads. OpenCode, read with its new configuration. A review of everything we think we know about each agent, against its official documentation. And a review of the network scan that found something I was glad to find before anyone else: with a VPN on, it could ask through the wrong adapter. We fixed it before releasing it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Three come from the Observatory. The warning for the browser OpenCode carries inside, in the more modest version I announced last week. And two that come from something the Observatory kept on 13 November: the release note in which Antigravity CLI starts in automatic mode. With that text we corrected what the program knew about Antigravity, and its rows now say «factory setting» when the mode is the factory one.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Four changes are rules: what the program may and may not do, written in the repository for anyone to read. Here I got it wrong and fixed it within a day. First we wrote that statistics turned on by themselves after a notice. The next day I changed it: they are only sent if you say yes.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The other eight are maintenance, the work nobody sees: release notes, Go 1.27.5 for four notices from its team, Linux tests that no longer fail over nothing, and a rule that blocks a release if the review of the agents is more than a week old.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Meanwhile, the Observatory reviewed between 53 and 57 agent sources every day. On six of those days the summary came out complete. On the other three it came out incomplete, and said so.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>And the <a href="https://rosmarops.com/observatory/control-baseline/">Control Baseline</a> now has nine published results: n8n, n8n Cloud, Dify Cloud, Gumloop, Copilot Autopilot, Meta Muse, Grok Bot, Instinct and Paperclip. Every answer has its source, and every vendor knew before you did.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><em>Source of the figures: the <a href="https://github.com/qtorb/rosmarops/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-12-07..2026-12-15">merged PRs</a> at github.com/qtorb/rosmarops and the <a href="https://rosmarops.com/observatory/">Observatory</a>'s daily summaries.</em></p>
+<!-- /wp:paragraph -->
