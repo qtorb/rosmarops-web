@@ -252,6 +252,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-kiro-1-7-43-mcp-time-limits",
+      "version": "1.7.43",
+      "date": "2026-12-15",
+      "category": "mcp",
+      "before": {
+        "en": "Before Kiro IDE 1.7.43, the changelog listed no time limits for MCP tool calls.",
+        "es": "Antes de Kiro IDE 1.7.43, el registro de cambios no recogía límites de tiempo para las llamadas a herramientas MCP.",
+        "ca": "Abans de Kiro IDE 1.7.43, el registre de canvis no recollia límits de temps per a les crides a eines MCP."
+      },
+      "after": {
+        "en": "From Kiro IDE 1.7.43, MCP tool calls have time limits, according to the changelog.",
+        "es": "Desde Kiro IDE 1.7.43, las llamadas a herramientas MCP tienen límites de tiempo, según el registro de cambios.",
+        "ca": "Des de Kiro IDE 1.7.43, les crides a eines MCP tenen límits de temps, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://kiro.dev/changelog/",
+        "official": true,
+        "accessed_at": "2026-12-16"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-16",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

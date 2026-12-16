@@ -262,6 +262,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-30-3-hook-notices",
+      "version": "v0.30.3",
+      "date": "2026-12-15",
+      "category": "hooks",
+      "before": {
+        "en": "Before Qwen Code v0.30.3, the release notes did not list hook system messages reported as separate notices over ACP.",
+        "es": "Antes de Qwen Code v0.30.3, las notas de versión no recogían los mensajes de sistema de los hooks como avisos separados en ACP.",
+        "ca": "Abans de Qwen Code v0.30.3, les notes de versió no recollien els missatges de sistema dels hooks com a avisos separats a ACP."
+      },
+      "after": {
+        "en": "From Qwen Code v0.30.3, ACP reports hook system messages as separate notices, apart from channel replies and SDK results, according to the release notes.",
+        "es": "Desde Qwen Code v0.30.3, ACP comunica los mensajes de sistema de los hooks como avisos separados, aparte de las respuestas de los canales y los resultados del SDK, según las notas de versión.",
+        "ca": "Des de Qwen Code v0.30.3, ACP comunica els missatges de sistema dels hooks com a avisos separats, a part de les respostes dels canals i els resultats de l'SDK, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
+        "official": true,
+        "accessed_at": "2026-12-16"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-16",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

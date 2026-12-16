@@ -1,0 +1,514 @@
+{
+  "date": "2026-12-16",
+  "reviewed_at": "2026-12-16T07:16:00Z",
+  "status": "published",
+  "items": [
+    {
+      "source_url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.2",
+      "source_date": "2026-12-15",
+      "subject": "CodeBuddy",
+      "identifier": null,
+      "text": {
+        "en": "CodeBuddy Code v2.191.2, dated 15 December 2026, adds a switch to turn off its local gateway, on by default, and optional password access, according to its release notes.",
+        "es": "CodeBuddy Code v2.191.2, del 15 de diciembre de 2026, añade un ajuste para apagar su pasarela local, activa por defecto, y una opción para exigir contraseña, según sus notas de versión.",
+        "ca": "CodeBuddy Code v2.191.2, del 15 de desembre de 2026, afegeix un ajust per apagar la seva passarel·la local, activa per defecte, i una opció per exigir contrasenya, segons les seves notes de versió."
+      }
+    },
+    {
+      "source_url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+      "source_date": "2026-12-15",
+      "subject": "GitHub Copilot",
+      "identifier": null,
+      "text": {
+        "en": "GitHub Copilot CLI 1.0.127, dated 15 December 2026, makes ACP sessions in manual permission mode ask before running read-only shell commands, according to its changelog.",
+        "es": "GitHub Copilot CLI 1.0.127, del 15 de diciembre de 2026, hace que las sesiones ACP en modo de permisos manual pregunten antes de ejecutar comandos de solo lectura, según su registro de cambios.",
+        "ca": "GitHub Copilot CLI 1.0.127, del 15 de desembre de 2026, fa que les sessions ACP en mode de permisos manual preguntin abans d'executar ordres de només lectura, segons el seu registre de canvis."
+      }
+    },
+    {
+      "source_url": "https://code.claude.com/docs/en/changelog#2-1-348",
+      "source_date": "2026-12-15",
+      "subject": "Claude Code",
+      "identifier": null,
+      "text": {
+        "en": "Claude Code 2.1.348, dated 15 December 2026, passes the images and documents sent with a prompt to UserPromptSubmit hooks, according to its changelog.",
+        "es": "Claude Code 2.1.348, del 15 de diciembre de 2026, pasa a los hooks UserPromptSubmit las imágenes y los documentos enviados con el mensaje, según su registro de cambios.",
+        "ca": "Claude Code 2.1.348, del 15 de desembre de 2026, passa als hooks UserPromptSubmit les imatges i els documents enviats amb el missatge, segons el seu registre de canvis."
+      }
+    },
+    {
+      "source_url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.3",
+      "source_date": "2026-12-15",
+      "subject": "CodeBuddy",
+      "identifier": null,
+      "text": {
+        "en": "CodeBuddy Code v2.191.3, dated 15 December 2026, stops Plan mode from repeatedly asking approval for read-only tools the IDE provides; explicit permission rules still apply, according to its release notes.",
+        "es": "CodeBuddy Code v2.191.3, del 15 de diciembre de 2026, evita que el modo Plan pida aprobación repetidamente para herramientas de solo lectura del IDE; las reglas de permisos explícitas siguen vigentes, según sus notas de versión.",
+        "ca": "CodeBuddy Code v2.191.3, del 15 de desembre de 2026, evita que el mode Plan demani aprovació repetidament per a eines de només lectura de l'IDE; les regles de permisos explícites continuen vigents, segons les seves notes de versió."
+      }
+    },
+    {
+      "source_url": "https://kiro.dev/changelog/",
+      "source_date": "2026-12-15",
+      "subject": "Kiro",
+      "identifier": null,
+      "text": {
+        "en": "Kiro IDE 1.7.43, dated 15 December 2026, adds time limits for MCP tool calls and fixes for MCP servers and the sandbox, according to its changelog.",
+        "es": "Kiro IDE 1.7.43, del 15 de diciembre de 2026, añade límites de tiempo a las llamadas a herramientas MCP y correcciones para los servidores MCP y el sandbox, según su registro de cambios.",
+        "ca": "Kiro IDE 1.7.43, del 15 de desembre de 2026, afegeix límits de temps a les crides a eines MCP i correccions per als servidors MCP i el sandbox, segons el seu registre de canvis."
+      }
+    },
+    {
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152979",
+      "source_date": "2026-12-15",
+      "subject": "mcp-atlassian",
+      "identifier": "CVE-2026-152979",
+      "text": {
+        "en": "CVE-2026-152669, CVE-2026-152929 to CVE-2026-152938, CVE-2026-152943 to CVE-2026-152952, CVE-2026-152960 to CVE-2026-152969 and CVE-2026-152975 to CVE-2026-152979, in NVD on 15 December 2026, cover mcp-atlassian versions before 0.24.9, according to NVD.",
+        "es": "CVE-2026-152669, CVE-2026-152929 a CVE-2026-152938, CVE-2026-152943 a CVE-2026-152952, CVE-2026-152960 a CVE-2026-152969 y CVE-2026-152975 a CVE-2026-152979, en NVD el 15 de diciembre de 2026, cubren versiones de mcp-atlassian anteriores a 0.24.9, según NVD.",
+        "ca": "CVE-2026-152669, CVE-2026-152929 a CVE-2026-152938, CVE-2026-152943 a CVE-2026-152952, CVE-2026-152960 a CVE-2026-152969 i CVE-2026-152975 a CVE-2026-152979, a NVD el 15 de desembre de 2026, cobreixen versions de mcp-atlassian anteriors a 0.24.9, segons NVD."
+      }
+    },
+    {
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150232",
+      "source_date": "2026-12-15",
+      "subject": "context-mode",
+      "identifier": "CVE-2026-150232",
+      "text": {
+        "en": "CVE-2026-150232 and CVE-2026-150231, in NVD on 15 December 2026, cover a command deny-rule bypass and repository-supplied interpreters in the context-mode MCP server before 2.0.0, according to NVD.",
+        "es": "CVE-2026-150232 y CVE-2026-150231, en NVD el 15 de diciembre de 2026, cubren cómo eludir reglas que deniegan comandos y el uso de intérpretes del repositorio en el servidor MCP context-mode antes de 2.0.0, según NVD.",
+        "ca": "CVE-2026-150232 i CVE-2026-150231, a NVD el 15 de desembre de 2026, cobreixen com eludir regles que deneguen ordres i l'ús d'intèrprets del repositori al servidor MCP context-mode abans de 2.0.0, segons NVD."
+      }
+    },
+    {
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135413",
+      "source_date": "2026-12-15",
+      "subject": "okta-mcp-server",
+      "identifier": "CVE-2026-135413",
+      "text": {
+        "en": "CVE-2026-135413, in NVD on 15 December 2026, covers text in Okta System Log fields that a model connected to okta-mcp-server may process as instructions, according to NVD.",
+        "es": "CVE-2026-135413, en NVD el 15 de diciembre de 2026, cubre textos en campos del System Log de Okta que un modelo conectado a okta-mcp-server puede procesar como instrucciones, según NVD.",
+        "ca": "CVE-2026-135413, a NVD el 15 de desembre de 2026, cobreix textos en camps del System Log d'Okta que un model connectat a okta-mcp-server pot processar com a instruccions, segons NVD."
+      }
+    }
+  ],
+  "checked": [
+    {
+      "name": "Claude Code",
+      "url": "https://code.claude.com/docs/en/changelog",
+      "latest_seen": "2.1.348",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Cursor",
+      "url": "https://cursor.com/changelog",
+      "latest_seen": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07"
+    },
+    {
+      "name": "OpenAI Codex",
+      "url": "https://github.com/openai/codex/releases",
+      "latest_seen": "rust-v0.178.0",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Google Antigravity",
+      "url": "https://antigravity.google/docs/changelog",
+      "latest_seen": "v2.41.1",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Hermes Agent",
+      "url": "https://github.com/NousResearch/hermes-agent/releases",
+      "latest_seen": "v0.23.6",
+      "latest_date": "2026-12-02"
+    },
+    {
+      "name": "GitHub Copilot",
+      "url": "https://github.blog/changelog/",
+      "latest_seen": "",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Cline",
+      "url": "https://github.com/cline/cline/releases",
+      "latest_seen": "v4.1.28",
+      "latest_date": "2026-11-26"
+    },
+    {
+      "name": "Continue",
+      "url": "https://github.com/continuedev/continue/releases",
+      "latest_seen": "v2.1.0-vscode",
+      "latest_date": "2026-06-19"
+    },
+    {
+      "name": "Kanvas",
+      "url": "https://github.com/XMihura/Kanvas/blob/main/CHANGELOG.md",
+      "latest_seen": "v0.5.0",
+      "latest_date": "2026-11-09"
+    },
+    {
+      "name": "OpenSSF malicious-packages",
+      "url": "https://github.com/ossf/malicious-packages",
+      "latest_seen": "",
+      "latest_date": "2026-12-16"
+    },
+    {
+      "name": "Gemini CLI",
+      "url": "https://github.com/google-gemini/gemini-cli/releases",
+      "latest_seen": "v0.74.0",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "GitHub Copilot CLI",
+      "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+      "latest_seen": "1.0.127",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Claude desktop",
+      "url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "latest_seen": "",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "OSV npm and PyPI",
+      "url": "https://osv.dev/list?ecosystem=npm",
+      "latest_seen": "",
+      "latest_date": "2026-12-16"
+    },
+    {
+      "name": "NVD",
+      "url": "https://nvd.nist.gov/vuln/search",
+      "latest_seen": "",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "OpenCode",
+      "url": "https://github.com/anomalyco/opencode/releases",
+      "latest_seen": "v2.5.1",
+      "latest_date": "2026-12-09"
+    },
+    {
+      "name": "Kiro",
+      "url": "https://kiro.dev/changelog/",
+      "latest_seen": "1.7.43",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Devin Desktop",
+      "url": "https://docs.devin.ai/desktop/changelog",
+      "latest_seen": "v3.17.21",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Goose",
+      "url": "https://github.com/aaif-goose/goose/releases",
+      "latest_seen": "v1.63.0",
+      "latest_date": "2026-12-09"
+    },
+    {
+      "name": "Devin (cloud)",
+      "url": "https://docs.devin.ai/release-notes/overview",
+      "latest_seen": "",
+      "latest_date": "2026-12-14"
+    },
+    {
+      "name": "Codex cloud",
+      "url": "https://developers.openai.com/codex/changelog",
+      "latest_seen": "",
+      "latest_date": "2026-08-19"
+    },
+    {
+      "name": "OpenClaw",
+      "url": "https://github.com/openclaw/openclaw/releases",
+      "latest_seen": "v2026.12.12",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "LangGraph",
+      "url": "https://github.com/langchain-ai/langgraph/releases",
+      "latest_seen": "1.3.3",
+      "latest_date": "2026-12-12"
+    },
+    {
+      "name": "CrewAI",
+      "url": "https://github.com/crewAIInc/crewAI/releases",
+      "latest_seen": "1.15.52",
+      "latest_date": "2026-12-11"
+    },
+    {
+      "name": "Microsoft Agent Framework",
+      "url": "https://github.com/microsoft/agent-framework/releases",
+      "latest_seen": "python-1.28.0",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "MCP specification",
+      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/releases",
+      "latest_seen": "2026-07-28",
+      "latest_date": "2026-07-28"
+    },
+    {
+      "name": "VS Code",
+      "url": "https://code.visualstudio.com/updates",
+      "latest_seen": "1.151",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "latest_seen": "2026.12.15",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Muse Code",
+      "url": "https://dev.meta.ai/docs/muse-code/changelog",
+      "latest_seen": "1.4.28",
+      "latest_date": "2026-12-16"
+    },
+    {
+      "name": "n8n",
+      "url": "https://docs.n8n.io/release-notes/",
+      "latest_seen": "n8n@3.7.0",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "TRAE",
+      "url": "https://docs.trae.cn/ide/changelog",
+      "latest_seen": "v3.4.21",
+      "latest_date": "2026-11-17"
+    },
+    {
+      "name": "Qwen Code",
+      "url": "https://github.com/QwenLM/qwen-code/releases",
+      "latest_seen": "v0.30.3",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Kimi Code",
+      "url": "https://moonshotai.github.io/kimi-code/en/release-notes/changelog",
+      "latest_seen": "@moonshot-ai/kimi-code@2.10.1",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "CodeBuddy",
+      "url": "https://www.codebuddy.cn/docs/cli/release-notes/README",
+      "latest_seen": "v2.191.3",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Qoder CN",
+      "url": "https://changelog.qoder.cn/",
+      "latest_seen": "1.1.112",
+      "latest_date": "2026-12-14"
+    },
+    {
+      "name": "Aider",
+      "url": "https://github.com/Aider-AI/aider/releases",
+      "latest_seen": "v0.86.2",
+      "latest_date": "2026-02-12"
+    },
+    {
+      "name": "OpenHands",
+      "url": "https://github.com/OpenHands/OpenHands/releases",
+      "latest_seen": "v1.54.0",
+      "latest_date": "2026-12-12"
+    },
+    {
+      "name": "Amp",
+      "url": "https://ampcode.com/news",
+      "latest_seen": "",
+      "latest_date": "2026-12-10"
+    },
+    {
+      "name": "Warp",
+      "url": "https://docs.warp.dev/changelog/2026/",
+      "latest_seen": "2026.12.10",
+      "latest_date": "2026-12-10"
+    },
+    {
+      "name": "Junie",
+      "url": "https://junie.jetbrains.com/whats-new",
+      "latest_seen": "26.12.1",
+      "latest_date": "2026-12-08"
+    },
+    {
+      "name": "Kilo Code",
+      "url": "https://github.com/Kilo-Org/kilocode/releases",
+      "latest_seen": "v7.9.0",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Grok Build",
+      "url": "https://x.ai/changelog/build",
+      "latest_seen": "",
+      "latest_date": "2026-12-10"
+    },
+    {
+      "name": "Grok Bot",
+      "url": "https://x.ai/changelog/bot",
+      "latest_seen": "",
+      "latest_date": "2026-12-14"
+    },
+    {
+      "name": "Orca",
+      "url": "https://github.com/stablyai/orca/releases",
+      "latest_seen": "v1.4.311",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Paseo",
+      "url": "https://github.com/getpaseo/paseo/releases",
+      "latest_seen": "v0.21.5",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Claude Squad",
+      "url": "https://github.com/smtg-ai/claude-squad/releases",
+      "latest_seen": "v1.0.20",
+      "latest_date": "2026-08-20"
+    },
+    {
+      "name": "Paradev",
+      "url": "https://github.com/ParadevAI/Paradev/releases",
+      "latest_seen": "desktop-v2.0.18",
+      "latest_date": "2026-12-16"
+    },
+    {
+      "name": "OpenAI Agents SDK",
+      "url": "https://github.com/openai/openai-agents-python/releases",
+      "latest_seen": "v0.27.0",
+      "latest_date": "2026-12-09"
+    },
+    {
+      "name": "Make",
+      "url": "https://help.make.com/2026",
+      "latest_seen": "",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Multica",
+      "url": "https://multica.ai/changelog",
+      "latest_seen": "v0.16.0",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "Lindy",
+      "url": "https://www.lindy.ai/changelog",
+      "latest_seen": "",
+      "latest_date": "2026-12-11"
+    },
+    {
+      "name": "Relevance AI",
+      "url": "https://relevanceai.com/docs/changelog",
+      "latest_seen": "",
+      "latest_date": "2026-11-02"
+    },
+    {
+      "name": "Gumloop",
+      "url": "https://gumloop.com/changelog",
+      "latest_seen": "14.7.0",
+      "latest_date": "2026-12-10"
+    },
+    {
+      "name": "Dify",
+      "url": "https://github.com/langgenius/dify/releases",
+      "latest_seen": "1.21.0",
+      "latest_date": "2026-12-11"
+    },
+    {
+      "name": "OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot/releases",
+      "latest_seen": "v1.2.23",
+      "latest_date": "2026-12-15"
+    },
+    {
+      "name": "SenseLab",
+      "url": "https://github.com/raia-live/amfs/tags",
+      "latest_seen": "v0.3.6",
+      "latest_date": "2026-07-20"
+    },
+    {
+      "name": "Google Workspace: agents (Gemini agent, personal and coworker agents)",
+      "url": "https://workspaceupdates.googleblog.com/",
+      "latest_seen": "",
+      "latest_date": null
+    }
+  ],
+  "held": [
+    {
+      "text_en": "Multica v0.16.0, dated 15 December 2026, adds CLI sign-in for machines without a browser, approved on another device, according to its changelog.",
+      "source_url": "https://multica.ai/changelog",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "Qwen Code v0.30.3, dated 15 December 2026, makes ACP report hook system messages as separate notices, according to its release notes.",
+      "source_url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.3",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "Claude Code can react to events from MCP servers, in beta, according to the Claude release notes of 15 December 2026.",
+      "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "Orca v1.4.311, dated 15 December 2026, lets Codex chats switch to the user's other account at a usage limit, according to its release notes.",
+      "source_url": "https://github.com/stablyai/orca/releases/tag/v1.4.311",
+      "rule": 9,
+      "reason": "fuera por tope"
+    },
+    {
+      "text_en": "OpenClaw v2026.12.11, dated 14 December 2026, stops official channel setup from automatically installing plugins from an unrelated local checkout, according to its release notes.",
+      "source_url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.11",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "n8n 3.6.3, dated 14 December 2026, hides headers used by built-in authentication in the resume output of the Wait node, according to its release notes.",
+      "source_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.6.3",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "Grok Bot 1.11.3, dated 14 December 2026, lets a Bot read and write OneNote notebooks once connected and adds an App secrets card, according to its changelog.",
+      "source_url": "https://x.ai/changelog/bot",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "Orca v1.4.310, dated 14 December 2026, supports Antigravity's new sign-in inside Orca and adds a Telegram connector, according to its release notes.",
+      "source_url": "https://github.com/stablyai/orca/releases/tag/v1.4.310",
+      "rule": 9,
+      "reason": "fuera por tope (segunda vez)"
+    },
+    {
+      "text_en": "GitHub Copilot expands on-demand secret scanning to VS Code Chat, according to the GitHub changelog.",
+      "source_url": "https://github.blog/changelog/",
+      "rule": 1,
+      "reason": "The collected text says 16 December and its date field says 15 December."
+    },
+    {
+      "text_en": "CVE-2026-152634 and CVE-2026-152636, in NVD on 15 December 2026, cover Schmitech ORBIT.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152636",
+      "rule": 11,
+      "reason": "ORBIT has no file in observatory/data/agents/ and is not a package, extension or MCP server the tracked agents are documented to use."
+    },
+    {
+      "text_en": "CVE-2026-135219, in NVD on 15 December 2026, covers workspace trust preferences in Eclipse Theia before 1.78.0.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135219",
+      "rule": 11,
+      "reason": "Eclipse Theia has no file in observatory/data/agents/ and is not a package, extension or MCP server the tracked agents use."
+    },
+    {
+      "text_en": "CVE-2026-66020 and CVE-2026-152923, in NVD on 15 December 2026, cover QEMU and SQLite.",
+      "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152923",
+      "rule": 11,
+      "reason": "They matched Cursor only through words in their descriptions; not the agents or packages they use."
+    }
+  ],
+  "summary_ref": "docs/observatorio/2026-12-16.md"
+}

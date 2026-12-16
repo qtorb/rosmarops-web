@@ -524,6 +524,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-348-hook-attachments",
+      "version": "2.1.348",
+      "date": "2026-12-15",
+      "category": "hooks",
+      "before": {
+        "en": "Before Claude Code 2.1.348, the changelog did not list attachments in the input of UserPromptSubmit hooks.",
+        "es": "Antes de Claude Code 2.1.348, el registro de cambios no recogía adjuntos en la entrada de los hooks UserPromptSubmit.",
+        "ca": "Abans de Claude Code 2.1.348, el registre de canvis no recollia adjunts a l'entrada dels hooks UserPromptSubmit."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.348, UserPromptSubmit hooks receive the images and documents sent with the prompt, with a file path for each image, according to the changelog.",
+        "es": "Desde Claude Code 2.1.348, los hooks UserPromptSubmit reciben las imágenes y los documentos enviados con el mensaje, con la ruta de fichero de cada imagen, según el registro de cambios.",
+        "ca": "Des de Claude Code 2.1.348, els hooks UserPromptSubmit reben les imatges i els documents enviats amb el missatge, amb la ruta de fitxer de cada imatge, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-348",
+        "official": true,
+        "accessed_at": "2026-12-16"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-16",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

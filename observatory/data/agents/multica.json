@@ -88,6 +88,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-multica-0-16-0-remote-login",
+      "version": "v0.16.0",
+      "date": "2026-12-15",
+      "category": "credentials",
+      "before": {
+        "en": "Before Multica v0.16.0, the changelog listed no CLI sign-in for machines without a browser.",
+        "es": "Antes de Multica v0.16.0, el registro de cambios no recogía un inicio de sesión de la CLI para máquinas sin navegador.",
+        "ca": "Abans de Multica v0.16.0, el registre de canvis no recollia cap inici de sessió de la CLI per a màquines sense navegador."
+      },
+      "after": {
+        "en": "From Multica v0.16.0, the CLI can sign in on a machine without a browser: the user approves on any device and pastes a code back, according to the changelog.",
+        "es": "Desde Multica v0.16.0, la CLI puede iniciar sesión en una máquina sin navegador: la persona aprueba en cualquier dispositivo y pega un código, según el registro de cambios.",
+        "ca": "Des de Multica v0.16.0, la CLI pot iniciar sessió en una màquina sense navegador: la persona aprova en qualsevol dispositiu i enganxa un codi, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://multica.ai/changelog",
+        "official": true,
+        "accessed_at": "2026-12-16"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-16",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
