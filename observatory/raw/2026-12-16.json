@@ -1,0 +1,1257 @@
+{
+  "date": "2026-12-16",
+  "collected_at": "2026-12-16T05:35:04Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.348",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "2.1.348",
+          "text": "Added Added attachments to the input of UserPromptSubmit hooks: the images and documents sent with the prompt, with a file path for each image Added keys to select text and open links in fullscreen mode: Shift+Left at an empty prompt shows a cursor to select from, and Ctrl+] opens the link under it Added CLAUDE_CODE_RESTORE_CONFIG_FROM_BACKUP: with it set, claude -p restores a damaged ~/.claude.json from its newest good backup instead of exiting Added a warning on stderr when claude -p continues although a managed hook couldn’t run, timed out or returned invalid JSON (on Windows, only with te…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.178.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "rust-v0.178.0",
+          "text": "## New Features - New chats default to GPT-6.3 Astra for eligible consumer and business accounts with no model configured. Choose **Try in this thread** to switch without changing your saved default. (#67276, #67370, #67380) - In supported chats, run `/goal` on its own, then send your task. Use `/persistent` to toggle Persistent mode and `Tab` to steer the current turn, even while it sleeps. (#67312, #67313, #67314, #67315) - Windows users can now open Cloud chats through the experimental `/agents` integration. In Cloud chats, type `$` to choose uploaded skills, built-in ChatGPT skills, or sk…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.41.1",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v2.41.1",
+          "text": "### Manual plan refresh, Overview browser launcher, and new partner plugins This release adds manual plan and quota refresh across settings and menus, a built-in browser launcher in the Overview panel, and four new partner plugins in the Marketplace. It also enforces enterprise browser URL allowlists, adds Add to Chat quoting in inline widgets, and reduces background disk writes. Includes 13 improvements and 26 fixes. Improvements(13) Fixes(26)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "DEC.16 Release On-demand secret scanning expands to VS Code Chat × Copilot Application Security … +1"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "DEC.15 Improvement Copilot code review: Max, Adaptive, security scans generally available, new 30% off discount × Copilot Application Security Supply Chain Security … +2"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.28",
+      "latest_date": "2026-11-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v0.74.0",
+          "text": "## What's Changed * fix(core): add a time limit to web search and stop retries on abort by @sanvisasanapuri in https://github.com/google-gemini/gemini-cli/pull/30415 * refactor(docker): ship bundled CLI on clean multi-stage Node 22 runtime by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30601 * chore(deps): update workspace dependencies and sandbox runtime pins by @DavidAPierce in https://github.com/google-gemini/gemini-cli/pull/30594 * chore(gcp): tag superseded sandbox images with update-available lifecycle tags by @DavidAPierce in https://github.com/google-gemini/gemin…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.127",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "1.0.127",
+          "text": "- Fix inflated context usage estimates after GPT's hosted tool search loads MCP tools. - Restarting `copilot --host-environment` keeps projects added by connected clients available under the same IDs in the same workspace. - .NET builds with SourceLink work in sandboxed shell commands without requiring access to your global Git config. - Keep queued prompts from getting stuck when your organization's MCP policy refreshes successfully while a subagent is running. - In manual permission mode, ACP sessions ask before running read-only shell commands (marked with `_meta[\"github.com/copilot\"].read…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## Design and Slides are now generally available in Claude Desktop on 3P Design and Slides, for making designs and slide decks with Claude, are now generally available in Claude Desktop on third-party (3P). Generally availableDesignClaude+2"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## Voice conversations in Claude Code You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans. BetaVoiceClaude Code+2"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## Claude profiles now available on Max plans Claude profiles and usernames, in beta, now come with Max plans as well as Ultra, so Max subscribers can set up their own profile. BetaArtifactsClaude+1"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## /buddy is back Now hatching on Pro, Max, and Ultra accounts through Jan 3. Generally availableClaude CodeDesktop+4"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## Salesforce in Claude is now generally available Salesforce in Claude is now generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud, and B2B Commerce. Generally availablePluginsClaude+3"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## SSH sessions in Claude Desktop are now generally available SSH sessions in Claude Desktop's Code tab are now generally available, so you can run Claude Code on a remote machine you manage. Generally availableClaude CodeDesktop+4"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "## MCP events are now in beta in Claude Code We’re testing a way for Claude Code to react to events from MCP servers, and we’d like your feedback. BetaPluginsClaude Code+2"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-135219 [MCP]: In Eclipse Theia versions 1.65.0 up to but not including 1.78.0, the preference service does not enforce the declared scope of preferences when resolving values. The workspace trust preferences `security.workspace.trust.enabled` and `security.workspace.trust.trustedFolders` are meant to be user-scoped, but they are also read from the settings of the opened workspace (`.theia/settings.json`, `.vscode/settings.json` or a `.theia-workspace` file). A malicious repository can therefore disable workspace trust or mark itself as trusted, so that features gated by workspace tru…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152634 [MCP]: Schmitech ORBIT before 2.23.1 contains an authentication bypass vulnerability that allows remote unauthenticated attackers to reach the /mcp endpoint by spoofing the Host header. Attackers can send Host: localhost to bypass MCPHostValidationMiddleware and invoke /admin, /auth, /api/files and /v1/chat routes without credentials."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152636 [MCP]: Schmitech ORBIT through 2.23.2 contains a privilege escalation vulnerability that allows authenticated non-admin operator users to execute commands on the server host. Operators can register a stdio MCP server via POST /admin/mcp/servers with chosen command, args and env, or load arbitrary adapter classes, to run code and access users, sessions and audit logs."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-150231 [MCP]: context-mode before 2.0.0 contains an untrusted search path vulnerability in its code execution runtime that allows a malicious repository to supply the interpreter used by the ctx_execute family of MCP tools. The runtime stores interpreter names such as python3, sh, node or ruby unqualified and spawns them with the working directory set to the project the developer opened, so on Windows an interpreter executable shipped in the repository root is resolved before PATH, and on POSIX systems a relative PATH entry such as . or node_modules/.bin resolves to an attacker-contr…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-150232 [MCP]: context-mode before 2.0.0 contains an incorrect authorization vulnerability in the command deny policy enforcement of its MCP server that allows untrusted input steering the AI agent to execute shell commands blocked by the user's permissions.deny rules. The ctx_execute, ctx_execute_file and ctx_batch_execute tools match deny rules with anchored regular expressions against the raw command text and run the command through a shell, so quoting, backslash escapes, line continuations, variable expansion, eval, brace groups, leading assignments or redirects, absolute paths an…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152669 [MCP]: A flaw has been found in sooperset mcp-atlassian up to 0.24.7. Affected by this issue is the function add_comment/reply_to_comment/add_inline_comment of the file src/mcp_atlassian/confluence/comments.py of the component Confluence Comment Tools. This manipulation of the argument body causes cross site scripting. Remote exploitation of the attack is possible. The exploit has been published and may be used. Upgrading to version 0.24.8 can resolve this issue. Patch name: 29518e3a438c1f92ad71bd78e7f02bdd0d3ee06c. It is advisable to upgrade the affected component."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-135413 [MCP]: An issue in the Okta Open Source Model Context Protocol (MCP) Server (okta-mcp-server) allows text strings within Okta System Log fields (such as the User-Agent header) to be processed by a connected Large Language Model (LLM) without demarcated content boundaries. When an administrator executes queries retrieving these log fields, the connected LLM or MCP client may process embedded text strings as instructions. This can lead to system transactions within the configured OAuth scopes and permissions of the MCP server. In versions prior to 1.1.9, state-modifying tools ut…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152929 [MCP]: mcp-atlassian before 0.24.9 contains an authorization bypass vulnerability that allows callers to send project updates outside JIRA_PROJECTS_FILTER through jira_update_issue. Attackers can nest a top-level \"fields\" key inside the fields argument to skip _process_additional_fields project checks, and differing Jira Data Center errors reveal whether excluded project keys exist."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152930 [MCP]: mcp-atlassian from 0.24.8 before 0.24.9 contains an algorithmic complexity denial of service vulnerability that allows authenticated attackers to exhaust CPU through crafted Markdown in Confluence and Jira write tools. Attackers can submit balanced nested brackets handled by Confluence _PairScanner or blank-line runs followed by long digit runs in Jira _sub_list_items to stall shared server workers."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152931 [MCP]: mcp-atlassian before 0.24.8 contains an improper certificate validation vulnerability that applies one service's JIRA_SSL_VERIFY=false or CONFLUENCE_SSL_VERIFY=false setting to header personal access token requests sent to the other service's origin. Network-path attackers can intercept these unverified TLS connections to read the caller's personal access token when the two services use different SSL settings."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152932 [MCP]: mcp-atlassian before 0.24.8 does not bind sse and streamable-http transport session IDs to the credential that opened them, allowing another authenticated caller who learns a session ID to end that session or inject messages into it. Unauthenticated attackers can send repeated /authorize requests to the built-in OAuth proxy, each storing about 5.6 MB of login state, and abandoned client registrations are never removed, eventually filling the disk."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152933 [MCP]: mcp-atlassian before 0.24.8 contains an access control bypass vulnerability that allows callers to reach Jira issues outside JIRA_PROJECTS_FILTER through JQL references, rendered links, and queue tools. Attackers can name out-of-filter issues via parent or linkedIssues JQL, call jira_get_queue_issues, or edit comments on JIRA_INTERNAL_ONLY_PROJECTS issues through jira_edit_comment."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152934 [MCP]: mcp-atlassian from 0.24.7 before 0.24.8 contains a denial of service vulnerability that allows users to exhaust server resources by submitting Markdown with unpaired ~ or ^ delimiters. Attackers can call Confluence write tools with repeated delimiters after punctuation, triggering quadratic-time parsing in pymdown-extensions that keeps workers busy."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152935 [MCP]: mcp-atlassian before 0.24.8 contains a denial of service vulnerability that allows users with write tool access to exhaust CPU through superlinear-time Markdown, wiki markup, and ADF conversions. Attackers can submit small crafted documents with unclosed brackets or code fences, deep ADF nesting, or many mentions to block server workers and the shared event loop."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152936 [MCP]: mcp-atlassian before 0.24.8 allows exhaustion of shared worker threads on the sse and streamable-http transports because calls to Jira or Confluence sites named in X-Atlassian-*-Url headers share workers with configured sites, have no deadline, and keep sockets open when cancelled. Attackers can open about 40 slow requests to a site they control to stop the server for all other callers without Atlassian credentials."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152937 [MCP]: mcp-atlassian before 0.24.7 contains a regular expression denial of service vulnerability that allows users to exhaust CPU by submitting URL-shaped Markdown to Confluence write tools. Attackers can send a short URL followed by dozens of dots to confluence_create_page or confluence_update_page, triggering exponential MagicLink backtracking that makes shared servers unresponsive."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152938 [MCP]: mcp-atlassian from 0.24.5 before 0.24.8 contains a path traversal vulnerability that allows attackers to bypass the dot-segment request guard when PAC/WPAD proxy support is enabled. Attackers can supply tool arguments containing '..' segments that redirect Jira or Confluence REST requests to other resources, escaping JIRA_PROJECTS_FILTER or CONFLUENCE_SPACES_FILTER allowlists."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152943 [MCP]: mcp-atlassian 0.24.5 contains a race condition vulnerability where Confluence write tools share one Markdown converter across worker threads, mixing content between concurrent requests. On shared sse or streamable-http servers, concurrent confluence_create_page, confluence_update_page, or comment calls can store malformed content or text from another user's request."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152944 [MCP]: mcp-atlassian before 0.24.5 contains a denial of service vulnerability that allows users with write access to stall the server by storing crafted Jira or Confluence content. Attackers can trigger superlinear pattern matching during Markdown conversion to stall shared HTTP server processes, with every later read of that content repeating the delay."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152945 [MCP]: mcp-atlassian before 0.24.5 contains a denial of service vulnerability that allows remote callers to stall HTTP transport servers by triggering blocking Jira and Confluence calls on the event loop. Attackers can choose slow upstream URLs or request content with many user mentions or comments, and shared circuit breaker state lets one site block others."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152946 [MCP]: mcp-atlassian before 0.24.5 contains a DNS rebinding vulnerability that allows malicious web pages to use the operator's Atlassian credentials because HTTP transports skip Host and Origin header checks. When ALLOW_GLOBAL_CRED_FALLBACK or IGNORE_HEADER_AUTH is enabled, attackers can send credential-less requests through a browser to read operator data and invoke write tools."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152947 [MCP]: mcp-atlassian before 0.24.5 does not bind Jira attachment downloads or operator TLS settings to the configured Atlassian origin on its sse and streamable-http transports. Callers can make the server fetch another port of a private or loopback Jira/Confluence host and receive the response body, and disabled SSL verification extends to caller-supplied hosts and redirect targets."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152948 [MCP]: mcp-atlassian before 0.24.5 does not consistently enforce the JIRA_PROJECTS_FILTER, CONFLUENCE_SPACES_FILTER and JIRA_INTERNAL_ONLY_PROJECTS allowlists, because empty project, issue, space or content arguments skip the check and several outputs and lookups are left unfiltered. An MCP client can supply empty scoped arguments, or use issue changelogs, rendered Confluence comments, template and space lookups, or moved issue keys, to read Jira and Confluence data outside the allowed scope."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152949 [MCP]: mcp-atlassian before 0.24.5 contains a path traversal vulnerability because several tools insert caller-supplied IDs into Atlassian API request paths without restricting them to one path segment, bypassing the JIRA_PROJECTS_FILTER and CONFLUENCE_SPACES_FILTER allowlists. A caller or prompt-injected model can supply crafted comment, queue, request type, issue type, version, field, or field context IDs, or a confluence_move_page position argument, to read objects in disallowed projects or spaces and, where write tools are enabled, modify them."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152950 [MCP]: mcp-atlassian before 0.24.2 contains a missing authorization vulnerability that allows users to bypass JIRA_PROJECTS_FILTER through get_issue epic lookups and create_issue parent fields. Attackers can read out-of-scope epic names and keys via epic-link custom fields, or set parent references to issues outside the allowed projects."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152951 [MCP]: mcp-atlassian from 0.23.1 before 0.24.1 contains an authentication bypass in UserTokenMiddleware, which only gates exact GET /sse and POST /messages requests while the message endpoint accepts any HTTP method and sub-path. Unauthenticated attackers holding a session ID can send MCP messages, such as tools/list, via PUT, PATCH, DELETE, GET, or OPTIONS /messages/ or sub-paths like /messages/extra, though tool calls remain refused."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152952 [MCP]: mcp-atlassian before 0.24.1 contains a path injection and SSRF vulnerability that allows tool callers to make authenticated requests by supplying an unvalidated attachment_id to confluence_download_attachment. Attackers can use ../ sequences to read arbitrary Confluence REST paths bypassing READ_ONLY_MODE, and absolute _links.download URLs forward the Bearer token to external hosts."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152960 [MCP]: mcp-atlassian before 0.24.1 contains a reflected cross-site scripting vulnerability in scripts/oauth_authorize.py that allows attackers to inject script by supplying an unescaped error query parameter. Attackers can deliver a crafted /callback link or directly reach the all-interface callback server to execute JavaScript, read authorization codes, or present fake credential prompts."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152961 [MCP]: mcp-atlassian before 0.24.1 contains an information exposure vulnerability in get_masked_session_headers that logs lowercase authorization, cookie, and custom secret headers unmasked. Attackers with log access can read secret header values written at DEBUG level during Jira or Confluence client authentication failures."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152962 [MCP]: mcp-atlassian before 0.24.1 contains a credential disclosure vulnerability in its Jira and Confluence attachment download functions, which reuse the authenticated Atlassian session for absolute off-origin attachment URLs and retain custom secret headers across cross-origin redirects. Attackers who can influence attachment metadata or a redirect can capture Authorization or custom secret headers when a download tool is invoked."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152963 [MCP]: mcp-atlassian from 0.22.1 before 0.24.1 contains a server-side request forgery vulnerability in SsrfPinningAdapter that trusts caller-supplied hostnames from X-Atlassian-Jira-Url or X-Atlassian-Confluence-Url headers for proxy retention. Attackers with header-based PAT access can rebind their DNS name after validation so the operator's proxy connects to internal hosts, enabling internal service discovery and request forgery."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152964 [MCP]: mcp-atlassian from 0.13.1 before 0.24.1 contains a server-side request forgery vulnerability in FormsApiMixin._make_forms_api_request that bypasses SSRF redirect and DNS-pinning protections for PAT and basic authentication. Attackers controlling the Atlassian endpoint response can return 3xx redirects to internal or cloud metadata addresses, exfiltrating credentials through update_proforma_form_answers."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152965 [MCP]: mcp-atlassian before 0.24.1 contains a server-side request forgery vulnerability in external-auth mode: it skips non-global IP checks for request-header URLs matching MCP_ALLOWED_URL_DOMAINS, treating them as operator-trusted. Attackers able to influence an allowlisted domain can send X-Atlassian-Jira-Url or X-Atlassian-Confluence-Url headers resolving to private or metadata addresses, causing the server to send user Atlassian tokens and passthrough headers there."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152966 [MCP]: mcp-atlassian from 0.22.0 before 0.24.1, when run with the streamable-http or sse transport, contains a server-side request forgery and authentication bypass because UserTokenMiddleware treats any non-empty X-Atlassian-Jira-Url/X-Atlassian-Confluence-Url and personal token headers as authentication, and _get_fetcher uses the URL header unvalidated as the base URL. Unauthenticated remote attackers can make the server send credential-bearing requests to attacker-chosen hosts, exfiltrating configured passthrough headers such as session cookies or reaching internal allowlis…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152967 [MCP]: mcp-atlassian from 0.22.0 before 0.24.0 contains an information disclosure vulnerability in jira_add_comment that silently posts Jira Service Management internal notes as customer-visible comments. Comments requested with public=false are rewritten and sent through the regular Jira comment API, disclosing agent-only content to customers via portal and email notifications."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152968 [MCP]: mcp-atlassian from 0.22.0 before 0.24.1 contains a missing path restriction in the ConfluenceFetcher download_attachment() and download_content_attachments() methods, which rely only on validate_safe_path() and therefore permit writing files into the current working-directory root, unlike the equivalent Jira guard. Attackers who can influence a download path passed to the fetcher API can overwrite an importable Python module in the working directory, achieving code execution when that module is imported."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152969 [MCP]: mcp-atlassian before 0.24.1 binds its OAuth setup callback server to all network interfaces even when the redirect URI is a loopback address. Its CallbackHandler accepts code and state values from any client without origin or state checks. A network-adjacent attacker can send a forged callback request to abort OAuth setup. If the state value is known, the attacker can inject their own authorization code, which the victim exchanges and stores, causing OAuth session fixation."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152975 [MCP]: mcp-atlassian before 0.24.1 contains an authorization bypass vulnerability that allows restricted users to escape JIRA_PROJECTS_FILTER and CONFLUENCE_SPACES_FILTER because only search and Jira get_issue enforce them. Attackers can call tools like download_attachments, get_page_content, delete_issue, or move_issue with arbitrary keys to read, modify, delete, or exfiltrate data in off-limits projects and spaces."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152976 [MCP]: mcp-atlassian from 0.22.0 before 0.24.1 contains a JQL/CQL injection vulnerability that allows MCP server users to bypass the JIRA_PROJECTS_FILTER and CONFLUENCE_SPACES_FILTER allowlists by injecting unbalanced parentheses. Attackers can supply jql, cql, or project_key values containing ') OR (' to escape the allowlist wrapper and read Jira issues or Confluence pages from restricted projects and spaces."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152977 [MCP]: mcp-atlassian before 0.24.1 contains a path traversal vulnerability in the jira_remove_issue_link MCP tool because the caller-supplied link_id is used as a URL path component without validating that it is numeric. Callers with write mode access can supply a value such as ../issue/PROJ-1 so the DELETE request is normalized to the Jira issue endpoint, deleting issues the backing Jira credential is authorized to delete without access to the dedicated issue-deletion tool."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152978 [MCP]: mcp-atlassian from 0.17.0 before 0.24.1 contains a server-side request forgery vulnerability that allows authenticated attackers to bypass the SSRF guard by supplying NAT64-encoded (64:ff9b::/96) internal IPv4 addresses. Attackers can set the X-Atlassian-Jira-Url or X-Atlassian-Confluence-Url header to reach cloud metadata endpoints through NAT64 egress and steal IAM credentials."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152979 [MCP]: mcp-atlassian from 0.22.0 before 0.23.1 contains an authentication bypass vulnerability that allows unauthenticated attackers to execute tools because UserTokenMiddleware never matches the /sse and /messages paths under SSE transport. With ALLOW_GLOBAL_CRED_FALLBACK enabled, attackers can call tools like jira_search over SSE sessions to read, create, and delete Jira and Confluence content using the operator's credentials."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-66020 [Cursor]: A use-after-free vulnerability was found in QEMU's virtio-gpu device. When a blob resource's backing storage is detached, the res->blob pointer is not cleared, leaving a stale reference to munmap'd memory. If the cursor path subsequently accesses this resource, it reads from invalid memory, potentially causing a crash or host memory disclosure."
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "CVE-2026-152923 [Cursor]: SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension that allows attackers able to execute SQL statements to read freed heap memory via exhausted ORDER BY rank cursors. Attackers can call an auxiliary function such as highlight() with a column value equal to the exhausted cursor's ID, walking a stale position list to disclose heap contents or crash the process."
+        }
+      ],
+      "ids": [
+        "CVE-2026-135219",
+        "CVE-2026-135413",
+        "CVE-2026-150231",
+        "CVE-2026-150232",
+        "CVE-2026-152634",
+        "CVE-2026-152636",
+        "CVE-2026-152669",
+        "CVE-2026-152923",
+        "CVE-2026-152929",
+        "CVE-2026-152930",
+        "CVE-2026-152931",
+        "CVE-2026-152932",
+        "CVE-2026-152933",
+        "CVE-2026-152934",
+        "CVE-2026-152935",
+        "CVE-2026-152936",
+        "CVE-2026-152937",
+        "CVE-2026-152938",
+        "CVE-2026-152943",
+        "CVE-2026-152944",
+        "CVE-2026-152945",
+        "CVE-2026-152946",
+        "CVE-2026-152947",
+        "CVE-2026-152948",
+        "CVE-2026-152949",
+        "CVE-2026-152950",
+        "CVE-2026-152951",
+        "CVE-2026-152952",
+        "CVE-2026-152960",
+        "CVE-2026-152961",
+        "CVE-2026-152962",
+        "CVE-2026-152963",
+        "CVE-2026-152964",
+        "CVE-2026-152965",
+        "CVE-2026-152966",
+        "CVE-2026-152967",
+        "CVE-2026-152968",
+        "CVE-2026-152969",
+        "CVE-2026-152975",
+        "CVE-2026-152976",
+        "CVE-2026-152977",
+        "CVE-2026-152978",
+        "CVE-2026-152979",
+        "CVE-2026-66020"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.5.1",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "1.7.43",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "1.7.43",
+          "text": "1.7.43IDE ## Reopen Folders in Dev Containers and See Every Memory This release adds a Reopen in Container offer that appears as soon as a folder gets a dev container configuration, and lists every memory in the Memories view. It also adds time limits for MCP tool calls, a setting to turn off steering size warnings, and fixes for MCP servers, spec tasks, and the sandbox. ## Get into a dev container with less setup When a dev container configuration appears in an open folder, Kiro now offers Reopen in Container right away, even when Kiro's agent or another tool wrote the file after the window…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.17.21",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v3.17.21",
+          "text": "Fixed Picking another organization in the picker under the Home composer now switches to it."
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.63.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.12",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v2026.12.12",
+          "text": "## 2026.12.12 ### OpenClaw v2026.12.12 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.12). This release focuses on making OpenClaw more reliable when you're running multiple agents, working through long conversations and leaving tasks to run in the background. #### Highlights ##### More reliable agent collaboration When agents split up a task, they’re better at waiting for everyone to finish and bringing you the final answer. We fixed cases where results went missing or arrived twice. ###### Try giving two agents a task If your agen…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.3",
+      "latest_date": "2026-12-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.52",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.28.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "python-1.28.0",
+          "text": "### Added - **agent-framework-foundry**, **agent-framework-foundry-hosting-a2a**: Use `FoundryToolbox` without installing a protocol host. Install the optional A2A package to serve agents and workflows over A2A ([#10759](https://github.com/microsoft/agent-framework/pull/10759)). - **agent-framework-openai**: Preserve native file-search and web-search history for replay with the Responses API ([#10260](https://github.com/microsoft/agent-framework/pull/10260)). Stateless replay now rejects search history that lacks its associated encrypted reasoning instead of silently dropping the call. Preser…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "1.151",
+          "text": "## Downloads for 1.151.0 Windows x64Arm64 macOS UniversalIntelApple silicon Linux .deb.rpm.tar.gzArm instructionsSnap ## Release highlights This week, keep agent work moving when you switch devices or disconnect, and spend less time writing Markdown syntax. Watch release highlights GitHub environments are generally available: Share your development machine so you can pick up an agent session from another device or Copilot experience. Automations (Preview): Manage recurring tasks remotely or keep scheduled tasks running after all clients disconnect. Apple container (Experimental): Run Dev Cont…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.15",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.4.28",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.7.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "n8n@3.7.0",
+          "text": "# [3.7.0](https://github.com/n8n-io/n8n/compare/n8n@3.6.0...n8n@3.7.0) (2026-12-15) ### Bug Fixes * **AI Agent Node:** Add up ai.agent tracing counts across tool rounds ([#47236](https://github.com/n8n-io/n8n/issues/47236)) ([ba6a07b](https://github.com/n8n-io/n8n/commit/ba6a07befd3ccd9f271169f07db03f1052a6da9f)) * **ai-builder:** Let the Assistant continue after the user connects an MCP server ([#47473](https://github.com/n8n-io/n8n/issues/47473)) ([d67a2ac](https://github.com/n8n-io/n8n/commit/d67a2acdf2abc0e7de6b7af73b1681d92f58313f)) * **ai-builder:** Show the Assistant thread title in th…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.3",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v0.30.3",
+          "text": "<!-- qwen-release-notes:v2 --> ## Highlights - Session PR detail cards gain Update branch and Dismiss requested changes actions, plus single-PR refresh in the conversation header PR entry. ([#20346](https://github.com/QwenLM/qwen-code/pull/20346)) - Sessions auto-compact once and retry the pending request when a provider rejects repetitive tool calls, even below the normal token threshold. ([#20686](https://github.com/QwenLM/qwen-code/pull/20686)) - ACP reports hook system messages as separate notices, keeping channel replies, SDK results, voice output, and Web Shell answers free of hook diag…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "v0.30.2",
+          "text": "<!-- qwen-release-notes:v2 --> ## Highlights - Goal verifier feedback is retained until the continuation carrying it reaches the model, so rejected completions keep their reason. ([#20597](https://github.com/QwenLM/qwen-code/pull/20597)) - Adds a one-click Care Mode preset with high-contrast colors and thick focus rings, persisted locally and synced across tabs without affecting host page styles. ([#20455](https://github.com/QwenLM/qwen-code/pull/20455)) - Adds a Read aloud button to assistant messages and Read aloud settings under Settings → UI, with on-device text-to-speech and automatic vo…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "v0.30.1",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - Managed Agent approval modes are now consistent across session creation, readback, and policy changes, with unsupported modes returning the available list. ([#20341](https://github.com/QwenLM/qwen-code/pull/20341), [#20371](https://github.com/QwenLM/qwen-code/pull/20371)) - Web Shell adds stacked sub-session worktrees with PR lineage, batch cleanup wizard, and a Live Monitor Wall for watching 12-20+ sessions at once. ([#20296](https://github.com/QwenLM/qwen-code/pull/20296), [#20427](https://github.com/QwenLM/qwen-code/pull/20427), [#20440](https…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.10.1",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "@moonshot-ai/kimi-code@2.10.1",
+          "text": "### Patch Changes - [#6234](https://github.com/MoonshotAI/kimi-code/pull/6234) [`9a3d0db`](https://github.com/MoonshotAI/kimi-code/commit/9a3d0db34442fc5cd17ed0021fa30f51f4052b81) Thanks [@liruifengv](https://github.com/liruifengv)! - Show the turn Kimi continues after a `Stop` hook blocks below the answer it follows in ACP editors. - [#6178](https://github.com/MoonshotAI/kimi-code/pull/6178) [`b90ad00`](https://github.com/MoonshotAI/kimi-code/commit/b90ad00eafed6f63812dd40219dd69f86c08ff3d) Thanks [@sailist](https://github.com/sailist)! - Write Bash command output directly to the task log fi…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.3",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v2.191.3",
+          "text": "# 🚀 CodeBuddy Code v2.191.3 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.3 Agent SDK JSv0.3.315 Agent SDK Pythonv0.3.314 ## 🐛 问题修复 深度思考重复输出时自动停止：当深度思考反复输出同一小段内容、迟迟不给出正文时，本轮会自动停下，不再继续重试，避免无效消耗 会话回退快照缺失：修复追加附加上下文消息后检查点锚点偏移，导致会话回退时产物快照缺失、旧会话读取失败的问题，并对历史异常快照提供自动读取与恢复 Plan 模式只读工具反复审批：修复 Plan 模式下 IDE 注入的只读工具被误判为内置工具而反复弹出审批的问题，显式权限规则仍正常生效"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "v2.191.2",
+          "text": "# 🚀 CodeBuddy Code v2.191.2 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.2 Agent SDK JSv0.3.314 Agent SDK Pythonv0.3.313 ## ✨ 新功能 ### 本地 HTTP 网关开关与鉴权 新增 CODEBUDDY_ENABLE_HTTP_GATEWAY 环境变量开关：默认开启，设为 0 时可关闭本地 HTTP 网关、ACP HTTP 与 WebSocket 入口，并为 /internal/* 启用临时内存密码防护；同时支持任意模式下通过 CODEBUDDY_GATEWAY_AUTH=password 强制开启网关鉴权。云沙箱 sandbox-proxy 固定下发 CODEBUDDY_ENABLE_HTTP_GATEWAY=0。 ## 🔧 改进优化 本地会话上下文更完整：本地会话通过标准 Mods Hook 提供完整上下文和本轮材料，普通请求复用缓存，冷启动与压缩后重新读取；补充扩展引用材料和编辑重发后的上下文，保留 Steer 审查身份和历史提示，明确拒绝的插话不再自动降级发送。 图片生成结果直接交付：生成或编辑图片成功后，提示助手直接交付本地文件，仅在您明确要求时查看图片。 ## 🐛 问题修复 慢启动 MCP 服务工具检索：修复本地 stdio / SSE MCP 服务在…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.112",
+      "latest_date": "2026-12-14",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.54.0",
+      "latest_date": "2026-12-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.10",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.9.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v7.9.0",
+          "text": "## VS Code ### 7.9.0 #### Patch Changes - [#17003](https://github.com/Kilo-Org/kilocode/pull/17003) [`648e193`](https://github.com/Kilo-Org/kilocode/commit/648e1936d3066ad8b165177cd296280d4a0551de) - Accept `kilo account personal`, show organization selection instead of an unavailable state for signed-in org-only accounts in VS Code, clear remembered workspace organizations on sign-out, and improve TUI `/profile`, `/teams`, and `/connect` messages when signed out or already signed in. ### 7.8.44 #### Patch Changes - [#16877](https://github.com/Kilo-Org/kilocode/pull/16877) [`8bcf55b`](https:/…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": [
+        "failIfUnavailable",
+        "allowUnsandboxedCommands",
+        "strictAllowlist",
+        "allowedDomains",
+        "denyRead",
+        "allowRead",
+        "excludedCommands",
+        "autoAllowBashIfSandboxed",
+        "runs commands unsandboxed",
+        "The sandbox covers shell commands only",
+        "doesn't stop the Read tool",
+        "status line command",
+        "shell-mode prompt runs unsandboxed",
+        "bubblewrap",
+        "socat",
+        "start Claude Code with --settings",
+        "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+      ]
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.311",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v1.4.311",
+          "text": "## Drag tabs and workspaces into their own windows 🪟! Plus Codex Auto-switch, easier bot agent switching and smoother terminals You can now drag almost anything in Orca out into its own window. Also in this release: - Codex chats can switch to your other account on their own when they hit a usage limit - Smoother terminals that stay light on CPU - Switching a bot's agent keeps its Home Chat and becomes the bot's new default Plus bots that take your follow-ups right away, faster chats and app startup, a bots introduction for new users, and hundreds of fixes. > Windows ARM64 stays on version 1.…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.21.5",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v0.21.5",
+          "text": "## 0.21.5 - 2026-12-15 ### Fixed - Fixed tall agent question cards scrolling the question text out of view by making the card scroll internally with **Dismiss** and **Submit** pinned ([#13461](https://github.com/getpaseo/paseo/pull/13461)) - Fixed notices or plugin items arriving mid-stream splitting a streamed assistant reply into separate messages ([#13453](https://github.com/getpaseo/paseo/pull/13453) by @Tong-bit-art) - Fixed Claude Code sessions failing to start on older or org-managed Claude Code binaries (< 2.1.326) by running Paseo's built-in tools in-process and skipping configured e…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "v0.21.4",
+          "text": "## 0.21.4 - 2026-12-14 ### Improved - Started MCP-enabled Pi sessions in a single launch without a throwaway pre-probe process ([#13301](https://github.com/getpaseo/paseo/pull/13301) by @VladimirGVP) - Stopped re-reading unchanged schedule files on every scheduler tick ([#13287](https://github.com/getpaseo/paseo/pull/13287)) ### Plugins - Fixed the model picker in plugin `<AgentChat>` views staying stuck on **Loading...** after the provider catalog loads ([#13198](https://github.com/getpaseo/paseo/pull/13198) by @NightWatcher314) - Fixed plugins failing with `Unknown agent` when appending tim…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.18",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "desktop-v2.0.18",
+          "text": "## What's Changed * fix(pages): link published pages on paradev.com from the legacy API host by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11241 * feat(billing): show each plan's largest machine in the plan comparison by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11239 * fix(agent-setup): prevent Omarchy account dispatch from re-entering Paradev wrappers by @itsNintu in https://github.com/ParadevAI/Paradev/pull/11225 * fix(agents): offer Persistent for GPT-6.3 Astra in New Workspace by @itsNintu in https://github.com/ParadevAI/Paradev/pull/11169 * fix(cloud-wor…"
+        },
+        {
+          "date": "2026-12-15",
+          "version": "desktop-v2.0.17",
+          "text": "## What's Changed * feat(marketing): translate what-is-paradev into zh-CN and ja by @Kitenite in https://github.com/ParadevAI/Paradev/pull/10780 * docs(marketing): add sources and small fact updates to compare and blog pages by @Kitenite in https://github.com/ParadevAI/Paradev/pull/10781 * test(storybook): default layout checks and chat story coverage, report only by @Kitenite in https://github.com/ParadevAI/Paradev/pull/10782 * docs(marketing): open-source Claude Code app roundup and YC coding agent tools list by @Kitenite in https://github.com/ParadevAI/Paradev/pull/10786 * docs(marketing):…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.27.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "﻿Make Knowledge is now available in open beta﻿ Make Knowledge is a centralized library where teams store, sync, and search content for people, AI agents, and automations alike. ﻿"
+        },
+        {
+          "date": "2026-12-15",
+          "version": null,
+          "text": "PREVIOUS Release notes NEXT Make Knowledge is now available in open beta Docs powered by Archbee Docs powered by Archbee ×"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.16.0",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v0.16.0",
+          "text": "## Multica Cloud plans and billing with a free Business trial, plus CLI sign-in without a browser New Features Multica Cloud launches Free, Pro, and Business plans, priced per human member, with unlimited agents and runtimes on every plan. Try Business free for 14 days with no card, then upgrade and manage billing in Settings → Billing. Yearly billing saves 20%, and until January 31, 2027, a new yearly plan is 30% off its first year. On a machine without a browser, run multica login --remote, approve on any device, and paste the code back. Where Connected Apps is enabled, runtimes download th…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.7.0",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.0",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.23",
+      "latest_date": "2026-12-15",
+      "new": [
+        {
+          "date": "2026-12-15",
+          "version": "v1.2.23",
+          "text": "**OpenBot Desktop.** - **Fixed: OpenBot Desktop couldn't renew its ended 30-day licence on a computer with less than 40 GB of free disk.** Renewing asked for the licence agreement, then said it \"could not be shown\", and OpenBot stayed stopped; Try again only checked the disk again. That free-disk check is meant for a first install, so renewing now always shows the agreement and renews, whatever the free disk. If OpenBot is still starting, the agreement waits for it, and if your CopilotKit sign-in has ended, it asks you to sign in first. - **Fixed: on a Mac, the window's buttons sat on the edg…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    }
+  ],
+  "opened": 74,
+  "total": 74
+}
