@@ -115,6 +115,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-multica-0-16-1-mcp-members",
+      "version": "v0.16.1",
+      "date": "2026-12-16",
+      "category": "mcp",
+      "before": {
+        "en": "Before Multica v0.16.1, the changelog did not list MCP clients looking up workspace members.",
+        "es": "Antes de Multica v0.16.1, el registro de cambios no recogía que los clientes MCP consultaran los miembros del espacio de trabajo.",
+        "ca": "Abans de Multica v0.16.1, el registre de canvis no recollia que els clients MCP consultessin els membres de l'espai de treball."
+      },
+      "after": {
+        "en": "From Multica v0.16.1, connected MCP clients can look up workspace members to assign Issues to people, according to the changelog.",
+        "es": "Desde Multica v0.16.1, los clientes MCP conectados pueden consultar los miembros del espacio de trabajo para asignar Issues a personas, según el registro de cambios.",
+        "ca": "Des de Multica v0.16.1, els clients MCP connectats poden consultar els membres de l'espai de treball per assignar Issues a persones, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://multica.ai/changelog",
+        "official": true,
+        "accessed_at": "2026-12-17"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-17",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

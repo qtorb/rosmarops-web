@@ -370,6 +370,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-128-second-prompt",
+      "version": "1.0.128",
+      "date": "2026-12-16",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Copilot CLI 1.0.128, Assisted Permissions could ask a second time after the user approved an eligible shell command, according to the changelog.",
+        "es": "Antes de Copilot CLI 1.0.128, Assisted Permissions podía preguntar una segunda vez tras aprobar el usuario ciertos comandos de shell, según el registro de cambios.",
+        "ca": "Abans de Copilot CLI 1.0.128, Assisted Permissions podia preguntar una segona vegada després que l'usuari aprovés certes ordres de shell, segons el registre de canvis."
+      },
+      "after": {
+        "en": "From Copilot CLI 1.0.128, Assisted Permissions avoids that second approval prompt for eligible shell commands, according to the changelog.",
+        "es": "Desde Copilot CLI 1.0.128, Assisted Permissions evita esa segunda petición de aprobación para ciertos comandos de shell, según el registro de cambios.",
+        "ca": "Des de Copilot CLI 1.0.128, Assisted Permissions evita aquesta segona petició d'aprovació per a certes ordres de shell, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-17"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-17",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

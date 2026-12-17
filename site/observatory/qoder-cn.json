@@ -210,6 +210,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-1-114-sed-approval",
+      "version": "1.1.114",
+      "date": "2026-12-16",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Qoder CLI 1.1.114, under default permissions, sed commands able to write or execute were taken for read-only and ran without approval, according to the changelog.",
+        "es": "Antes de Qoder CLI 1.1.114, con los permisos por defecto, los comandos sed capaces de escribir o ejecutar se tomaban por solo lectura y no pedían aprobación, según el registro de cambios.",
+        "ca": "Abans de Qoder CLI 1.1.114, amb els permisos per defecte, les ordres sed capaces d'escriure o executar es prenien per només lectura i no demanaven aprovació, segons el registre de canvis."
+      },
+      "after": {
+        "en": "From Qoder CLI 1.1.114, sed commands able to write or execute are no longer taken for read-only, according to the changelog.",
+        "es": "Desde Qoder CLI 1.1.114, los comandos sed capaces de escribir o ejecutar ya no se toman por solo lectura, según el registro de cambios.",
+        "ca": "Des de Qoder CLI 1.1.114, les ordres sed capaces d'escriure o executar ja no es prenen per només lectura, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/",
+        "official": true,
+        "accessed_at": "2026-12-17"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-17",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

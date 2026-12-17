@@ -510,6 +510,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-349-mcp-events",
+      "version": "2.1.349",
+      "date": "2026-12-16",
+      "category": "mcp",
+      "before": {
+        "en": "Before Claude Code 2.1.349, the changelog did not list subscriptions to events from MCP servers.",
+        "es": "Antes de Claude Code 2.1.349, el registro de cambios no recogía suscripciones a eventos de servidores MCP.",
+        "ca": "Abans de Claude Code 2.1.349, el registre de canvis no recollia subscripcions a esdeveniments de servidors MCP."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.349, it can subscribe to MCP server events (opt-in beta on Pro, Max and Ultra) and shows a sign-in prompt when an MCP server or claude.ai connector asks for authentication during a tool call, according to the changelog.",
+        "es": "Desde Claude Code 2.1.349, puede suscribirse a eventos de servidores MCP (beta opcional en Pro, Max y Ultra) y pide iniciar sesión cuando un servidor MCP o un conector de claude.ai pide autenticación durante una llamada, según el registro de cambios.",
+        "ca": "Des de Claude Code 2.1.349, pot subscriure's a esdeveniments de servidors MCP (beta opcional a Pro, Max i Ultra) i demana iniciar sessió quan un servidor MCP o un connector de claude.ai demana autenticació durant una crida, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-349",
+        "official": true,
+        "accessed_at": "2026-12-17"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-17",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

@@ -289,6 +289,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-30-5-hook-output",
+      "version": "v0.30.5",
+      "date": "2026-12-17",
+      "category": "hooks",
+      "before": {
+        "en": "Before v0.30.5, the Qwen Code release notes did not list PostToolUse hooks replacing the output of a tool.",
+        "es": "Antes de v0.30.5, las notas de versión de Qwen Code no recogían que los hooks PostToolUse sustituyeran la salida de una herramienta.",
+        "ca": "Abans de v0.30.5, les notes de versió de Qwen Code no recollien que els hooks PostToolUse substituïssin la sortida d'una eina."
+      },
+      "after": {
+        "en": "From v0.30.5, PostToolUse hooks can return updatedToolOutput with llmContent to replace the output of the tool, according to the release notes.",
+        "es": "Desde v0.30.5, los hooks PostToolUse pueden devolver updatedToolOutput con llmContent para sustituir la salida de la herramienta, según las notas de versión.",
+        "ca": "Des de v0.30.5, els hooks PostToolUse poden retornar updatedToolOutput amb llmContent per substituir la sortida de l'eina, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.5",
+        "official": true,
+        "accessed_at": "2026-12-17"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-17",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
