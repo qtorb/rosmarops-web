@@ -1,0 +1,1004 @@
+{
+  "date": "2026-12-17",
+  "collected_at": "2026-12-17T05:34:12Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.351",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "2.1.351",
+          "text": "Bug fixes and reliability improvements"
+        },
+        {
+          "date": "2026-12-16",
+          "version": "2.1.350",
+          "text": "Bug fixes and reliability improvements"
+        },
+        {
+          "date": "2026-12-16",
+          "version": "2.1.349",
+          "text": "Added Added subscribing to events from MCP servers (opt-in beta on Pro, Max and Ultra). See https://code.claude.com/docs/en/mcp, and share feedback at https://github.com/anthropics/claude-code/issues Added Claude Platform, a built-in plugin that searches the Claude API docs as you build, on Pro, Max and Ultra in interactive terminal sessions; turn it off in /plugin Added a sign-in prompt when an MCP server or a claude.ai connector asks for authentication during a tool call Added CLAUDE_CODE_WEB_SEARCH_MODEL to choose the model that runs web searches and summarizes the results [VSCode] Added a…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.178.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.41.2",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "DEC.17 Release GitHub Copilot is now generally available in Xcode Copilot"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "DEC.16 Release Download GitHub Enterprise Server licenses with the REST API × Enterprise Enterprise Management Tools Account Management … +2"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "v4.1.30",
+          "text": "### Fixed - Tidied the notice about Cline credits and ClinePass ending. The popup has a smaller title and even spacing, and the refund policy link is now a sentence in the body. The banner is one clickable strip that links to the announcement. **Full Changelog**: https://github.com/cline/cline/compare/v4.1.29...v4.1.30"
+        },
+        {
+          "date": "2026-12-16",
+          "version": "v4.1.29",
+          "text": "### Added - Settings has a **Local Models** tab for running models on this machine with Ollama or LM Studio. It shows your hardware, which runtimes are installed and running, your downloaded models, and recommended models with how well each fits. From there you can start the runtime, download, load, unload or delete a model, and switch Cline to it. - Local Models: each downloaded model has a context length slider, any model can be downloaded by name or by pasting a Hugging Face link, and the runtime's server URL and API key can be set from the tab. - Onboarding has a **Run local model** optio…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-841d6f279a6e83e0 @reachdog/mcp: Malware in @reachdog/mcp"
+        }
+      ],
+      "ids": [
+        "MAL-0000-ghsa-malware-841d6f279a6e83e0"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.128",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "1.0.128",
+          "text": "- Add Agent Plugins 1.1 support, including portable hooks and skills, plus MCP profiles and extensions. - Attach WAV, MP3, M4A, WebM, and Ogg recordings to prompts when using GPT-6.3 Astra. - Let organizations configure new CLI sessions to prefer a user's saved model over the organization's default. - Switch to an available Copilot model when your current model is retired or disabled for your account. - Wait until active `!` shell commands finish before responding to background task completions. - Avoid a second approval prompt in Assisted Permissions when you approve an eligible shell comman…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## Sign in to plugins with your Claude account Now in beta: sign up for or sign in to supported plugins with your Claude account, so you have one less login to manage. BetaPluginsClaude+3"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## OpenTelemetry for the Claude Platform is generally available OpenTelemetry for the Claude Platform is now generally available, so you can trace Claude requests in the observability platform you already use. Generally availableClaude PlatformClaude Managed Agents+1"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## Rust SDK for the Claude API is now available The Rust SDK for the Claude API is now available in public beta, so you can build with Claude in Rust using typed requests and responses. BetaClaude PlatformEngineering+1"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## Claude for PowerPoint now builds slides in parallel Claude for PowerPoint now builds several slides at once, so you can get a full deck back sooner. Generally availableClaudeClaude for Microsoft 365+3"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## Security center now covers Claude for Microsoft 365 Claude Enterprise admins can now review the security controls for Claude in Excel, Word, PowerPoint, and Outlook in the security center. Admin controlsSecurity and complianceClaude+3"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## MCP tunnels are now generally available on Claude Enterprise Connect Claude to MCP servers inside your private network with MCP tunnels, now generally available on Claude Enterprise. Generally availablePluginsSecurity and compliance+4"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## Claude for Word now lists its redlines in one place Claude for Word now lists its edits to a counterparty's markup as tracked changes in one place, so you can accept or reject each one. ClaudeClaude for Microsoft 365Legal+3"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "## You can now send and save files with managed MCP servers In Claude Desktop on third-party (3P), you can now send files to the HTTP servers among your managed Model Context Protocol (MCP) servers and save the files they return. ClaudeDesktopIT and admins"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "MAL-2026-21947 @reachdog/mcp: Malicious code in @reachdog/mcp (npm)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-21947"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "CVE-2026-115499 [MCP]: An Argument Injection and Server-Side Request Forgery (SSRF) vulnerability in the command execution tools in Google Cloud Google Cloud CLI remote MCP server versions prior to 2026-10-09 on Google Cloud Platform allows an authenticated remote attacker to access internal endpoints and execute arbitrary code inside the execution sandbox using disallowed command-line flags. This vulnerability was patched on 09 October 2026, and no customer action is needed."
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "CVE-2026-145930 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: tls: set the copy cursor before cloning plaintext tls_sw_sendmsg_locked() copies into the open record by cloning space with tls_clone_plaintext_msg() and filling it with sk_msg_memcopy_from_iter(), which starts at sg.curr and sg.copybreak as left by whatever last added to the record. The copy trusts other paths to leave that cursor in the right state, and they have not. Since commit d829e9c4112b (\"tls: convert to generic sk_msg interface\"), the path that adds the caller's own pages (sendpage, later s…"
+        },
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "CVE-2026-146215 [Codex]: In the Linux kernel, the following vulnerability has been resolved: ocfs2: don't free a NULL chunk in ocfs2_local_quota_add_chunk() ocfs2_local_quota_add_chunk() allocates the in-memory chunk only after the local quota file has been extended. If ocfs2_extend_no_holes() or ocfs2_simple_size_update() fails, for example with -ENOSPC on a full filesystem, or if kmem_cache_alloc() fails, the function jumps to the out label with chunk still NULL. The out label then calls kmem_cache_free(ocfs2_qf_chunk_cachep, NULL). Unlike kfree(), kmem_cache_free() does not accept NULL. It…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-115499",
+        "CVE-2026-145930",
+        "CVE-2026-146215"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.5.1",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "3.11.1",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "3.11.1",
+          "text": "## Organization Sign-In Without a Browser and Untrusted Headless Runs This release adds sign-in through your organization's identity provider on machines with no browser, and headless chats that skip a folder's own configuration. It also applies your sandbox settings to ACP clients and fixes transcript, typing, clipboard, and Windows shell issues. ## Sign in through your organization from any terminal kiro-cli login --use-device-flow now works with your organization's identity provider, such as Microsoft Entra ID or Okta. Enter your work email or your Kiro start URL, then finish signing in on…"
+        },
+        {
+          "date": "2026-12-16",
+          "version": "3.11.1",
+          "text": "## Organization Sign-In Without a Browser and Untrusted Headless Runs This release adds sign-in through your organization's identity provider on machines with no browser, and headless chats that skip a folder's own configuration. It also applies your sandbox settings to ACP clients and fixes transcript, typing, clipboard, and Windows shell issues. ## Sign in through your organization from any terminal kiro-cli login --use-device-flow now works with your organization's identity provider, such as Microsoft Entra ID or Okta. Enter your work email or your Kiro start URL, then finish signing in on…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.17.21",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.63.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.13",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "v2026.12.13",
+          "text": "## 2026.12.13 ### OpenClaw v2026.12.13 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.13). OpenClaw 2026.12.13 is a patch release focused on keeping chats running, making updates more reliable, and fixing problems with model settings and scheduled tasks. **Release scale:** 121 pull requests, 41 direct commits, and 49 contributors. #### Installation and Onboarding - Fixes Git reinstalls on macOS leaving the Gateway on an older version than the command line. For verified installations, a stopped Gateway picks up the requested version…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.4",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "1.3.4",
+          "text": "Changes since 1.3.3 * release(langgraph): 1.3.4 (#10208) * release(checkpoint): 4.4.1 (#10207) * feat(langgraph): deprecate `step_timeout` on `invoke()` and `stream()` (#10205) * release(checkpoint): 4.4.0, checkpoint-conformance 0.0.3 (#10136)"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.52",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.28.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.16",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": null,
+          "text": "CVE-2024-3157 Google Chromium: Google Chromium Out-of-Bounds Write Vulnerability. Google Chromium contains an out-of-bounds write vulnerability in the Compositing component that may allow a remote attacker who has compromised the GPU process to potentially perform a sandbox escape via specific UI gestures. This vulnerability could affect multiple web browsers that utilize Chromium, including, but not limited to, Google Chrome, Microsoft Edge, and Opera."
+        }
+      ],
+      "ids": [
+        "CVE-2024-3157"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.0",
+      "latest_date": "2026-12-17",
+      "new": [
+        {
+          "date": "2026-12-17",
+          "version": "1.5.0",
+          "text": "December 16, 2026 ### Highlights Create and edit images with Muse Image 2, right in Muse Code; generated images are saved to your project. See Generate and edit images Create videos with Muse Video 2: describe a scene, add reference images or a voice clip, and the clip is saved to generated_videos/; for longer films Muse Code plans the shots and joins them. See Create videos Generated images now show inline in your terminal as they arrive, in Ghostty, Kitty, iTerm2 and WezTerm New gamedev skill for everyone: build, port and debug games and 3D graphics, with a process that plays the build befo…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.7.1",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "n8n@3.7.1",
+          "text": "## [3.7.1](https://github.com/n8n-io/n8n/compare/n8n@3.7.0...n8n@3.7.1) (2026-12-16) ### Bug Fixes * **editor:** Keep inline text edit text in place when editing starts ([#47625](https://github.com/n8n-io/n8n/issues/47625)) ([fb416c8](https://github.com/n8n-io/n8n/commit/fb416c80c8052ab2e4375e67146e1edd92809eb4)) * **editor:** Tidy Agent Builder chat toggle, header layout, and switch alignment ([#47631](https://github.com/n8n-io/n8n/issues/47631)) ([f3367c8](https://github.com/n8n-io/n8n/commit/f3367c818f65a2d07665a43f322c983881fbcadb)) ### Features * **core:** Add workflow.afterActivate and…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.5",
+      "latest_date": "2026-12-17",
+      "new": [
+        {
+          "date": "2026-12-17",
+          "version": "v0.30.5",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - Web Shell now opens pull requests in an in-app detail view with changed files and CI status, plus Merge, Auto-merge, and Draft PR support. ([#20625](https://github.com/QwenLM/qwen-code/pull/20625), [#20790](https://github.com/QwenLM/qwen-code/pull/20790)) - Qwen Code can proactively enter read-only Plan mode when scope or approach is ambiguous, then restore the previous permission after plan approval. ([#20716](https://github.com/QwenLM/qwen-code/pull/20716)) - PostToolUse hooks can return updatedToolOutput with llmContent to replace the tool out…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.10.1",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.3",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.1.114",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "1.1.114",
+          "text": "CLI 1.1.114 ### 新增 /dataviz Skill、权限审批优化与稳定性修复 新增内置 /dataviz Skill，支持按统一规范生成深浅主题适配的数据图表与看板，并提供配色校验 子目录中的 Skill 改为按 /目录:名称 调用（如 /apps/web:deploy），避免同名冲突 设置 MCP 服务描述和工具描述长度上限为 4096 字符 修复默认权限下，含写入或执行能力的 sed 命令被误判为只读而免审批的问题 修复部分场景下 UserPromptSubmit Hook 未触发的问题 修复本地持久化文件损坏导致 CLI 会话无法创建的问题 修复通过软链打开工作区时，读取和搜索项目文件反复请求审批的问题 修复项目配置通过链接指向用户设置时，保存操作可能误改用户设置的问题 修复自定义模型连接校验和推理未使用当前代理配置的问题 修复解析 Agent、Skill 等资源配置中的复杂 YAML 映射键时，可能导致 CPU 和内存消耗过高的安全风险"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.54.0",
+      "latest_date": "2026-12-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.10",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.9.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-14",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": [
+        "failIfUnavailable",
+        "allowUnsandboxedCommands",
+        "strictAllowlist",
+        "allowedDomains",
+        "denyRead",
+        "allowRead",
+        "excludedCommands",
+        "autoAllowBashIfSandboxed",
+        "runs commands unsandboxed",
+        "The sandbox covers shell commands only",
+        "doesn't stop the Read tool",
+        "status line command",
+        "shell-mode prompt runs unsandboxed",
+        "bubblewrap",
+        "socat",
+        "start Claude Code with --settings",
+        "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+      ]
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.312",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "v1.4.312",
+          "text": "## Meet the App rail and Activity Center 🧭! Plus /usage in chats, a plugin marketplace and cross-machine folders If you haven't enabled the App rail and Activity Center, try them out in your own workspace before you decide to keep them. Also in this release: - Type /usage in a Claude or Antigravity chat to see its account and remaining quota - Browse plugins in a new marketplace view, with Popular, Top themes and New this week - Cross-machine folder workspaces now work: link one folder project to folders on several machines Plus Linear due dates, easier Antigravity sign-in, chats that keep go…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.21.5",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.19",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "desktop-v2.0.19",
+          "text": "## What's Changed * chore(desktop): bump version to 2.0.18 by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11250 * feat(api): tell our plugin tool failures apart from the vendor's by @harshithmullapudi in https://github.com/ParadevAI/Paradev/pull/11253 * feat(chat): stream Claude's thinking and show a Thinking clock by @harshithmullapudi in https://github.com/ParadevAI/Paradev/pull/11254 * fix(desktop): restart running agents after an account switch by @harshithmullapudi in https://github.com/ParadevAI/Paradev/pull/11256 * chore(desktop): bump version to 2.0.19 by @harshithmullapudi…"
+        },
+        {
+          "date": "2026-12-16",
+          "version": "desktop-v2.0.18",
+          "text": "## What's Changed * fix(pages): link published pages on paradev.com from the legacy API host by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11241 * feat(billing): show each plan's largest machine in the plan comparison by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11239 * fix(agent-setup): prevent Omarchy account dispatch from re-entering Paradev wrappers by @itsNintu in https://github.com/ParadevAI/Paradev/pull/11225 * fix(agents): offer Persistent for GPT-6.3 Astra in New Workspace by @itsNintu in https://github.com/ParadevAI/Paradev/pull/11169 * fix(cloud-wor…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.27.0",
+      "latest_date": "2026-12-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.16.1",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "v0.16.1",
+          "text": "## Excel, Word, and archive previews, longer docs, agents always in @ mentions, and Claude and chat fixes New Features Attachments now preview Excel and Word files, ZIP and tar archives, diffs, Mermaid files, and Jupyter notebooks. Docs now hold up to 262,144 characters, with live co-editing up to 65,536. Typing @ lists agents and squads in their own section, even in large workspaces, with recent mentions on top. New in the CLI: agent skills remove, to unassign specific skills from an agent and keep the rest. Connected MCP clients can look up workspace members to assign Issues to people. Impr…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.8.0",
+      "latest_date": "2026-12-14",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.0",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.2.24",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "v1.2.24",
+          "text": "**Organizations.** - **Fixed: screen readers read a person's initials before their name.** In lists of people, such as an organization's members, a screen reader now reads only the name, not \"ML Mara Lind\". **Bots.** - **Fixed: a Bot on a ChatGPT plan could stop with nothing said when its conversation grew too long part way through an answer.** It now makes room and carries on. If there still isn't room, it says the conversation is too long. - **Fixed: a Bot whose AI provider wasn't set up for its model kept trying, then said the provider was overloaded.** When the provider says the model nee…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Bringing the Gemini agent and new admin controls to Google W",
+      "latest_date": "2026-12-16",
+      "new": [
+        {
+          "date": "2026-12-16",
+          "version": "Bringing the Gemini agent and new admin controls to Google W",
+          "text": "Bringing the Gemini agent and new admin controls to Google Workspace Business plans. We’re now including Gemini for business, Google’s AI assistant and agent for multi-step work with business privacy and admin controls, in eligible Google Workspace Business plans. Using the Gemini agent across web, mobile, and Workspace apps, teams can turn Gmail threads and Drive files into reports, run Deep Research, and build reusable skills. What is included in Google Workspace Business plans: Business Standard and Business Plus: Gemini for business on web and mobile with higher built-in usage limits. The…"
+        },
+        {
+          "date": "2026-12-16",
+          "version": "AI agents in Google Chat now support message streaming and s",
+          "text": "AI agents in Google Chat now support message streaming and sessions for an improved experience. With enhancements to the Google Chat API, developers can now build AI agents in Google Chat using real-time message streaming and conversation sessions to provide responsive, multi-turn agent experiences across web, Android, and iOS. Organize conversations into sessions Turning on Agentic features in the Google Cloud console adds an Agent label to your Chat app and moves your app to the Agents Section. It will also organize 1:1 direct messages into separate sessions. Multi-turn task threads: You ca…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    }
+  ],
+  "opened": 74,
+  "total": 74
+}
