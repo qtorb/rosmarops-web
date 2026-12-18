@@ -250,7 +250,7 @@ def family(a):
         return "automation"
     if "agent_builder" in ag["kinds"]:
         return "builders"
-    if ag["local_footprint"] == "no" or "personal_agent" in ag["kinds"] or ag["id"] in CLOUD_FAMILY:
+    if ag.get("local_footprint") == "no" or "personal_agent" in ag["kinds"] or ag["id"] in CLOUD_FAMILY:
         return "cloud"
     return "local"
 
@@ -341,7 +341,8 @@ def software_app(a):
         "@type": "SoftwareApplication",
         "name": ag["name"],
         "applicationCategory": app_category(a),
-        "operatingSystem": ", ".join(os_names[p] for p in ag["platforms"]),
+        # v1.18: a file «en observación» may have no platforms yet; then nothing is said
+        **({"operatingSystem": ", ".join(os_names[p] for p in ag["platforms"])} if ag.get("platforms") else {}),
         "author": {"@type": "Organization", "name": ag["vendor"]},
         # GTM-267 (Albert, 02-12): Cursor is now Grok Build; its page keeps the old name for search engines and assistants
         **({"alternateName": "Cursor"} if ag["id"] == "cursor" else {}),
@@ -761,6 +762,11 @@ def build_agent(lang, t, a):
         src = st.get("source", "")
         link = Markup(f'<a href="{esc(src)}" rel="nofollow noopener">{esc(src)}</a>') if src.startswith("https://") else src
         observation_html = f'<p class="note" data-observation>{t("agent.observation", date=t.date(st.get("since", ag["reviewed_at"])), source=link)}</p>\n'
+        # v1.18: platforms and local footprint, or «Sin fuente todavía»; never a guessed value
+        none = t("agent.no_source_yet")
+        plat = esc(platforms_text(t, a)) if ag.get("platforms") else none
+        foot = t("agent.footprint." + ag["local_footprint"]) if ag.get("local_footprint") else none
+        observation_html += f'<p class="pagemeta" data-observation-fields>{t("index.th_platforms")}: {plat} · {t("agent.footprint_label")}: {foot}</p>\n'
     lv = latest_version(a)
     meta = t("agent.meta", vendor=ag["vendor"], kinds=kinds_text(t, a), date=reviewed)
     if lv:
@@ -2059,7 +2065,7 @@ def main():
             build_min_result(lang, t, rid, rs)
             pages += 1
         for a in agents + observation:
-            if has_page(a):
+            if has_page(a) or is_observation(a):  # E2.1: a file «en observación» always has its page, with the mark
                 build_agent(lang, t, a)
                 pages += 1
     build_llms(agents, T(cats["en"]), default_out)  # again, after agent_lists.render() above: the served copy follows the source

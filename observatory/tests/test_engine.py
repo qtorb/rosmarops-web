@@ -77,7 +77,7 @@ class Check(Base):
         self.assertEqual(sorted(p.name for p in self.agents.iterdir()), ["n8n.json"])
 
     def test_a_candidate_that_passes_enters_in_observation(self):
-        self.fake.pages[GOOD["url"]] = '{"name": "New Agent"}'
+        self.fake.pages[GOOD["url"]] = '{"name": "New Agent", "author": "New Co"}'
         out, e = self.run_check(GOOD)
         self.assertEqual(out, ["new-agent"])
         data = json.loads((self.agents / "new-agent.json").read_text())
@@ -94,11 +94,11 @@ class Check(Base):
             "C3": {**GOOD, "date": None},
             "C4": {**GOOD, "kind": "advisory"},
             "C5": {**GOOD, "name": "n8n"},
-            "C7": {**GOOD, "local_footprint": None},
+            "C7": {**GOOD, "vendor": None},
         }
         for code, c in cases.items():
             with self.subTest(code):
-                self.fake.pages[c["url"]] = c["name"]
+                self.fake.pages[c["url"]] = f'{c["name"]} {c.get("vendor")}'
                 out, e = self.run_check(c)
                 self.assertEqual(out, [])
                 self.assertIn(code + ":", e.queue[0]["reason"])
@@ -114,7 +114,7 @@ class Check(Base):
         cands = []
         for i in range(7):
             c = {**GOOD, "id": f"npm:a{i}", "name": f"Agent {i}", "url": f"https://registry.npmjs.org/a{i}"}
-            self.fake.pages[c["url"]] = c["name"]
+            self.fake.pages[c["url"]] = f'{c["name"]} New Co'
             cands.append(c)
         out, e = self.run_check(*cands)
         self.assertEqual(len(out), 5)
@@ -122,10 +122,36 @@ class Check(Base):
 
     def test_mode_propose_lets_nothing_in(self):
         self.sample_file("2026-W50", ["error"] * 5)
-        self.fake.pages[GOOD["url"]] = GOOD["name"]
+        self.fake.pages[GOOD["url"]] = "New Agent New Co"
         out, e = self.run_check(GOOD)
         self.assertEqual(out, [])
         self.assertIn("mode propose", e.queue[0]["reason"])
+
+    def test_in_observation_without_platforms_or_footprint(self):
+        """v1.18: «en observación», platforms and local_footprint may be missing; never filled with a guess."""
+        c = {k: v for k, v in GOOD.items() if k not in ("platforms", "local_footprint")}
+        self.fake.pages[c["url"]] = "New Agent New Co"
+        out, e = self.run_check(c)
+        self.assertEqual(out, ["new-agent"])
+        ag = json.loads((self.agents / "new-agent.json").read_text())["agent"]
+        self.assertNotIn("platforms", ag)
+        self.assertNotIn("local_footprint", ag)
+        self.assertEqual(sorted(s["field"] for s in ag["sources"]), ["kinds", "name", "vendor"])
+
+    def test_mcp_server_kind(self):
+        c = {**GOOD, "kind": "mcp_server"}
+        self.fake.pages[c["url"]] = "New Agent New Co"
+        out, e = self.run_check(c)
+        self.assertEqual(out, ["new-agent"])
+        self.assertEqual(json.loads((self.agents / "new-agent.json").read_text())["agent"]["kinds"], ["mcp_server"])
+
+    def test_a_registry_candidate_without_its_maker_goes_to_the_queue(self):
+        """The MCP registry and npm do not name the maker: vendor is not invented (C7)."""
+        c = {"source": "D1", "id": "mcp:io.x/a", "name": "A", "url": "https://registry.modelcontextprotocol.io/v0/servers/a",
+             "date": "2026-12-18", "kind": "mcp_server"}
+        out, e = self.run_check(c)
+        self.assertEqual(out, [])
+        self.assertIn("'vendor' is a required property", e.queue[0]["reason"])
 
     def test_no_candidates_file(self):
         e = self.eng()
@@ -134,9 +160,9 @@ class Check(Base):
 
 
 class Promote(Base):
-    def enter(self, facts=True):
-        self.fake.pages[GOOD["url"]] = GOOD["name"]
-        self.candidates(GOOD)
+    def enter(self, facts=True, cand=GOOD):
+        self.fake.pages[GOOD["url"]] = "New Agent New Co"
+        self.candidates(cand)
         e = self.eng()
         e.check()
         e.write()
@@ -180,6 +206,25 @@ class Promote(Base):
         self.enter(facts=False)
         self.days(14)
         self.assertEqual(self.status(), "observation")
+
+    def test_complete_needs_platforms_and_footprint_with_source(self):
+        c = {k: v for k, v in GOOD.items() if k not in ("platforms", "local_footprint")}
+        self.enter(cand=c)
+        res = self.days(14)
+        self.assertEqual(self.status(), "observation")
+        q = json.loads((self.root / "observatory" / "queue" / "2027-01-01.json").read_text())["items"]
+        self.assertIn("14 days, but no source yet for platforms and local_footprint", [i["reason"] for i in q])
+        p = self.agents / "new-agent.json"
+        d = json.loads(p.read_text())
+        d["agent"]["platforms"], d["agent"]["local_footprint"] = ["linux"], "yes"  # values without a source entry
+        p.write_text(json.dumps(d, indent=2))
+        self.days(1, DAY + datetime.timedelta(days=14))
+        self.assertEqual(self.status(), "observation")
+        src = d["agent"]["sources"][0]
+        d["agent"]["sources"] += [{**src, "field": "platforms"}, {**src, "field": "local_footprint"}]
+        p.write_text(json.dumps(d, indent=2))
+        self.days(1, DAY + datetime.timedelta(days=15))
+        self.assertEqual(self.status(), "complete")
 
     def test_off_the_web_after_sixty_days(self):
         self.enter(facts=False)

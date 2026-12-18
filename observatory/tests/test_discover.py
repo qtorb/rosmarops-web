@@ -60,7 +60,9 @@ class Fake:
         if base == NPM:
             kw = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["text"][0]
             return json.dumps({"objects": [
-                {"package": {"name": "agent-a", "date": "2026-12-17T10:00:00Z"}},
+                {"package": {"name": "agent-a", "date": "2026-12-17T10:00:00Z", "keywords": ["mcp-server"]}},
+                {"package": {"name": "bad-pkg", "date": "2026-12-17T09:00:00Z"}},
+                {"package": {"name": "cited-pkg", "date": "2026-12-17T08:00:00Z"}},
                 {"package": {"name": "too-old", "date": "2026-11-01T10:00:00Z"}},
                 {"package": {"name": f"only-{kw.split(':')[1]}", "date": "2026-12-18T01:00:00Z"}}]})
         if url in self.pages:
@@ -73,7 +75,7 @@ class Discover(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.out = Path(self.tmp.name)
-        page = ('<a href="/docs/permissions">p</a><a href="/blog/launch">b</a><a href="https://other.example/changelog">o</a>'
+        page = ('<p>Install cited-pkg for the MCP tools.</p><a href="/docs/permissions">p</a><a href="/blog/launch">b</a><a href="https://other.example/changelog">o</a>'
                 '<a href="/changelog#top">known</a><a href="/docs/sandbox">s</a>')
         self.fake = Fake(pages={"https://demo.example/docs": page})
         self.orig = discover.fetch
@@ -81,7 +83,8 @@ class Discover(unittest.TestCase):
         self.addCleanup(lambda: setattr(discover, "fetch", self.orig))
 
     def run_it(self, **kw):
-        args = dict(today=DAY, out_dir=self.out, settings=settings(), sources=SOURCES, agent_files=[AGENT], raw=RAW)
+        args = dict(today=DAY, out_dir=self.out, settings=settings(candidates_per_source=100), sources=SOURCES,
+                    agent_files=[AGENT], raw=RAW)
         args.update(kw)
         return discover.discover(**args)
 
@@ -110,13 +113,35 @@ class Discover(unittest.TestCase):
         self.assertTrue(all(c["date"] is None for c in r["candidates"] if c["source"] == "D5"))
 
     def test_cap_and_order(self):
-        r = self.run_it(settings=settings(candidates_per_day=3))
+        r = self.run_it(settings=settings(candidates_per_day=3, candidates_per_source=100))
         self.assertEqual(len(r["candidates"]), 3)
-        dates = [c["date"] for c in r["candidates"]]
-        self.assertEqual(dates, sorted(dates, reverse=True))
+        self.assertEqual([c["id"] for c in r["candidates"]], ["npm:bad-pkg", "advisory:MAL-2026-1", "advisory:CVE-2026-2"])
         self.assertTrue(r["over_cap"])
         self.assertTrue(all(o["reason"] == "fuera por tope" for o in r["over_cap"]))
-        self.assertEqual(self.run_it(settings=settings(candidates_per_day=3)), r)  # deterministic
+        self.assertEqual(self.run_it(settings=settings(candidates_per_day=3, candidates_per_source=100)), r)  # deterministic
+
+    def test_priority_of_e1_4(self):
+        """With an advisory first, then cited by an official page, then the rest, most recent first; within the cap."""
+        r = self.run_it()
+        ids = [c["id"] for c in r["candidates"]]
+        tier0 = ["npm:bad-pkg", "advisory:MAL-2026-1", "advisory:CVE-2026-2"]
+        self.assertEqual(ids[:3], tier0)  # bad-pkg is named in the OSV advisory of today's raw
+        tier1 = ids[3:6]
+        self.assertEqual(tier1, ["npm:cited-pkg", "source:https://demo.example/docs/permissions",
+                                 "source:https://demo.example/docs/sandbox"])
+        rest = [c for c in r["candidates"][6:]]
+        days = [c["date"] for c in rest]
+        self.assertEqual(days, sorted(days, reverse=True))
+        self.assertNotIn("npm:agent-a", tier0 + tier1)
+        # a changelog that names a package is not an advisory
+        raw = {"sources": RAW["sources"] + [{"id": "F1", "opened": True, "new": [{"date": "2026-12-17", "text": "fixed agent-a"}]}]}
+        self.assertNotIn("npm:agent-a", [c["id"] for c in self.run_it(raw=raw)["candidates"][:3]])
+
+    def test_kinds_from_the_source(self):
+        r = {c["id"]: c for c in self.run_it()["candidates"]}
+        self.assertEqual(r["mcp:io.x/first"]["kind"], "mcp_server")  # every entry of the MCP registry is one
+        self.assertEqual(r["npm:agent-a"]["kind"], "mcp_server")  # keyword mcp-server in the package
+        self.assertIsNone(r["npm:bad-pkg"]["kind"])  # nothing in the source says what it is
 
     def test_cap_per_source(self):
         r = self.run_it(settings=settings(candidates_per_day=40, candidates_per_source=1))

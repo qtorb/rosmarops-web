@@ -186,13 +186,16 @@ class Engine:
             body = fetch(url, prefixes)
         except Exception as e:  # noqa: BLE001
             return [f"C1: the source does not open ({type(e).__name__})"], None
-        if len(c["name"].split()) > COPIED_WORDS or c["name"].lower() not in body.lower():
-            return ["C6: the name is not in the source"], None
+        for k in ("name", "vendor"):  # the text fields the file copies from the source
+            v = c.get(k)
+            if v is not None and (len(v.split()) > COPIED_WORDS or v.lower() not in body.lower()):
+                return [f"C6: the {k} is not in the source"], None
         return [], ficha
 
     def ficha(self, c):
         """The file a candidate would become: only what the candidate says (C7). What the source does not say is
-        left out, so the schema's required fields fail C7 until the source gives them."""
+        left out. «En observación», platforms and local_footprint may be missing (schema v1.18); vendor may not, so a
+        candidate whose source does not name its maker fails C7 and goes to the queue."""
         aid = slug(c.get("name"))
         ag = {"id": aid, "name": c.get("name"), "status": "observation", "reviewed_at": self.day.isoformat()}
         if c.get("kind"):
@@ -201,8 +204,9 @@ class Engine:
             if c.get(k) is not None:
                 ag[k] = c[k]
         ag["rosmarops"] = {"status": "not_supported"}  # the program's own fact: it does not read a new product
-        ag["sources"] = [{"field": "name", "source": {"url": c.get("url"), "official": True, "accessed_at": self.day.isoformat()},
-                          "verified": {"by": "writer", "at": self.day.isoformat(), "how": "official_doc"}}]
+        src = {"url": c.get("url"), "official": True, "accessed_at": self.day.isoformat()}
+        ag["sources"] = [{"field": f, "source": dict(src), "verified": {"by": "writer", "at": self.day.isoformat(), "how": "official_doc"}}
+                         for f in ("name", "vendor", "kinds", "platforms", "local_footprint") if f in ag]
         return {"schema_version": 1, "agent": ag, "versions": [], "changes": [], "ratings": []}
 
     # ------------------------------------------------------------------------------------------- E3
@@ -229,8 +233,12 @@ class Engine:
                     self.to_queue("E3", aid, "the source did not open or no longer has the name: the count starts again")
             age = (self.day - datetime.date.fromisoformat(st["since"])).days
             if st["streak"] >= STREAK:
+                sourced_fields = {s.get("field") for s in data["agent"].get("sources") or []}
+                missing = [f for f in ("platforms", "local_footprint") if f not in data["agent"] or f not in sourced_fields]
                 if not any(data.get(k) for k in FACTS):
                     self.to_queue("E3", aid, "14 days, but no verifiable fact beyond the name")
+                elif missing:  # E3, v1.18: both with their source, or it stays «en observación»
+                    self.to_queue("E3", aid, "14 days, but no source yet for " + " and ".join(missing))
                 elif mode != "auto":
                     self.to_queue("E3", aid, "E5: the engine only proposes (mode propose); promotion held")
                 else:
