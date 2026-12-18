@@ -127,8 +127,13 @@ def d1_mcp_registry(cfg, since):
             if not name or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or meta.get("status") != "active":
                 continue
             url = f"{base}/{urllib.parse.quote(name, safe='')}/versions/latest"
-            pkgs = [x.get("identifier") for x in s.get("packages") or [] if isinstance(x, dict) and x.get("identifier")]
-            out.append(candidate("D1", f"mcp:{name}", s.get("title") or name, url, date, "mcp_server", packages=[name] + pkgs))
+            pkgs = [x for x in s.get("packages") or [] if isinstance(x, dict) and x.get("identifier")]
+            c = candidate("D1", f"mcp:{name}", s.get("title") or name, url, date, "mcp_server",
+                          packages=[name] + [x["identifier"] for x in pkgs])
+            npm = sorted({x["identifier"] for x in pkgs if x.get("registryType") == "npm"})
+            if npm:
+                c["npm_packages"] = npm  # for C4 d, the weekly downloads
+            out.append(c)
         cursor = (data.get("metadata") or {}).get("nextCursor")
         if not cursor:
             break
@@ -151,7 +156,9 @@ def d2_npm(cfg, since, keywords):
             url = f"https://registry.npmjs.org/{urllib.parse.quote(name, safe='@')}"  # the registry's own record of the package
             # the package declares itself an MCP server with the keyword mcp-server; any other kind is not in the source
             kind = "mcp_server" if "mcp-server" in (p.get("keywords") or []) else None
-            out.append(candidate("D2", f"npm:{name}", name, url, date, kind, note=f"keyword {kw}", packages=[name]))
+            c = candidate("D2", f"npm:{name}", name, url, date, kind, note=f"keyword {kw}", packages=[name])
+            c["npm_packages"] = [name]
+            out.append(c)
     return out
 
 
@@ -203,12 +210,20 @@ def mentioned(name, text):
     return re.search(r"(?<![\w@/.-])" + re.escape(name) + r"(?![\w/-])", text) is not None
 
 
+def evidence(c, advisories, pages):
+    """C4 a and b, from what discovery read today: the advisories (of an advisory source in today's raw) that name one
+    of the candidate's packages, and the official pages of agents with a file that name one."""
+    names = c.get("packages") or []
+    adv = sorted({a for a, text in advisories for n in names if mentioned(n, text)})
+    cited = sorted({u for u, text in pages for n in names if mentioned(n, text)})
+    return adv, cited
+
+
 def tier(c, advisories, pages):
     """E1.4: 0 with an advisory of a public registry, 1 cited by an official page of an agent with a file, 2 the rest."""
-    names = c.get("packages") or []
-    if c["source"] == "D4" or any(mentioned(n, advisories) for n in names):
+    if c["source"] == "D4" or c.get("advisories"):
         return 0
-    if c["source"] == "D5" or any(mentioned(n, t) for n in names for t in pages):
+    if c["source"] == "D5" or c.get("cited_by"):
         return 1
     return 2
 
@@ -275,7 +290,7 @@ def d5_official_pages(agent_files, prefixes, known, day):
         except Exception:  # noqa: BLE001 - one page that does not open does not stop discovery
             failed += 1
             continue
-        texts.append(body)
+        texts.append((page, body))
         p = Links()
         p.feed(body)
         for h in p.hrefs:
@@ -338,9 +353,17 @@ def discover(today=None, out_dir=OUT_DIR, settings=None, sources=None, agent_fil
     run("D5", lambda: d5_official_pages(agent_files, prefixes, known_urls(agent_files, sources), today))
 
     methods = {s["id"]: s["method"] for s in sources}
-    advisories = "\n".join(e.get("text") or "" for s in (raw or {}).get("sources") or []
-                           if methods.get(s.get("id")) in ADVISORY_SOURCES for e in s.get("new") or [])
+    advisories = [((re.match(r"(\S+)", e.get("text") or "") or [None, None])[1], e.get("text") or "")
+                  for s in (raw or {}).get("sources") or [] if methods.get(s.get("id")) in ADVISORY_SOURCES
+                  for e in s.get("new") or []]
     pages = list(OFFICIAL_TEXTS)
+    for c in cands:
+        if c["source"] in ("D1", "D2"):
+            adv, cited = evidence(c, advisories, pages)
+            if adv:
+                c["advisories"] = adv  # C4 a
+            if cited:
+                c["cited_by"] = cited  # C4 b
     unique, ids = [], set()
     for c in sorted(cands, key=lambda c: sort_key(c, advisories, pages)):
         if c["id"] not in ids:

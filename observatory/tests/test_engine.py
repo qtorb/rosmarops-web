@@ -16,7 +16,9 @@ import engine  # noqa: E402
 ROOT = Path(__file__).resolve().parents[2]
 DAY = datetime.date(2026, 12, 18)
 GOOD = {"source": "D2", "id": "npm:new-agent", "name": "New Agent", "url": "https://registry.npmjs.org/new-agent",
-        "date": "2026-12-17", "kind": "cli", "vendor": "New Co", "platforms": ["linux"], "local_footprint": "yes"}
+        "date": "2026-12-17", "kind": "cli", "vendor": "New Co", "platforms": ["linux"], "local_footprint": "yes",
+        "advisories": ["MAL-2026-1"]}  # C4 a: a package needs one of a, b, c, d (point 8)
+API = "https://api.npmjs.org/downloads/point/last-week/"
 
 
 class Fake:
@@ -148,10 +150,10 @@ class Check(Base):
     def test_without_its_maker_enters_with_no_vendor(self):
         """v1.18 (signed 18-12 22:52): the MCP registry and npm do not name the maker; the file enters without vendor,
         and the registry's namespace is never taken as one."""
-        url = "https://registry.modelcontextprotocol.io/v0/servers/io.acme%2Falpha/versions/latest"
-        c = {"source": "D1", "id": "mcp:io.acme/alpha", "name": "Alpha Server", "url": url, "date": "2026-12-18",
-             "kind": "mcp_server", "packages": ["io.acme/alpha"]}
-        self.fake.pages[url] = '{"name": "io.acme/alpha", "title": "Alpha Server"}'
+        url = "https://registry.modelcontextprotocol.io/v0/servers/io.github.openai%2Falpha/versions/latest"
+        c = {"source": "D1", "id": "mcp:io.github.openai/alpha", "name": "Alpha Server", "url": url, "date": "2026-12-18",
+             "kind": "mcp_server", "packages": ["io.github.openai/alpha"]}
+        self.fake.pages[url] = '{"name": "io.github.openai/alpha", "title": "Alpha Server"}'
         out, e = self.run_check(c)
         self.assertEqual(out, ["alpha-server"])
         ag = json.loads((self.agents / "alpha-server.json").read_text())["agent"]
@@ -166,6 +168,81 @@ class Check(Base):
         e = self.eng()
         self.assertEqual(e.check(), [])
         self.assertEqual(e.queue[0]["reason"], "no candidates file for the day")
+
+
+class Relevance(Base):
+    """C4 for MCP servers and packages (point 8, signed 18-12 23:24): a, b, c or d, or the queue «sin relevancia
+    demostrada». Never discarded."""
+
+    def mcp(self, ns, **extra):
+        url = f"https://registry.modelcontextprotocol.io/v0/servers/{ns}%2Fx/versions/latest"
+        self.fake.pages[url] = "Some Server"
+        return {"source": "D1", "id": f"mcp:{ns}/x", "name": "Some Server", "url": url, "date": "2026-12-18",
+                "kind": "mcp_server", "packages": [f"{ns}/x"], **extra}
+
+    def npm(self, name, weekly=None, **extra):
+        url = f"https://registry.npmjs.org/{name}"
+        self.fake.pages[url] = name
+        if weekly is not None:
+            self.fake.pages[API + name] = json.dumps({"downloads": weekly, "start": "2026-12-11", "end": "2026-12-17", "package": name})
+        return {"source": "D2", "id": f"npm:{name}", "name": name, "url": url, "date": "2026-12-18", "kind": "mcp_server",
+                "packages": [name], "npm_packages": [name], **extra}
+
+    def run_check(self, *cands):
+        self.candidates(*cands)
+        e = self.eng()
+        out = e.check()
+        e.write()
+        return out, e
+
+    def entered_by(self, aid):
+        return json.loads((self.root / "observatory" / "engine" / "state.json").read_text())["observation"][aid]["relevance"]
+
+    def test_a_advisory(self):
+        out, _ = self.run_check(self.npm("adv-pkg", advisories=["MAL-2026-1"]))
+        self.assertEqual(out, ["adv-pkg"])
+        self.assertEqual(self.entered_by("adv-pkg"), {"condition": "a", "evidence": ["MAL-2026-1"]})
+
+    def test_b_cited_by_an_official_page(self):
+        out, _ = self.run_check(self.npm("cited-pkg", cited_by=["https://code.claude.com/docs/en/mcp"]))
+        self.assertEqual(out, ["cited-pkg"])
+        self.assertEqual(self.entered_by("cited-pkg")["condition"], "b")
+
+    def test_c_published_by_the_maker_of_an_agent(self):
+        out, _ = self.run_check(self.mcp("io.github.openai"))  # github.com/openai/ is an official prefix of codex
+        self.assertEqual(out, ["some-server"])
+        self.assertEqual(self.entered_by("some-server")["evidence"]["agent"], "codex")
+        s = json.loads((ROOT / "observatory/discovery.json").read_text())
+        self.assertEqual(engine.official_maker(self.mcp("com.claude"), s)["agent"], "claude-code")  # code.claude.com
+        for ns in ("io.github", "io.github.someone", "com.github", "ae.ovation", "dev.pages"):
+            self.assertIsNone(engine.official_maker(self.mcp(ns), s), ns)
+        s["official_npm_scopes"] = {"claude-code": ["@anthropic-ai"]}
+        self.assertEqual(engine.official_maker(self.npm("@anthropic-ai/mcp"), s)["agent"], "claude-code")
+        self.assertIsNone(engine.official_maker(self.npm("@someone/mcp"), s))
+
+    def test_d_weekly_downloads(self):
+        out, e = self.run_check(self.npm("popular-mcp", 5000), self.npm("quiet-mcp", 4999))
+        self.assertEqual(out, ["popular-mcp"])
+        ev = self.entered_by("popular-mcp")["evidence"]
+        self.assertEqual((ev["weekly"], ev["read_on"], ev["url"]), (5000, "2026-12-18", API + "popular-mcp"))
+        q = [i for i in e.queue if i["ref"] == "npm:quiet-mcp"][0]
+        self.assertIn("C4: sin relevancia demostrada", q["reason"])
+        self.assertEqual(q["candidate"]["downloads"][0]["weekly"], 4999)  # kept as the source of the decision
+        self.assertTrue(all(u.startswith(("https://registry.", API)) for u in self.fake.calls))
+
+    def test_none_goes_to_the_queue_never_discarded(self):
+        out, e = self.run_check(self.mcp("ae.ovation"))
+        self.assertEqual(out, [])
+        self.assertEqual(e.queue[0]["reason"], "C4: sin relevancia demostrada")
+        self.assertEqual(e.queue[0]["candidate"]["id"], "mcp:ae.ovation/x")
+
+    def test_relevance_queue_top_ten(self):
+        cands = [self.npm(f"pkg-{i}", 100 * i) for i in range(1, 13)]
+        out, e = self.run_check(*cands)
+        self.assertEqual(out, [])
+        top = json.loads((self.root / "observatory" / "engine" / "relevance-queue.json").read_text())
+        self.assertEqual([i["id"] for i in top["items"]], [f"npm:pkg-{i}" for i in range(12, 2, -1)])
+        self.assertEqual(top["items"][0]["downloads"]["weekly"], 1200)
 
 
 class Promote(Base):
