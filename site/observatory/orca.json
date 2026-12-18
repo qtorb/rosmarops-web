@@ -208,6 +208,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-313-bot-files",
+      "version": "v1.4.313",
+      "date": "2026-12-17",
+      "category": "data_destination",
+      "before": {
+        "en": "Before Orca v1.4.313, the release notes did not list bots sending workspace files into chat apps.",
+        "es": "Antes de Orca v1.4.313, las notas de versión no recogían que los bots enviaran ficheros del espacio de trabajo a aplicaciones de chat.",
+        "ca": "Abans d'Orca v1.4.313, les notes de versió no recollien que els bots enviessin fitxers de l'espai de treball a aplicacions de xat."
+      },
+      "after": {
+        "en": "From Orca v1.4.313, bots can send workspace images and files into Telegram, Feishu/Lark and iMessage chats, according to the release notes.",
+        "es": "Desde Orca v1.4.313, los bots pueden enviar imágenes y ficheros del espacio de trabajo a chats de Telegram, Feishu/Lark e iMessage, según las notas de versión.",
+        "ca": "Des d'Orca v1.4.313, els bots poden enviar imatges i fitxers de l'espai de treball a xats de Telegram, Feishu/Lark i iMessage, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.313",
+        "official": true,
+        "accessed_at": "2026-12-18"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-18",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

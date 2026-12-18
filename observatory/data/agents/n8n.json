@@ -63,6 +63,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-n8n-3-7-2-deleted-credential",
+      "version": "3.7.2",
+      "date": "2026-12-17",
+      "category": "credentials",
+      "before": {
+        "en": "Before n8n 3.7.2, the release notes did not list who could reveal executions that used a deleted credential.",
+        "es": "Antes de n8n 3.7.2, las notas de versión no recogían quién podía mostrar ejecuciones que usaron una credencial borrada.",
+        "ca": "Abans de n8n 3.7.2, les notes de versió no recollien qui podia mostrar execucions que van fer servir una credencial esborrada."
+      },
+      "after": {
+        "en": "From n8n 3.7.2, users who can share credentials can reveal executions that used a deleted credential, according to the release notes.",
+        "es": "Desde n8n 3.7.2, los usuarios que pueden compartir credenciales pueden mostrar ejecuciones que usaron una credencial borrada, según las notas de versión.",
+        "ca": "Des de n8n 3.7.2, els usuaris que poden compartir credencials poden mostrar execucions que van fer servir una credencial esborrada, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.2",
+        "official": true,
+        "accessed_at": "2026-12-18"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-18",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

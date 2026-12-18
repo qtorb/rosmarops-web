@@ -322,6 +322,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-opencode-2-6-3-proxy-credentials",
+          "version": "v2.6.3",
+          "date": "2026-12-17",
+          "category": "credentials",
+          "before": {
+            "en": "Before OpenCode v2.6.3, the release notes did not list the web UI sending same-origin credentials for reverse-proxy authentication.",
+            "es": "Antes de OpenCode v2.6.3, las notas de versión no recogían que la interfaz web enviara credenciales del mismo origen para la autenticación con proxy inverso.",
+            "ca": "Abans d'OpenCode v2.6.3, les notes de versió no recollien que la interfície web enviés credencials del mateix origen per a l'autenticació amb servidor intermediari invers."
+          },
+          "after": {
+            "en": "From OpenCode v2.6.3, the web UI sends same-origin credentials so reverse-proxy authentication works, according to the release notes.",
+            "es": "Desde OpenCode v2.6.3, la interfaz web envía credenciales del mismo origen para que funcione la autenticación con proxy inverso, según las notas de versión.",
+            "ca": "Des d'OpenCode v2.6.3, la interfície web envia credencials del mateix origen perquè funcioni l'autenticació amb servidor intermediari invers, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/anomalyco/opencode/releases/tag/v2.6.3",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-18",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -4266,6 +4293,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-352-mcp-param-rules",
+          "version": "2.1.352",
+          "date": "2026-12-17",
+          "category": "permissions",
+          "before": {
+            "en": "Before Claude Code 2.1.352, the changelog did not list deny and ask rules for one parameter of an MCP tool in settings files.",
+            "es": "Antes de Claude Code 2.1.352, el registro de cambios no recogía reglas deny y ask para un parámetro de una herramienta MCP en los ficheros de ajustes.",
+            "ca": "Abans de Claude Code 2.1.352, el registre de canvis no recollia regles deny i ask per a un paràmetre d'una eina MCP als fitxers d'ajustos."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.352, settings files accept deny and ask rules for one MCP tool parameter, and a pluginRedirects managed setting moves users to a vetted plugin copy, according to the changelog.",
+            "es": "Desde Claude Code 2.1.352, los ficheros de ajustes aceptan reglas deny y ask para un parámetro de una herramienta MCP, y el ajuste gestionado pluginRedirects lleva a los usuarios a una copia revisada de un plugin, según el registro de cambios.",
+            "ca": "Des de Claude Code 2.1.352, els fitxers d'ajustos accepten regles deny i ask per a un paràmetre d'una eina MCP, i l'ajust gestionat pluginRedirects porta els usuaris a una còpia revisada d'un plugin, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-352",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-18",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5300,6 +5354,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-n8n-3-7-2-deleted-credential",
+          "version": "3.7.2",
+          "date": "2026-12-17",
+          "category": "credentials",
+          "before": {
+            "en": "Before n8n 3.7.2, the release notes did not list who could reveal executions that used a deleted credential.",
+            "es": "Antes de n8n 3.7.2, las notas de versión no recogían quién podía mostrar ejecuciones que usaron una credencial borrada.",
+            "ca": "Abans de n8n 3.7.2, les notes de versió no recollien qui podia mostrar execucions que van fer servir una credencial esborrada."
+          },
+          "after": {
+            "en": "From n8n 3.7.2, users who can share credentials can reveal executions that used a deleted credential, according to the release notes.",
+            "es": "Desde n8n 3.7.2, los usuarios que pueden compartir credenciales pueden mostrar ejecuciones que usaron una credencial borrada, según las notas de versión.",
+            "ca": "Des de n8n 3.7.2, els usuaris que poden compartir credencials poden mostrar execucions que van fer servir una credencial esborrada, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.2",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-18",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -6985,6 +7066,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-3-12-0-kmux-sessions",
+          "version": "3.12.0",
+          "date": "2026-12-17",
+          "category": "default_value",
+          "before": {
+            "en": "Before Kiro CLI 3.12.0, the changelog did not list kmux or sessions in a project reading and messaging each other.",
+            "es": "Antes de Kiro CLI 3.12.0, el registro de cambios no recogía kmux ni que las sesiones de un proyecto se leyeran y enviaran mensajes entre sí.",
+            "ca": "Abans de Kiro CLI 3.12.0, el registre de canvis no recollia kmux ni que les sessions d'un projecte es llegissin i s'enviessin missatges entre elles."
+          },
+          "after": {
+            "en": "From Kiro CLI 3.12.0, kmux runs several sessions in one saved project, and those sessions can read and message each other by default, according to the changelog.",
+            "es": "Desde Kiro CLI 3.12.0, kmux ejecuta varias sesiones en un proyecto guardado, y por defecto esas sesiones pueden leerse y enviarse mensajes entre sí, según el registro de cambios.",
+            "ca": "Des de Kiro CLI 3.12.0, kmux executa diverses sessions en un projecte desat, i per defecte aquestes sessions es poden llegir i enviar missatges entre elles, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/cli/",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-18",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7762,6 +7870,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-313-bot-files",
+          "version": "v1.4.313",
+          "date": "2026-12-17",
+          "category": "data_destination",
+          "before": {
+            "en": "Before Orca v1.4.313, the release notes did not list bots sending workspace files into chat apps.",
+            "es": "Antes de Orca v1.4.313, las notas de versión no recogían que los bots enviaran ficheros del espacio de trabajo a aplicaciones de chat.",
+            "ca": "Abans d'Orca v1.4.313, les notes de versió no recollien que els bots enviessin fitxers de l'espai de treball a aplicacions de xat."
+          },
+          "after": {
+            "en": "From Orca v1.4.313, bots can send workspace images and files into Telegram, Feishu/Lark and iMessage chats, according to the release notes.",
+            "es": "Desde Orca v1.4.313, los bots pueden enviar imágenes y ficheros del espacio de trabajo a chats de Telegram, Feishu/Lark e iMessage, según las notas de versión.",
+            "ca": "Des d'Orca v1.4.313, els bots poden enviar imatges i fitxers de l'espai de treball a xats de Telegram, Feishu/Lark i iMessage, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.313",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-18",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -8210,6 +8345,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-17",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-2-0-excluded-mcp",
+          "version": "1.2.0",
+          "date": "2026-12-17",
+          "category": "mcp",
+          "before": {
+            "en": "Before Qoder CLI 1.2.0, MCP servers the user had excluded could still start or connect when the CLI or its daemon started or reloaded, according to the changelog.",
+            "es": "Antes de Qoder CLI 1.2.0, los servidores MCP que el usuario había excluido aún podían arrancar o conectarse al iniciar o recargar la CLI o su daemon, según el registro de cambios.",
+            "ca": "Abans de Qoder CLI 1.2.0, els servidors MCP que l'usuari havia exclòs encara podien arrencar o connectar-se en iniciar o recarregar la CLI o el seu daemon, segons el registre de canvis."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.2.0, excluded MCP servers no longer start or connect when the CLI or its daemon starts or reloads, according to the changelog.",
+            "es": "Desde Qoder CLI 1.2.0, los servidores MCP excluidos ya no arrancan ni se conectan al iniciar o recargar la CLI o su daemon, según el registro de cambios.",
+            "ca": "Des de Qoder CLI 1.2.0, els servidors MCP exclosos ja no arrenquen ni es connecten en iniciar o recarregar la CLI o el seu daemon, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-18",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
