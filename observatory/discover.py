@@ -96,20 +96,23 @@ fetch = http_get  # replaced in tests
 
 # --------------------------------------------------------------------------------------------------------- sources
 
-def candidate(source, cid, name, url, date, kind, scope=None, note=None):
+def candidate(source, cid, name, url, date, kind, scope=None, note=None, packages=None):
     """One candidate, the fields of E1.2. kind is a value of observatory.v1 kinds, «advisory», «source», or None when
-    the source does not say it (the candidate then fails E2 C4 and goes to the queue)."""
+    the source does not say it (the candidate then fails E2 C4 and goes to the queue). packages: the package names the
+    source gives, used only to find the candidate in an advisory or an official page (E1.4)."""
     c = {"source": source, "id": cid, "name": name, "url": url, "date": date, "kind": kind}
     if scope:
         c["scope"] = scope
     if note:
         c["note"] = note
+    if packages:
+        c["packages"] = sorted(set(packages))
     return c
 
 
 def d1_mcp_registry(cfg, since):
-    """Servers of the official MCP registry updated since `since`, latest version only. The registry has no kind
-    for an agent: kind stays None."""
+    """Servers of the official MCP registry updated since `since`, latest version only. Every entry of the registry
+    is an MCP server, so its kind is mcp_server (E2 C4)."""
     base = cfg["url"]
     out, cursor = [], None
     for _ in range(D1_PAGES):
@@ -124,7 +127,8 @@ def d1_mcp_registry(cfg, since):
             if not name or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or meta.get("status") != "active":
                 continue
             url = f"{base}/{urllib.parse.quote(name, safe='')}/versions/latest"
-            out.append(candidate("D1", f"mcp:{name}", s.get("title") or name, url, date, None, note="mcp_server"))
+            pkgs = [x.get("identifier") for x in s.get("packages") or [] if isinstance(x, dict) and x.get("identifier")]
+            out.append(candidate("D1", f"mcp:{name}", s.get("title") or name, url, date, "mcp_server", packages=[name] + pkgs))
         cursor = (data.get("metadata") or {}).get("nextCursor")
         if not cursor:
             break
@@ -145,7 +149,9 @@ def d2_npm(cfg, since, keywords):
                 continue
             seen.add(name)
             url = f"https://registry.npmjs.org/{urllib.parse.quote(name, safe='@')}"  # the registry's own record of the package
-            out.append(candidate("D2", f"npm:{name}", name, url, date, None, note=f"keyword {kw}"))
+            # the package declares itself an MCP server with the keyword mcp-server; any other kind is not in the source
+            kind = "mcp_server" if "mcp-server" in (p.get("keywords") or []) else None
+            out.append(candidate("D2", f"npm:{name}", name, url, date, kind, note=f"keyword {kw}", packages=[name]))
     return out
 
 
@@ -187,6 +193,24 @@ class Links(html.parser.HTMLParser):
             for k, v in attrs:
                 if k == "href" and v:
                     self.hrefs.append(v)
+
+
+OFFICIAL_TEXTS = []  # the official pages D5 read today, for the order of E1.4
+
+
+def mentioned(name, text):
+    """name appears in text as a whole package name, not inside a longer one."""
+    return re.search(r"(?<![\w@/.-])" + re.escape(name) + r"(?![\w/-])", text) is not None
+
+
+def tier(c, advisories, pages):
+    """E1.4: 0 with an advisory of a public registry, 1 cited by an official page of an agent with a file, 2 the rest."""
+    names = c.get("packages") or []
+    if c["source"] == "D4" or any(mentioned(n, advisories) for n in names):
+        return 0
+    if c["source"] == "D5" or any(mentioned(n, t) for n in names for t in pages):
+        return 1
+    return 2
 
 
 def known_urls(agent_files, sources):
@@ -244,12 +268,14 @@ def d5_official_pages(agent_files, prefixes, known, day):
     start = (day.toordinal() * D5_PAGES_PER_DAY) % len(pages)
     turn = [pages[(start + i) % len(pages)] for i in range(min(D5_PAGES_PER_DAY, len(pages)))]
     out, seen, failed = [], set(), 0
+    texts = OFFICIAL_TEXTS
     for aid, page in turn:
         try:
             body = fetch(page, prefixes[aid])
         except Exception:  # noqa: BLE001 - one page that does not open does not stop discovery
             failed += 1
             continue
+        texts.append(body)
         p = Links()
         p.feed(body)
         for h in p.hrefs:
@@ -269,10 +295,11 @@ def previous_day(out_dir, today):
     return days[-1] if days else (today - datetime.timedelta(days=1)).isoformat()
 
 
-def sort_key(c):
-    """Most recent first; candidates without a date last; then by source and id, so the order is always the same."""
+def sort_key(c, advisories="", pages=()):
+    """E1.4: by tier, then most recent first, candidates without a date last; then by source and id, so the order is
+    always the same."""
     day = -datetime.date.fromisoformat(c["date"]).toordinal() if c["date"] else 0
-    return (c["date"] is None, day, c["source"], c["id"])
+    return (tier(c, advisories, pages), c["date"] is None, day, c["source"], c["id"])
 
 
 def discover(today=None, out_dir=OUT_DIR, settings=None, sources=None, agent_files=None, raw=None):
@@ -285,6 +312,7 @@ def discover(today=None, out_dir=OUT_DIR, settings=None, sources=None, agent_fil
         rf = RAW_DIR / f"{today.isoformat()}.json"
         raw = load_json(rf) if rf.exists() else None
     since = previous_day(out_dir, today)
+    OFFICIAL_TEXTS.clear()
     cfg, prefixes = settings["sources"], settings["official_prefixes"]
     report, cands = {}, []
 
@@ -309,8 +337,12 @@ def discover(today=None, out_dir=OUT_DIR, settings=None, sources=None, agent_fil
     run("D4", lambda: d4_advisories(raw, sources) if raw is not None else (_ for _ in ()).throw(OSError("no raw file for today")))
     run("D5", lambda: d5_official_pages(agent_files, prefixes, known_urls(agent_files, sources), today))
 
+    methods = {s["id"]: s["method"] for s in sources}
+    advisories = "\n".join(e.get("text") or "" for s in (raw or {}).get("sources") or []
+                           if methods.get(s.get("id")) in ADVISORY_SOURCES for e in s.get("new") or [])
+    pages = list(OFFICIAL_TEXTS)
     unique, ids = [], set()
-    for c in sorted(cands, key=sort_key):
+    for c in sorted(cands, key=lambda c: sort_key(c, advisories, pages)):
         if c["id"] not in ids:
             ids.add(c["id"])
             unique.append(c)

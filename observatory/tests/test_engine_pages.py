@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PAGE = {"en": "observatory/obs-demo/index.html", "es": "es/observatorio/obs-demo/index.html", "ca": "ca/observatori/obs-demo/index.html"}
 INDEX = {"en": "observatory/index.html", "es": "es/observatorio/index.html", "ca": "ca/observatori/index.html"}
 SRC = "https://registry.npmjs.org/obs-demo"
+SRC_MIN = "https://registry.npmjs.org/obs-min"
 
 
 class ObservationPages(unittest.TestCase):
@@ -25,11 +26,20 @@ class ObservationPages(unittest.TestCase):
         demo = json.loads((agents / "n8n.json").read_text(encoding="utf-8"))
         demo["agent"].update({"id": "obs-demo", "name": "Obs Demo", "status": "observation"})
         (agents / "obs-demo.json").write_text(json.dumps(demo, ensure_ascii=False, indent=2), encoding="utf-8")
+        # v1.18: what the engine writes from a registry: no platforms, no local footprint, no other fact
+        src = {"url": SRC_MIN, "official": True, "accessed_at": "2026-12-18"}
+        ver = {"by": "writer", "at": "2026-12-18", "how": "official_doc"}
+        minimal = {"schema_version": 1, "versions": [], "changes": [], "ratings": [], "agent": {
+            "id": "obs-min", "name": "Obs Min", "vendor": "Min Co", "kinds": ["mcp_server"], "status": "observation",
+            "rosmarops": {"status": "not_supported"}, "reviewed_at": "2026-12-18",
+            "sources": [{"field": f, "source": src, "verified": ver} for f in ("name", "vendor", "kinds")]}}
+        (agents / "obs-min.json").write_text(json.dumps(minimal, indent=2), encoding="utf-8")
         st = {"since": "2026-12-18", "source": SRC, "name": "Obs Demo", "streak": 3, "last": "2026-12-21"}
         if off_web:
             st["off_web"] = "2027-02-16"
         (root / "observatory" / "engine").mkdir(parents=True)
-        (root / "observatory" / "engine" / "state.json").write_text(json.dumps({"observation": {"obs-demo": st}, "down": {}}))
+        st_min = {"since": "2026-12-18", "source": SRC_MIN, "name": "Obs Min", "streak": 0, "last": None}
+        (root / "observatory" / "engine" / "state.json").write_text(json.dumps({"observation": {"obs-demo": st, "obs-min": st_min}, "down": {}}))
         out = root / "site"
         subprocess.run([sys.executable, str(ROOT / "observatory" / "build.py"), "--data", str(agents), "--out", str(out),
                         "--today", "2026-12-21"], check=True, capture_output=True, text=True)
@@ -51,6 +61,19 @@ class ObservationPages(unittest.TestCase):
             self.assertIn(f'href="{SRC}"', page, lang)
             self.assertIn(cats[lang]["agent.observation"].split("{date}")[0].replace("'", "&#x27;"), page, lang)
             self.assertIn('name="robots" content="noindex', page, lang)  # not published: no index, as every unlisted page
+
+    def test_no_source_yet_never_a_guess(self):
+        cats = {l: json.loads((ROOT / f"observatory/i18n/{l}.json").read_text(encoding="utf-8")) for l in PAGE}
+        for lang, rel in PAGE.items():
+            page = (self.out / rel.replace("obs-demo", "obs-min")).read_text(encoding="utf-8")
+            line = page.split("data-observation-fields>")[1].split("</p>")[0]
+            none = cats[lang]["agent.no_source_yet"]
+            self.assertEqual(line.count(none), 2, (lang, line))
+            self.assertIn(cats[lang]["kind.mcp_server"], page, lang)
+            self.assertNotIn("operatingSystem", page, lang)  # JSON-LD: no platforms, nothing said
+        self.assertIn("operatingSystem", (self.out / PAGE["es"]).read_text(encoding="utf-8"))
+        demo = (self.out / PAGE["es"]).read_text(encoding="utf-8").split("data-observation-fields>")[1].split("</p>")[0]
+        self.assertNotIn(cats["es"]["agent.no_source_yet"], demo)  # n8n's copy has both, with their values
 
     def test_counted_nowhere_else(self):
         for lang, rel in INDEX.items():
