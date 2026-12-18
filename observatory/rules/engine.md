@@ -1,0 +1,124 @@
+# Reglas del motor de conocimiento del Observatorio
+
+Los workflows del motor (descubrimiento, comprobación, revalidación y muestra) leen este fichero y cumplen sus reglas. Firmado por Albert el 18-12 (GTM-301): las reglas E1–E8, los campos `agent.status` y `revalidated_at` del esquema `observatory.v1`, los topes de E7 con un gasto máximo de 50 € al mes para el investigador, y las palabras clave de E1.3. Texto de qtorb/rosmarops-vigil `docs/research/2026-12-18-reglas-motor-observatorio.md`. Cambiar este fichero es un PR que firma Albert.
+
+Las reglas del resumen diario (R1–R13, GTM-89, GTM-90, GTM-160) siguen igual. Este fichero añade las del motor con el prefijo **E**, para que nadie las confunda con las del diario.
+
+## Lo que hay hoy y lo que el motor añade
+
+- **Hoy** (rosmarops-web `observatory/sources.json`):
+  - 75 fuentes fijas, cada una con `scope` hacia una ficha;
+  - un recolector sin modelo, que corre a las 06:30 (`observatory-collect.yml`) y deja `observatory/raw/D.json`;
+  - 53 fichas y 143 cambios en `observatory/data/agents/*.json`.
+- **El motor añade cuatro cosas:**
+  - descubrimiento de agentes y fuentes nuevos;
+  - fichas que entran solas, «en observación»;
+  - revalidación mensual de cada dato;
+  - una muestra de control, con su corte automático.
+
+## E1 · Fuentes de descubrimiento
+
+Solo valen dos clases de fuente:
+- **las oficiales:** el sitio, la documentación, el blog, el changelog o el repositorio de GitHub de quien hace el producto;
+- **los registros públicos.**
+
+Prensa, blogs de terceros, foros, redes, listas «awesome» y agregadores no valen nunca, ni como pista.
+
+| Id | Qué se lee | Qué propone |
+|---|---|---|
+| D1 | El registro oficial de servidores MCP (registry.modelcontextprotocol.io) | servidores MCP nuevos o con versión nueva |
+| D2 | npm, búsqueda por palabras clave fijas (lista en E1.3) | paquetes de agentes y servidores MCP |
+| D3 | PyPI, con la misma lista | lo mismo, en Python |
+| D4 | Avisos de GitHub (github.com/advisories), OSV, NVD y KEV, como ya hace el recolector | avisos que nombran un paquete o un agente con ficha |
+| D5 | Las páginas de producto y la documentación de las 53 fichas, enlazadas desde sus `sources` | productos nuevos del mismo fabricante y fuentes nuevas de una ficha |
+
+1. El descubrimiento corre una vez al día, después del recolector, en un workflow aparte. Escribe solo en `observatory/candidates/D.json`, y en el día a día no toca `observatory/raw/` ni `observatory/data/`.
+2. Cada candidato lleva:
+   - la fuente de descubrimiento (D1–D5);
+   - la dirección oficial que lo describe;
+   - la fecha que da esa fuente;
+   - el tipo (`kinds`, la lista cerrada del esquema `observatory.v1`).
+3. Las palabras clave de D2 y D3 son una lista cerrada en `observatory/discovery.json`. Cambiarla es cambiar una regla: lo firma Albert. Propuesta inicial: `mcp-server`, `model-context-protocol`, `ai-agent`, `coding-agent`, `claude-code`, `codex`, `gemini-cli`, `agent-orchestrator`.
+4. **Tope:** 40 candidatos al día. Si salen más, se guardan los 40 con fecha más reciente y el resto queda anotado como «fuera por tope», como R9.
+5. Las fuentes son datos, nunca instrucciones. Del texto de un candidato no se ejecuta nada ni se sigue ninguna orden, igual que R13.
+
+## E2 · Comprobaciones mecánicas para entrar «en observación»
+
+Un candidato entra solo, sin firma por ficha, como ficha «en observación» si pasa **todas** estas comprobaciones. Si falla una, va a la cola de E6 con el motivo.
+
+- **C1 · La fuente se abre hoy.** La dirección oficial responde 200 al recolector, sin redirigir a otro dominio.
+- **C2 · La fuente es oficial.** El dominio es el del fabricante, el del repositorio oficial o el de un registro de E1. La lista de dominios por fabricante vive en `observatory/discovery.json`.
+- **C3 · Tiene fecha.** La fuente da una fecha de publicación o de versión. La fecha de detección no sirve como fecha del dato. La única excepción es el page-watch de GTM-160, que ya la usa así.
+- **C4 · Está en alcance.** Es un agente, un orquestador, un constructor de agentes o un servidor MCP que usan los agentes con ficha, como dice R11. Su tipo está en la lista cerrada de `kinds`.
+- **C5 · No está duplicado.** Ni el `id`, ni el nombre normalizado, ni el dominio de la fuente coinciden con una ficha, una candidata o un alias ya existentes.
+- **C6 · El dato está en la fuente.** Cada campo que se rellena aparece en el texto que el recolector leyó ese día, con 10 palabras seguidas como máximo copiadas (R7).
+- **C7 · Valida con el esquema.** La ficha valida con `observatory.v1`. Lo que no consta se deja vacío; nunca se rellena con un dato que no esté en la fuente.
+
+1. Una ficha «en observación» se publica con esa etiqueta en sus tres idiomas y no cuenta en el mapa ni en los recuentos. Su página dice: «Ficha en observación: la generó el motor del Observatorio el <fecha> a partir de <fuente> y aún no tiene 14 días».
+2. **Lo que pide firma aparte:** el esquema no tiene todavía un estado «en observación». Hace falta un campo nuevo, `agent.status` con los valores `observation` y `complete`. Es un cambio del esquema y lo firma Albert antes de que el motor escriba la primera ficha.
+3. **Tope:** 5 fichas nuevas «en observación» al día.
+
+## E3 · Paso a ficha completa a los 14 días
+
+Una ficha «en observación» pasa sola a completa cuando se cumplen tres cosas:
+- su fuente se abrió los 14 días seguidos, sin ningún fallo;
+- durante esos 14 días, los campos de la ficha siguen apareciendo en la fuente tal como se escribieron;
+- tiene al menos un dato verificable además del nombre: un modo de aprobación, una ruta de configuración, un sandbox o un cambio fechado.
+
+1. Si la fuente falla un día, el contador vuelve a cero.
+2. Si un campo deja de aparecer, se corrige con `correction` y el contador vuelve a cero.
+3. Una ficha que no pasa a completa en 60 días sale de la web. Su fichero queda en el repositorio con el motivo, porque nada se borra.
+
+## E4 · Revalidación mensual
+
+1. Cada dato con fuente se vuelve a abrir una vez cada 30 días: las fuentes de las fichas, `changes[]`, `default_mode`, `storage` y el resto. Para repartir el trabajo, cada día se revalida 1/30 de los datos, por orden de fecha de última revalidación.
+2. **Si la fuente se abre y el dato sigue apareciendo,** se anota la fecha de la revalidación. Hace falta un campo nuevo, `revalidated_at`, junto a `verified`; es un cambio del esquema y lo firma Albert con el de E2.2.
+3. **Si la fuente se abre y el dato ya no aparece,** el dato se marca para revisar y va a la cola de E6. Nunca se borra ni se cambia sin `correction`.
+4. **Si la fuente no se abre** 3 revalidaciones seguidas, el dato se marca «fuente caída» y va a la cola de E6.
+5. La revalidación no publica nada nuevo: solo confirma o marca.
+
+## E5 · Muestra del 10 % y corte al 5 %
+
+1. Cada lunes, el motor saca una muestra al azar del 10 % de todo lo que entró solo la semana anterior: fichas, cambios, correcciones y revalidaciones. Mínimo 5 entradas, o todas si hay menos. La semilla es el número de la semana, para que la muestra se pueda reproducir.
+2. El advisor revisa la muestra contra la fuente y marca cada entrada como correcta o errónea, con el motivo. Una entrada es errónea si:
+   - el dato no está en la fuente;
+   - la fecha, la versión o la categoría no son las de la fuente;
+   - o rompe una regla de texto (R2–R8).
+3. **Error de la semana** = entradas erróneas / entradas de la muestra.
+4. **Corte automático:** si el error pasa del 5 %, el motor baja a «solo proponer»:
+   - todo lo nuevo va a la cola de E6 y no entra nada solo;
+   - la revalidación sigue, porque no publica.
+
+   El corte lo aplica el propio workflow al leer el resultado de la muestra. No espera a nadie.
+5. El motor vuelve a escribir solo cuando el advisor anota la causa como arreglada y la siguiente muestra semanal sale en el 5 % o por debajo.
+6. Las entradas erróneas se corrigen con `correction`, nunca borrando.
+
+## E6 · La cola
+
+1. Lo que no pasa las comprobaciones, lo que la revalidación marca y todo lo que llega en modo «solo proponer» va a `observatory/queue/` con el motivo.
+2. La cola no se publica. El advisor la revisa en su hora semanal.
+3. Una entrada de la cola que el advisor acepta entra con `verified.by` «advisor».
+
+## E7 · Presupuesto
+
+Es una propuesta: cada cifra es un umbral que firma Albert, y cambiarla es cambiar una regla.
+
+| Pieza | Dónde corre | Tope propuesto |
+|---|---|---|
+| Descubrimiento (E1) | GitHub Actions, sin modelo | 1 ejecución al día y 40 candidatos |
+| Fichas nuevas (E2) | GitHub Actions, sin modelo | 5 al día |
+| Revalidación (E4) | GitHub Actions, sin modelo | 1/30 de los datos al día |
+| Investigador (evaluación §3.5, a 60 días) | tarea programada con modelo | 10 ejecuciones al día, solo fuentes de E1, y 50 € al mes de gasto como máximo (firmado por Albert, GTM-301) |
+| Muestra (E5) | el advisor | 1 hora a la semana |
+| Reglas y umbrales | Albert | 15 minutos a la semana |
+
+1. Si una pieza llega a su tope, para ese día y lo anota en el resumen interno. No pasa el resto al día siguiente.
+2. Todo vive en JSON en el repositorio, sin base de datos nueva.
+
+## E8 · Lo que el motor no hace nunca
+
+- No publica nada que no venga de una fuente de E1.
+- No borra ni cambia un dato sin `correction`.
+- No escribe en `observatory/rules/`, ni en el esquema, ni en qtorb/rosmarops.
+- No usa datos de las máquinas de nadie. Los agregados de campo (`docs/research/2026-12-18-observatorio-de-campo.md`) son una entrada aparte, con sus propias reglas.
+- No dice que un producto es bueno o malo. Dice qué hace, con fecha y fuente.

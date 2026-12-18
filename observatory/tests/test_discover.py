@@ -1,0 +1,157 @@
+"""Tests for observatory/discover.py (rule E1 of observatory/rules/engine.md), with no network: fetch is replaced."""
+
+import datetime
+import json
+import sys
+import tempfile
+import unittest
+import urllib.parse
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import discover  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+DAY = datetime.date(2026, 12, 18)
+MCP = "https://registry.modelcontextprotocol.io/v0/servers"
+NPM = "https://registry.npmjs.org/-/v1/search"
+
+
+def settings(**caps):
+    s = json.loads((ROOT / "observatory" / "discovery.json").read_text(encoding="utf-8"))
+    s["caps"].update(caps)
+    s["official_prefixes"] = {"demo": ["https://demo.example/"]}
+    return s
+
+
+SOURCES = [{"id": "F14", "method": "osv-csv", "public_url": "https://osv.dev/list", "name": "OSV"},
+           {"id": "F15", "method": "nvd", "public_url": "https://nvd.nist.gov/", "name": "NVD"},
+           {"id": "F1", "method": "changelog-web", "public_url": "https://demo.example/changelog", "name": "Demo"}]
+AGENT = {"agent": {"id": "demo"}, "sources": [{"source": {"url": "https://demo.example/docs", "official": True}}]}
+RAW = {"sources": [
+    {"id": "F14", "opened": True, "new": [{"date": "2026-12-17", "text": "MAL-2026-1 bad-pkg: Malicious code"}]},
+    {"id": "F15", "opened": True, "new": [{"date": "2026-12-16", "text": "CVE-2026-2 [MCP]: something"}]},
+    {"id": "F1", "opened": True, "new": [{"date": "2026-12-17", "text": "not an advisory source"}]},
+]}
+
+
+def server(name, day, status="active"):
+    return {"server": {"name": name, "title": name.upper()},
+            "_meta": {"io.modelcontextprotocol.registry/official": {"status": status, "publishedAt": f"{day}T05:00:00Z"}}}
+
+
+class Fake:
+    def __init__(self, pages=None, fail=()):
+        self.pages, self.fail, self.calls = pages or {}, set(fail), []
+
+    def __call__(self, url, prefixes):
+        self.calls.append(url)
+        if not discover.allowed(url, prefixes):
+            raise discover.Refused(url)
+        base = url.split("?")[0]
+        if base in self.fail:
+            raise OSError("down")
+        if base == MCP:
+            q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+            if "cursor" in q:
+                return json.dumps({"servers": [server("io.x/second", "2026-12-17")], "metadata": {}})
+            return json.dumps({"servers": [server("io.x/first", "2026-12-18"), server("io.x/old", "2026-12-18", "deleted")],
+                               "metadata": {"nextCursor": "c1"}})
+        if base == NPM:
+            kw = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["text"][0]
+            return json.dumps({"objects": [
+                {"package": {"name": "agent-a", "date": "2026-12-17T10:00:00Z"}},
+                {"package": {"name": "too-old", "date": "2026-11-01T10:00:00Z"}},
+                {"package": {"name": f"only-{kw.split(':')[1]}", "date": "2026-12-18T01:00:00Z"}}]})
+        if url in self.pages:
+            return self.pages[url]
+        raise OSError(f"no page {url}")
+
+
+class Discover(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.out = Path(self.tmp.name)
+        page = ('<a href="/docs/permissions">p</a><a href="/blog/launch">b</a><a href="https://other.example/changelog">o</a>'
+                '<a href="/changelog#top">known</a><a href="/docs/sandbox">s</a>')
+        self.fake = Fake(pages={"https://demo.example/docs": page})
+        self.orig = discover.fetch
+        discover.fetch = self.fake
+        self.addCleanup(lambda: setattr(discover, "fetch", self.orig))
+
+    def run_it(self, **kw):
+        args = dict(today=DAY, out_dir=self.out, settings=settings(), sources=SOURCES, agent_files=[AGENT], raw=RAW)
+        args.update(kw)
+        return discover.discover(**args)
+
+    def ids(self, r, source=None):
+        return [c["id"] for c in r["candidates"] if source in (None, c["source"])]
+
+    def test_each_source(self):
+        r = self.run_it()
+        self.assertEqual(self.ids(r, "D1"), ["mcp:io.x/first", "mcp:io.x/second"])  # the deleted one is left out
+        self.assertIn("npm:agent-a", self.ids(r, "D2"))
+        self.assertNotIn("npm:too-old", self.ids(r, "D2"))
+        self.assertEqual(sorted(self.ids(r, "D4")), ["advisory:CVE-2026-2", "advisory:MAL-2026-1"])
+        self.assertEqual(sorted(self.ids(r, "D5")), ["source:https://demo.example/docs/permissions",
+                                                     "source:https://demo.example/docs/sandbox"])
+        self.assertEqual(r["sources"]["D3"]["opened"], False)
+        self.assertTrue(r["sources"]["D3"]["reason"].startswith("paused"))
+
+    def test_fields_of_e1_2(self):
+        r = self.run_it()
+        for c in r["candidates"]:
+            self.assertTrue({"source", "id", "name", "url", "date", "kind"} <= set(c), c)
+            self.assertTrue(c["url"].startswith("https://"), c)
+        adv = {c["id"]: c for c in r["candidates"] if c["source"] == "D4"}
+        self.assertEqual(adv["advisory:CVE-2026-2"]["url"], "https://nvd.nist.gov/vuln/detail/CVE-2026-2")
+        self.assertEqual(adv["advisory:MAL-2026-1"]["url"], "https://osv.dev/vulnerability/MAL-2026-1")
+        self.assertTrue(all(c["date"] is None for c in r["candidates"] if c["source"] == "D5"))
+
+    def test_cap_and_order(self):
+        r = self.run_it(settings=settings(candidates_per_day=3))
+        self.assertEqual(len(r["candidates"]), 3)
+        dates = [c["date"] for c in r["candidates"]]
+        self.assertEqual(dates, sorted(dates, reverse=True))
+        self.assertTrue(r["over_cap"])
+        self.assertTrue(all(o["reason"] == "fuera por tope" for o in r["over_cap"]))
+        self.assertEqual(self.run_it(settings=settings(candidates_per_day=3)), r)  # deterministic
+
+    def test_no_host_outside_the_settings(self):
+        self.run_it()
+        allowed = [MCP, NPM, "https://demo.example/"]
+        for url in self.fake.calls:
+            self.assertTrue(any(url.startswith(p) for p in allowed), url)
+        with self.assertRaises(discover.Refused):
+            discover.http_get("https://evil.example/", ["https://demo.example/"])
+        with self.assertRaises(discover.Refused):
+            discover.http_get("http://demo.example/", ["https://demo.example/"])
+
+    def test_a_failing_source_does_not_stop_the_others(self):
+        self.fake.fail.add(MCP)
+        r = self.run_it()
+        self.assertFalse(r["sources"]["D1"]["opened"])
+        self.assertTrue(self.ids(r, "D2"))
+        r = self.run_it(raw={})
+        self.assertEqual(self.ids(r, "D4"), [])
+
+    def test_since_is_the_previous_file(self):
+        (self.out / "2026-12-15.json").write_text("{}")
+        (self.out / "2026-12-18.json").write_text("{}")
+        self.assertEqual(self.run_it()["since"], "2026-12-15")
+        self.assertEqual(discover.previous_day(Path(self.tmp.name) / "none", DAY), "2026-12-17")
+
+    def test_settings_file(self):
+        s = json.loads((ROOT / "observatory" / "discovery.json").read_text(encoding="utf-8"))
+        self.assertEqual(s["keywords"], ["mcp-server", "model-context-protocol", "ai-agent", "coding-agent", "claude-code",
+                                         "codex", "gemini-cli", "agent-orchestrator"])  # E1.3, signed
+        self.assertEqual(s["caps"], {"candidates_per_day": 40, "observation_per_day": 5, "revalidation_share": 30})
+        agents = {p.stem for p in (ROOT / "observatory" / "data" / "agents").glob("*.json")}
+        self.assertEqual(set(s["official_prefixes"]), agents)
+        for prefixes in s["official_prefixes"].values():
+            self.assertTrue(all(p.startswith("https://") and p.endswith("/") for p in prefixes))
+
+
+if __name__ == "__main__":
+    unittest.main()
