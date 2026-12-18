@@ -1,0 +1,323 @@
+"""Tests for observatory/engine.py (rules E2-E5 of observatory/rules/engine.md), with no network: fetch is replaced."""
+
+import copy
+import datetime
+import json
+import math
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import engine  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[2]
+DAY = datetime.date(2026, 12, 18)
+GOOD = {"source": "D2", "id": "npm:new-agent", "name": "New Agent", "url": "https://registry.npmjs.org/new-agent",
+        "date": "2026-12-17", "kind": "cli", "vendor": "New Co", "platforms": ["linux"], "local_footprint": "yes"}
+
+
+class Fake:
+    def __init__(self, pages=None, fail=()):
+        self.pages, self.fail, self.calls = pages or {}, set(fail), []
+
+    def __call__(self, url, prefixes):
+        self.calls.append(url)
+        if url in self.fail:
+            raise OSError("down")
+        return self.pages.get(url, "")
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.agents = self.root / "observatory" / "data" / "agents"
+        self.agents.mkdir(parents=True)
+        shutil.copy(ROOT / "observatory" / "data" / "agents" / "n8n.json", self.agents)
+        self.fake = Fake()
+        orig = engine.fetch
+        engine.fetch = self.fake
+        self.addCleanup(lambda: setattr(engine, "fetch", orig))
+
+    def eng(self, day=DAY):
+        return engine.Engine(day, root=self.root)
+
+    def candidates(self, *cands, day=DAY):
+        p = self.root / "observatory" / "candidates" / f"{day.isoformat()}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"date": day.isoformat(), "candidates": list(cands)}))
+
+    def sample_file(self, week, verdicts, cause_fixed=None):
+        p = self.root / "observatory" / "engine" / "sample" / f"{week}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"week": week, "cause_fixed": cause_fixed, "items": [{"verdict": v} for v in verdicts]}))
+
+
+class Check(Base):
+    def run_check(self, *cands):
+        self.candidates(*cands)
+        e = self.eng()
+        out = e.check()
+        e.write()
+        return out, e
+
+    def test_as_written_a_registry_candidate_goes_to_the_queue(self):
+        c = {"source": "D1", "id": "mcp:io.x/a", "name": "A", "url": "https://registry.modelcontextprotocol.io/v0/servers/a",
+             "date": "2026-12-18", "kind": None}
+        out, e = self.run_check(c)
+        self.assertEqual(out, [])
+        reason = e.queue[0]["reason"]
+        self.assertIn("C4:", reason)
+        self.assertIn("C7:", reason)
+        self.assertEqual(self.fake.calls, [])  # offline checks failed: the source is not opened
+        self.assertEqual(sorted(p.name for p in self.agents.iterdir()), ["n8n.json"])
+
+    def test_a_candidate_that_passes_enters_in_observation(self):
+        self.fake.pages[GOOD["url"]] = '{"name": "New Agent"}'
+        out, e = self.run_check(GOOD)
+        self.assertEqual(out, ["new-agent"])
+        data = json.loads((self.agents / "new-agent.json").read_text())
+        self.assertEqual(data["agent"]["status"], "observation")
+        self.assertEqual(list(engine.validator().iter_errors(data)), [])
+        st = json.loads((self.root / "observatory" / "engine" / "state.json").read_text())
+        self.assertEqual(st["observation"]["new-agent"]["source"], GOOD["url"])
+        log = json.loads((self.root / "observatory" / "engine" / "log" / "2026-12-18.json").read_text())
+        self.assertEqual(log["entries"][0]["kind"], "observation_created")
+
+    def test_each_check_fails_alone(self):
+        cases = {
+            "C2": {**GOOD, "url": "https://blog.example/new-agent"},
+            "C3": {**GOOD, "date": None},
+            "C4": {**GOOD, "kind": "advisory"},
+            "C5": {**GOOD, "name": "n8n"},
+            "C7": {**GOOD, "local_footprint": None},
+        }
+        for code, c in cases.items():
+            with self.subTest(code):
+                self.fake.pages[c["url"]] = c["name"]
+                out, e = self.run_check(c)
+                self.assertEqual(out, [])
+                self.assertIn(code + ":", e.queue[0]["reason"])
+        self.fake.fail.add(GOOD["url"])
+        out, e = self.run_check(GOOD)
+        self.assertTrue(e.queue[0]["reason"].startswith("C1:"))
+        self.fake.fail.clear()
+        self.fake.pages[GOOD["url"]] = "something else"
+        out, e = self.run_check(GOOD)
+        self.assertTrue(e.queue[0]["reason"].startswith("C6:"))
+
+    def test_at_most_five_a_day(self):
+        cands = []
+        for i in range(7):
+            c = {**GOOD, "id": f"npm:a{i}", "name": f"Agent {i}", "url": f"https://registry.npmjs.org/a{i}"}
+            self.fake.pages[c["url"]] = c["name"]
+            cands.append(c)
+        out, e = self.run_check(*cands)
+        self.assertEqual(len(out), 5)
+        self.assertEqual([q["reason"] for q in e.queue], ["E2.3: over the cap of the day"] * 2)
+
+    def test_mode_propose_lets_nothing_in(self):
+        self.sample_file("2026-W50", ["error"] * 5)
+        self.fake.pages[GOOD["url"]] = GOOD["name"]
+        out, e = self.run_check(GOOD)
+        self.assertEqual(out, [])
+        self.assertIn("mode propose", e.queue[0]["reason"])
+
+    def test_no_candidates_file(self):
+        e = self.eng()
+        self.assertEqual(e.check(), [])
+        self.assertEqual(e.queue[0]["reason"], "no candidates file for the day")
+
+
+class Promote(Base):
+    def enter(self, facts=True):
+        self.fake.pages[GOOD["url"]] = GOOD["name"]
+        self.candidates(GOOD)
+        e = self.eng()
+        e.check()
+        e.write()
+        if facts:
+            p = self.agents / "new-agent.json"
+            d = json.loads(p.read_text())
+            d["changes"] = copy.deepcopy(json.loads((self.agents / "n8n.json").read_text())["changes"][:1])  # a dated fact
+            p.write_text(json.dumps(d, indent=2))
+
+    def days(self, n, start=DAY):
+        out = []
+        for i in range(1, n + 1):
+            e = self.eng(start + datetime.timedelta(days=i))
+            out.append(e.promote())
+            e.write()
+        return out
+
+    def status(self):
+        return json.loads((self.agents / "new-agent.json").read_text())["agent"]["status"]
+
+    def test_fourteen_days_in_a_row(self):
+        self.enter()
+        res = self.days(13)
+        self.assertEqual(self.status(), "observation")
+        self.assertTrue(all(r == [] for r in res))
+        self.assertEqual(self.days(1, DAY + datetime.timedelta(days=13)), [["new-agent"]])
+        self.assertEqual(self.status(), "complete")
+
+    def test_a_failing_day_starts_again(self):
+        self.enter()
+        self.days(10)
+        self.fake.fail.add(GOOD["url"])
+        self.days(1, DAY + datetime.timedelta(days=10))
+        self.fake.fail.clear()
+        self.days(13, DAY + datetime.timedelta(days=11))
+        self.assertEqual(self.status(), "observation")
+        self.days(1, DAY + datetime.timedelta(days=24))
+        self.assertEqual(self.status(), "complete")
+
+    def test_no_fact_beyond_the_name(self):
+        self.enter(facts=False)
+        self.days(14)
+        self.assertEqual(self.status(), "observation")
+
+    def test_off_the_web_after_sixty_days(self):
+        self.enter(facts=False)
+        e = self.eng(DAY + datetime.timedelta(days=60))
+        e.promote()
+        e.write()
+        st = json.loads((self.root / "observatory" / "engine" / "state.json").read_text())
+        self.assertTrue(st["observation"]["new-agent"]["off_web"])
+        self.assertTrue((self.agents / "new-agent.json").exists())  # never deleted
+
+
+class Revalidate(Base):
+    def test_a_thirtieth_a_day_and_nothing_else_changes(self):
+        before = json.loads((self.agents / "n8n.json").read_text())
+        points = engine.sourced(before)
+        for _, src, version in points:
+            self.fake.pages[src["url"]] = "page " + (version or "")
+        e = self.eng()
+        done = e.revalidate()
+        e.write()
+        self.assertEqual(len(done), math.ceil(len(points) / 30))
+        after = json.loads((self.agents / "n8n.json").read_text())
+        for p, src, _ in engine.sourced(after):
+            src.pop("revalidated_at", None)
+        self.assertEqual(after, before)
+        self.assertEqual((self.agents / "n8n.json").read_text().splitlines()[1][:2], "  ")  # same indentation
+
+    def test_oldest_first_round_the_whole_month(self):
+        data = json.loads((self.agents / "n8n.json").read_text())
+        for _, src, version in engine.sourced(data):
+            self.fake.pages[src["url"]] = version or "x"
+        n = len(engine.sourced(data))
+        for i in range(30):
+            e = self.eng(DAY + datetime.timedelta(days=i))
+            e.revalidate()
+            e.write()
+        data = json.loads((self.agents / "n8n.json").read_text())
+        self.assertEqual(sum(1 for _, s, _ in engine.sourced(data) if s.get("revalidated_at")), n)
+
+    def test_a_version_no_longer_there_goes_to_the_queue(self):
+        data = json.loads((self.agents / "n8n.json").read_text())
+        points = [p for p in engine.sourced(data) if p[2]]
+        self.assertTrue(points, "n8n.json has a change with a version")
+        for _, src, _ in engine.sourced(data):
+            self.fake.pages[src["url"]] = "no versions here"
+        e = engine.Engine(DAY, root=self.root, settings={**json.loads((ROOT / "observatory/discovery.json").read_text()),
+                                                          "caps": {"revalidation_share": 1, "observation_per_day": 5}})
+        e.revalidate()
+        self.assertTrue(any("is no longer in the source" in q["reason"] for q in e.queue))
+        self.assertTrue(engine.version_in("rust-v0.170.0", "released 0.170.0"))
+        self.assertFalse(engine.version_in("1.5.7", "1.5.8"))
+
+    def test_a_source_counts_once_a_day(self):
+        shutil.copy(ROOT / "observatory" / "data" / "agents" / "kanvas.json", self.agents)
+        (self.agents / "n8n.json").unlink()
+        data = json.loads((self.agents / "kanvas.json").read_text())
+        urls = [src["url"] for _, src, _ in engine.sourced(data)]
+        self.assertGreater(len(urls), len(set(urls)), "n8n.json has facts sharing a source")
+        for u in urls:
+            self.fake.fail.add(u)
+        settings = {**json.loads((ROOT / "observatory/discovery.json").read_text()), "caps": {"revalidation_share": 1, "observation_per_day": 5}}
+        e = engine.Engine(DAY, root=self.root, settings=settings)
+        e.revalidate()
+        self.assertEqual(e.queue, [])
+        self.assertEqual(set(e.state["down"].values()), {1})
+
+    def test_down_three_times(self):
+        data = json.loads((self.agents / "n8n.json").read_text())
+        for _, src, _ in engine.sourced(data):
+            self.fake.fail.add(src["url"])
+        settings = {**json.loads((ROOT / "observatory/discovery.json").read_text()), "caps": {"revalidation_share": 1, "observation_per_day": 5}}
+        queued = []
+        for i in range(4):
+            e = engine.Engine(DAY + datetime.timedelta(days=i), root=self.root, settings=settings)
+            e.revalidate()
+            e.write()
+            queued.append(sum("fuente caída" in q["reason"] for q in e.queue))
+        self.assertEqual(queued[:2], [0, 0])
+        self.assertGreater(queued[2], 0)
+        self.assertEqual(queued[3], 0)  # reported once, on the third time
+        self.assertEqual(json.loads((self.agents / "n8n.json").read_text()), data)
+
+
+class Sample(Base):
+    def log(self, day, n, root=None):
+        p = (root or self.root) / "observatory" / "engine" / "log" / f"{day.isoformat()}.json"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"entries": [{"kind": "revalidated", "file": "n8n.json", "ref": f"/x/{i}"} for i in range(n)]}))
+
+    def test_monday_ten_percent_at_least_five(self):
+        monday = datetime.date(2026, 12, 21)
+        self.log(datetime.date(2026, 12, 15), 60)
+        self.log(datetime.date(2026, 12, 20), 40)
+        self.log(monday, 99)  # this week: not in this sample
+        s = engine.sample(monday, self.root)
+        self.assertEqual(s["entries"], 100)
+        self.assertEqual(len(s["items"]), 10)
+        self.assertTrue(all(i["verdict"] is None for i in s["items"]))
+        again = engine.sample(monday, self.root)
+        self.assertEqual(again, s)
+        self.assertIsNone(engine.sample(datetime.date(2026, 12, 22), self.root))
+
+    def test_small_week_and_fixed_draw(self):
+        monday = datetime.date(2026, 12, 21)
+        self.log(datetime.date(2026, 12, 16), 3)
+        self.assertEqual(len(engine.sample(monday, self.root)["items"]), 3)
+        other = tempfile.TemporaryDirectory()
+        self.addCleanup(other.cleanup)
+        for r in (self.root, Path(other.name)):
+            self.log(datetime.date(2026, 12, 16), 80, root=r)
+        p = self.root / "observatory" / "engine" / "sample"
+        shutil.rmtree(p)
+        a = engine.sample(monday, self.root)
+        b = engine.sample(monday, Path(other.name))
+        self.assertEqual([i["ref"] for i in a["items"]], [i["ref"] for i in b["items"]])
+
+    def test_mode(self):
+        self.assertEqual(engine.current_mode(self.root), "auto")
+        self.sample_file("2026-W50", ["ok"] * 19 + ["error"])  # exactly 5 %
+        self.assertEqual(engine.current_mode(self.root), "auto")
+        self.sample_file("2026-W51", ["ok"] * 9 + ["error"])  # 10 %
+        self.assertEqual(engine.current_mode(self.root), "propose")
+        self.sample_file("2026-W52", ["ok"] * 10)
+        self.assertEqual(engine.current_mode(self.root), "propose")  # the cause is not marked as fixed
+        self.sample_file("2026-W51", ["ok"] * 9 + ["error"], cause_fixed=True)
+        self.assertEqual(engine.current_mode(self.root), "auto")
+        self.sample_file("2027-W01", ["ok", None])  # not reviewed yet: does not count
+        self.assertEqual(engine.current_mode(self.root), "auto")
+
+
+class Real(unittest.TestCase):
+    def test_every_file_has_sourced_facts_and_validates(self):
+        v = engine.validator()
+        for f in sorted((ROOT / "observatory" / "data" / "agents").glob("*.json")):
+            d = json.loads(f.read_text())
+            self.assertEqual(list(v.iter_errors(d)), [], f.name)
+            self.assertTrue(engine.sourced(d), f.name)
+
+
+if __name__ == "__main__":
+    unittest.main()

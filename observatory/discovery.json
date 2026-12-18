@@ -1,0 +1,256 @@
+{
+ "$comment": "Engine discovery settings (observatory/rules/engine.md, E1 and E2 C2). Signed by Albert on 18-12 (GTM-301): the keywords of E1.3. Changing keywords, caps or the registries is changing a rule. official_prefixes is generated from the official sources already in observatory/data/agents and observatory/sources.json; a new prefix needs its own pull request.",
+ "keywords": [
+  "mcp-server",
+  "model-context-protocol",
+  "ai-agent",
+  "coding-agent",
+  "claude-code",
+  "codex",
+  "gemini-cli",
+  "agent-orchestrator"
+ ],
+ "caps": {
+  "candidates_per_day": 40,
+  "candidates_per_source": 10,
+  "observation_per_day": 5,
+  "revalidation_share": 30
+ },
+ "sources": {
+  "D1": {
+   "name": "Official MCP registry",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers",
+   "paused": false
+  },
+  "D2": {
+   "name": "npm",
+   "url": "https://registry.npmjs.org/-/v1/search",
+   "paused": false
+  },
+  "D3": {
+   "name": "PyPI",
+   "url": "https://pypi.org/",
+   "paused": true,
+   "paused_reason": "PyPI has no search by keyword without a browser: XML-RPC search answers «PyPI no longer supports ... XML-RPC search» and pypi.org/search answers a browser check. Waiting for the advisor (GTM-301)."
+  },
+  "D4": {
+   "name": "GitHub Advisories, OSV, NVD and KEV, from today's observatory/raw/D.json",
+   "url": null,
+   "paused": false
+  },
+  "D5": {
+   "name": "Official pages of the agents with a file",
+   "url": null,
+   "paused": false
+  }
+ },
+ "registries": [
+  "https://registry.modelcontextprotocol.io/",
+  "https://registry.npmjs.org/",
+  "https://www.npmjs.com/",
+  "https://pypi.org/",
+  "https://github.com/advisories/",
+  "https://osv.dev/",
+  "https://nvd.nist.gov/",
+  "https://www.cisa.gov/"
+ ],
+ "official_prefixes": {
+  "aider": [
+   "https://aider.chat/",
+   "https://github.com/aider-ai/"
+  ],
+  "amp": [
+   "https://ampcode.com/"
+  ],
+  "antigravity": [
+   "https://antigravity.google/"
+  ],
+  "antigravity-cli": [
+   "https://antigravity.google/"
+  ],
+  "autogen": [
+   "https://github.com/microsoft/"
+  ],
+  "claude-code": [
+   "https://code.claude.com/",
+   "https://support.claude.com/"
+  ],
+  "claude-desktop": [
+   "https://code.claude.com/",
+   "https://support.claude.com/",
+   "https://www.anthropic.com/"
+  ],
+  "claude-squad": [
+   "https://github.com/smtg-ai/"
+  ],
+  "cline": [
+   "https://docs.cline.bot/",
+   "https://github.com/cline/"
+  ],
+  "codebuddy": [
+   "https://cloud.tencent.com/",
+   "https://www.codebuddy.cn/"
+  ],
+  "codex": [
+   "https://github.com/openai/",
+   "https://learn.chatgpt.com/"
+  ],
+  "codex-cloud": [
+   "https://developers.openai.com/",
+   "https://learn.chatgpt.com/"
+  ],
+  "comet": [
+   "https://www.perplexity.ai/"
+  ],
+  "continue": [
+   "https://docs.continue.dev/",
+   "https://github.com/continuedev/"
+  ],
+  "copilot-coding-agent": [
+   "https://docs.github.com/",
+   "https://github.blog/"
+  ],
+  "copilot-studio": [
+   "https://learn.microsoft.com/"
+  ],
+  "crewai": [
+   "https://github.com/crewaiinc/"
+  ],
+  "cursor": [
+   "https://cursor.com/",
+   "https://docs.grok.com/",
+   "https://grok.com/"
+  ],
+  "devin": [
+   "https://docs.devin.ai/"
+  ],
+  "devin-desktop": [
+   "https://docs.devin.ai/"
+  ],
+  "dify": [
+   "https://dify.ai/",
+   "https://docs.dify.ai/",
+   "https://github.com/langgenius/"
+  ],
+  "gemini-cli": [
+   "https://geminicli.com/",
+   "https://github.com/google-gemini/"
+  ],
+  "github-copilot": [
+   "https://code.visualstudio.com/",
+   "https://docs.github.com/",
+   "https://github.blog/",
+   "https://github.com/github/",
+   "https://github.com/microsoft/"
+  ],
+  "goose": [
+   "https://github.com/aaif-goose/",
+   "https://goose-docs.ai/"
+  ],
+  "grok-bot": [
+   "https://cursor.com/",
+   "https://docs.grok.com/",
+   "https://spacexsi.com/",
+   "https://x.ai/"
+  ],
+  "grok-build": [
+   "https://docs.x.ai/",
+   "https://github.com/xai-org/",
+   "https://grok.com/",
+   "https://x.ai/"
+  ],
+  "gumloop": [
+   "https://docs.gumloop.com/",
+   "https://gumloop.com/"
+  ],
+  "hermes-agent": [
+   "https://github.com/nousresearch/",
+   "https://hermes-agent.nousresearch.com/"
+  ],
+  "junie": [
+   "https://junie.jetbrains.com/"
+  ],
+  "kanvas": [
+   "https://github.com/xmihura/"
+  ],
+  "kilo-code": [
+   "https://github.com/kilo-org/",
+   "https://kilo.ai/"
+  ],
+  "kimi-code": [
+   "https://github.com/moonshotai/",
+   "https://moonshotai.github.io/"
+  ],
+  "kiro": [
+   "https://kiro.dev/"
+  ],
+  "langgraph": [
+   "https://docs.langchain.com/",
+   "https://github.com/langchain-ai/"
+  ],
+  "lindy": [
+   "https://docs.lindy.ai/",
+   "https://www.lindy.ai/"
+  ],
+  "make": [
+   "https://help.make.com/"
+  ],
+  "multica": [
+   "https://github.com/multica-ai/",
+   "https://multica.ai/"
+  ],
+  "n8n": [
+   "https://docs.n8n.io/",
+   "https://github.com/n8n-io/"
+  ],
+  "openai-agents-sdk": [
+   "https://github.com/openai/"
+  ],
+  "openbot": [
+   "https://github.com/copilotkit/"
+  ],
+  "openclaw": [
+   "https://docs.openclaw.ai/",
+   "https://github.com/openclaw/"
+  ],
+  "opencode": [
+   "https://github.com/anomalyco/",
+   "https://opencode.ai/"
+  ],
+  "openhands": [
+   "https://docs.openhands.dev/",
+   "https://github.com/openhands/"
+  ],
+  "orca": [
+   "https://github.com/stablyai/"
+  ],
+  "paperclip": [
+   "https://github.com/paperclipai/"
+  ],
+  "paradev": [
+   "https://github.com/paradevai/"
+  ],
+  "paseo": [
+   "https://github.com/getpaseo/"
+  ],
+  "qoder-cn": [
+   "https://changelog.qoder.cn/",
+   "https://docs.qoder.cn/"
+  ],
+  "qwen-code": [
+   "https://github.com/qwenlm/"
+  ],
+  "relevance-ai": [
+   "https://relevanceai.com/"
+  ],
+  "senselab": [
+   "https://github.com/raia-live/"
+  ],
+  "trae": [
+   "https://docs.trae.cn/"
+  ],
+  "warp": [
+   "https://docs.warp.dev/"
+  ]
+ }
+}

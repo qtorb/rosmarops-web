@@ -1,0 +1,77 @@
+name: Observatory engine (daily)
+
+# GTM-301 (signed by Albert, 18-12 12:18): the knowledge engine of observatory/rules/engine.md, without a model.
+# E1 discovery (observatory/discover.py) writes observatory/candidates/<date>.json; E2 lets in at most 5 files «en
+# observación» that pass every mechanical check; E3 makes them complete after 14 days in a row; E4 opens 1/30 of the
+# sourced facts again and writes only revalidated_at; E5 draws the weekly sample on Mondays. What does not pass goes
+# to observatory/queue/<date>.json. Network only to the discovery sources and to the facts' own sources. Nothing is
+# deleted. A push made with this workflow's GITHUB_TOKEN does not start other workflows: no deploy is asked for.
+
+on:
+  schedule:
+    - cron: "50 6 * * *" # 07:50 in Madrid in winter, after the collector (05:30 UTC, at most 40 minutes)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Validator (CI only)
+        run: pip install "jsonschema[format-nongpl]==4.23.0"
+
+      - name: The day (Madrid)
+        id: day
+        run: echo "date=$(python -c 'import datetime, zoneinfo; print(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Madrid")).date())')" >> "$GITHUB_OUTPUT"
+
+      - name: E1 discovery
+        run: python observatory/discover.py
+
+      - name: E2 check, E3 promote, E4 revalidate, E5 sample (Mondays)
+        run: |
+          set -eu
+          d="${{ steps.day.outputs.date }}"
+          python observatory/engine.py check "$d"
+          python observatory/engine.py promote "$d"
+          python observatory/engine.py revalidate "$d"
+          python observatory/engine.py sample "$d"
+
+      - name: Every agent file validates against observatory.v1
+        run: |
+          python - <<'EOF'
+          import glob, json, sys
+          from jsonschema import Draft202012Validator, FormatChecker
+          v = Draft202012Validator(json.load(open("observatory/schema/observatory.v1.schema.json")), format_checker=FormatChecker())
+          bad = [(f, e.message) for f in sorted(glob.glob("observatory/data/agents/*.json")) for e in v.iter_errors(json.load(open(f)))]
+          for f, m in bad:
+              print(f"::error file={f}::{m}")
+          sys.exit(1 if bad else 0)
+          EOF
+
+      - name: Commit to main
+        run: |
+          set -eu
+          d="${{ steps.day.outputs.date }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python observatory/site_check.py --stage
+          git add observatory/candidates observatory/queue observatory/engine observatory/data/agents
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "observatory: engine $d"
+          git pull --rebase origin main
+          git push origin HEAD:main

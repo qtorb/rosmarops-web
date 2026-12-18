@@ -96,14 +96,36 @@ def load_catalogs():
     return cats
 
 
-def load_agents():
+def is_observation(a):
+    """Rule E2 of observatory/rules/engine.md (GTM-301): a file the engine wrote, not 14 days old yet. Missing
+    agent.status means complete."""
+    return a["agent"].get("status") == "observation"
+
+
+def engine_state():
+    """observatory/engine/state.json: when each file «en observación» was written, from which source, and whether it
+    left the web after 60 days (E3.3). Missing file: none."""
+    f = DATA.parent.parent / "engine" / "state.json"
+    return (json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}).get("observation", {})
+
+
+def load_observation():
+    """The files «en observación» that still have a page: they get their own page with the mark of E2.1 and count
+    nowhere else (index, families, map, data.json, sitemap, llms.txt, agent lists)."""
+    state = engine_state()
+    return [a for a in load_agents(observation=True) if not state.get(a["agent"]["id"], {}).get("off_web")]
+
+
+def load_agents(observation=False):
+    """The complete agent files (default), or only the ones «en observación»."""
     agents = []
     for f in sorted(DATA.glob("*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         if d["agent"]["id"] != f.stem:
             sys.exit(f"{f.name}: agent.id {d['agent']['id']!r} does not match the file name")
-        agents.append(d)
-    if not agents:
+        if is_observation(d) == observation:
+            agents.append(d)
+    if not agents and not observation:
         sys.exit("no agent files found")
     rank = {"evaluated": 0, "detected": 1, "not_supported": 2}
 
@@ -733,6 +755,12 @@ def build_agent(lang, t, a):
     desc = t.text(dkey if dkey in t.c else "agent.description" + sfx, agent=ag["name"], vendor=ag["vendor"], date=reviewed)
     st = ag["rosmarops"]
     rosm = t("agent.rosmarops_" + st["status"], version=st.get("since_version", ""))
+    observation_html = ""
+    if is_observation(a):  # E2.1: the mark, with the day and the source the engine used
+        st = engine_state().get(ag["id"], {})
+        src = st.get("source", "")
+        link = Markup(f'<a href="{esc(src)}" rel="nofollow noopener">{esc(src)}</a>') if src.startswith("https://") else src
+        observation_html = f'<p class="note" data-observation>{t("agent.observation", date=t.date(st.get("since", ag["reviewed_at"])), source=link)}</p>\n'
     lv = latest_version(a)
     meta = t("agent.meta", vendor=ag["vendor"], kinds=kinds_text(t, a), date=reviewed)
     if lv:
@@ -920,7 +948,7 @@ def build_agent(lang, t, a):
 <section>
 <p class="crumbs"><img src="/assets/brand/observatory/observatory-mark.svg" width="24" height="24" alt=""><a href="{INDEX_PATH[lang]}">{t("site.nav.observatory")}</a> › {esc(ag["name"])}</p>
 <h1>{t(h1_key(ag, sfx), agent=ag["name"])}</h1>
-<p class="pagemeta">{meta}</p>
+{observation_html}<p class="pagemeta">{meta}</p>
 {summary_html}
 <div class="actions"><a class="btn primary" href="{esc(t.text("site.download_url") + ("?from=observatory-" + ag["id"] + "-top" if is_published(a) else ""))}" target="_blank" rel="nofollow noopener">{t("agent.cta_download")}</a></div>
 </section>
@@ -1975,6 +2003,7 @@ def main():
             raise SystemExit(f'{r["candidate"]["id"]}: a Control Baseline id may not be {", ".join(sorted(taken))}')
     cats = load_catalogs()
     agents = load_agents()
+    observation = load_observation()  # GTM-301: their own page, with the mark, and nothing else
     candidates = load_candidates()
     for p in INDEX_PATH.values():
         shutil.rmtree(SITE / p.strip("/"), ignore_errors=True)
@@ -2029,7 +2058,7 @@ def main():
         for rid, rs in MIN_PUBLISHED.items():
             build_min_result(lang, t, rid, rs)
             pages += 1
-        for a in agents:
+        for a in agents + observation:
             if has_page(a):
                 build_agent(lang, t, a)
                 pages += 1

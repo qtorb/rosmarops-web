@@ -242,3 +242,27 @@ The public keys that sign the receipts app.rosmarops.com gives the RosmarOps med
 - **Checks:**
   - `tools/witness-key/test_witness_key.py` checks that the `.well-known` file is the bytes of `keys.json` and of the app, that the three pages show its keys, and that pages and file are up to date and in `sitemap-pages.xml`. Only an unreachable network skips the app check.
   - After uploading, the deploy checks 200 with no redirect, `application/json`, the same bytes as the repository and the app, and every key on the three pages.
+
+## The Observatory's knowledge engine (GTM-301, 18-12)
+
+Signed by Albert on 18-12 at 12:18. The rules are in `observatory/rules/engine.md` (E1–E8). Changing them, or the caps and keywords in `observatory/discovery.json`, is changing a rule. The engine runs every day at 06:50 UTC (`.github/workflows/observatory-engine.yml`), after the collector, without a model, and commits to main. It does not ask for a deploy.
+
+- **E1, discovery (`observatory/discover.py`).** It reads:
+  - D1, the official MCP registry;
+  - D2, npm, with the signed keywords;
+  - D4, the advisories already in today's `observatory/raw/`;
+  - D5, the official pages of the agents with a file.
+
+  D3, PyPI, is paused: PyPI has no keyword search without a browser. The engine writes `observatory/candidates/<date>.json`, with at most 40 candidates a day and at most 10 from each source. The cap per source is still pending Albert's signature. The rest are listed as «fuera por tope». It only opens the hosts in `discovery.json`.
+- **E2, the mechanical checks (`observatory/engine.py check`).** A candidate enters as a file «en observación» (`agent.status: observation`) only if it passes C1–C7, at most 5 a day. Everything else goes to `observatory/queue/<date>.json`, with the reason. A candidate from a registry does not give the kind, the platforms or the local footprint, so today every candidate goes to the queue.
+- **E3, complete after 14 days (`promote`).** A file becomes complete after 14 days in a row with its source open and its name in it, and with one fact beyond the name. A day that fails starts the count again. After 60 days without getting there, it leaves the web; its file stays.
+- **E4, revalidation (`revalidate`).** Each day it opens 1/30 of the sourced facts again, oldest first. A fact passes if its source opens and, when the fact has a version, that version is in the page. Only `revalidated_at` is written, in `source`. A source that fails 3 days in a row goes to the queue. Nothing is ever deleted.
+- **E5, the weekly sample (`sample`).**
+  - On Mondays it draws 10 % of the previous week's automatic entries, at least 5, into `observatory/engine/sample/<week>.json`. The week is the seed, so the draw is always the same.
+  - The advisor writes each `verdict` («ok» or «error»).
+  - If a reviewed sample is over 5 %, the engine only proposes: nothing enters by itself.
+  - It writes by itself again after the advisor sets `cause_fixed: true` on that sample and a later sample is at 5 % or less.
+  - `python3 observatory/engine.py mode` prints the mode.
+- **On the web.** A file «en observación» has its own page in EN, ES and CA, with the mark of E2.1. It is noindex, like every page not yet published. It is not in the index, the families, `data.json`, the sitemap, `llms.txt` or the agent lists. The EN and CA texts of the mark (`agent.observation`) are pending Albert's signature; the ES text is the one in the rule.
+- **Schema.** `observatory.v1` v1.17 gains the optional `agent.status` (missing means complete) and `revalidated_at` in `source` and `template_source`. The 53 files validate unchanged.
+- **Tests:** `observatory/tests/test_discover.py`, `test_engine.py` and `test_engine_pages.py`, with no network.
