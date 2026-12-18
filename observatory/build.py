@@ -343,7 +343,8 @@ def software_app(a):
         "applicationCategory": app_category(a),
         # v1.18: a file «en observación» may have no platforms yet; then nothing is said
         **({"operatingSystem": ", ".join(os_names[p] for p in ag["platforms"])} if ag.get("platforms") else {}),
-        "author": {"@type": "Organization", "name": ag["vendor"]},
+        # v1.18: a file «en observación» may have no maker with a source yet; then no author is published
+        **({"author": {"@type": "Organization", "name": ag["vendor"]}} if ag.get("vendor") else {}),
         # GTM-267 (Albert, 02-12): Cursor is now Grok Build; its page keeps the old name for search engines and assistants
         **({"alternateName": "Cursor"} if ag["id"] == "cursor" else {}),
     }
@@ -753,7 +754,8 @@ def build_agent(lang, t, a):
     if "orchestrator" in ag["kinds"]:  # GTM-191 (advisor, 20-11): the h1 is also the title, no new text
         title = t.text("agent.h1_orchestrator", agent=ag["name"])
     dkey = "agent.description" + sfx + "." + ag["id"]
-    desc = t.text(dkey if dkey in t.c else "agent.description" + sfx, agent=ag["name"], vendor=ag["vendor"], date=reviewed)
+    vendor = ag.get("vendor") or t.text("agent.no_source_yet")  # v1.18: «Sin fuente todavía», never a guessed maker
+    desc = t.text(dkey if dkey in t.c else "agent.description" + sfx, agent=ag["name"], vendor=vendor, date=reviewed)
     st = ag["rosmarops"]
     rosm = t("agent.rosmarops_" + st["status"], version=st.get("since_version", ""))
     observation_html = ""
@@ -768,7 +770,7 @@ def build_agent(lang, t, a):
         foot = t("agent.footprint." + ag["local_footprint"]) if ag.get("local_footprint") else none
         observation_html += f'<p class="pagemeta" data-observation-fields>{t("index.th_platforms")}: {plat} · {t("agent.footprint_label")}: {foot}</p>\n'
     lv = latest_version(a)
-    meta = t("agent.meta", vendor=ag["vendor"], kinds=kinds_text(t, a), date=reviewed)
+    meta = t("agent.meta", vendor=vendor, kinds=kinds_text(t, a), date=reviewed)
     if lv:
         meta += " · " + t("agent.latest_version", version=lv)
 

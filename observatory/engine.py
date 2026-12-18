@@ -194,8 +194,8 @@ class Engine:
 
     def ficha(self, c):
         """The file a candidate would become: only what the candidate says (C7). What the source does not say is
-        left out. «En observación», platforms and local_footprint may be missing (schema v1.18); vendor may not, so a
-        candidate whose source does not name its maker fails C7 and goes to the queue."""
+        left out. «En observación», vendor, platforms and local_footprint may be missing (schema v1.18). The MCP
+        registry's namespace and npm's publisher are never taken as the vendor (signed 18-12 22:52)."""
         aid = slug(c.get("name"))
         ag = {"id": aid, "name": c.get("name"), "status": "observation", "reviewed_at": self.day.isoformat()}
         if c.get("kind"):
@@ -233,11 +233,11 @@ class Engine:
                     self.to_queue("E3", aid, "the source did not open or no longer has the name: the count starts again")
             age = (self.day - datetime.date.fromisoformat(st["since"])).days
             if st["streak"] >= STREAK:
-                sourced_fields = {s.get("field") for s in data["agent"].get("sources") or []}
-                missing = [f for f in ("platforms", "local_footprint") if f not in data["agent"] or f not in sourced_fields]
+                sourced_fields = {s.get("field") for s in data["agent"].get("sources") or [] if (s.get("source") or {}).get("official") is True}
+                missing = [f for f in ("vendor", "platforms", "local_footprint") if f not in data["agent"] or f not in sourced_fields]
                 if not any(data.get(k) for k in FACTS):
                     self.to_queue("E3", aid, "14 days, but no verifiable fact beyond the name")
-                elif missing:  # E3, v1.18: both with their source, or it stays «en observación»
+                elif missing:  # E3, v1.18: the three with an official source, or it stays «en observación»
                     self.to_queue("E3", aid, "14 days, but no source yet for " + " and ".join(missing))
                 elif mode != "auto":
                     self.to_queue("E3", aid, "E5: the engine only proposes (mode propose); promotion held")
