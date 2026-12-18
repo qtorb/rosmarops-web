@@ -62,7 +62,9 @@ def version_key(s):
 
 
 def load_agents(folder=AGENTS):
-    return [json.loads(f.read_text(encoding="utf-8"))["agent"] for f in sorted(folder.glob("*.json"))]
+    """The complete agent files: one «en observación» (rule E2 of observatory/rules/engine.md) is in no list."""
+    agents = [json.loads(f.read_text(encoding="utf-8"))["agent"] for f in sorted(folder.glob("*.json"))]
+    return [a for a in agents if a.get("status") != "observation"]
 
 
 def list_names(root=ROOT):

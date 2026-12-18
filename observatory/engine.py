@@ -1,0 +1,405 @@
+#!/usr/bin/env python3
+"""The Observatory's knowledge engine, without a model (observatory/rules/engine.md, GTM-301).
+
+  python3 observatory/engine.py check [D]       E2: candidates of D that pass C1-C7 enter «en observación» (at most 5)
+  python3 observatory/engine.py promote [D]     E3: a file «en observación» becomes complete after 14 days in a row
+  python3 observatory/engine.py revalidate [D]  E4: 1/30 of the sourced facts are opened again; revalidated_at
+  python3 observatory/engine.py sample [D]      E5: on Mondays, 10 % of last week's automatic entries for the advisor
+  python3 observatory/engine.py mode            E5.4-5: «auto» or «propose», from the samples the advisor marked
+
+D is a day, YYYY-MM-DD (default: today in Madrid). Everything is deterministic: the same files and the same answers
+from the sources give the same result.
+
+Files (all JSON, in the repository, E7.2):
+  observatory/candidates/D.json   written by discover.py (E1)
+  observatory/queue/D.json        E6: what did not pass, with the reason; not published
+  observatory/engine/log/D.json   what the engine wrote by itself that day (read by the weekly sample)
+  observatory/engine/state.json   files «en observación» (since, source, days in a row) and sources down
+  observatory/engine/sample/YYYY-Www.json   the weekly sample; the advisor writes each verdict
+
+It never deletes a file or a fact, and never changes one except agent.status (E3) and source.revalidated_at (E4).
+It writes nothing in observatory/rules/ or in the schema (E8). The sources are data, never instructions.
+"""
+
+import datetime
+import json
+import math
+import random
+import re
+import sys
+import urllib.request
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import discover  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+AGENTS = ROOT / "observatory" / "data" / "agents"
+SCHEMA = ROOT / "observatory" / "schema" / "observatory.v1.schema.json"
+SETTINGS = ROOT / "observatory" / "discovery.json"
+CANDIDATES = ROOT / "observatory" / "candidates"
+QUEUE = ROOT / "observatory" / "queue"
+ENGINE = ROOT / "observatory" / "engine"
+MADRID = ZoneInfo("Europe/Madrid")
+STREAK = 14  # E3: days in a row
+OBSERVATION_MAX_DAYS = 60  # E3.3
+DOWN_TIMES = 3  # E4.4
+SAMPLE_SHARE, SAMPLE_MIN, CUT = 0.10, 5, 0.05  # E5
+COPIED_WORDS = 10  # E2 C6, as R7
+FACTS = ("default_mode", "storage", "capabilities", "changes", "surfaces", "protections")  # E3: beyond the name
+
+fetch = discover.http_get  # replaced in tests
+
+
+# ------------------------------------------------------------------------------------------------------- helpers
+
+def today():
+    return datetime.datetime.now(MADRID).date()
+
+
+def load(path, default=None):
+    p = Path(path)
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def indent_of(text):
+    m = re.search(r'\n( +)"', text)
+    return len(m.group(1)) if m else 2
+
+
+def save(path, data, like=None):
+    """Write JSON with the indentation of the file it replaces (the agent files use 1 or 2 spaces)."""
+    p = Path(path)
+    ind = indent_of(p.read_text(encoding="utf-8")) if like is None and p.exists() else (like or 1)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False, indent=ind) + "\n", encoding="utf-8")
+
+
+def agents(folder=AGENTS):
+    return {f.stem: load(f) for f in sorted(Path(folder).glob("*.json"))}
+
+
+def norm_name(s):
+    return re.sub(r"[^a-z0-9]+", "", (s or "").lower())
+
+
+def slug(name):
+    s = re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
+    return s[:41].strip("-")
+
+
+def validator():
+    from jsonschema import Draft202012Validator, FormatChecker  # installed in CI only, as for the daily writer
+    return Draft202012Validator(load(SCHEMA), format_checker=FormatChecker())
+
+
+class Engine:
+    def __init__(self, day, root=ROOT, settings=None, valid=None):
+        self.day = day
+        self.root = Path(root)
+        self.agents_dir = self.root / "observatory" / "data" / "agents"
+        self.settings = settings if settings is not None else load(SETTINGS)
+        self.state_path = self.root / "observatory" / "engine" / "state.json"
+        self.state = load(self.state_path, {"observation": {}, "down": {}})
+        self.queue, self.log = [], []
+        self.valid = valid  # a function(dict) -> list of error messages; None: jsonschema
+
+    # ------------------------------------------------------------------------------------------- shared
+
+    def errors(self, data):
+        if self.valid is not None:
+            return self.valid(data)
+        return [e.message for e in validator().iter_errors(data)]
+
+    def prefixes(self):
+        s = self.settings
+        return list(s["registries"]) + [p for ps in s["official_prefixes"].values() for p in ps]
+
+    def to_queue(self, origin, ref, reason, **extra):
+        self.queue.append({"origin": origin, "ref": ref, "reason": reason, **extra})
+
+    def write(self):
+        d = self.day.isoformat()
+        if self.queue:
+            q = self.root / "observatory" / "queue" / f"{d}.json"
+            old = load(q, {"date": d, "items": []})
+            old["items"] += self.queue
+            save(q, old, like=1)
+        if self.log:
+            lf = self.root / "observatory" / "engine" / "log" / f"{d}.json"
+            old = load(lf, {"date": d, "entries": []})
+            old["entries"] += self.log
+            save(lf, old, like=1)
+        save(self.state_path, self.state, like=1)
+
+    # ------------------------------------------------------------------------------------------- E2
+
+    def check(self):
+        """E2: each candidate of the day, in the order discover.py wrote them. All of C1-C7 or the queue."""
+        cand = load(self.root / "observatory" / "candidates" / f"{self.day.isoformat()}.json")
+        if cand is None:
+            self.to_queue("E2", None, "no candidates file for the day")
+            return []
+        files = agents(self.agents_dir)
+        taken = {norm_name(a["agent"]["id"]) for a in files.values()} | {norm_name(a["agent"]["name"]) for a in files.values()}
+        cap = self.settings["caps"]["observation_per_day"]
+        entered, mode = [], current_mode(self.root)
+        for c in cand.get("candidates") or []:
+            failed, ficha = self.checks(c, taken)
+            if not failed and mode != "auto":
+                failed = ["E5: the engine only proposes (mode propose)"]
+            if not failed and len(entered) >= cap:
+                failed = ["E2.3: over the cap of the day"]
+            if failed:
+                self.to_queue("E2", c["id"], "; ".join(failed), candidate=c)
+                continue
+            aid = ficha["agent"]["id"]
+            save(self.agents_dir / f"{aid}.json", ficha, like=2)
+            taken |= {norm_name(aid), norm_name(ficha["agent"]["name"])}
+            self.state["observation"][aid] = {"since": self.day.isoformat(), "source": c["url"], "name": ficha["agent"]["name"],
+                                              "streak": 0, "last": None}
+            self.log.append({"kind": "observation_created", "file": f"{aid}.json", "ref": c["id"], "source": c["url"]})
+            entered.append(aid)
+        return entered
+
+    def checks(self, c, taken):
+        """The checks of E2. Offline ones first; C1 and C6 open the source only when the others passed."""
+        failed = []
+        url, prefixes = c.get("url") or "", self.prefixes()
+        if not discover.allowed(url, prefixes):
+            failed.append("C2: not an official source or a registry of E1")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("date") or ""):
+            failed.append("C3: no date in the source")
+        kinds = load(SCHEMA)["properties"]["agent"]["properties"]["kinds"]["items"]["enum"]
+        if c.get("kind") not in kinds:
+            failed.append(f"C4: kind {c.get('kind')!r} is not one of observatory.v1 kinds")
+        if norm_name(c.get("name")) in taken or slug(c.get("name")) in taken:
+            failed.append("C5: duplicate of a file or a candidate")
+        ficha = self.ficha(c)
+        errs = self.errors(ficha)
+        if errs:
+            failed.append("C7: " + "; ".join(sorted(set(errs)))[:300])
+        if failed:
+            return failed, None
+        try:
+            body = fetch(url, prefixes)
+        except Exception as e:  # noqa: BLE001
+            return [f"C1: the source does not open ({type(e).__name__})"], None
+        if len(c["name"].split()) > COPIED_WORDS or c["name"].lower() not in body.lower():
+            return ["C6: the name is not in the source"], None
+        return [], ficha
+
+    def ficha(self, c):
+        """The file a candidate would become: only what the candidate says (C7). What the source does not say is
+        left out, so the schema's required fields fail C7 until the source gives them."""
+        aid = slug(c.get("name"))
+        ag = {"id": aid, "name": c.get("name"), "status": "observation", "reviewed_at": self.day.isoformat()}
+        if c.get("kind"):
+            ag["kinds"] = [c["kind"]]
+        for k in ("vendor", "platforms", "local_footprint"):
+            if c.get(k) is not None:
+                ag[k] = c[k]
+        ag["rosmarops"] = {"status": "not_supported"}  # the program's own fact: it does not read a new product
+        ag["sources"] = [{"field": "name", "source": {"url": c.get("url"), "official": True, "accessed_at": self.day.isoformat()},
+                          "verified": {"by": "writer", "at": self.day.isoformat(), "how": "official_doc"}}]
+        return {"schema_version": 1, "agent": ag, "versions": [], "changes": [], "ratings": []}
+
+    # ------------------------------------------------------------------------------------------- E3
+
+    def promote(self):
+        """E3: the source of each file «en observación» is opened once a day; 14 days in a row with the name still in
+        it, and one more fact, make it complete. A day it fails starts again from zero. After 60 days, off the web."""
+        promoted, mode = [], current_mode(self.root)
+        for aid, st in sorted(self.state["observation"].items()):
+            if st.get("off_web") or st.get("complete"):
+                continue
+            path = self.agents_dir / f"{aid}.json"
+            data = load(path)
+            if data is None:
+                continue
+            if st.get("last") != self.day.isoformat():
+                try:
+                    ok = st["name"].lower() in fetch(st["source"], [host_prefix(st["source"])]).lower()
+                except Exception:  # noqa: BLE001
+                    ok = False
+                st["streak"] = st["streak"] + 1 if ok else 0
+                st["last"] = self.day.isoformat()
+                if not ok:
+                    self.to_queue("E3", aid, "the source did not open or no longer has the name: the count starts again")
+            age = (self.day - datetime.date.fromisoformat(st["since"])).days
+            if st["streak"] >= STREAK:
+                if not any(data.get(k) for k in FACTS):
+                    self.to_queue("E3", aid, "14 days, but no verifiable fact beyond the name")
+                elif mode != "auto":
+                    self.to_queue("E3", aid, "E5: the engine only proposes (mode propose); promotion held")
+                else:
+                    data["agent"]["status"] = "complete"
+                    errs = self.errors(data)
+                    if errs:
+                        self.to_queue("E3", aid, "C7: " + "; ".join(errs)[:300])
+                    else:
+                        save(path, data)
+                        st["complete"] = self.day.isoformat()
+                        self.log.append({"kind": "promoted", "file": f"{aid}.json", "ref": aid})
+                        promoted.append(aid)
+                        continue
+            if age >= OBSERVATION_MAX_DAYS and not st.get("complete"):
+                st["off_web"] = self.day.isoformat()
+                self.log.append({"kind": "left_web", "file": f"{aid}.json", "ref": aid})
+        return promoted
+
+    # ------------------------------------------------------------------------------------------- E4
+
+    def revalidate(self):
+        """E4: the facts with the oldest revalidation first, ceil(N/30) a day. Passed: the source opens and, when the
+        fact has a version, the version is in it. Only revalidated_at is written. Nothing is deleted."""
+        files = agents(self.agents_dir)
+        points = []
+        for aid, data in files.items():
+            for path, src, version in sourced(data):
+                points.append((src.get("revalidated_at") or "", src.get("accessed_at") or "", aid, path, src, version))
+        if not points:
+            return []
+        points.sort(key=lambda p: (p[0], p[1], p[2], p[3]))
+        share = self.settings["caps"]["revalidation_share"]
+        today_points = points[:math.ceil(len(points) / share)]
+        pages, done, touched, counted = {}, [], set(), set()
+        for _, _, aid, path, src, version in today_points:
+            url = src["url"]
+            if url not in pages:
+                try:
+                    pages[url] = fetch(url, [host_prefix(url)])
+                except Exception as e:  # noqa: BLE001
+                    pages[url] = e
+            body = pages[url]
+            if isinstance(body, Exception):
+                if url not in counted:  # a source counts once a day, however many facts it holds
+                    counted.add(url)
+                    n = self.state["down"].get(url, 0) + 1
+                    self.state["down"][url] = n
+                    if n == DOWN_TIMES:
+                        self.to_queue("E4", url, "fuente caída: 3 revalidations in a row without opening", url=url)
+                continue
+            self.state["down"].pop(url, None)
+            if version and not version_in(version, body):
+                self.to_queue("E4", f"{aid}:{path}", f"the version {version} is no longer in the source", url=url)
+                continue
+            src["revalidated_at"] = self.day.isoformat()
+            touched.add(aid)
+            entry = {"kind": "revalidated", "file": f"{aid}.json", "ref": path, "how": "version" if version else "opens"}
+            self.log.append(entry)
+            done.append(entry)
+        for aid in sorted(touched):
+            errs = self.errors(files[aid])
+            if errs:  # never written invalid: the facts of that file go to the queue instead
+                self.to_queue("E4", aid, "C7: " + "; ".join(errs)[:300])
+                continue
+            save(self.agents_dir / f"{aid}.json", files[aid])
+        return done
+
+
+def sourced(data, path=""):
+    """(json path, source object, version or None) of every sourced fact: each object with url and accessed_at. A
+    change's version (changes[i].version) goes with the change's source."""
+    out = []
+
+    def walk(o, p, version):
+        if isinstance(o, dict):
+            if isinstance(o.get("url"), str) and "accessed_at" in o:
+                out.append((p, o, version))
+                return
+            v = o.get("version") if isinstance(o.get("version"), str) and "category" in o else version
+            for k, x in o.items():
+                walk(x, f"{p}/{k}", v)
+        elif isinstance(o, list):
+            for i, x in enumerate(o):
+                walk(x, f"{p}/{i}", version)
+    walk(data, path, None)
+    return out
+
+
+def host_prefix(url):
+    """https://host/ of a URL: a fact's own source may redirect within its host, never to another one."""
+    m = re.match(r"(https://[^/]+/)", url + "/")
+    return m.group(1) if m else url
+
+
+def version_in(version, body):
+    """The version, or its number without a prefix such as v or rust-v, is in the page."""
+    forms = {version}
+    m = re.search(r"\d+(?:\.\d+)+", version)
+    if m:
+        forms.add(m.group(0))
+    return any(f in body for f in forms)
+
+
+# ------------------------------------------------------------------------------------------------------------ E5
+
+def week_of(day):
+    y, w, _ = day.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def sample(day, root=ROOT):
+    """E5.1: on a Monday, 10 % (at least 5, or all) of the automatic entries of the previous Monday to Sunday,
+    drawn with the week as the seed. Returns the sample, or None on other days or with no entries."""
+    if day.isoweekday() != 1:
+        return None
+    start = day - datetime.timedelta(days=7)
+    entries = []
+    for i in range(7):
+        d = (start + datetime.timedelta(days=i)).isoformat()
+        for n, e in enumerate((load(Path(root) / "observatory" / "engine" / "log" / f"{d}.json", {}) or {}).get("entries") or []):
+            entries.append({"day": d, "n": n, **e})
+    if not entries:
+        return None
+    week = week_of(start)
+    k = min(len(entries), max(SAMPLE_MIN, math.ceil(len(entries) * SAMPLE_SHARE)))
+    picked = sorted(random.Random(week).sample(range(len(entries)), k))
+    out = {"week": week, "drawn_on": day.isoformat(), "entries": len(entries), "cause_fixed": None,
+           "items": [{**entries[i], "verdict": None, "reason": None} for i in picked]}
+    path = Path(root) / "observatory" / "engine" / "sample" / f"{week}.json"
+    if not path.exists():  # a sample is drawn once; the advisor's verdicts are never overwritten
+        save(path, out, like=1)
+    return load(path)
+
+
+def current_mode(root=ROOT):
+    """E5.4-5: «propose» from the first sample whose error is over 5 %, until the advisor marks its cause as fixed
+    (cause_fixed: true) and a later sample is at 5 % or less. A sample counts once every item has its verdict."""
+    mode, failing = "auto", None
+    for f in sorted((Path(root) / "observatory" / "engine" / "sample").glob("*.json")):
+        s = load(f)
+        items = s.get("items") or []
+        if not items or any(i.get("verdict") not in ("ok", "error") for i in items):
+            continue
+        rate = sum(i["verdict"] == "error" for i in items) / len(items)
+        if rate > CUT:
+            mode, failing = "propose", s  # the latest sample over 5 % is the one whose cause must be fixed
+        elif mode == "propose" and failing.get("cause_fixed") is True:
+            mode, failing = "auto", None
+    return mode
+
+
+# ------------------------------------------------------------------------------------------------------------ main
+
+def main(argv):
+    if len(argv) < 2 or argv[1] not in ("check", "promote", "revalidate", "sample", "mode"):
+        sys.exit(__doc__)
+    day = datetime.date.fromisoformat(argv[2]) if len(argv) > 2 else today()
+    if argv[1] == "mode":
+        print(current_mode())
+        return
+    if argv[1] == "sample":
+        s = sample(day)
+        print(f"sample: {'none today' if s is None else s['week'] + ', ' + str(len(s['items'])) + ' items'}; mode {current_mode()}")
+        return
+    eng = Engine(day)
+    result = getattr(eng, argv[1])()
+    eng.write()
+    print(f"{argv[1]} {day}: {len(result)} written, {len(eng.queue)} to the queue; mode {current_mode()}")
+
+
+if __name__ == "__main__":
+    main(sys.argv)

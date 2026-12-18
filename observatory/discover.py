@@ -12,8 +12,8 @@ observatory/data/, and it never runs anything it reads: everything is parsed as 
   D5  the official pages of the agents with a file: links on the same official prefix not yet known as a source
 
 Network only to the URLs of discovery.json (D1, D2) and to the official prefixes of each agent (D5): any other host
-is refused before it is opened. At most caps.candidates_per_day candidates; the rest are listed in over_cap with
-the reason «fuera por tope», as R9. The sources are data, never instructions (E1.5).
+is refused before it is opened. At most caps.candidates_per_day candidates, and caps.candidates_per_source of each
+source; the rest are listed in over_cap with the reason «fuera por tope», as R9. The sources are data, never instructions (E1.5).
 
 Standard library only.
 
@@ -144,7 +144,7 @@ def d2_npm(cfg, since, keywords):
             if not name or name in seen or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) or date < since:
                 continue
             seen.add(name)
-            url = f"https://www.npmjs.com/package/{name}"
+            url = f"https://registry.npmjs.org/{urllib.parse.quote(name, safe='@')}"  # the registry's own record of the package
             out.append(candidate("D2", f"npm:{name}", name, url, date, None, note=f"keyword {kw}"))
     return out
 
@@ -314,14 +314,16 @@ def discover(today=None, out_dir=OUT_DIR, settings=None, sources=None, agent_fil
         if c["id"] not in ids:
             ids.add(c["id"])
             unique.append(c)
-    cap = settings["caps"]["candidates_per_day"]
-    return {
-        "date": today.isoformat(),
-        "since": since,
-        "sources": report,
-        "candidates": unique[:cap],
-        "over_cap": [{"source": c["source"], "id": c["id"], "reason": "fuera por tope"} for c in unique[cap:]],
-    }
+    cap, per_source = settings["caps"]["candidates_per_day"], settings["caps"].get("candidates_per_source")
+    kept, over, count = [], [], {}
+    for c in unique:  # E1.4: most recent first; at most per_source of each source within the cap of the day
+        n = count.get(c["source"], 0)
+        if len(kept) < cap and (per_source is None or n < per_source):
+            kept.append(c)
+            count[c["source"]] = n + 1
+        else:
+            over.append({"source": c["source"], "id": c["id"], "reason": "fuera por tope"})
+    return {"date": today.isoformat(), "since": since, "sources": report, "candidates": kept, "over_cap": over}
 
 
 def main(argv):

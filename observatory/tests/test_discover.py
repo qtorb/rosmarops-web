@@ -118,6 +118,11 @@ class Discover(unittest.TestCase):
         self.assertTrue(all(o["reason"] == "fuera por tope" for o in r["over_cap"]))
         self.assertEqual(self.run_it(settings=settings(candidates_per_day=3)), r)  # deterministic
 
+    def test_cap_per_source(self):
+        r = self.run_it(settings=settings(candidates_per_day=40, candidates_per_source=1))
+        self.assertEqual(sorted(c["source"] for c in r["candidates"]), ["D1", "D2", "D4", "D5"])
+        self.assertIn({"source": "D1", "id": "mcp:io.x/second", "reason": "fuera por tope"}, r["over_cap"])
+
     def test_no_host_outside_the_settings(self):
         self.run_it()
         allowed = [MCP, NPM, "https://demo.example/"]
@@ -146,7 +151,8 @@ class Discover(unittest.TestCase):
         s = json.loads((ROOT / "observatory" / "discovery.json").read_text(encoding="utf-8"))
         self.assertEqual(s["keywords"], ["mcp-server", "model-context-protocol", "ai-agent", "coding-agent", "claude-code",
                                          "codex", "gemini-cli", "agent-orchestrator"])  # E1.3, signed
-        self.assertEqual(s["caps"], {"candidates_per_day": 40, "observation_per_day": 5, "revalidation_share": 30})
+        self.assertEqual(s["caps"], {"candidates_per_day": 40, "candidates_per_source": 10, "observation_per_day": 5,
+                                       "revalidation_share": 30})
         agents = {p.stem for p in (ROOT / "observatory" / "data" / "agents").glob("*.json")}
         self.assertEqual(set(s["official_prefixes"]), agents)
         for prefixes in s["official_prefixes"].values():
