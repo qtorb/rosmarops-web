@@ -27,6 +27,7 @@ import math
 import random
 import re
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -50,6 +51,10 @@ COPIED_WORDS = 10  # E2 C6, as R7
 FACTS = ("default_mode", "storage", "capabilities", "changes", "surfaces", "protections")  # E3: beyond the name
 
 fetch = discover.http_get  # replaced in tests
+RELEVANCE_SOURCES = ("D1", "D2")  # MCP servers and packages (point 8)
+NO_RELEVANCE = "sin relevancia demostrada"
+SHARED_DOMAINS = {"github.io", "github.com", "gitlab.io", "gitlab.com", "pages.dev", "vercel.app", "netlify.app",
+                  "herokuapp.com", "web.app", "firebaseapp.com", "npmjs.com", "pypi.org"}  # hosts of many makers
 
 
 # ------------------------------------------------------------------------------------------------------- helpers
@@ -132,6 +137,8 @@ class Engine:
             old["entries"] += self.log
             save(lf, old, like=1)
         save(self.state_path, self.state, like=1)
+        if getattr(self, "checked", False):
+            self.write_relevance_queue()
 
     # ------------------------------------------------------------------------------------------- E2
 
@@ -158,9 +165,12 @@ class Engine:
             save(self.agents_dir / f"{aid}.json", ficha, like=2)
             taken |= {norm_name(aid), norm_name(ficha["agent"]["name"])}
             self.state["observation"][aid] = {"since": self.day.isoformat(), "source": c["url"], "name": ficha["agent"]["name"],
-                                              "streak": 0, "last": None}
-            self.log.append({"kind": "observation_created", "file": f"{aid}.json", "ref": c["id"], "source": c["url"]})
+                                              "streak": 0, "last": None,
+                                              **({"relevance": c["relevance"]} if c.get("relevance") else {})}
+            self.log.append({"kind": "observation_created", "file": f"{aid}.json", "ref": c["id"], "source": c["url"],
+                             **({"relevance": c["relevance"]} if c.get("relevance") else {})})
             entered.append(aid)
+        self.checked = True  # write() then lists the queue's top downloads for the Monday review
         return entered
 
     def checks(self, c, taken):
@@ -174,6 +184,10 @@ class Engine:
         kinds = load(SCHEMA)["properties"]["agent"]["properties"]["kinds"]["items"]["enum"]
         if c.get("kind") not in kinds:
             failed.append(f"C4: kind {c.get('kind')!r} is not one of observatory.v1 kinds")
+        if c.get("source") in RELEVANCE_SOURCES:  # C4, point 8: an MCP server or a package needs one of a, b, c, d
+            c["relevance"] = self.relevance(c)
+            if c["relevance"] is None:
+                failed.append("C4: " + NO_RELEVANCE)
         if norm_name(c.get("name")) in taken or slug(c.get("name")) in taken:
             failed.append("C5: duplicate of a file or a candidate")
         ficha = self.ficha(c)
@@ -191,6 +205,59 @@ class Engine:
             if v is not None and (len(v.split()) > COPIED_WORDS or v.lower() not in body.lower()):
                 return [f"C6: the {k} is not in the source"], None
         return [], ficha
+
+    def relevance(self, c):
+        """C4 for MCP servers and packages (point 8, signed 18-12 23:24): the first condition met, with its evidence,
+        or None. a and b come from what discovery read today; c from discovery.json; d reads npm's public downloads
+        API, and the reading is kept on the candidate (c["downloads"]) with its day, as a source."""
+        if c.get("advisories"):
+            return {"condition": "a", "evidence": c["advisories"]}
+        if c.get("cited_by"):
+            return {"condition": "b", "evidence": c["cited_by"]}
+        maker = official_maker(c, self.settings)
+        if maker:
+            return {"condition": "c", "evidence": maker}
+        best = None
+        for pkg in c.get("npm_packages") or []:
+            reading = self.downloads(pkg)
+            if reading is None:
+                continue
+            c.setdefault("downloads", []).append(reading)
+            if best is None or reading["weekly"] > best["weekly"]:
+                best = reading
+        if best and best["weekly"] >= self.settings["relevance"]["weekly_downloads"]:
+            return {"condition": "d", "evidence": best}
+        return None
+
+    def downloads(self, pkg):
+        """The last week's downloads of an npm package, from api.npmjs.org (the only new network of point 8)."""
+        api = self.settings["downloads_api"]
+        url = api + urllib.parse.quote(pkg, safe="@/")
+        try:
+            data = json.loads(fetch(url, [api]))
+        except Exception:  # noqa: BLE001 - no reading: condition d is not met
+            return None
+        if not isinstance(data.get("downloads"), int):
+            return None
+        return {"package": pkg, "weekly": data["downloads"], "url": url, "read_on": self.day.isoformat(),
+                "period": f'{data.get("start")}..{data.get("end")}'}
+
+    def write_relevance_queue(self):
+        """For the Monday review: the 10 candidates with the most weekly downloads among those that went to the queue
+        «sin relevancia demostrada» in the last 7 days (observatory/engine/relevance-queue.json)."""
+        best = {}
+        for i in range(7):
+            d = (self.day - datetime.timedelta(days=i)).isoformat()
+            for item in (load(self.root / "observatory" / "queue" / f"{d}.json", {}) or {}).get("items") or []:
+                c = item.get("candidate") or {}
+                if NO_RELEVANCE not in (item.get("reason") or "") or not c.get("downloads"):
+                    continue
+                top = max(c["downloads"], key=lambda r: r["weekly"])
+                if c["id"] not in best or top["read_on"] > best[c["id"]]["downloads"]["read_on"]:
+                    best[c["id"]] = {"id": c["id"], "name": c.get("name"), "url": c.get("url"), "downloads": top, "queued_on": d}
+        top = sorted(best.values(), key=lambda x: (-x["downloads"]["weekly"], x["id"]))[:self.settings["relevance"]["queue_top"]]
+        save(self.root / "observatory" / "engine" / "relevance-queue.json", {"date": self.day.isoformat(), "items": top}, like=1)
+        return top
 
     def ficha(self, c):
         """The file a candidate would become: only what the candidate says (C7). What the source does not say is
@@ -324,6 +391,37 @@ def sourced(data, path=""):
             for i, x in enumerate(o):
                 walk(x, f"{p}/{i}", version)
     walk(data, path, None)
+    return out
+
+
+def official_maker(c, settings):
+    """C4 c: the agent file whose maker publishes the candidate. For the MCP registry, its namespace (reversed domain)
+    matches an official domain of discovery.json, or io.github.<org> matches github.com/<org>/; for npm, the package's
+    scope is one of official_npm_scopes. Returns {agent, by} or None. Shared hosts never count."""
+    out = None
+    if c.get("source") == "D1":
+        ns = c["id"].split(":", 1)[1].split("/", 1)[0].lower()
+        labels = ns.split(".")
+        if labels[:2] == ["io", "github"] and len(labels) == 3:
+            org_prefix = f"https://github.com/{labels[2]}/"
+            for agent, prefixes in sorted(settings["official_prefixes"].items()):
+                if org_prefix in prefixes:
+                    return {"agent": agent, "by": f"namespace {ns} = {org_prefix}"}
+        elif len(labels) >= 2:
+            domain = ".".join(reversed(labels))
+            if domain not in SHARED_DOMAINS:
+                for agent, prefixes in sorted(settings["official_prefixes"].items()):
+                    for p in prefixes:
+                        host = p.split("/")[2]
+                        if host not in SHARED_DOMAINS and (host == domain or host.endswith("." + domain)):
+                            return {"agent": agent, "by": f"namespace {ns} = {p}"}
+    for pkg in c.get("npm_packages") or []:
+        if pkg.startswith("@"):
+            scope = pkg.split("/", 1)[0]
+            for agent, scopes in sorted((settings.get("official_npm_scopes") or {}).items()):
+                if scope in scopes:
+                    out = {"agent": agent, "by": f"npm scope {scope}"}
+                    return out
     return out
 
 

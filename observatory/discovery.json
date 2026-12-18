@@ -1,5 +1,5 @@
 {
- "$comment": "Engine discovery settings (observatory/rules/engine.md, E1 and E2 C2). Signed by Albert on 18-12 (GTM-301): the keywords of E1.3. Changing keywords, caps or the registries is changing a rule. official_prefixes is generated from the official sources already in observatory/data/agents and observatory/sources.json; a new prefix needs its own pull request.",
+ "$comment": "Engine discovery settings (observatory/rules/engine.md, E1 and E2 C2). Signed by Albert on 18-12 (GTM-301): the keywords of E1.3. Changing keywords, caps or the registries is changing a rule. official_prefixes is generated from the official sources already in observatory/data/agents and observatory/sources.json; a new prefix needs its own pull request. GTM-301, point 8 (signed by Albert 18-12 23:24): C4 relevance. downloads_api is the only new network; official_npm_scopes maps an agent file to its maker's npm scopes, each added in its own pull request with its official source (empty: none recorded yet).",
  "keywords": [
   "mcp-server",
   "model-context-protocol",
@@ -252,5 +252,11 @@
   "warp": [
    "https://docs.warp.dev/"
   ]
- }
+ },
+ "downloads_api": "https://api.npmjs.org/downloads/point/last-week/",
+ "relevance": {
+  "weekly_downloads": 5000,
+  "queue_top": 10
+ },
+ "official_npm_scopes": {}
 }

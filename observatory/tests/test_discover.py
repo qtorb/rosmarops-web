@@ -143,6 +143,14 @@ class Discover(unittest.TestCase):
         self.assertEqual(r["npm:agent-a"]["kind"], "mcp_server")  # keyword mcp-server in the package
         self.assertIsNone(r["npm:bad-pkg"]["kind"])  # nothing in the source says what it is
 
+    def test_evidence_for_c4(self):
+        """C4 a and b (point 8): the advisory that names the package, and the official page that cites it."""
+        r = {c["id"]: c for c in self.run_it()["candidates"]}
+        self.assertEqual(r["npm:bad-pkg"]["advisories"], ["MAL-2026-1"])
+        self.assertEqual(r["npm:cited-pkg"]["cited_by"], ["https://demo.example/docs"])
+        self.assertNotIn("advisories", r["npm:agent-a"])
+        self.assertEqual(r["npm:agent-a"]["npm_packages"], ["agent-a"])
+
     def test_cap_per_source(self):
         r = self.run_it(settings=settings(candidates_per_day=40, candidates_per_source=1))
         self.assertEqual(sorted(c["source"] for c in r["candidates"]), ["D1", "D2", "D4", "D5"])

@@ -255,6 +255,13 @@ Signed by Albert on 18-12 at 12:18. The rules are in `observatory/rules/engine.m
 
   D3, PyPI, is paused: PyPI has no keyword search without a browser. The engine writes `observatory/candidates/<date>.json`, with at most 40 candidates a day and at most 10 from each source (signed by Albert on 18-12 at 22:31). Within the cap, it takes first the candidates with an advisory (GHSA, OSV, CVE or MAL), then the ones an official page of an agent with a file cites, then the rest, most recent first. Every entry of the MCP registry, and an npm package with the keyword `mcp-server`, is of kind `mcp_server`. The rest are listed as «fuera por tope». It only opens the hosts in `discovery.json`.
 - **E2, the mechanical checks (`observatory/engine.py check`).** A candidate enters as a file «en observación» (`agent.status: observation`) only if it passes C1–C7, at most 5 a day. Everything else goes to `observatory/queue/<date>.json`, with the reason. Since schema v1.18, a file «en observación» may lack `vendor`, `platforms` and `local_footprint`; its page says «Sin fuente todavía» for each, never a guessed value, and its JSON-LD publishes no author. The MCP registry's namespace and npm's publisher are never taken as the vendor.
+- **C4 for MCP servers and packages (signed by Albert on 18-12 at 23:24).** A candidate from D1 or D2 needs one of four conditions:
+  - a: an advisory in an advisory source that names it;
+  - b: an official page of an agent with a file cites it;
+  - c: the maker of an agent with a file publishes it (its MCP registry namespace matches an official domain, or its npm scope is in `official_npm_scopes`, empty for now);
+  - d: 5,000 weekly downloads or more, read that day from `api.npmjs.org/downloads`, the engine's only new network. The reading is kept with its day.
+
+  Otherwise it goes to the queue as «sin relevancia demostrada», never discarded. `observatory/engine/relevance-queue.json` lists the 10 of that queue with the most downloads in the last 7 days, for the Monday review.
 - **E3, complete after 14 days (`promote`).** A file becomes complete after 14 days in a row with its source open and its name in it, with one fact beyond the name, and with `vendor`, `platforms` and `local_footprint`, each with an official source in `agent.sources`. A day that fails starts the count again. After 60 days without getting there, it leaves the web; its file stays.
 - **E4, revalidation (`revalidate`).** Each day it opens 1/30 of the sourced facts again, oldest first. A fact passes if its source opens and, when the fact has a version, that version is in the page. Only `revalidated_at` is written, in `source`. A source that fails 3 days in a row goes to the queue. Nothing is ever deleted.
 - **E5, the weekly sample (`sample`).**
