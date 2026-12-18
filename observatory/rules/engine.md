@@ -1,6 +1,6 @@
 # Reglas del motor de conocimiento del Observatorio
 
-Los workflows del motor (descubrimiento, comprobación, revalidación y muestra) leen este fichero y cumplen sus reglas. Firmado por Albert el 18-12 a las 12:18 (GTM-301): las reglas E1–E8, los campos `agent.status` y `revalidated_at` del esquema `observatory.v1`, los topes de E7 con un gasto máximo de 50 € al mes para el investigador como techo duro, y las palabras clave de E1.3. Ampliación firmada por Albert el 18-12 a las 22:31 (qtorb/rosmarops-vigil `docs/research/2026-12-18-motor-entrada-fichas.md`): el tope por fuente y la prioridad de E1.4, la ficha en observación con lo mínimo (E2, E3) y el tipo `mcp_server`. Texto de qtorb/rosmarops-vigil `docs/research/2026-12-18-reglas-motor-observatorio.md`. Cambiar este fichero es un PR que firma Albert.
+Los workflows del motor (descubrimiento, comprobación, revalidación y muestra) leen este fichero y cumplen sus reglas. Firmado por Albert el 18-12 a las 12:18 (GTM-301): las reglas E1–E8, los campos `agent.status` y `revalidated_at` del esquema `observatory.v1`, los topes de E7 con un gasto máximo de 50 € al mes para el investigador como techo duro, y las palabras clave de E1.3. Ampliaciones firmadas por Albert el 18-12 a las 22:31 y a las 22:52 (qtorb/rosmarops-vigil `docs/research/2026-12-18-motor-entrada-fichas.md`): el tope por fuente y la prioridad de E1.4, la ficha en observación con lo mínimo, también sin `vendor` (E2, E3), y el tipo `mcp_server`. Texto de qtorb/rosmarops-vigil `docs/research/2026-12-18-reglas-motor-observatorio.md`. Cambiar este fichero es un PR que firma Albert.
 
 Las reglas del resumen diario (R1–R13, GTM-89, GTM-90, GTM-160) siguen igual. Este fichero añade las del motor con el prefijo **E**, para que nadie las confunda con las del diario.
 
@@ -55,7 +55,7 @@ Un candidato entra solo, sin firma por ficha, como ficha «en observación» si 
 - **C4 · Está en alcance.** Es un agente, un orquestador, un constructor de agentes o un servidor MCP que usan los agentes con ficha, como dice R11. Su tipo está en la lista cerrada de `kinds`; un servidor MCP es `mcp_server`.
 - **C5 · No está duplicado.** Ni el `id`, ni el nombre normalizado, ni el dominio de la fuente coinciden con una ficha, una candidata o un alias ya existentes.
 - **C6 · El dato está en la fuente.** Cada campo que se rellena aparece en el texto que el recolector leyó ese día, con 10 palabras seguidas como máximo copiadas (R7).
-- **C7 · Valida con el esquema.** La ficha valida con `observatory.v1`. Lo que no consta se deja vacío; nunca se rellena con un dato que no esté en la fuente. Con `status: observation`, el esquema no exige `platforms` ni `local_footprint`; la web los muestra como «Sin fuente todavía», nunca con un valor inventado.
+- **C7 · Valida con el esquema.** La ficha valida con `observatory.v1`. Lo que no consta se deja vacío; nunca se rellena con un dato que no esté en la fuente. Con `status: observation`, el esquema no exige `vendor`, `platforms` ni `local_footprint`; la web los muestra como «Sin fuente todavía», nunca con un valor inventado, y sus datos estructurados no publican fabricante. El espacio de nombres del registro de MCP y quien publica en npm no cuentan como fabricante.
 
 1. Una ficha «en observación» se publica con esa etiqueta en sus tres idiomas y no cuenta en el mapa ni en los recuentos. Su página dice: «Ficha en observación: la generó el motor del Observatorio el <fecha> a partir de <fuente> y aún no tiene 14 días».
 2. **Lo que pide firma aparte:** el esquema no tiene todavía un estado «en observación». Hace falta un campo nuevo, `agent.status` con los valores `observation` y `complete`. Es un cambio del esquema y lo firma Albert antes de que el motor escriba la primera ficha.
@@ -67,7 +67,7 @@ Una ficha «en observación» pasa sola a completa cuando se cumplen cuatro cosa
 - su fuente se abrió los 14 días seguidos, sin ningún fallo;
 - durante esos 14 días, los campos de la ficha siguen apareciendo en la fuente tal como se escribieron;
 - tiene al menos un dato verificable además del nombre: un modo de aprobación, una ruta de configuración, un sandbox o un cambio fechado;
-- tiene `platforms` y `local_footprint`, cada uno con su fuente. Si no, sigue en observación y, a los 60 días, sale de la web (punto 3).
+- tiene `vendor`, `platforms` y `local_footprint`, cada uno con su fuente oficial. Si no, sigue en observación y, a los 60 días, sale de la web (punto 3).
 
 1. Si la fuente falla un día, el contador vuelve a cero.
 2. Si un campo deja de aparecer, se corrige con `correction` y el contador vuelve a cero.

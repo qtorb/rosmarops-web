@@ -94,7 +94,7 @@ class Check(Base):
             "C3": {**GOOD, "date": None},
             "C4": {**GOOD, "kind": "advisory"},
             "C5": {**GOOD, "name": "n8n"},
-            "C7": {**GOOD, "vendor": None},
+            "C7": {**GOOD, "name": "A"},  # an id the schema does not accept
         }
         for code, c in cases.items():
             with self.subTest(code):
@@ -145,13 +145,22 @@ class Check(Base):
         self.assertEqual(out, ["new-agent"])
         self.assertEqual(json.loads((self.agents / "new-agent.json").read_text())["agent"]["kinds"], ["mcp_server"])
 
-    def test_a_registry_candidate_without_its_maker_goes_to_the_queue(self):
-        """The MCP registry and npm do not name the maker: vendor is not invented (C7)."""
-        c = {"source": "D1", "id": "mcp:io.x/a", "name": "A", "url": "https://registry.modelcontextprotocol.io/v0/servers/a",
-             "date": "2026-12-18", "kind": "mcp_server"}
+    def test_without_its_maker_enters_with_no_vendor(self):
+        """v1.18 (signed 18-12 22:52): the MCP registry and npm do not name the maker; the file enters without vendor,
+        and the registry's namespace is never taken as one."""
+        url = "https://registry.modelcontextprotocol.io/v0/servers/io.acme%2Falpha/versions/latest"
+        c = {"source": "D1", "id": "mcp:io.acme/alpha", "name": "Alpha Server", "url": url, "date": "2026-12-18",
+             "kind": "mcp_server", "packages": ["io.acme/alpha"]}
+        self.fake.pages[url] = '{"name": "io.acme/alpha", "title": "Alpha Server"}'
         out, e = self.run_check(c)
-        self.assertEqual(out, [])
-        self.assertIn("'vendor' is a required property", e.queue[0]["reason"])
+        self.assertEqual(out, ["alpha-server"])
+        ag = json.loads((self.agents / "alpha-server.json").read_text())["agent"]
+        self.assertNotIn("vendor", ag)
+        self.assertEqual(sorted(s["field"] for s in ag["sources"]), ["kinds", "name"])
+        self.assertEqual(list(engine.validator().iter_errors(json.loads((self.agents / "alpha-server.json").read_text()))), [])
+        complete = json.loads((self.agents / "alpha-server.json").read_text())
+        complete["agent"]["status"] = "complete"
+        self.assertIn("'vendor' is a required property", [e.message for e in engine.validator().iter_errors(complete)])
 
     def test_no_candidates_file(self):
         e = self.eng()
@@ -213,7 +222,7 @@ class Promote(Base):
         res = self.days(14)
         self.assertEqual(self.status(), "observation")
         q = json.loads((self.root / "observatory" / "queue" / "2027-01-01.json").read_text())["items"]
-        self.assertIn("14 days, but no source yet for platforms and local_footprint", [i["reason"] for i in q])
+        self.assertIn("14 days, but no source yet for platforms and local_footprint", [i["reason"] for i in q])  # vendor has one
         p = self.agents / "new-agent.json"
         d = json.loads(p.read_text())
         d["agent"]["platforms"], d["agent"]["local_footprint"] = ["linux"], "yes"  # values without a source entry
@@ -222,6 +231,27 @@ class Promote(Base):
         self.assertEqual(self.status(), "observation")
         src = d["agent"]["sources"][0]
         d["agent"]["sources"] += [{**src, "field": "platforms"}, {**src, "field": "local_footprint"}]
+        p.write_text(json.dumps(d, indent=2))
+        self.days(1, DAY + datetime.timedelta(days=15))
+        self.assertEqual(self.status(), "complete")
+
+    def test_complete_needs_vendor_with_an_official_source(self):
+        c = {k: v for k, v in GOOD.items() if k != "vendor"}
+        self.enter(cand=c)
+        p = self.agents / "new-agent.json"
+        d = json.loads(p.read_text())
+        self.assertNotIn("vendor", d["agent"])
+        self.days(14)
+        self.assertEqual(self.status(), "observation")
+        q = json.loads((self.root / "observatory" / "queue" / "2027-01-01.json").read_text())["items"]
+        self.assertIn("14 days, but no source yet for vendor", [i["reason"] for i in q])
+        src = d["agent"]["sources"][0]
+        d["agent"]["vendor"] = "New Co"
+        d["agent"]["sources"].append({**src, "field": "vendor", "source": {**src["source"], "official": False}})
+        p.write_text(json.dumps(d, indent=2))
+        self.days(1, DAY + datetime.timedelta(days=14))
+        self.assertEqual(self.status(), "observation")  # a source that is not official does not count
+        d["agent"]["sources"][-1]["source"]["official"] = True
         p.write_text(json.dumps(d, indent=2))
         self.days(1, DAY + datetime.timedelta(days=15))
         self.assertEqual(self.status(), "complete")

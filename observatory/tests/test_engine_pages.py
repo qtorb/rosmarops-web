@@ -30,9 +30,9 @@ class ObservationPages(unittest.TestCase):
         src = {"url": SRC_MIN, "official": True, "accessed_at": "2026-12-18"}
         ver = {"by": "writer", "at": "2026-12-18", "how": "official_doc"}
         minimal = {"schema_version": 1, "versions": [], "changes": [], "ratings": [], "agent": {
-            "id": "obs-min", "name": "Obs Min", "vendor": "Min Co", "kinds": ["mcp_server"], "status": "observation",
+            "id": "obs-min", "name": "Obs Min", "kinds": ["mcp_server"], "status": "observation",
             "rosmarops": {"status": "not_supported"}, "reviewed_at": "2026-12-18",
-            "sources": [{"field": f, "source": src, "verified": ver} for f in ("name", "vendor", "kinds")]}}
+            "sources": [{"field": f, "source": src, "verified": ver} for f in ("name", "kinds")]}}
         (agents / "obs-min.json").write_text(json.dumps(minimal, indent=2), encoding="utf-8")
         st = {"since": "2026-12-18", "source": SRC, "name": "Obs Demo", "streak": 3, "last": "2026-12-21"}
         if off_web:
@@ -71,6 +71,10 @@ class ObservationPages(unittest.TestCase):
             self.assertEqual(line.count(none), 2, (lang, line))
             self.assertIn(cats[lang]["kind.mcp_server"], page, lang)
             self.assertNotIn("operatingSystem", page, lang)  # JSON-LD: no platforms, nothing said
+            meta = page.split('<p class="pagemeta">')[1].split("</p>")[0]
+            self.assertIn(none, meta, lang)  # no vendor: «Sin fuente todavía» where the maker goes
+            about = page.split('"about":')[1].split("}")[0] if '"about":' in page else ""
+            self.assertNotIn('"author"', about, lang)  # JSON-LD: no maker published
         self.assertIn("operatingSystem", (self.out / PAGE["es"]).read_text(encoding="utf-8"))
         demo = (self.out / PAGE["es"]).read_text(encoding="utf-8").split("data-observation-fields>")[1].split("</p>")[0]
         self.assertNotIn(cats["es"]["agent.no_source_yet"], demo)  # n8n's copy has both, with their values
