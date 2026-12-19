@@ -223,3 +223,12 @@ class DownloadButtonTwice(unittest.TestCase):
             expected += [f"observatory-{aid}", f"observatory-{aid}-top"]
         self.assertEqual(values, expected)
         self.assertTrue(all(len(v) <= 40 for v in values))  # fits the counter's src column
+
+
+class NarrowScreen(unittest.TestCase):
+    """At 390 px an agent page must not be wider than the screen: a long unbroken name in the history
+    (sandbox.allowManagedExcludedCommandsOnly on Claude Code) made it 402 px. The article column breaks such words."""
+
+    def test_article_breaks_long_words(self):
+        html_ = (ROOT / "site" / build.agent_path("en", "claude-code").strip("/") / "index.html").read_text(encoding="utf-8")
+        self.assertIn(".article{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:40px;overflow-wrap:break-word}", html_)
