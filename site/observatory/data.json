@@ -2020,6 +2020,60 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-129-saved-folders",
+          "version": "1.0.129",
+          "date": "2026-12-18",
+          "category": "permissions",
+          "before": {
+            "en": "Before GitHub Copilot CLI 1.0.129, the changelog did not list saving folder access for later sessions in the same repository.",
+            "es": "Antes de GitHub Copilot CLI 1.0.129, el registro de cambios no recogía guardar el acceso a carpetas para sesiones posteriores en el mismo repositorio.",
+            "ca": "Abans de GitHub Copilot CLI 1.0.129, el registre de canvis no recollia desar l'accés a carpetes per a sessions posteriors al mateix repositori."
+          },
+          "after": {
+            "en": "From GitHub Copilot CLI 1.0.129, folder access can be saved for later sessions in the same repository with /add-dir --save or some permission prompts, and revoked with /remove-dir, according to the changelog.",
+            "es": "Desde GitHub Copilot CLI 1.0.129, el acceso a carpetas se puede guardar para sesiones posteriores en el mismo repositorio con /add-dir --save o algunas peticiones de permiso, y retirar con /remove-dir, según el registro de cambios.",
+            "ca": "Des de GitHub Copilot CLI 1.0.129, l'accés a carpetes es pot desar per a sessions posteriors al mateix repositori amb /add-dir --save o algunes peticions de permís, i retirar amb /remove-dir, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-github-copilot-1-0-129-computer-use-sandbox",
+          "version": "1.0.129",
+          "date": "2026-12-18",
+          "category": "default_value",
+          "before": {
+            "en": "Before GitHub Copilot CLI 1.0.129, the changelog did not say that built-in Computer Use is off when MCP sandboxing is on.",
+            "es": "Antes de GitHub Copilot CLI 1.0.129, el registro de cambios no decía que Computer Use integrado se desactiva con el sandbox de MCP activo.",
+            "ca": "Abans de GitHub Copilot CLI 1.0.129, el registre de canvis no deia que Computer Use integrat es desactiva amb el sandbox de MCP actiu."
+          },
+          "after": {
+            "en": "From GitHub Copilot CLI 1.0.129, built-in Computer Use is off by default when MCP sandboxing is on, and the sandbox.computerUseBypass setting opts in to running it outside the sandbox, according to the changelog.",
+            "es": "Desde GitHub Copilot CLI 1.0.129, Computer Use integrado está desactivado por defecto con el sandbox de MCP activo, y el ajuste sandbox.computerUseBypass permite ejecutarlo fuera del sandbox, según el registro de cambios.",
+            "ca": "Des de GitHub Copilot CLI 1.0.129, Computer Use integrat està desactivat per defecte amb el sandbox de MCP actiu, i l'ajust sandbox.computerUseBypass permet executar-lo fora del sandbox, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -7117,6 +7171,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-3-13-0-approve-for-me",
+          "version": "3.13.0",
+          "date": "2026-12-18",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before Kiro CLI 3.13.0, Approve for me asked about a flagged action after three blocked steps in a row, according to the changelog.",
+            "es": "Antes de Kiro CLI 3.13.0, Approve for me preguntaba por una acción marcada tras tres pasos bloqueados seguidos, según el registro de cambios.",
+            "ca": "Abans de Kiro CLI 3.13.0, Approve for me preguntava per una acció marcada després de tres passos bloquejats seguits, segons el registre de canvis."
+          },
+          "after": {
+            "en": "From Kiro CLI 3.13.0, Approve for me asks about a flagged action after one blocked step in a row, and the number can be changed, according to the changelog.",
+            "es": "Desde Kiro CLI 3.13.0, Approve for me pregunta por una acción marcada tras un paso bloqueado, y el número se puede cambiar, según el registro de cambios.",
+            "ca": "Des de Kiro CLI 3.13.0, Approve for me pregunta per una acció marcada després d'un pas bloquejat, i el nombre es pot canviar, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/cli/",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7232,6 +7313,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-09",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-autogen-python-1-29-0-mcp-telemetry",
+          "version": "python-1.29.0",
+          "date": "2026-12-18",
+          "category": "telemetry",
+          "before": {
+            "en": "Before Microsoft Agent Framework python-1.29.0, the release notes did not list the MCP server identity on telemetry spans.",
+            "es": "Antes de Microsoft Agent Framework python-1.29.0, las notas de versión no recogían la identidad del servidor MCP en los spans de telemetría.",
+            "ca": "Abans de Microsoft Agent Framework python-1.29.0, les notes de versió no recollien la identitat del servidor MCP als spans de telemetria."
+          },
+          "after": {
+            "en": "From Microsoft Agent Framework python-1.29.0, tool and prompt telemetry spans include the MCP server identity, according to the release notes.",
+            "es": "Desde Microsoft Agent Framework python-1.29.0, los spans de telemetría de herramientas y prompts incluyen la identidad del servidor MCP, según las notas de versión.",
+            "ca": "Des de Microsoft Agent Framework python-1.29.0, els spans de telemetria d'eines i prompts inclouen la identitat del servidor MCP, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -7361,6 +7469,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-17",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-multica-0-17-0-skill-visibility",
+          "version": "v0.17.0",
+          "date": "2026-12-18",
+          "category": "permissions",
+          "before": {
+            "en": "Before Multica v0.17.0, the changelog did not list limiting who can view a skill.",
+            "es": "Antes de Multica v0.17.0, el registro de cambios no recogía limitar quién puede ver una skill.",
+            "ca": "Abans de Multica v0.17.0, el registre de canvis no recollia limitar qui pot veure una skill."
+          },
+          "after": {
+            "en": "From Multica v0.17.0, who can view a skill can be limited to specific members, according to the changelog.",
+            "es": "Desde Multica v0.17.0, quién puede ver una skill se puede limitar a miembros concretos, según el registro de cambios.",
+            "ca": "Des de Multica v0.17.0, qui pot veure una skill es pot limitar a membres concrets, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://multica.ai/changelog",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -7650,6 +7785,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-15",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-15-agent-tools",
+          "version": "v2026.12.15",
+          "date": "2026-12-18",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before OpenClaw v2026.12.15, the release notes did not list coding agents using OpenClaw tools.",
+            "es": "Antes de OpenClaw v2026.12.15, las notas de versión no recogían que agentes de programación usaran las herramientas de OpenClaw.",
+            "ca": "Abans d'OpenClaw v2026.12.15, les notes de versió no recollien que agents de programació fessin servir les eines d'OpenClaw."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.15, compatible coding agents can use OpenClaw tools with its usual permissions and approvals, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.15, los agentes de programación compatibles pueden usar las herramientas de OpenClaw con sus permisos y aprobaciones habituales, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.15, els agents de programació compatibles poden fer servir les eines d'OpenClaw amb els seus permisos i aprovacions habituals, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -8126,6 +8288,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-08",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paseo-0-22-0-external-mcp",
+          "version": "v0.22.0",
+          "date": "2026-12-18",
+          "category": "mcp",
+          "before": {
+            "en": "Before Paseo v0.22.0, the release notes did not list an external MCP server for outside clients.",
+            "es": "Antes de Paseo v0.22.0, las notas de versión no recogían un servidor MCP externo para clientes de fuera.",
+            "ca": "Abans de Paseo v0.22.0, les notes de versió no recollien un servidor MCP extern per a clients de fora."
+          },
+          "after": {
+            "en": "From Paseo v0.22.0, external MCP clients and cloud apps can connect to Paseo's tools with per-app tokens or OAuth sign-in approved from connected devices, according to the release notes.",
+            "es": "Desde Paseo v0.22.0, clientes MCP externos y aplicaciones en la nube pueden conectarse a las herramientas de Paseo con tokens por aplicación o inicio de sesión OAuth aprobado desde los dispositivos conectados, según las notas de versión.",
+            "ca": "Des de Paseo v0.22.0, clients MCP externs i aplicacions al núvol es poden connectar a les eines de Paseo amb tokens per aplicació o inici de sessió OAuth aprovat des dels dispositius connectats, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.0",
+            "official": true,
+            "accessed_at": "2026-12-19"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-19",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

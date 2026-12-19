@@ -76,6 +76,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-autogen-python-1-29-0-mcp-telemetry",
+      "version": "python-1.29.0",
+      "date": "2026-12-18",
+      "category": "telemetry",
+      "before": {
+        "en": "Before Microsoft Agent Framework python-1.29.0, the release notes did not list the MCP server identity on telemetry spans.",
+        "es": "Antes de Microsoft Agent Framework python-1.29.0, las notas de versión no recogían la identidad del servidor MCP en los spans de telemetría.",
+        "ca": "Abans de Microsoft Agent Framework python-1.29.0, les notes de versió no recollien la identitat del servidor MCP als spans de telemetria."
+      },
+      "after": {
+        "en": "From Microsoft Agent Framework python-1.29.0, tool and prompt telemetry spans include the MCP server identity, according to the release notes.",
+        "es": "Desde Microsoft Agent Framework python-1.29.0, los spans de telemetría de herramientas y prompts incluyen la identidad del servidor MCP, según las notas de versión.",
+        "ca": "Des de Microsoft Agent Framework python-1.29.0, els spans de telemetria d'eines i prompts inclouen la identitat del servidor MCP, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0",
+        "official": true,
+        "accessed_at": "2026-12-19"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-19",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

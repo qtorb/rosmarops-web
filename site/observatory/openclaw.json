@@ -181,6 +181,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-12-15-agent-tools",
+      "version": "v2026.12.15",
+      "date": "2026-12-18",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before OpenClaw v2026.12.15, the release notes did not list coding agents using OpenClaw tools.",
+        "es": "Antes de OpenClaw v2026.12.15, las notas de versión no recogían que agentes de programación usaran las herramientas de OpenClaw.",
+        "ca": "Abans d'OpenClaw v2026.12.15, les notes de versió no recollien que agents de programació fessin servir les eines d'OpenClaw."
+      },
+      "after": {
+        "en": "From OpenClaw v2026.12.15, compatible coding agents can use OpenClaw tools with its usual permissions and approvals, according to the release notes.",
+        "es": "Desde OpenClaw v2026.12.15, los agentes de programación compatibles pueden usar las herramientas de OpenClaw con sus permisos y aprobaciones habituales, según las notas de versión.",
+        "ca": "Des d'OpenClaw v2026.12.15, els agents de programació compatibles poden fer servir les eines d'OpenClaw amb els seus permisos i aprovacions habituals, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15",
+        "official": true,
+        "accessed_at": "2026-12-19"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-19",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

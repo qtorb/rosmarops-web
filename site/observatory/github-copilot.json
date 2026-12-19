@@ -397,6 +397,60 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-129-saved-folders",
+      "version": "1.0.129",
+      "date": "2026-12-18",
+      "category": "permissions",
+      "before": {
+        "en": "Before GitHub Copilot CLI 1.0.129, the changelog did not list saving folder access for later sessions in the same repository.",
+        "es": "Antes de GitHub Copilot CLI 1.0.129, el registro de cambios no recogía guardar el acceso a carpetas para sesiones posteriores en el mismo repositorio.",
+        "ca": "Abans de GitHub Copilot CLI 1.0.129, el registre de canvis no recollia desar l'accés a carpetes per a sessions posteriors al mateix repositori."
+      },
+      "after": {
+        "en": "From GitHub Copilot CLI 1.0.129, folder access can be saved for later sessions in the same repository with /add-dir --save or some permission prompts, and revoked with /remove-dir, according to the changelog.",
+        "es": "Desde GitHub Copilot CLI 1.0.129, el acceso a carpetas se puede guardar para sesiones posteriores en el mismo repositorio con /add-dir --save o algunas peticiones de permiso, y retirar con /remove-dir, según el registro de cambios.",
+        "ca": "Des de GitHub Copilot CLI 1.0.129, l'accés a carpetes es pot desar per a sessions posteriors al mateix repositori amb /add-dir --save o algunes peticions de permís, i retirar amb /remove-dir, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-19"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-19",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-github-copilot-1-0-129-computer-use-sandbox",
+      "version": "1.0.129",
+      "date": "2026-12-18",
+      "category": "default_value",
+      "before": {
+        "en": "Before GitHub Copilot CLI 1.0.129, the changelog did not say that built-in Computer Use is off when MCP sandboxing is on.",
+        "es": "Antes de GitHub Copilot CLI 1.0.129, el registro de cambios no decía que Computer Use integrado se desactiva con el sandbox de MCP activo.",
+        "ca": "Abans de GitHub Copilot CLI 1.0.129, el registre de canvis no deia que Computer Use integrat es desactiva amb el sandbox de MCP actiu."
+      },
+      "after": {
+        "en": "From GitHub Copilot CLI 1.0.129, built-in Computer Use is off by default when MCP sandboxing is on, and the sandbox.computerUseBypass setting opts in to running it outside the sandbox, according to the changelog.",
+        "es": "Desde GitHub Copilot CLI 1.0.129, Computer Use integrado está desactivado por defecto con el sandbox de MCP activo, y el ajuste sandbox.computerUseBypass permite ejecutarlo fuera del sandbox, según el registro de cambios.",
+        "ca": "Des de GitHub Copilot CLI 1.0.129, Computer Use integrat està desactivat per defecte amb el sandbox de MCP actiu, i l'ajust sandbox.computerUseBypass permet executar-lo fora del sandbox, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://github.com/github/copilot-cli/blob/main/changelog.md",
+        "official": true,
+        "accessed_at": "2026-12-19"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-19",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
