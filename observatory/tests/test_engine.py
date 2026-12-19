@@ -245,6 +245,41 @@ class Relevance(Base):
         self.assertEqual(top["items"][0]["downloads"]["weekly"], 1200)
 
 
+class Package(Relevance):
+    """Point 9 (v1.19): an npm package that meets C4 and that its source does not declare an MCP server enters with
+    kinds ["package"]. Point 10: the Monday list also has what met C4 but failed another check, with the reason."""
+
+    def test_a_relevant_package_enters_as_package(self):
+        out, _ = self.run_check(self.npm("big-pkg", 9000, kind=None))
+        self.assertEqual(out, ["big-pkg"])
+        data = json.loads((self.agents / "big-pkg.json").read_text())
+        self.assertEqual(data["agent"]["kinds"], ["package"])
+        self.assertEqual(list(engine.validator().iter_errors(data)), [])
+        self.assertEqual(self.entered_by("big-pkg")["condition"], "d")
+
+    def test_declared_mcp_server_stays_mcp_server(self):
+        out, _ = self.run_check(self.npm("big-mcp", 9000))  # kind mcp_server from its keyword
+        self.assertEqual(json.loads((self.agents / "big-mcp.json").read_text())["agent"]["kinds"], ["mcp_server"])
+
+    def test_without_relevance_no_kind_is_given(self):
+        out, e = self.run_check(self.npm("small-pkg", 10, kind=None))
+        self.assertEqual(out, [])
+        self.assertIn("C4: sin relevancia demostrada", e.queue[0]["reason"])
+        self.assertIsNone(e.queue[0]["candidate"]["kind"])
+
+    def test_relevant_but_blocked_in_the_monday_list(self):
+        blocked = self.npm("n8n", 50000, kind=None)  # meets d, but a file named n8n exists (C5)
+        out, e = self.run_check(blocked, self.npm("quiet", 20, kind=None))
+        self.assertEqual(out, [])
+        rq = json.loads((self.root / "observatory" / "engine" / "relevance-queue.json").read_text())
+        self.assertEqual([i["id"] for i in rq["relevant_blocked"]], ["npm:n8n"])
+        item = rq["relevant_blocked"][0]
+        self.assertEqual(item["condition"], "d")
+        self.assertIn("C5: duplicate", item["reason"])
+        self.assertEqual(item["downloads"]["weekly"], 50000)
+        self.assertEqual([i["id"] for i in rq["items"]], ["npm:quiet"])
+
+
 class Promote(Base):
     def enter(self, facts=True, cand=GOOD):
         self.fake.pages[GOOD["url"]] = "New Agent New Co"
