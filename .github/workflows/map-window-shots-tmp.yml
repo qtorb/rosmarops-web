@@ -1,0 +1,147 @@
+name: Map window captures (temporary)
+
+# Temporary: makes the two map-window captures for the home page with the
+# released rosmarops.exe 0.25.0 on the invented computer of the sample report
+# (scripts/sample-report/generate.ps1 at v0.25.0), commits them to
+# site/assets/home/ on this branch, and is removed before review. It writes
+# only under C:\Users\sample, the runner's temp folder and this checkout.
+
+on:
+  push:
+    branches: [claude/vigilant-shannon-79b1xf-map-shots]
+    paths: [.github/workflows/map-window-shots-tmp.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: qtorb/rosmarops
+          ref: v0.25.0
+          path: rosmarops-src
+          persist-credentials: false
+
+      - name: Download rosmarops.exe 0.25.0 and check its SHA-256
+        shell: pwsh
+        run: |
+          $d = Join-Path $env:RUNNER_TEMP 'exe'
+          gh release download v0.25.0 -R qtorb/rosmarops -p rosmarops.exe -p SHA256SUMS.txt -D $d
+          $want = (Get-Content (Join-Path $d 'SHA256SUMS.txt') | Where-Object { $_ -match '\srosmarops\.exe$' }) -replace '\s.*$', ''
+          $got = (Get-FileHash (Join-Path $d 'rosmarops.exe') -Algorithm SHA256).Hash.ToLower()
+          "rosmarops.exe sha256 $got (SHA256SUMS: $want)"
+          if (-not $want -or $got -ne $want) { throw 'rosmarops.exe does not match SHA256SUMS.txt' }
+
+      - name: Sample computer (generate.ps1 at v0.25.0)
+        shell: pwsh
+        run: pwsh rosmarops-src/scripts/sample-report/generate.ps1 -Exe (Join-Path $env:RUNNER_TEMP 'exe\rosmarops.exe') -OutDir (Join-Path $env:RUNNER_TEMP 'dist')
+
+      # The person of the sample computer already closed «How to read the
+      # map», so the window opens on the map and not on that card.
+      - name: Mark «How to read the map» as seen in the sample state
+        shell: pwsh
+        run: |
+          python -c "import json,sys; p=sys.argv[1]; s=json.load(open(p,encoding='utf-8')); s.setdefault('ui',{})['map_intro_seen']=True; open(p,'w',encoding='utf-8',newline='\n').write(json.dumps(s,indent=2))" 'C:\Users\sample\.rosmarops\state.json'
+
+      - name: Captures (ES, EN) at 1200x760 and scale 2
+        shell: pwsh
+        run: |
+          $SampleHome = 'C:\Users\sample'
+          $exe = Join-Path $SampleHome 'Downloads\rosmarops.exe'
+          $out = Join-Path $env:RUNNER_TEMP 'shots'
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $env:USERPROFILE = $SampleHome
+          $env:HOME = $SampleHome
+          $env:APPDATA = Join-Path $SampleHome 'AppData\Roaming'
+          $env:LOCALAPPDATA = Join-Path $SampleHome 'AppData\Local'
+          $env:ProgramFiles = Join-Path $SampleHome 'Program Files'
+          $env:npm_config_prefix = Join-Path $SampleHome 'AppData\Roaming\npm'
+          $env:XDG_CONFIG_HOME = Join-Path $SampleHome '.config'
+          $env:GH_CONFIG_DIR = Join-Path $SampleHome '.config\gh'
+          $env:AWS_SHARED_CREDENTIALS_FILE = Join-Path $SampleHome '.aws\credentials'
+          $env:TEMP = Join-Path $SampleHome 'AppData\Local\Temp'
+          $env:TMP = $env:TEMP
+          foreach ($name in 'CLAUDE_CONFIG_DIR', 'HERMES_HOME', 'CODEX_HOME', 'XDG_DATA_HOME', 'PNPM_HOME',
+              'npm_config_global_dir', 'npm_config_userconfig', 'GH_TOKEN') {
+              Remove-Item -Path "Env:$name" -ErrorAction SilentlyContinue
+          }
+          $env:ROSMAROPS_FINDINGS_WINDOW_SHOT_SCALE = '2'
+          $env:ROSMAROPS_FINDINGS_WINDOW_SHOT_SIZE = ''
+          $env:ROSMAROPS_FINDINGS_WINDOW_SHOT_STATE = 'press'
+          $env:ROSMAROPS_FINDINGS_WINDOW_SHOT_REPLY = ''
+          Push-Location $SampleHome
+          try {
+            foreach ($lang in 'es', 'en') {
+              $png = Join-Path $out "map-window-fix-$lang@2x.png"
+              $env:ROSMAROPS_FINDINGS_WINDOW_SHOT = $png
+              # As a person would: from another process, turn the mouse wheel
+              # over an empty corner of the map until it reaches the bottom,
+              # then move the pointer off the window. Nothing is pressed.
+              $btn = @{ es = 'Arreglarlo'; en = 'Fix it' }[$lang]
+              $job = Start-Job -ArgumentList $btn -ScriptBlock {
+                param($name)
+                $ErrorActionPreference = 'Stop'
+                Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+                Add-Type -TypeDefinition @'
+          using System;
+          using System.Runtime.InteropServices;
+          public static class ROWheel {
+            [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+            [DllImport("user32.dll")] static extern void mouse_event(uint f, uint x, uint y, int d, UIntPtr e);
+            public static void Move(int x, int y) { SetCursorPos(x, y); }
+            public static void Down() { mouse_event(0x0800, 0, 0, -120, UIntPtr.Zero); }
+          }
+          '@
+                $A = [System.Windows.Automation.AutomationElement]
+                $cond = New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, $name)
+                $until = [DateTime]::UtcNow.AddSeconds(60)
+                $el = $null
+                while ([DateTime]::UtcNow -lt $until) {
+                  $el = $A::RootElement.FindFirst([System.Windows.Automation.TreeScope]::Descendants, $cond)
+                  if ($el -and $el.Current.BoundingRectangle.Width -gt 0) { break }
+                  $el = $null; Start-Sleep -Milliseconds 500
+                }
+                if (-not $el) { throw "no button named $name" }
+                Start-Sleep -Seconds 2
+                $r = $el.Current.BoundingRectangle
+                # The button sits at (844, 493) in the window's client area.
+                $ox = [int]$r.Left - 844; $oy = [int]$r.Top - 493
+                [ROWheel]::Move($ox + 30, $oy + 300)
+                Start-Sleep -Milliseconds 300
+                for ($i = 0; $i -lt 20; $i++) { [ROWheel]::Down(); Start-Sleep -Milliseconds 100 }
+                Start-Sleep -Milliseconds 500
+                [ROWheel]::Move(0, 0)
+                "wheel over map at client origin ($ox, $oy)"
+              }
+              & $exe findings --lang $lang
+              if ($LASTEXITCODE -ne 0) { throw "findings --lang ${lang}: exit $LASTEXITCODE" }
+              Receive-Job $job -Wait -ErrorAction Stop
+              if (-not (Test-Path $png)) { throw "no capture for $lang" }
+              Add-Type -AssemblyName System.Drawing
+              $img = [System.Drawing.Image]::FromFile($png)
+              "$lang : $($img.Width)x$($img.Height)"
+              $ok = $img.Width -eq 2400 -and $img.Height -eq 1520
+              $img.Dispose()
+              if (-not $ok) { throw "capture $lang is not 2400x1520" }
+            }
+          } finally { Pop-Location }
+          # Nothing was fixed: the sample computer's files are as the run left them.
+          if (Test-Path (Join-Path $SampleHome '.rosmarops\guard\log.jsonl')) { throw 'a fix was applied' }
+
+      - name: Commit the captures to site/assets/home/
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path site/assets/home | Out-Null
+          Copy-Item (Join-Path $env:RUNNER_TEMP 'shots\*.png') site/assets/home/
+          Get-FileHash site/assets/home/map-window-fix-*.png -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $($_.Path)" }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898309+github-actions[bot]@users.noreply.github.com'
+          git add site/assets/home/map-window-fix-es@2x.png site/assets/home/map-window-fix-en@2x.png
+          git commit -m 'Map window captures (ES, EN): the agent row and both ends of the chosen line in view'
+          git push origin HEAD:claude/vigilant-shannon-79b1xf-map-shots
