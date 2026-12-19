@@ -151,6 +151,17 @@ class Discover(unittest.TestCase):
         self.assertNotIn("advisories", r["npm:agent-a"])
         self.assertEqual(r["npm:agent-a"]["npm_packages"], ["agent-a"])
 
+    def test_nothing_after_the_day(self):
+        r = self.run_it(today=datetime.date(2026, 12, 17))
+        self.assertTrue(all(c["date"] is None or c["date"] <= "2026-12-17" for c in r["candidates"]))
+        self.assertNotIn("mcp:io.x/first", [c["id"] for c in r["candidates"]])  # published on 18-12
+
+    def test_a_plain_word_is_not_a_citation(self):
+        self.assertFalse(discover.mentioned("seo", "Improve the seo of your docs"))
+        self.assertTrue(discover.mentioned("seo-mcp", "Install seo-mcp first"))
+        self.assertTrue(discover.mentioned("@acme/seo", "npm i @acme/seo"))
+        self.assertFalse(discover.mentioned("seo-mcp", "Install seo-mcp-pro first"))
+
     def test_cap_per_source(self):
         r = self.run_it(settings=settings(candidates_per_day=40, candidates_per_source=1))
         self.assertEqual(sorted(c["source"] for c in r["candidates"]), ["D1", "D2", "D4", "D5"])

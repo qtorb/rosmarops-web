@@ -181,13 +181,17 @@ class Engine:
             failed.append("C2: not an official source or a registry of E1")
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.get("date") or ""):
             failed.append("C3: no date in the source")
-        kinds = load(SCHEMA)["properties"]["agent"]["properties"]["kinds"]["items"]["enum"]
-        if c.get("kind") not in kinds:
-            failed.append(f"C4: kind {c.get('kind')!r} is not one of observatory.v1 kinds")
         if c.get("source") in RELEVANCE_SOURCES:  # C4, point 8: an MCP server or a package needs one of a, b, c, d
             c["relevance"] = self.relevance(c)
             if c["relevance"] is None:
                 failed.append("C4: " + NO_RELEVANCE)
+            elif c.get("source") == "D2" and c.get("kind") is None:
+                # point 9 (v1.19): what npm says it is, a package published in npm; an official source that later
+                # gives it another kind changes it with correction
+                c["kind"] = "package"
+        kinds = load(SCHEMA)["properties"]["agent"]["properties"]["kinds"]["items"]["enum"]
+        if c.get("kind") not in kinds:
+            failed.append(f"C4: kind {c.get('kind')!r} is not one of observatory.v1 kinds")
         if norm_name(c.get("name")) in taken or slug(c.get("name")) in taken:
             failed.append("C5: duplicate of a file or a candidate")
         ficha = self.ficha(c)
@@ -243,20 +247,28 @@ class Engine:
                 "period": f'{data.get("start")}..{data.get("end")}'}
 
     def write_relevance_queue(self):
-        """For the Monday review: the 10 candidates with the most weekly downloads among those that went to the queue
-        «sin relevancia demostrada» in the last 7 days (observatory/engine/relevance-queue.json)."""
-        best = {}
-        for i in range(7):
+        """For the Monday review (observatory/engine/relevance-queue.json), from the queue of the last 7 days:
+        items, the 10 candidates «sin relevancia demostrada» with the most weekly downloads; and relevant_blocked
+        (point 10), every candidate that met C4 but failed another check, with that check as its reason."""
+        best, blocked = {}, {}
+        for i in range(6, -1, -1):  # oldest first, so the latest queueing of a candidate is the one kept
             d = (self.day - datetime.timedelta(days=i)).isoformat()
             for item in (load(self.root / "observatory" / "queue" / f"{d}.json", {}) or {}).get("items") or []:
                 c = item.get("candidate") or {}
-                if NO_RELEVANCE not in (item.get("reason") or "") or not c.get("downloads"):
+                reason = item.get("reason") or ""
+                if not c.get("id"):
                     continue
-                top = max(c["downloads"], key=lambda r: r["weekly"])
-                if c["id"] not in best or top["read_on"] > best[c["id"]]["downloads"]["read_on"]:
+                top = max(c["downloads"], key=lambda r: r["weekly"]) if c.get("downloads") else None
+                if NO_RELEVANCE in reason and top:
                     best[c["id"]] = {"id": c["id"], "name": c.get("name"), "url": c.get("url"), "downloads": top, "queued_on": d}
+                elif c.get("relevance") and NO_RELEVANCE not in reason:
+                    blocked[c["id"]] = {"id": c["id"], "name": c.get("name"), "url": c.get("url"),
+                                        "condition": c["relevance"]["condition"], "reason": reason, "queued_on": d,
+                                        **({"downloads": top} if top else {})}
         top = sorted(best.values(), key=lambda x: (-x["downloads"]["weekly"], x["id"]))[:self.settings["relevance"]["queue_top"]]
-        save(self.root / "observatory" / "engine" / "relevance-queue.json", {"date": self.day.isoformat(), "items": top}, like=1)
+        rel = sorted(blocked.values(), key=lambda x: (-(x.get("downloads") or {}).get("weekly", 0), x["id"]))
+        save(self.root / "observatory" / "engine" / "relevance-queue.json",
+             {"date": self.day.isoformat(), "items": top, "relevant_blocked": rel}, like=1)
         return top
 
     def ficha(self, c):

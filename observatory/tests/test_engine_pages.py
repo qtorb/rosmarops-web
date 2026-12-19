@@ -79,6 +79,19 @@ class ObservationPages(unittest.TestCase):
         demo = (self.out / PAGE["es"]).read_text(encoding="utf-8").split("data-observation-fields>")[1].split("</p>")[0]
         self.assertNotIn(cats["es"]["agent.no_source_yet"], demo)  # n8n's copy has both, with their values
 
+    def test_signed_kind_texts(self):
+        """Point 9: «Paquete» / «Package» / «Paquet»; and the kinds of v1.18 and v1.19 have their text."""
+        signed = {"es": "Paquete", "en": "Package", "ca": "Paquet"}
+        for lang, text in signed.items():
+            cat = json.loads((ROOT / f"observatory/i18n/{lang}.json").read_text(encoding="utf-8"))
+            self.assertEqual(cat["kind.package"], text)
+        schema = json.loads((ROOT / "observatory/schema/observatory.v1.schema.json").read_text(encoding="utf-8"))
+        kinds = schema["properties"]["agent"]["properties"]["kinds"]["items"]["enum"]
+        self.assertTrue({"mcp_server", "package"} <= set(kinds))
+        for lang in signed:
+            cat = json.loads((ROOT / f"observatory/i18n/{lang}.json").read_text(encoding="utf-8"))
+            self.assertEqual([k for k in kinds if f"kind.{k}" not in cat], [], lang)
+
     def test_counted_nowhere_else(self):
         for lang, rel in INDEX.items():
             self.assertNotIn("obs-demo", (self.out / rel).read_text(encoding="utf-8"), lang)
