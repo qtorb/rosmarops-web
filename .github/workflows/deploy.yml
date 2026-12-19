@@ -335,6 +335,10 @@ jobs:
           put site/assets/brand/rosmarops-logo.svg assets/brand/rosmarops-logo.svg
           put site/assets/brand/rosmarops-sprig-on-dark.svg assets/brand/rosmarops-sprig-on-dark.svg
           put site/assets/brand/rosmarops-social.png assets/brand/rosmarops-social.png
+          # The map window capture in the homes' header (block 535)
+          -mkdir assets/home
+          put site/assets/home/map-window-fix-en@2x.png assets/home/map-window-fix-en@2x.png
+          put site/assets/home/map-window-fix-es@2x.png assets/home/map-window-fix-es@2x.png
           -mkdir assets/sample
           put site/assets/sample/sample-desktop.en.png assets/sample/sample-desktop.en.png
           put site/assets/sample/sample-desktop.en@2x.png assets/sample/sample-desktop.en@2x.png

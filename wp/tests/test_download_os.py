@@ -59,11 +59,13 @@ class ServedHtml(unittest.TestCase):
             self.assertEqual(row.group(2), f'<a href="{REPORT[lang]}">{REPORT_T[lang]}</a>')
             for gone in ("trustline", "data-gh-line", 'class="diagram"', "data-os-btn", "data-os-note", "hmain", "<script>"):
                 self.assertNotIn(gone, hero, (lang, gone))
-            img = re.search(r'<figure class="hshot"><a href="([^"]*)"><img ([^>]*)></a></figure>', hero)
-            self.assertEqual(img.group(1), REPORT[lang], lang)
-            self.assertIn('width="1280" height="800"', img.group(2))
-            self.assertIn('fetchpriority="high"', img.group(2))
-            self.assertNotIn("loading=", img.group(2))
+            # Block 535: the map window capture, no link, lazy, with its caption (Catalan uses the Spanish image).
+            img = re.search(r'<figure class="hshot"><img ([^>]*)><figcaption class="gh">([^<]+)</figcaption></figure>', hero)
+            self.assertIsNotNone(img, lang)
+            self.assertIn(f'src="/assets/home/map-window-fix-{"en" if lang == "en" else "es"}@2x.png"', img.group(1))
+            self.assertIn('width="1200" height="760"', img.group(1))
+            self.assertIn('loading="lazy"', img.group(1))
+            self.assertNotIn("<a ", hero.split('<figure class="hshot">', 1)[1].split("</figure>", 1)[0])
 
     def test_header_assets_are_uploaded(self):
         # GTM-261 (block 306): the capture gave 404 in production because deploy.yml did not upload it.
