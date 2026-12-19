@@ -60,11 +60,14 @@ class ServedHtml(unittest.TestCase):
             for gone in ("trustline", "data-gh-line", 'class="diagram"', "data-os-btn", "data-os-note", "hmain", "<script>"):
                 self.assertNotIn(gone, hero, (lang, gone))
             # Block 535: the map window capture, no link, lazy, with its caption (Catalan uses the Spanish image).
-            img = re.search(r'<figure class="hshot"><img ([^>]*)><figcaption class="gh">([^<]+)</figcaption></figure>', hero)
+            img = re.search(r'<figure class="hshot"><picture><source ([^>]*)><img ([^>]*)></picture><figcaption class="gh">([^<]+)</figcaption></figure>', hero)
             self.assertIsNotNone(img, lang)
-            self.assertIn(f'src="/assets/home/map-window-fix-{"en" if lang == "en" else "es"}@2x.png"', img.group(1))
-            self.assertIn('width="1200" height="760"', img.group(1))
-            self.assertIn('loading="lazy"', img.group(1))
+            # Block 536: on narrow screens, the right panel cut from the same capture.
+            self.assertIn(f'media="(max-width: 600px)" srcset="/assets/home/map-window-fix-panel-{"en" if lang == "en" else "es"}@2x.png" width="368" height="680"', img.group(1))
+            attrs = img.group(2)
+            self.assertIn(f'src="/assets/home/map-window-fix-{"en" if lang == "en" else "es"}@2x.png"', attrs)
+            self.assertIn('width="1200" height="760"', attrs)
+            self.assertIn('loading="lazy"', attrs)
             self.assertNotIn("<a ", hero.split('<figure class="hshot">', 1)[1].split("</figure>", 1)[0])
 
     def test_header_assets_are_uploaded(self):
