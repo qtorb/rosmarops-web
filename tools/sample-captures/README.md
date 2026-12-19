@@ -6,7 +6,7 @@ What the workflow does, in order:
 
 1. Downloads `sample-report.en.html` and `sample-report.es.html` from the release.
 2. Updates the agent lists and the map for that release (`observatory/agent_lists.py`, `observatory/map_page.py fetch`). Both calls to the GitHub API use the workflow's token.
-3. Takes the eight captures with `cap.js`:
+3. Takes the eight captures with `cap.js`. Since 0.24 the report opens on its map and the three blocks are in the «List» view, so `cap.js` presses «List» first, as a person would; if the block it measures has no height, it stops with an error instead of writing an almost empty capture:
    - at 1280 px, the report from the top down to the end of the «Findings» block;
    - at 390 px, from the top down to the end of the «Result» block;
    - each at scale 1 and 2, in English and Spanish.

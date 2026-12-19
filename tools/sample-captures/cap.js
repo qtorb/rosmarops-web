@@ -39,11 +39,23 @@ function waitForPort(port, ms) {
             const ctx = await b.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: dsf });
             const p = await ctx.newPage();
             await p.goto(`http://127.0.0.1:8777/sample-report.${l}.html`, { waitUntil: 'load' });
+            // Since 0.24 the report opens on the map, and the three blocks live in its «List» view (display: none
+            // until a person presses «List»). Press it, as a person would, so the blocks are laid out before measuring.
+            const list = p.locator('button[data-mapview="list"]');
+            if (await list.count()) {
+              await list.first().click();
+              await p.waitForFunction((sel) => {
+                const e = document.querySelector(sel);
+                return e && e.getBoundingClientRect().height > 0;
+              }, sel, { timeout: 10000 });
+            }
             const bottom = await p.evaluate((sel) => {
               const e = document.querySelector(sel);
               return e ? e.getBoundingClientRect().bottom + scrollY : null;
             }, sel);
             if (bottom === null) throw new Error(`${sel} not found in sample-report.${l}.html`);
+            // A block that is not laid out measures 0 and gave a capture 24 px high: stop here instead.
+            if (bottom <= 0) throw new Error(`${sel} has no height in sample-report.${l}.html`);
             const h = Math.ceil(bottom + 24);
             const file = path.join(outDir, `sample-${kind}.${l}${dsf === 2 ? '@2x' : ''}.png`);
             await p.screenshot({ path: file, clip: { x: 0, y: 0, width: w, height: h }, fullPage: true });
