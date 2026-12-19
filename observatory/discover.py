@@ -206,7 +206,10 @@ OFFICIAL_TEXTS = []  # the official pages D5 read today, for the order of E1.4
 
 
 def mentioned(name, text):
-    """name appears in text as a whole package name, not inside a longer one."""
+    """name appears in text as a whole package name, not inside a longer one. Only a name that cannot be an ordinary
+    word counts (it has @, /, -, . or _): «seo» in a page is prose, not a citation of the package seo (C4 a and b)."""
+    if not re.search(r"[@/._-]", name):
+        return False
     return re.search(r"(?<![\w@/.-])" + re.escape(name) + r"(?![\w/-])", text) is not None
 
 
@@ -352,6 +355,8 @@ def discover(today=None, out_dir=OUT_DIR, settings=None, sources=None, agent_fil
     run("D4", lambda: d4_advisories(raw, sources) if raw is not None else (_ for _ in ()).throw(OSError("no raw file for today")))
     run("D5", lambda: d5_official_pages(agent_files, prefixes, known_urls(agent_files, sources), today))
 
+    # an entry dated after the day being processed is not part of it (as the collector does)
+    cands[:] = [c for c in cands if not c.get("date") or c["date"] <= today.isoformat()]
     methods = {s["id"]: s["method"] for s in sources}
     advisories = [((re.match(r"(\S+)", e.get("text") or "") or [None, None])[1], e.get("text") or "")
                   for s in (raw or {}).get("sources") or [] if methods.get(s.get("id")) in ADVISORY_SOURCES
