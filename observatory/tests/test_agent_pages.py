@@ -181,11 +181,16 @@ class DownloadButtonTwice(unittest.TestCase):
                 label = html.escape(self.cats[lang]["agent.cta_download"], quote=False)
                 top = (f'<div class="actions"><a class="btn primary" href="{url}?from=observatory-{aid}-top" '
                        f'target="_blank" rel="nofollow noopener">{label}</a></div>')
-                bottom = (f'<div class="actions" data-star-block><a class="btn primary" href="{url}?from=observatory-{aid}" '
-                          f'target="_blank" rel="nofollow noopener">{label}</a></div>')
+                # GTM-302 B5: the button in #rosmarops is the signed sentence and «Download RosmarOps».
+                line = html.escape(self.cats[lang]["agent.b5_line"].replace("{agent}", a["agent"]["name"]), quote=False)
+                b5 = html.escape(self.cats[lang]["agent.b5_button"], quote=False)
+                bottom = (f'<p>{line}</p>\n<div class="actions" data-star-block><a class="btn primary" href="{url}?from=observatory-{aid}" '
+                          f'target="_blank" rel="nofollow noopener">{b5}</a></div>')
                 self.assertEqual(html_.count(f"from=observatory-{aid}-top"), 1, (aid, lang))
                 self.assertEqual(html_.count(top), 1, (aid, lang))
-                self.assertEqual(html_.count(bottom), 1, (aid, lang))  # the button in #rosmarops is unchanged
+                self.assertEqual(html_.count(bottom), 1, (aid, lang))
+                self.assertEqual(html_.count(f'from=observatory-{aid}"'), 1, (aid, lang))
+                self.assertLess(html_.index('id="rosmarops"'), html_.index(bottom), (aid, lang))
                 # right after the «In short» box, inside the first <section>; a page with no «In short» (nothing
                 # stored to summarise) has it right after the page's dates, where the box would be.
                 if '<div class="box panel summary">' in html_:

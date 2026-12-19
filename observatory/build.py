@@ -949,6 +949,16 @@ def build_agent(lang, t, a):
         toc_items.append(("#versions", "agent.versions_h2"))
     toc_items += [("#sources", "agent.sources_h2"), ("#reply", "agent.reply_h2")]
     toc = "".join(f'<a href="{h}">{t(k) if k else esc(company_page.texts()[lang]["try.title"])}</a>' for h, k in toc_items)
+    # GTM-302 B5 (texts signed by Albert, blocks 524 and 525): on published pages the button in the RosmarOps section
+    # becomes the sentence «Use <agent>? …» and «Download RosmarOps», same btn primary and from=observatory-<id>.
+    # Review pages (noindex) keep the old button with no parameter, so the counter's closed list does not change.
+    if is_published(a):
+        b5_html = (f'<p>{t("agent.b5_line", agent=ag["name"])}</p>\n'
+                   f'<div class="actions" data-star-block><a class="btn primary" href="{esc(t.text("site.download_url") + "?from=observatory-" + ag["id"])}" '
+                   f'target="_blank" rel="nofollow noopener">{t("agent.b5_button")}</a></div>')
+    else:
+        b5_html = (f'<div class="actions" data-star-block><a class="btn primary" href="{esc(t.text("site.download_url"))}" '
+                   f'target="_blank" rel="nofollow noopener">{t("agent.cta_download")}</a></div>')
 
     body = f"""<div class="layout">
 <nav class="toc" aria-label="{t("agent.toc")}"><p>{t("agent.toc")}</p>{toc}</nav>
@@ -966,7 +976,7 @@ def build_agent(lang, t, a):
 <section id="rosmarops" class="box panel" aria-labelledby="rosmarops-h">
 <h2 id="rosmarops-h">{t("agent.rosmarops_h2" + sfx)}</h2>
 <p>{rosm}</p>
-<div class="actions" data-star-block><a class="btn primary" href="{esc(t.text("site.download_url") + ("?from=observatory-" + ag["id"] if is_published(a) else ""))}" target="_blank" rel="nofollow noopener">{t("agent.cta_download")}</a></div>
+{b5_html}
 </section>
 {try_html}
 {more_html}
