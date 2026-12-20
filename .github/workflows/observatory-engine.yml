@@ -70,7 +70,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python observatory/site_check.py --stage
-          git add observatory/candidates observatory/queue observatory/engine observatory/data/agents
+          git add observatory/candidates observatory/queue observatory/engine observatory/data/agents observatory/discovery.json
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "observatory: engine $d"
           git pull --rebase origin main

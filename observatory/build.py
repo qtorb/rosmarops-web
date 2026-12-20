@@ -960,6 +960,9 @@ def build_agent(lang, t, a):
         b5_html = (f'<div class="actions" data-star-block><a class="btn primary" href="{esc(t.text("site.download_url"))}" '
                    f'target="_blank" rel="nofollow noopener">{t("agent.cta_download")}</a></div>')
 
+    # Block 540, option b: a file «en observación» keeps the history built with the page; it does not ask the daily
+    # plugin for a live one (the plugin serves only complete files, wp/daily/i18n.json _agents).
+    history_live = "" if is_observation(a) else f' data-live="{DAILY_PATH[lang]}history-{esc(ag["id"])}.html"'
     body = f"""<div class="layout">
 <nav class="toc" aria-label="{t("agent.toc")}"><p>{t("agent.toc")}</p>{toc}</nav>
 <article class="article">
@@ -980,7 +983,7 @@ def build_agent(lang, t, a):
 </section>
 {try_html}
 {more_html}
-<section id="history" aria-labelledby="history-h" data-live="{DAILY_PATH[lang]}history-{esc(ag["id"])}.html">
+<section id="history" aria-labelledby="history-h"{history_live}>
 <h2 id="history-h">{t("agent.history_h2")}</h2>
 <p class="note">{t("agent.history_note")}</p>
 {history}

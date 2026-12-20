@@ -232,3 +232,26 @@ class NarrowScreen(unittest.TestCase):
     def test_article_breaks_long_words(self):
         html_ = (ROOT / "site" / build.agent_path("en", "claude-code").strip("/") / "index.html").read_text(encoding="utf-8")
         self.assertIn(".article{flex:999 1 600px;min-width:0;display:flex;flex-direction:column;gap:40px;overflow-wrap:break-word}", html_)
+
+
+class ObservationHistory(unittest.TestCase):
+    """Block 540, option b: the page of a file «en observación» keeps its built history and never asks the daily
+    plugin for a live one (the plugin serves only complete files); a complete page still does."""
+
+    def test_observation_pages_do_not_ask_for_a_live_history(self):
+        obs = build.load_observation()
+        for a in obs:
+            aid = a["agent"]["id"]
+            for lang in ("en", "es", "ca"):
+                path = ROOT / "site" / build.agent_path(lang, aid).strip("/") / "index.html"
+                if not path.exists():
+                    continue
+                html_ = path.read_text(encoding="utf-8")
+                self.assertIn('<section id="history" aria-labelledby="history-h">', html_, (aid, lang))
+                self.assertNotIn(f"history-{aid}.html", html_, (aid, lang))
+
+    def test_complete_pages_still_ask_for_it(self):
+        a = next(a for a in build.load_agents() if build.has_page(a))
+        aid = a["agent"]["id"]
+        html_ = (ROOT / "site" / build.agent_path("en", aid).strip("/") / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'data-live="{build.DAILY_PATH["en"]}history-{aid}.html"', html_)
