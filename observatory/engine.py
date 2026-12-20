@@ -137,6 +137,10 @@ class Engine:
             old["entries"] += self.log
             save(lf, old, like=1)
         save(self.state_path, self.state, like=1)
+        if getattr(self, "settings_changed", False):
+            s = self.settings
+            s["official_prefixes"] = dict(sorted(s["official_prefixes"].items()))
+            save(self.root / "observatory" / "discovery.json", s)
         if getattr(self, "checked", False):
             self.write_relevance_queue()
 
@@ -163,6 +167,11 @@ class Engine:
                 continue
             aid = ficha["agent"]["id"]
             save(self.agents_dir / f"{aid}.json", ficha, like=2)
+            # Every agent file has its entry in discovery.json's official_prefixes; one «en observación» has no official
+            # page yet (it entered from a public registry), so its entry is an empty list (block 539, option a).
+            if aid not in self.settings["official_prefixes"]:
+                self.settings["official_prefixes"][aid] = []
+                self.settings_changed = True
             taken |= {norm_name(aid), norm_name(ficha["agent"]["name"])}
             self.state["observation"][aid] = {"since": self.day.isoformat(), "source": c["url"], "name": ficha["agent"]["name"],
                                               "streak": 0, "last": None,

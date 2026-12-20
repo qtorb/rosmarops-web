@@ -50,7 +50,7 @@ Prensa, blogs de terceros, foros, redes, listas «awesome» y agregadores no val
 Un candidato entra solo, sin firma por ficha, como ficha «en observación» si pasa **todas** estas comprobaciones. Si falla una, va a la cola de E6 con el motivo.
 
 - **C1 · La fuente se abre hoy.** La dirección oficial responde 200 al recolector, sin redirigir a otro dominio.
-- **C2 · La fuente es oficial.** El dominio es el del fabricante, el del repositorio oficial o el de un registro de E1. La lista de dominios por fabricante vive en `observatory/discovery.json`.
+- **C2 · La fuente es oficial.** El dominio es el del fabricante, el del repositorio oficial o el de un registro de E1. La lista de dominios por fabricante vive en `observatory/discovery.json`. Cada ficha tiene su entrada en esa lista; al dar de alta una ficha «en observación», el motor le añade una lista vacía (`"<id>": []`), porque aún no tiene página oficial (bloque 539, opción a).
 - **C3 · Tiene fecha.** La fuente da una fecha de publicación o de versión. La fecha de detección no sirve como fecha del dato. La única excepción es el page-watch de GTM-160, que ya la usa así.
 - **C4 · Está en alcance.** Es un agente, un orquestador, un constructor de agentes o un servidor MCP que usan los agentes con ficha, como dice R11. Su tipo está en la lista cerrada de `kinds`; un servidor MCP es `mcp_server`. Un paquete de npm que cumple C4 y que su fuente no declara como servidor MCP es `package`, lo que la fuente dice que es; si después una fuente oficial le da otro tipo, se corrige con `correction`. Un servidor MCP o un paquete (D1, D2) entra solo si cumple al menos una de estas condiciones:
   - **a.** tiene un aviso en un registro público (GHSA, OSV, CVE o MAL), en una fuente de avisos;
