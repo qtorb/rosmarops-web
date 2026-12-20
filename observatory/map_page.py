@@ -73,18 +73,30 @@ def missing_phrases(ep, phrases):
     return sorted(out)
 
 
-def phrase(code, lang, phrases):
-    return (phrases.get(code) or {}).get(lang)
+def phrase(code, lang, phrases, agent=None):
+    """The phrase of a code. Some phrases are whole sentences that name the agent ({agent}, as in the program's
+    catalog: reviewer_model_permits, signed by Albert with block 539); they get the agent's name and lose their final
+    full stop, because the page adds its own."""
+    s = (phrases.get(code) or {}).get(lang)
+    if s and "{agent}" in s:
+        s = s.replace("{agent}", agent or "").rstrip(".")
+    return s
 
 
-def top_phrase(agent, weights, lang, phrases):
+def mid_sentence(s):
+    """A phrase that goes in the middle of a sentence («Example: {agent}, {phrase}.»): if it starts with a capital, as
+    the whole-sentence ones do (reviewer_model_permits), only its first letter goes to lower case (block 540)."""
+    return s[0].lower() + s[1:] if s and s[0].isupper() else s
+
+
+def top_phrase(agent, weights, lang, phrases, name=None):
     """The phrase that weighs most: axes with data by weight x level, ties by TIE; the first code of the first axis
     with level > 0. None if no axis is above 0 (or the code has no phrase yet)."""
     axes = [(k, v) for k, v in (agent.get("axes") or {}).items() if v.get("level") is not None]
     axes.sort(key=lambda kv: (-weights.get(kv[0], 1) * kv[1]["level"], TIE.index(kv[0]) if kv[0] in TIE else len(TIE)))
     for _, v in axes:
         if v["level"] > 0 and v.get("inputs"):
-            return phrase(v["inputs"][0], lang, phrases)
+            return phrase(v["inputs"][0], lang, phrases, name)
     return None
 
 
@@ -94,8 +106,8 @@ def axis_example(agents, axis, names, lang, phrases):
     best.sort(key=lambda a: (-a["axes"][axis]["level"], names[a["product"]].lower()))
     for a in best:
         codes = a["axes"][axis].get("inputs") or []
-        if codes and phrase(codes[0], lang, phrases):
-            return names[a["product"]], phrase(codes[0], lang, phrases)
+        if codes and phrase(codes[0], lang, phrases, names[a["product"]]):
+            return names[a["product"]], phrase(codes[0], lang, phrases, names[a["product"]])
     return None
 
 
@@ -212,7 +224,7 @@ def body(lang, t_site, agents_files):
                 bars.append(f'<span class="m-ax"><small>{esc(an)}</small><span class="m-bar m-nd" role="img" aria-label="{esc(an)}: {esc(T["nodata"])}"></span></span>')
             else:
                 bars.append(f'<span class="m-ax"><small>{esc(an)}</small><span class="m-bar" role="img" aria-label="{esc(an)}: {lv}/3"><i style="width:{round(lv / 3 * 100)}%"></i></span></span>')
-        top = top_phrase(a, ep.get("weights", {}), lang, phrases)
+        top = top_phrase(a, ep.get("weights", {}), lang, phrases, n)
         why = f'<span class="m-why">{esc(top[0].upper() + top[1:])}.</span>' if top else ""
         prov = ""
         if a.get("class_status") == "provisional" and a.get("missing_axes"):
@@ -220,7 +232,7 @@ def body(lang, t_site, agents_files):
             prov = f'<span class="m-prov">{esc(t("b3.provisional", axes=miss))}</span>'
         score = f'<span class="m-score"><small>{esc(t("b3.score", score="").split("/")[0].strip())}</small>{sc}<small>/100</small></span>' if sc is not None else '<span class="m-score"></span>'
         # Card.
-        does = "".join(f"<li>{esc(phrase(code, lang, phrases)[0].upper() + phrase(code, lang, phrases)[1:])}</li>"
+        does = "".join(f"<li>{esc(phrase(code, lang, phrases, n)[0].upper() + phrase(code, lang, phrases, n)[1:])}</li>"
                        for code in ((axes.get("autonomy") or {}).get("inputs") or []) if phrase(code, lang, phrases))
         if not does:  # GTM-143 (signed by Albert 24-11): an agent with no entry gets one line, not an empty list
             does = f"<li>{esc(T['b5.does.none'])}</li>"
@@ -260,7 +272,7 @@ def body(lang, t_site, agents_files):
     cards = []
     for k in AXES:
         ex = axis_example(ep["agents"], k, names, lang, phrases)
-        exl = f'<span class="m-ex">{esc(t("b4.example", agent=ex[0], phrase=ex[1]))}</span>' if ex else ""
+        exl = f'<span class="m-ex">{esc(t("b4.example", agent=ex[0], phrase=mid_sentence(ex[1])))}</span>' if ex else ""
         cards.append(f'<div class="m-card"><h3>{esc(T["axis_name." + k])}</h3><p>{esc(T["axis." + k])}</p>{exl}</div>')
     out.append(f'''<section class="m-band" aria-labelledby="m-h4"><div class="m-wrap m-stack">
 <span class="m-eyebrow">{esc(T["b4.eyebrow"])}</span>

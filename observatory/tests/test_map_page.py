@@ -196,3 +196,34 @@ class ChangesOtherAgents(unittest.TestCase):
             self.assertIsNone(words.search(self.T[lang]["b2.agent2.i"]), lang)
             draft = (ROOT / "wp" / "drafts" / f"mapa-agentes-{lang}.html").read_text(encoding="utf-8").split("\n")
             self.assertEqual(draft[63], "<p>" + self.T[lang]["b1.notice"] + "</p>")
+
+
+class AgentInPhrase(unittest.TestCase):
+    """Block 539: reviewer_model_permits is a whole sentence that names the agent, as in the program's catalog."""
+
+    def test_signed_texts_and_the_agent_name(self):
+        cat = json.loads((ROOT / "observatory/i18n/map.json").read_text(encoding="utf-8"))
+        ph = cat["phrases"]["reviewer_model_permits"]
+        self.assertEqual(ph["en"], "Depends on {agent}'s reviewer allowing the step. The reviewer is another AI model, "
+                                   "not a person, and RosmarOps cannot predict its decision.")
+        self.assertEqual(ph["es"], "Depende de que el revisor de {agent} permita el paso. El revisor es otro modelo de IA, "
+                                   "no una persona, y RosmarOps no puede prever qué decidirá.")
+        self.assertEqual(ph["ca"], "Depèn que el revisor de {agent} permeti el pas. El revisor és un altre model d'IA, "
+                                   "no una persona, i RosmarOps no pot preveure què decidirà.")
+        got = mp.phrase("reviewer_model_permits", "en", cat["phrases"], "Antigravity CLI")
+        self.assertTrue(got.startswith("Depends on Antigravity CLI's reviewer"))
+        self.assertFalse(got.endswith("."))  # the page adds its own full stop
+        self.assertNotIn("{agent}", got)
+        self.assertEqual(mp.phrase("writes_files", "en", cat["phrases"], "X"), "writes files without asking you")
+
+    def test_mid_sentence_lowers_only_the_first_letter(self):
+        # Block 540: in «Example: {agent}, {phrase}.» a phrase that starts with a capital loses only that capital.
+        cat = json.loads((ROOT / "observatory/i18n/map.json").read_text(encoding="utf-8"))
+        es = mp.phrase("reviewer_model_permits", "es", cat["phrases"], "Antigravity CLI")
+        self.assertEqual(mp.mid_sentence(es), "depende de que el revisor de Antigravity CLI permita el paso. El revisor es "
+                                              "otro modelo de IA, no una persona, y RosmarOps no puede prever qué decidirá")
+        self.assertEqual(mp.mid_sentence("writes files without asking you"), "writes files without asking you")
+        ep = {"agents": [{"product": "antigravity-cli", "evaluated": True,
+                          "axes": {"opacity": {"level": 3, "inputs": ["reviewer_model_permits"]}}}]}
+        name, ph = mp.axis_example(ep["agents"], "opacity", {"antigravity-cli": "Antigravity CLI"}, "en", cat["phrases"])
+        self.assertEqual(mp.mid_sentence(ph)[0], "d")

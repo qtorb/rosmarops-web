@@ -418,6 +418,11 @@
    "es": "no se sabe qué sandbox de Windows elige al arrancar; se supone el que menos aísla",
    "en": "it isn't known which Windows sandbox it picks when it starts; the one that isolates least is assumed",
    "ca": "no se sap quin sandbox de Windows tria en arrencar; se suposa el que menys aïlla"
+  },
+  "reviewer_model_permits": {
+   "es": "Depende de que el revisor de {agent} permita el paso. El revisor es otro modelo de IA, no una persona, y RosmarOps no puede prever qué decidirá.",
+   "en": "Depends on {agent}'s reviewer allowing the step. The reviewer is another AI model, not a person, and RosmarOps cannot predict its decision.",
+   "ca": "Depèn que el revisor de {agent} permeti el pas. El revisor és un altre model d'IA, no una persona, i RosmarOps no pot preveure què decidirà."
   }
  }
 }
