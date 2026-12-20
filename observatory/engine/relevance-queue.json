@@ -1,5 +1,5 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "items": [
   {
    "id": "npm:@agentic-kit/pi-host",
@@ -15,6 +15,19 @@
    "queued_on": "2026-12-19"
   },
   {
+   "id": "npm:@apso/cli",
+   "name": "@apso/cli",
+   "url": "https://registry.npmjs.org/@apso%2Fcli",
+   "downloads": {
+    "package": "@apso/cli",
+    "weekly": 3728,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@apso/cli",
+    "read_on": "2026-12-20",
+    "period": "2026-12-13..2026-12-19"
+   },
+   "queued_on": "2026-12-20"
+  },
+  {
    "id": "npm:@agentic-kit/run-log-gate",
    "name": "@agentic-kit/run-log-gate",
    "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log-gate",
@@ -26,6 +39,19 @@
     "period": "2026-12-11..2026-12-17"
    },
    "queued_on": "2026-12-19"
+  },
+  {
+   "id": "mcp:ai.dos/law",
+   "name": "DOS Legal Core (Vietnamese Law MCP)",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+   "downloads": {
+    "package": "@dos.ai/law",
+    "weekly": 2356,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+    "read_on": "2026-12-20",
+    "period": "2026-12-13..2026-12-19"
+   },
+   "queued_on": "2026-12-20"
   },
   {
    "id": "npm:@agentic-kit/run-log",
@@ -52,6 +78,171 @@
     "period": "2026-12-11..2026-12-17"
    },
    "queued_on": "2026-12-19"
+  },
+  {
+   "id": "mcp:ai.haymon/dbmcp",
+   "name": "ai.haymon/dbmcp",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.haymon%2Fdbmcp/versions/latest",
+   "downloads": {
+    "package": "@haymon-ai/dbmcp",
+    "weekly": 581,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@haymon-ai/dbmcp",
+    "read_on": "2026-12-20",
+    "period": "2026-12-12..2026-12-18"
+   },
+   "queued_on": "2026-12-20"
+  }
+ ],
+ "relevant_blocked": [
+  {
+   "id": "npm:@augmentcode/auggie",
+   "name": "@augmentcode/auggie",
+   "url": "https://registry.npmjs.org/@augmentcode%2Fauggie",
+   "condition": "d",
+   "reason": "E2.3: over the cap of the day",
+   "queued_on": "2026-12-20",
+   "downloads": {
+    "package": "@augmentcode/auggie",
+    "weekly": 47899,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@augmentcode/auggie",
+    "read_on": "2026-12-20",
+    "period": "2026-12-13..2026-12-19"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po-agent",
+   "name": "@agimon-ai/po-agent",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-agent",
+   "condition": "d",
+   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "queued_on": "2026-12-19",
+   "downloads": {
+    "package": "@agimon-ai/po-agent",
+    "weekly": 26098,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-agent",
+    "read_on": "2026-12-19",
+    "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po-artifact",
+   "name": "@agimon-ai/po-artifact",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-artifact",
+   "condition": "d",
+   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "queued_on": "2026-12-19",
+   "downloads": {
+    "package": "@agimon-ai/po-artifact",
+    "weekly": 11007,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-artifact",
+    "read_on": "2026-12-19",
+    "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po-approval",
+   "name": "@agimon-ai/po-approval",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-approval",
+   "condition": "d",
+   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "queued_on": "2026-12-19",
+   "downloads": {
+    "package": "@agimon-ai/po-approval",
+    "weekly": 9605,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-approval",
+    "read_on": "2026-12-19",
+    "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@canonry/canonry",
+   "name": "@canonry/canonry",
+   "url": "https://registry.npmjs.org/@canonry%2Fcanonry",
+   "condition": "d",
+   "reason": "E2.3: over the cap of the day",
+   "queued_on": "2026-12-20",
+   "downloads": {
+    "package": "@canonry/canonry",
+    "weekly": 9135,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@canonry/canonry",
+    "read_on": "2026-12-20",
+    "period": "2026-12-12..2026-12-18"
+   }
+  },
+  {
+   "id": "npm:@burtson-labs/bandit-stealth-cli",
+   "name": "@burtson-labs/bandit-stealth-cli",
+   "url": "https://registry.npmjs.org/@burtson-labs%2Fbandit-stealth-cli",
+   "condition": "d",
+   "reason": "E2.3: over the cap of the day",
+   "queued_on": "2026-12-20",
+   "downloads": {
+    "package": "@burtson-labs/bandit-stealth-cli",
+    "weekly": 8229,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@burtson-labs/bandit-stealth-cli",
+    "read_on": "2026-12-20",
+    "period": "2026-12-13..2026-12-19"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po",
+   "name": "@agimon-ai/po",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo",
+   "condition": "d",
+   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "queued_on": "2026-12-19",
+   "downloads": {
+    "package": "@agimon-ai/po",
+    "weekly": 7849,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po",
+    "read_on": "2026-12-19",
+    "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po-auth-server",
+   "name": "@agimon-ai/po-auth-server",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-auth-server",
+   "condition": "d",
+   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "queued_on": "2026-12-19",
+   "downloads": {
+    "package": "@agimon-ai/po-auth-server",
+    "weekly": 7074,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
+    "read_on": "2026-12-19",
+    "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@augmentcode/onison",
+   "name": "@augmentcode/onison",
+   "url": "https://registry.npmjs.org/@augmentcode%2Fonison",
+   "condition": "d",
+   "reason": "E2.3: over the cap of the day",
+   "queued_on": "2026-12-20",
+   "downloads": {
+    "package": "@augmentcode/onison",
+    "weekly": 6678,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@augmentcode/onison",
+    "read_on": "2026-12-20",
+    "period": "2026-12-13..2026-12-19"
+   }
+  },
+  {
+   "id": "npm:@agentic-kit/pi",
+   "name": "@agentic-kit/pi",
+   "url": "https://registry.npmjs.org/@agentic-kit%2Fpi",
+   "condition": "d",
+   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "queued_on": "2026-12-19",
+   "downloads": {
+    "package": "@agentic-kit/pi",
+    "weekly": 5449,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
+    "read_on": "2026-12-19",
+    "period": "2026-12-11..2026-12-17"
+   }
   }
  ]
 }

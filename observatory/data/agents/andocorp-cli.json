@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "andocorp-cli",
+    "name": "@andocorp/cli",
+    "status": "observation",
+    "reviewed_at": "2026-12-20",
+    "kinds": [
+      "package"
+    ],
+    "rosmarops": {
+      "status": "not_supported"
+    },
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://registry.npmjs.org/@andocorp%2Fcli",
+          "official": true,
+          "accessed_at": "2026-12-20"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-20",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://registry.npmjs.org/@andocorp%2Fcli",
+          "official": true,
+          "accessed_at": "2026-12-20"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-20",
+          "how": "official_doc"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": []
+}

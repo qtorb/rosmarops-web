@@ -1,0 +1,586 @@
+{
+ "date": "2026-12-20",
+ "items": [
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-3af76c21fff5fd6f",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-3af76c21fff5fd6f",
+    "name": "MAL-0000-amazon-inspector-3af76c21fff5fd6f",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-19",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-d09cb6ce668653a2",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-d09cb6ce668653a2",
+    "name": "MAL-0000-amazon-inspector-d09cb6ce668653a2",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-19",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-abb8c55b102a8ee5",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-abb8c55b102a8ee5",
+    "name": "MAL-0000-kam193-abb8c55b102a8ee5",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-19",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22079",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22079",
+    "name": "MAL-2026-22079",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22079",
+    "date": "2026-12-19",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openclaw.ai/releases/2026.12.15",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openclaw.ai/releases/2026.12.15",
+    "name": "https://docs.openclaw.ai/releases/2026.12.15",
+    "url": "https://docs.openclaw.ai/releases/2026.12.15",
+    "date": null,
+    "kind": "source",
+    "scope": "openclaw"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openclaw.ai/releases/2026.12.3",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openclaw.ai/releases/2026.12.3",
+    "name": "https://docs.openclaw.ai/releases/2026.12.3",
+    "url": "https://docs.openclaw.ai/releases/2026.12.3",
+    "date": null,
+    "kind": "source",
+    "scope": "openclaw"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openclaw.ai/releases/2026.12.4",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openclaw.ai/releases/2026.12.4",
+    "name": "https://docs.openclaw.ai/releases/2026.12.4",
+    "url": "https://docs.openclaw.ai/releases/2026.12.4",
+    "date": null,
+    "kind": "source",
+    "scope": "openclaw"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openhands.dev/openhands/usage/cloud/application-settings",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.openhands.dev/openhands/usage/cloud/application-settings' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openhands.dev/openhands/usage/cloud/application-settings",
+    "name": "https://docs.openhands.dev/openhands/usage/cloud/application-settings",
+    "url": "https://docs.openhands.dev/openhands/usage/cloud/application-settings",
+    "date": null,
+    "kind": "source",
+    "scope": "openhands"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openhands.dev/openhands/usage/settings/api-keys-settings",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.openhands.dev/openhands/usage/settings/api-keys-settings' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openhands.dev/openhands/usage/settings/api-keys-settings",
+    "name": "https://docs.openhands.dev/openhands/usage/settings/api-keys-settings",
+    "url": "https://docs.openhands.dev/openhands/usage/settings/api-keys-settings",
+    "date": null,
+    "kind": "source",
+    "scope": "openhands"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openhands.dev/openhands/usage/settings/integrations-settings",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.openhands.dev/openhands/usage/settings/integrations-settings' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openhands.dev/openhands/usage/settings/integrations-settings",
+    "name": "https://docs.openhands.dev/openhands/usage/settings/integrations-settings",
+    "url": "https://docs.openhands.dev/openhands/usage/settings/integrations-settings",
+    "date": null,
+    "kind": "source",
+    "scope": "openhands"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openhands.dev/sdk/guides/hooks",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openhands.dev/sdk/guides/hooks",
+    "name": "https://docs.openhands.dev/sdk/guides/hooks",
+    "url": "https://docs.openhands.dev/sdk/guides/hooks",
+    "date": null,
+    "kind": "source",
+    "scope": "openhands"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.openhands.dev/sdk/guides/mcp",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.openhands.dev/sdk/guides/mcp",
+    "name": "https://docs.openhands.dev/sdk/guides/mcp",
+    "url": "https://docs.openhands.dev/sdk/guides/mcp",
+    "date": null,
+    "kind": "source",
+    "scope": "openhands"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_ser",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+    "name": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+    "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/mcp-servers.mdx",
+    "date": null,
+    "kind": "source",
+    "scope": "opencode"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_ser",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx",
+    "name": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx",
+    "url": "https://github.com/anomalyco/opencode/blob/dev/services/site/src/docs/content/permissions.mdx",
+    "date": null,
+    "kind": "source",
+    "scope": "opencode"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.alvinsclub.deal/deal",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.alvinsclub.deal/deal",
+    "name": "Deal By Alvin's Club",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.alvinsclub.deal%2Fdeal/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.alvinsclub.deal/deal"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.axyome/xm",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.axyome/xm",
+    "name": "Axyome XM",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.axyome%2Fxm/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.axyome/xm"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.borealhost/mcp",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.borealhost/mcp",
+    "name": "BorealHost",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.borealhost%2Fmcp/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.borealhost/mcp",
+     "borealhost-mcp"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.casky/casky",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.casky/casky",
+    "name": "Casky",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.casky%2Fcasky/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.casky/casky"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.cherry/cherry-api",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.cherry/cherry-api",
+    "name": "Cherry API",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.cherry%2Fcherry-api/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.cherry/cherry-api"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.dos/law",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.dos/law",
+    "name": "DOS Legal Core (Vietnamese Law MCP)",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "@dos.ai/law",
+     "ai.dos/law"
+    ],
+    "npm_packages": [
+     "@dos.ai/law"
+    ],
+    "downloads": [
+     {
+      "package": "@dos.ai/law",
+      "weekly": 2356,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.haymon/dbmcp",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.haymon/dbmcp",
+    "name": "ai.haymon/dbmcp",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.haymon%2Fdbmcp/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "@haymon-ai/dbmcp",
+     "ai.haymon/dbmcp",
+     "dbmcp",
+     "ghcr.io/haymon-ai/dbmcp:0.26.0"
+    ],
+    "npm_packages": [
+     "@haymon-ai/dbmcp"
+    ],
+    "downloads": [
+     {
+      "package": "@haymon-ai/dbmcp",
+      "weekly": 581,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@haymon-ai/dbmcp",
+      "read_on": "2026-12-20",
+      "period": "2026-12-12..2026-12-18"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.kport/kport",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.kport/kport",
+    "name": "KPort — Korea's port for AI agents",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.kport%2Fkport/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.kport/kport"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.merget/merget",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.merget/merget",
+    "name": "Merget",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.merget%2Fmerget/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.merget/merget"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.nossy/accounting",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.nossy/accounting",
+    "name": "Nossy",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.nossy%2Faccounting/versions/latest",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.nossy/accounting"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@apso/cli",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@apso/cli",
+    "name": "@apso/cli",
+    "url": "https://registry.npmjs.org/@apso%2Fcli",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "note": "keyword mcp-server",
+    "packages": [
+     "@apso/cli"
+    ],
+    "npm_packages": [
+     "@apso/cli"
+    ],
+    "downloads": [
+     {
+      "package": "@apso/cli",
+      "weekly": 3728,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@apso/cli",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@augmentcode/auggie",
+   "reason": "E2.3: over the cap of the day",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@augmentcode/auggie",
+    "name": "@augmentcode/auggie",
+    "url": "https://registry.npmjs.org/@augmentcode%2Fauggie",
+    "date": "2026-12-20",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@augmentcode/auggie"
+    ],
+    "npm_packages": [
+     "@augmentcode/auggie"
+    ],
+    "downloads": [
+     {
+      "package": "@augmentcode/auggie",
+      "weekly": 47899,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@augmentcode/auggie",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@augmentcode/auggie",
+      "weekly": 47899,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@augmentcode/auggie",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@augmentcode/onison",
+   "reason": "E2.3: over the cap of the day",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@augmentcode/onison",
+    "name": "@augmentcode/onison",
+    "url": "https://registry.npmjs.org/@augmentcode%2Fonison",
+    "date": "2026-12-20",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@augmentcode/onison"
+    ],
+    "npm_packages": [
+     "@augmentcode/onison"
+    ],
+    "downloads": [
+     {
+      "package": "@augmentcode/onison",
+      "weekly": 6678,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@augmentcode/onison",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@augmentcode/onison",
+      "weekly": 6678,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@augmentcode/onison",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@burtson-labs/bandit-stealth-cli",
+   "reason": "E2.3: over the cap of the day",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@burtson-labs/bandit-stealth-cli",
+    "name": "@burtson-labs/bandit-stealth-cli",
+    "url": "https://registry.npmjs.org/@burtson-labs%2Fbandit-stealth-cli",
+    "date": "2026-12-20",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@burtson-labs/bandit-stealth-cli"
+    ],
+    "npm_packages": [
+     "@burtson-labs/bandit-stealth-cli"
+    ],
+    "downloads": [
+     {
+      "package": "@burtson-labs/bandit-stealth-cli",
+      "weekly": 8229,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@burtson-labs/bandit-stealth-cli",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@burtson-labs/bandit-stealth-cli",
+      "weekly": 8229,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@burtson-labs/bandit-stealth-cli",
+      "read_on": "2026-12-20",
+      "period": "2026-12-13..2026-12-19"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@canonry/canonry",
+   "reason": "E2.3: over the cap of the day",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@canonry/canonry",
+    "name": "@canonry/canonry",
+    "url": "https://registry.npmjs.org/@canonry%2Fcanonry",
+    "date": "2026-12-20",
+    "kind": "mcp_server",
+    "note": "keyword mcp-server",
+    "packages": [
+     "@canonry/canonry"
+    ],
+    "npm_packages": [
+     "@canonry/canonry"
+    ],
+    "downloads": [
+     {
+      "package": "@canonry/canonry",
+      "weekly": 9135,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@canonry/canonry",
+      "read_on": "2026-12-20",
+      "period": "2026-12-12..2026-12-18"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@canonry/canonry",
+      "weekly": 9135,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@canonry/canonry",
+      "read_on": "2026-12-20",
+      "period": "2026-12-12..2026-12-18"
+     }
+    }
+   }
+  }
+ ]
+}
