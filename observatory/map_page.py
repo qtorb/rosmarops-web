@@ -83,6 +83,12 @@ def phrase(code, lang, phrases, agent=None):
     return s
 
 
+def mid_sentence(s):
+    """A phrase that goes in the middle of a sentence («Example: {agent}, {phrase}.»): if it starts with a capital, as
+    the whole-sentence ones do (reviewer_model_permits), only its first letter goes to lower case (block 540)."""
+    return s[0].lower() + s[1:] if s and s[0].isupper() else s
+
+
 def top_phrase(agent, weights, lang, phrases, name=None):
     """The phrase that weighs most: axes with data by weight x level, ties by TIE; the first code of the first axis
     with level > 0. None if no axis is above 0 (or the code has no phrase yet)."""
@@ -266,7 +272,7 @@ def body(lang, t_site, agents_files):
     cards = []
     for k in AXES:
         ex = axis_example(ep["agents"], k, names, lang, phrases)
-        exl = f'<span class="m-ex">{esc(t("b4.example", agent=ex[0], phrase=ex[1]))}</span>' if ex else ""
+        exl = f'<span class="m-ex">{esc(t("b4.example", agent=ex[0], phrase=mid_sentence(ex[1])))}</span>' if ex else ""
         cards.append(f'<div class="m-card"><h3>{esc(T["axis_name." + k])}</h3><p>{esc(T["axis." + k])}</p>{exl}</div>')
     out.append(f'''<section class="m-band" aria-labelledby="m-h4"><div class="m-wrap m-stack">
 <span class="m-eyebrow">{esc(T["b4.eyebrow"])}</span>

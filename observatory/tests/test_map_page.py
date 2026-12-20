@@ -215,3 +215,15 @@ class AgentInPhrase(unittest.TestCase):
         self.assertFalse(got.endswith("."))  # the page adds its own full stop
         self.assertNotIn("{agent}", got)
         self.assertEqual(mp.phrase("writes_files", "en", cat["phrases"], "X"), "writes files without asking you")
+
+    def test_mid_sentence_lowers_only_the_first_letter(self):
+        # Block 540: in «Example: {agent}, {phrase}.» a phrase that starts with a capital loses only that capital.
+        cat = json.loads((ROOT / "observatory/i18n/map.json").read_text(encoding="utf-8"))
+        es = mp.phrase("reviewer_model_permits", "es", cat["phrases"], "Antigravity CLI")
+        self.assertEqual(mp.mid_sentence(es), "depende de que el revisor de Antigravity CLI permita el paso. El revisor es "
+                                              "otro modelo de IA, no una persona, y RosmarOps no puede prever qué decidirá")
+        self.assertEqual(mp.mid_sentence("writes files without asking you"), "writes files without asking you")
+        ep = {"agents": [{"product": "antigravity-cli", "evaluated": True,
+                          "axes": {"opacity": {"level": 3, "inputs": ["reviewer_model_permits"]}}}]}
+        name, ph = mp.axis_example(ep["agents"], "opacity", {"antigravity-cli": "Antigravity CLI"}, "en", cat["phrases"])
+        self.assertEqual(mp.mid_sentence(ph)[0], "d")

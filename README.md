@@ -243,6 +243,10 @@ The public keys that sign the receipts app.rosmarops.com gives the RosmarOps med
   - `tools/witness-key/test_witness_key.py` checks that the `.well-known` file is the bytes of `keys.json` and of the app, that the three pages show its keys, and that pages and file are up to date and in `sitemap-pages.xml`. Only an unreachable network skips the app check.
   - After uploading, the deploy checks 200 with no redirect, `application/json`, the same bytes as the repository and the app, and every key on the three pages.
 
+## The agent map's texts for each case (`observatory/i18n/map.json`, 20-12)
+
+Each input code of the release's map files (`observatory/data/map/exposure-potential.json`) has a text in `phrases`, in EN, ES and CA; a code without one fails `test_map_page`. Most are lowercase fragments. Some are whole sentences that name the agent, as in the program's catalog (`reviewer_model_permits`, signed by Albert with block 539): the page puts the agent's name in `{agent}` and drops their final full stop where it adds its own. When a text that starts with a capital goes in the middle of a sentence («Example: {agent}, {phrase}.»), only its first letter goes to lower case.
+
 ## The Observatory's knowledge engine (GTM-301, 18-12)
 
 Signed by Albert on 18-12 at 12:18. The rules are in `observatory/rules/engine.md` (E1–E8). Changing them, or the caps and keywords in `observatory/discovery.json`, is changing a rule. The engine runs every day at 06:50 UTC (`.github/workflows/observatory-engine.yml`), after the collector, without a model, and commits to main. It does not ask for a deploy.
