@@ -1,13 +1,13 @@
 {
   "format": "exposure-potential.v1",
-  "rosmarops_version": "v0.23.0",
-  "commit": "8be41c906e1d8b2c87808d795f7563ff542c031b",
-  "generated_at": "2026-12-08T08:46:41Z",
+  "rosmarops_version": "v0.25.0",
+  "commit": "3fa03af6a68cd22f42daa262d5663d8d29d09579",
+  "generated_at": "2026-12-19T21:21:03Z",
   "reference_computer": "R2",
   "contagion_computer": "R2-all",
   "contagion_computer_source": "r2_fixtures",
   "rules_version": "0",
-  "knowledge_version": "antigravity-cli@2026-11-01;claude-code@2026-10-24;claude-desktop@2026-11-23;cline@2026-11-03;codex@2026-11-01;cursor@2026-11-22;gemini-cli@2026-11-08;github-copilot@2026-11-01;grok-bot@2026-11-14;grok-build@2026-11-22;hermes@2026-10-29;kilo-code@2026-11-22;opencode@2026-11-22",
+  "knowledge_version": "antigravity-cli@2026-12-09;claude-code@2026-12-09;claude-desktop@2026-12-09;cline@2026-11-03;codex@2026-12-09;cursor@2026-11-22;gemini-cli@2026-12-09;github-copilot@2026-12-09;grok-bot@2026-12-09;grok-build@2026-12-09;hermes@2026-12-09;kilo-code@2026-12-09;opencode@2026-12-09",
   "class_rule": "weighted_v1",
   "weights": {
     "autonomy": 2,
@@ -406,15 +406,19 @@
       "evaluated": true,
       "axes": {
         "autonomy": {
-          "level": 1,
+          "level": 3,
           "inputs": [
-            "writes_files"
+            "reads_files:machine",
+            "writes_files",
+            "runs_commands",
+            "sends_out"
           ]
         },
         "reach": {
-          "level": 1,
+          "level": 3,
           "inputs": [
-            "same_project_or_sandbox"
+            "machine",
+            "sends_out:any_destination"
           ]
         },
         "contagion": {
@@ -425,12 +429,20 @@
           ]
         },
         "delegation": {
-          "level": 0
+          "level": 3,
+          "inputs": [
+            "changes_other_agents:model",
+            "reads_files:model",
+            "runs_commands:model",
+            "sends_out:model",
+            "writes_files:model"
+          ]
         },
         "opacity": {
-          "level": 1,
+          "level": 2,
           "inputs": [
-            "launch_flags_not_readable"
+            "launch_flags_not_readable",
+            "reviewer_model_permits"
           ]
         },
         "complexity": {
@@ -438,12 +450,12 @@
           "no_data": "registry_missing"
         }
       },
-      "class": "B",
+      "class": "D",
       "class_status": "provisional",
       "missing_axes": [
         "complexity"
       ],
-      "factory_band": "open_gaps"
+      "factory_band": "exposed"
     },
     {
       "product": "opencode",
