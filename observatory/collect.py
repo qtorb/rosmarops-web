@@ -1049,6 +1049,7 @@ def recheck_one(h, sources):
             out["via"] = "github-api"
             tag = urllib.parse.unquote(m.group(2))
             out["date"], body = github_release(m.group(1), tag)
+            body = version_file(body, tag) or body  # a body that only points to CHANGELOG/<version>.md (OpenClaw)
             out["opened"], out["version"], out["text"] = True, tag, re.sub(r"\s+", " ", body)[:RECHECK_MAX]
             return out
         src = source_for(url, sources)

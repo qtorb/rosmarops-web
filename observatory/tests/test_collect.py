@@ -980,6 +980,18 @@ class Recheck(Base):
         self.assertEqual(seen[0].get_header("Authorization"), "Bearer t0ken")
         self.assertEqual(self.clients, [])  # never an anonymous page read
 
+    def test_a_release_that_points_to_its_changelog_file_gives_the_file(self):
+        body = "OpenClaw v2026.12.15 - [Changelog](https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.15.md)"
+        api = lambda req, timeout: _Resp(json.dumps({"name": "openclaw 2026.12.15", "published_at": "2026-12-18T09:00:00Z",
+                                                      "body": body}).encode())
+        md = "# 2026.12.15\n- Coding agents can use OpenClaw tools under its usual permissions and approvals."
+        h = {"text_en": "OpenClaw v2026.12.15, released 18 December 2026", "source_url":
+             "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15", "rule": 9, "reason": "fuera por tope"}
+        with mock.patch("urllib.request.urlopen", side_effect=api), \
+                self.web({"https://raw.githubusercontent.com/openclaw/openclaw/main/CHANGELOG/2026.12.15.md": md}):
+            r = collect.recheck_one(h, SOURCES["sources"])
+        self.assertIn("usual permissions and approvals", r["text"])
+
     def test_a_403_keeps_the_point_held(self):
         def api(req, timeout):
             raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b'{"message":"no"}'))
