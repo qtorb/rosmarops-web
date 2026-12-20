@@ -1,0 +1,32 @@
+name: TEMPORARY re-check of the 19-12 held points (block 541; removed before merge)
+
+on:
+  push:
+    branches: [gtm-recheck-held]
+
+permissions:
+  contents: read
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - name: Re-check the points held «fuera por tope» on 19-12, as the collector will on 20-12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          python observatory/collect.py --recheck 2026-12-20 > recheck.json
+          python - <<'EOF'
+          import json
+          d = json.load(open("recheck.json"))
+          print("from", d["from"])
+          for i in d["items"]:
+              print("----", i["source_url"])
+              print("opened", i["opened"], "via", i["via"], "source", i["source_id"], "date", i["date"], "version", i["version"], "reason", i["reason"])
+              print("text:", i["text"][:500])
+          EOF

@@ -924,6 +924,128 @@ class Kev(Base):
         self.assertFalse(r["opened"])
 
 
+# ------------------------------------------------------------------------------------- held «fuera por tope» (541)
+
+QODER_CLI = """<html><body>
+<h2>CLI 1.2.1</h2><p>2026-12-18</p><p>修复 MCP OAuth 凭证自动续期失败的问题</p>
+<h2>CLI 1.2.0</h2><p>2026-12-10</p><p>其他</p>
+</body></html>"""
+QODER_JB = """<html><body><h2>JetBrains 1.2.1</h2><p>2024-01-30</p><p>旧的 1.2.1</p></body></html>"""
+GROK_BOT = """<html><body>
+<p>Dec 18, 2026</p><h3>Read aloud and skill files</h3><p>Read aloud in replies.</p>
+<p>Dec 18, 2026</p><h3>Background and notes</h3><p>Bots keep links, files or chat text as background and save notes.</p>
+<p>Dec 10, 2026</p><h3>Older</h3><p>Something else.</p>
+</body></html>"""
+
+
+class Recheck(Base):
+    """Block 541: yesterday's points «fuera por tope» are opened again by the collector and land in raw/D.json."""
+
+    def daily(self, held, day="2026-12-19"):
+        d = Path(self.tmp.name)
+        (d / f"{day}.json").write_text(json.dumps({"date": day, "held": held}))
+        return d
+
+    def setUp(self):
+        super().setUp()
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_only_yesterdays_first_time_over_cap_points(self):
+        d = self.daily([
+            {"text_en": "a", "source_url": "https://x.test/a", "rule": 9, "reason": "fuera por tope"},
+            {"text_en": "b", "source_url": "https://x.test/b", "rule": 9, "reason": "fuera por tope (segunda vez)"},
+            {"text_en": "c", "source_url": "https://x.test/c", "rule": 11, "reason": "out of scope"},
+        ])
+        prev, held = collect.held_over_cap(d, "2026-12-20")
+        self.assertEqual(prev, "2026-12-19")
+        self.assertEqual([h["text_en"] for h in held], ["a"])
+        self.assertEqual(collect.held_over_cap(d, "2026-12-21")[1], [])  # no daily for the day before
+
+    def test_a_github_release_is_read_with_the_api_and_the_token(self):
+        seen = []
+
+        def api(req, timeout):
+            seen.append(req)
+            return _Resp(json.dumps({"tag_name": "python-1.29.0", "name": "python-1.29.0", "published_at": "2026-12-18T10:00:00Z",
+                                     "body": "- MCP server identity on tool spans"}).encode())
+        h = {"text_en": "Microsoft Agent Framework python-1.29.0, dated 18 December 2026, ...",
+             "source_url": "https://github.com/microsoft/agent-framework/releases/tag/python-1.29.0", "rule": 9, "reason": "fuera por tope"}
+        with mock.patch("urllib.request.urlopen", side_effect=api), mock.patch.dict(collect.os.environ, {"GH_TOKEN": "t0ken"}), self.web({}):
+            r = collect.recheck_one(h, SOURCES["sources"])
+        self.assertTrue(r["opened"])
+        self.assertEqual((r["via"], r["date"], r["version"]), ("github-api", "2026-12-18", "python-1.29.0"))
+        self.assertIn("MCP server identity", r["text"])
+        self.assertEqual(seen[0].full_url, "https://api.github.com/repos/microsoft/agent-framework/releases/tags/python-1.29.0")
+        self.assertEqual(seen[0].get_header("Authorization"), "Bearer t0ken")
+        self.assertEqual(self.clients, [])  # never an anonymous page read
+
+    def test_a_403_keeps_the_point_held(self):
+        def api(req, timeout):
+            raise urllib.error.HTTPError(req.full_url, 403, "Forbidden", {}, io.BytesIO(b'{"message":"no"}'))
+        h = {"text_en": "OpenClaw v2026.12.15, released 18 December 2026", "source_url":
+             "https://github.com/openclaw/openclaw/releases/tag/v2026.12.15", "rule": 9, "reason": "fuera por tope"}
+        with mock.patch("urllib.request.urlopen", side_effect=api):
+            r = collect.recheck_one(h, SOURCES["sources"])
+        self.assertFalse(r["opened"])
+        self.assertIn("HTTP 403", r["reason"])
+        self.assertEqual(r["text"], "")
+
+    def test_a_page_source_needs_both_the_version_and_the_date(self):
+        # Qoder: the public page is the source's public_url; JetBrains 1.2.1 of 2024 is not the CLI 1.2.1 of 18-12.
+        h = {"text_en": "Qoder CLI 1.2.1, dated 18 December 2026, fixes automatic renewal of MCP OAuth credentials.",
+             "source_url": "https://changelog.qoder.cn/", "rule": 9, "reason": "fuera por tope"}
+        pages = {"https://changelog.qoder.cn/ide": "<html><body><p>x</p></body></html>",
+                 "https://changelog.qoder.cn/jetbrains": QODER_JB, "https://changelog.qoder.cn/cli": QODER_CLI}
+        with self.web(pages):
+            r = collect.recheck_one(h, SOURCES["sources"])
+        self.assertTrue(r["opened"])
+        self.assertEqual((r["via"], r["source_id"], r["date"]), ("page", "F36", "2026-12-18"))
+        self.assertIn("MCP OAuth", r["text"])
+        self.assertNotIn("旧的", r["text"])
+
+    def test_without_a_version_every_entry_of_that_date(self):
+        h = {"text_en": "Grok Bot can keep background such as links, files or chat text and save notes, according to its "
+                        "changelog of 18 December 2026.", "source_url": "https://x.ai/changelog/bot", "rule": 9, "reason": "fuera por tope"}
+        with self.web({"https://x.ai/changelog/bot": GROK_BOT}):
+            r = collect.recheck_one(h, SOURCES["sources"])
+        self.assertTrue(r["opened"])
+        self.assertEqual((r["source_id"], r["date"], r["version"]), ("F45", "2026-12-18", None))
+        self.assertIn("save notes", r["text"])
+        self.assertIn("Read aloud", r["text"])
+        self.assertNotIn("Something else", r["text"])
+
+    def test_page_open_but_entry_gone(self):
+        h = {"text_en": "Qoder CLI 9.9.9, dated 18 December 2026", "source_url": "https://changelog.qoder.cn/", "rule": 9,
+             "reason": "fuera por tope"}
+        pages = {"https://changelog.qoder.cn/ide": "<p>x</p>", "https://changelog.qoder.cn/jetbrains": QODER_JB,
+                 "https://changelog.qoder.cn/cli": QODER_CLI}
+        with self.web(pages):
+            r = collect.recheck_one(h, SOURCES["sources"])
+        self.assertTrue(r["opened"])
+        self.assertEqual(r["text"], "")
+        self.assertIn("no entry with version 9.9.9 and date 2026-12-18", r["reason"])
+
+    def test_the_raw_file_carries_it_and_validates(self):
+        d = self.daily([{"text_en": "Grok Bot ..., according to its changelog of 18 December 2026.",
+                         "source_url": "https://x.ai/changelog/bot", "rule": 9, "reason": "fuera por tope"}])
+        def fake(s, since, terms):
+            r = collect.blank(s, "curl")
+            r.update(opened=True)
+            return r
+        with tempfile.TemporaryDirectory() as raw, self.web({"https://x.ai/changelog/bot": GROK_BOT}), \
+                mock.patch.dict(collect.METHODS, {m: fake for m in collect.METHODS}):
+            out = collect.collect(raw_dir=raw, daily_dir=d, now=datetime.datetime(2026, 12, 20, 5, 30, tzinfo=datetime.timezone.utc))
+        self.assertEqual(out["recheck"]["from"], "2026-12-19")
+        self.assertTrue(out["recheck"]["items"][0]["opened"])
+        validate(self, out)
+
+    def test_no_held_points_no_recheck_key(self):
+        with tempfile.TemporaryDirectory() as raw, mock.patch.dict(collect.METHODS, {m: (lambda s, since, terms: collect.blank(s, "curl")) for m in collect.METHODS}):
+            out = collect.collect(raw_dir=raw, daily_dir=self.tmp.name, now=datetime.datetime(2026, 12, 20, 5, 30, tzinfo=datetime.timezone.utc))
+        self.assertNotIn("recheck", out)
+
+
 # ------------------------------------------------------------------------------------------- whole run + schema
 
 class WholeRun(Base):
@@ -1155,3 +1277,4 @@ def validate(test, data):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -12,6 +12,7 @@ repository, never checked out.
 
     python3 observatory/collect.py                 # write observatory/raw/<today>.json
     python3 observatory/collect.py --out FILE      # write elsewhere (the output dir still sets L)
+    python3 observatory/collect.py --recheck DAY   # only print the re-check of the day before DAY's held points
 """
 
 import csv
@@ -29,6 +30,7 @@ import xml.etree.ElementTree as ET
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
@@ -976,6 +978,118 @@ def collect_source(src, since, terms):
     return res
 
 
+# ------------------------------------------------------------------------------------------- held «fuera por tope»
+
+RELEASE_URL = re.compile(r"https://github\.com/([^/]+/[^/]+)/releases/tag/(.+)$")
+GITHUB_TAG_API = "https://api.github.com/repos/{repo}/releases/tags/{tag}"
+DAILY_DIR = ROOT / "observatory" / "daily"
+RECHECK_MAX = 8000  # characters of the matching entry kept for the writer
+
+
+def held_over_cap(daily_dir, day):
+    """The held points of yesterday's daily with reason «fuera por tope» (rule 9), which R12's exception lets the
+    writer publish today once, after checking them again at the source (R1)."""
+    prev = (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+    p = Path(daily_dir) / f"{prev}.json"
+    if not p.is_file():
+        return prev, []
+    try:
+        held = json.loads(p.read_text(encoding="utf-8")).get("held") or []
+    except ValueError:
+        return prev, []
+    return prev, [h for h in held if h.get("rule") == 9 and h.get("reason") == "fuera por tope" and h.get("source_url")]
+
+
+def github_release(repo, tag):
+    """(published date, name and body) of one GitHub release, read with the workflow's token like github_releases()."""
+    headers = {"User-Agent": UA, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = "Bearer " + token
+
+    def once():
+        req = urllib.request.Request(GITHUB_TAG_API.format(repo=repo, tag=urllib.parse.quote(tag, safe="")), headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+                return json.loads(r.read().decode("utf-8", errors="replace"))
+        except urllib.error.HTTPError as e:
+            raise ReadError(f"HTTP {e.code}: {e.read().decode('utf-8', errors='replace')[:200]}") from None
+    x = retry(f"GitHub API {repo} {tag}", once)
+    return (x.get("published_at") or "")[:10] or None, ((x.get("name") or tag) + "\n" + (x.get("body") or "")).strip()
+
+
+def source_for(url, sources):
+    """The changelog-web source whose public page is `url`, or whose read pages share its host."""
+    host = urllib.parse.urlparse(url).netloc
+    web = [s for s in sources if s["method"] == "changelog-web" and not s.get("paused")]
+    for s in web:
+        if s["public_url"].rstrip("/") == url.rstrip("/"):
+            return s
+    for s in web:
+        if any(isinstance(u, str) and urllib.parse.urlparse(u).netloc == host for u in s["read"].get("urls", [])):
+            return s
+    return None
+
+
+def wanted(text_en):
+    """The versions and the date a held sentence names, to find its entry again."""
+    versions = {v.lstrip("v") for v in VERSION_RE.findall(text_en or "")}
+    date, _ = find_date(text_en or "")
+    return versions, date
+
+
+def recheck_one(h, sources):
+    url = h["source_url"]
+    out = {"source_url": url, "text_en": h.get("text_en", ""), "opened": False, "via": None, "source_id": None,
+           "date": None, "version": None, "text": "", "reason": None}
+    versions, date = wanted(h.get("text_en"))
+    try:
+        m = RELEASE_URL.match(url)
+        if m:  # a GitHub release: the API with the workflow's token, never an anonymous page read
+            out["via"] = "github-api"
+            tag = urllib.parse.unquote(m.group(2))
+            out["date"], body = github_release(m.group(1), tag)
+            out["opened"], out["version"], out["text"] = True, tag, re.sub(r"\s+", " ", body)[:RECHECK_MAX]
+            return out
+        src = source_for(url, sources)
+        if src is None:
+            out["reason"] = "no changelog-web source in observatory/sources.json for this page"
+            return out
+        out["via"], out["source_id"] = "page", src["id"]
+        r = src["read"]
+        found = []
+        for u in r.get("urls", []):
+            if not isinstance(u, str):
+                continue
+            found += entries(page_lines(http_get(u, r["client"]) if r.get("client") else http_get(u)))
+        out["opened"] = True
+        # The entry with the version and the date the sentence names (both when it names both: one page can carry
+        # the same number for another product, as Qoder's JetBrains 1.2.1 of 2024); with no version, every entry of
+        # that date, since a changelog can have several on one day.
+        hit = [e for e in found if (not versions or (e["version"] or "").lstrip("v") in versions)
+               and (not date or e["date"] == date)] if (versions or date) else []
+        if not hit:
+            out["reason"] = "the page opened, but no entry with " + " and ".join(
+                (["version " + ", ".join(sorted(versions))] if versions else []) + (["date " + date] if date else []))
+            return out
+        out["date"] = hit[0]["date"]
+        out["version"] = hit[0]["version"] if len(hit) == 1 else None
+        out["text"] = re.sub(r"\s+", " ", " · ".join(e["text"] for e in hit))[:RECHECK_MAX]
+    except ReadError as e:
+        out["reason"] = str(e)[:300]
+    except Exception as e:  # noqa: BLE001 - one point that fails is kept held, never the day
+        out["reason"] = f"collector error: {type(e).__name__}: {e}"[:300]
+    return out
+
+
+def recheck_held(sources, day, daily_dir=DAILY_DIR):
+    """Yesterday's points «fuera por tope», opened again today from GitHub Actions (block 541): the writer reads the
+    result here (R1: the datum is in the text the collector gathered today) and does not open the web. A point whose
+    source does not open (opened false) stays held."""
+    prev, held = held_over_cap(daily_dir, day)
+    return {"from": prev, "items": [recheck_one(h, sources) for h in held]}
+
+
 # ------------------------------------------------------------------------------------------------------------- run
 
 def last_raw_date(raw_dir, day):
@@ -1016,10 +1130,11 @@ def previous_watched(raw_dir, day):
     return out
 
 
-def collect(sources_file=SOURCES, raw_dir=RAW_DIR, now=None, progress=None):
+def collect(sources_file=SOURCES, raw_dir=RAW_DIR, now=None, progress=None, daily_dir=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     global TODAY
     TODAY = now.astimezone(MADRID).date().isoformat()
+    daily_dir = daily_dir or DAILY_DIR
     _releases.clear()
     API_ERRORS.clear()
     cfg = json.loads(Path(sources_file).read_text(encoding="utf-8"))
@@ -1037,18 +1152,28 @@ def collect(sources_file=SOURCES, raw_dir=RAW_DIR, now=None, progress=None):
         out.append(collect_source(s, since, terms))
         if progress:
             progress(f"{s['id']}: {time.monotonic() - t0:.0f} s")
-    return {
+    res = {
         "date": TODAY,
         "collected_at": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "sources": out,
         "opened": sum(1 for s in out if s["opened"]),
         "total": len(out),
     }
+    rc = recheck_held(cfg["sources"], TODAY, daily_dir)
+    if rc["items"]:
+        res["recheck"] = rc
+    return res
 
 
 def main():
     args = sys.argv[1:]
     out = None
+    if args[:1] == ["--recheck"] and len(args) == 2:  # only the re-check of yesterday's held points, printed
+        global TODAY
+        TODAY = args[1]
+        cfg = json.loads(SOURCES.read_text(encoding="utf-8"))
+        print(json.dumps(recheck_held(cfg["sources"], args[1]), ensure_ascii=False, indent=2))
+        return
     if args[:1] == ["--out"] and len(args) == 2:
         out = Path(args[1])
     elif args:
