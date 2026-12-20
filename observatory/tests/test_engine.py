@@ -90,6 +90,23 @@ class Check(Base):
         log = json.loads((self.root / "observatory" / "engine" / "log" / "2026-12-18.json").read_text())
         self.assertEqual(log["entries"][0]["kind"], "observation_created")
 
+    def test_an_entry_in_observation_gets_an_empty_official_prefixes_list(self):
+        # Block 539, option a: every agent file has its entry in discovery.json; one «en observación» has no official
+        # page yet, so the engine writes "<id>": [] and keeps the others as they were, in order.
+        real = (ROOT / "observatory" / "discovery.json").read_text(encoding="utf-8")
+        self.fake.pages[GOOD["url"]] = '{"name": "New Agent", "author": "New Co"}'
+        self.run_check(GOOD)
+        written = json.loads((self.root / "observatory" / "discovery.json").read_text())
+        before = json.loads(real)["official_prefixes"]
+        self.assertEqual(written["official_prefixes"]["new-agent"], [])
+        self.assertEqual({k: v for k, v in written["official_prefixes"].items() if k != "new-agent"}, before)
+        self.assertEqual(list(written["official_prefixes"]), sorted(written["official_prefixes"]))
+        self.assertEqual((ROOT / "observatory" / "discovery.json").read_text(encoding="utf-8"), real)  # only the run's root
+
+    def test_nothing_entered_leaves_discovery_json_alone(self):
+        self.run_check({**GOOD, "kind": "advisory"})
+        self.assertFalse((self.root / "observatory" / "discovery.json").exists())
+
     def test_each_check_fails_alone(self):
         cases = {
             "C2": {**GOOD, "url": "https://blog.example/new-agent"},

@@ -433,6 +433,9 @@ class Agents(unittest.TestCase):
                            "control-baseline", "minimo-de-control", "minim-de-control"):  # GTM-223: the Control Baseline page
                     continue
                 st = page.read_text(encoding="utf-8")
+                # Block 540, option b: only the pages that ask for a live history (a file «en observación» does not).
+                if f'data-live="{prefix}history-{aid}.html"' not in st:
+                    continue
                 status, body = self.route(f"{prefix}history-{aid}.html")
                 self.assertEqual(status, "200", aid)
                 m = re.search(r'(<ol class="changes box" data-live-target>.*?</ol>|<p class="empty box" data-live-target>.*?</p>)', st, re.S)
