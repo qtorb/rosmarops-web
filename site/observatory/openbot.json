@@ -46,6 +46,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openbot-1-3-1-tools",
+      "version": "v1.3.1",
+      "date": "2026-12-20",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before OpenBot v1.3.1, check-ins and helpers were offered tools they were not allowed to call and were refused when they called them, according to the release notes.",
+        "es": "Antes de OpenBot v1.3.1, a los check-ins y helpers se les ofrecían herramientas que no podían llamar y se les rechazaban al llamarlas, según las notas de versión.",
+        "ca": "Abans d'OpenBot v1.3.1, als check-ins i helpers se'ls oferien eines que no podien cridar i se'ls rebutjaven en cridar-les, segons les notes de versió."
+      },
+      "after": {
+        "en": "From OpenBot v1.3.1, a run allowed only some tools is offered only those, wherever its tools are listed and for every Bot, connected ones included, according to the release notes.",
+        "es": "Desde OpenBot v1.3.1, a una ejecución que solo puede usar algunas herramientas se le ofrecen solo esas, dondequiera que se listen y en todos los Bots, también los conectados, según las notas de versión.",
+        "ca": "Des d'OpenBot v1.3.1, a una execució que només pot fer servir algunes eines se li ofereixen només aquestes, allà on es llistin i a tots els Bots, també els connectats, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.3.1",
+        "official": true,
+        "accessed_at": "2026-12-20"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-20",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
