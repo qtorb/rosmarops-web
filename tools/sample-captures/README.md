@@ -6,9 +6,7 @@ What the workflow does, in order:
 
 1. Downloads `sample-report.en.html` and `sample-report.es.html` from the release.
 2. Updates the agent lists and the map for that release (`observatory/agent_lists.py`, `observatory/map_page.py fetch`). Both calls to the GitHub API use the workflow's token.
-3. Takes the eight captures with `cap.js`. Since 0.24 the report opens on its map and the three blocks are in the «List» view, so `cap.js` presses «List» first, as a person would; if the block it measures has no height, it stops with an error instead of writing an almost empty capture:
-   - at 1280 px, the report from the top down to the end of the «Findings» block;
-   - at 390 px, from the top down to the end of the «Result» block;
+3. Takes the eight captures with `cap.js`. Since 0.24 the report opens on its map, and that is the view captured: from the top down to the end of the map block (the map and its side list), at 1280 px and at 390 px. If the map has no height, `cap.js` stops with an error instead of writing an almost empty capture:
    - each at scale 1 and 2, in English and Spanish.
 4. Updates the image sizes in the pages (`update_sizes.py`) and cuts the home thumbnails (`thumbs.py`).
 5. Writes the release tag in `site/sample-report/VERSION`. `version_sentence.py` then rewrites the sentence «It was made by RosmarOps … on …» on the three sample report pages, taking the version from that file and the date from the report's own header.
