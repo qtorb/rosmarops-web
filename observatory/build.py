@@ -1108,6 +1108,11 @@ def build_sitemap(agents):
         palts = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{p}"/>' for l, p in group.items())
         palts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{group["en"]}"/>'
         lines.append(f"  <url><loc>{BASE}{path}</loc>{palts}</url>")
+    import reviewed_pages  # GTM-303: the «reviewed by RosmarOps» pages, indexable (Albert, 21-12)
+    for path, group, last in reviewed_pages.sitemap_urls():
+        ralts2 = "".join(f'<xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{p}"/>' for l, p in group.items())
+        ralts2 += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{group["en"]}"/>'
+        lines.append(f"  <url><loc>{BASE}{path}</loc><lastmod>{last}</lastmod>{ralts2}</url>")
     lines += [SM_END]
     xml = f.read_text(encoding="utf-8")
     if SM_START in xml:
@@ -1153,6 +1158,8 @@ def build_llms(agents, t_en, save_source=True):
     lines.append(sandbox_section.LLMS_LINE)
     import videos_pages  # GTM-199
     lines += videos_pages.llms_lines()
+    import reviewed_pages  # GTM-303
+    lines += reviewed_pages.llms_lines()
     lines.append(LL_END)
     block = "\n".join(lines)
     if LL_START in txt:

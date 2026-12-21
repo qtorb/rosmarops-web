@@ -167,6 +167,24 @@ def pages(day, texts=None, folder=DATA):
     return out
 
 
+def sitemap_urls(texts=None):
+    """(path, {lang: path}, lastmod) for sitemap-pages.xml, with hreflang between the three languages (Albert, 21-12:
+    the three pages are indexable)."""
+    texts = load_texts() if texts is None else texts
+    out = []
+    for rid, by_lang in texts.items():
+        group = {l: by_lang[l]["path"] for l in LANGS}
+        last = load_review(rid)["reviewed_on"]
+        out += [(group[l], group, last) for l in LANGS]
+    return out
+
+
+def llms_lines(texts=None):
+    """One line per review for llms.txt, with the English URL; the text is the page's own title and first line."""
+    texts = load_texts() if texts is None else texts
+    return [f"- [{t['en']['title']}]({BASE}{t['en']['path']}): {t['en']['owner']}" for t in texts.values()]
+
+
 def build(site=SITE, day=None):
     day = day or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     for path, text in pages(day).items():

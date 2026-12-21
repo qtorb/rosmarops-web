@@ -74,6 +74,39 @@ class Pages(unittest.TestCase):
             self.assertIn(f'<p class="rv-fp"><code>{fp}</code></p>', html_)
 
 
+class Indexable(unittest.TestCase):
+    """Albert, 21-12: the three pages are indexable, in the sitemap with their hreflang and in llms.txt."""
+
+    def test_in_the_sitemap_with_hreflang_and_no_noindex(self):
+        xml = (ROOT / "site" / "sitemap-pages.xml").read_text(encoding="utf-8")
+        for lang, path in PATHS.items():
+            entry = re.search(r"<url><loc>https://rosmarops\.com%s</loc>.*?</url>" % re.escape(path), xml)
+            self.assertIsNotNone(entry, path)
+            for l, p in PATHS.items():
+                self.assertIn(f'hreflang="{l}" href="https://rosmarops.com{p}"', entry.group(0), (path, l))
+            self.assertIn('hreflang="x-default" href="https://rosmarops.com/reviewed/masover/"', entry.group(0))
+            html_ = (ROOT / "site" / path.strip("/") / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn("noindex", html_, path)
+            self.assertIn(f'<link rel="canonical" href="https://rosmarops.com{path}">', html_)
+            self.assertIn('<meta name="description" content="', html_)
+            self.assertIn('<meta property="og:description" content="', html_)
+
+    def test_robots_does_not_disallow_them(self):
+        php = (ROOT / "wp" / "mu-plugins" / "rosmarops-seo.php").read_text(encoding="utf-8")
+        for rule in re.findall(r"Disallow:\s*(\S+)", php):
+            for path in PATHS.values():
+                self.assertFalse(path.startswith(rule.rstrip("$")), (rule, path))
+
+    def test_the_deploy_refuses_a_noindex_on_them(self):
+        deploy = (ROOT / ".github" / "workflows" / "deploy.yml").read_text(encoding="utf-8")
+        line = next(ln for ln in deploy.splitlines() if "grep -RIl 'noindex'" in ln)
+        for d in ("site/reviewed", "site/es/revisado", "site/ca/revisat"):
+            self.assertIn(" " + d, line)
+
+    def test_llms_txt_has_the_english_url(self):
+        self.assertIn("(https://rosmarops.com/reviewed/masover/)", (ROOT / "site" / "llms.txt").read_text(encoding="utf-8"))
+
+
 class Status(unittest.TestCase):
     def line(self, review, day, lang="ca"):
         t = rp.load_texts()["masover"][lang]

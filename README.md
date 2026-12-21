@@ -254,6 +254,7 @@ Each input code of the release's map files (`observatory/data/map/exposure-poten
 - **The status is computed on every build**, so the daily build changes it by itself: «Valid until …» while the day is on or before `expires_on`; «Expired on …» from the day after; «Withdrawn on …» as soon as `withdrawn_on` is set. To withdraw the review, the advisor fills `withdrawn_on` in a pull request.
 - **Nothing reads masover.tech.** The page says which version was reviewed, with its full fingerprint, and never «reviewed, today».
 - **The first line after the title** says that RosmarOps and Masover both belong to Albert Garcia Pujadas. The only action is the link to the RosmarOps home in the same language.
+- **Indexable** (Albert, 21-12): no noindex (the deploy refuses one), canonical, description and Open Graph in each language, the three addresses in `sitemap-pages.xml` with their hreflang and the English one in `llms.txt`.
 - **Words these pages never say:** certified, secure or safe, guaranteed, verified, in any of the three languages. The build stops, and a test fails, if one appears.
 
 ## The Observatory's knowledge engine (GTM-301, 18-12)
