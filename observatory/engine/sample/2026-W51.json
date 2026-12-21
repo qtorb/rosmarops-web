@@ -11,8 +11,8 @@
    "file": "claude-code.json",
    "ref": "/capabilities/2/source",
    "how": "opens",
-   "verdict": null,
-   "reason": null
+   "verdict": "error",
+   "reason": "La página de permisos ya no dice que las órdenes de solo lectura se ejecuten en cualquier ruta salvo con blockReadsOutsideWorkingDirectories: dice que corren sin preguntar en los directorios de trabajo, que fuera de ellos la mayoría pregunta y que esa clave no limita las órdenes de shell."
   },
   {
    "day": "2026-12-20",
@@ -31,8 +31,8 @@
      "period": "2026-12-12..2026-12-18"
     }
    },
-   "verdict": null,
-   "reason": null
+   "verdict": "ok",
+   "reason": "El registro de npm da el nombre @agentistics/agentop y lo publica como paquete, y api.npmjs.org da hoy 6911 descargas semanales (14-12 a 20-12), por encima de 5.000."
   },
   {
    "day": "2026-12-20",
@@ -51,8 +51,8 @@
      "period": "2026-12-13..2026-12-19"
     }
    },
-   "verdict": null,
-   "reason": null
+   "verdict": "ok",
+   "reason": "El registro de npm da el nombre @andocorp/cli, un CLI que pone agentes como Claude Code a trabajar en un servidor, y api.npmjs.org da hoy 7174 descargas semanales (14-12 a 20-12)."
   },
   {
    "day": "2026-12-20",
