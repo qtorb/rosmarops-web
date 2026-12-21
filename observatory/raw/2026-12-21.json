@@ -1,0 +1,857 @@
+{
+  "date": "2026-12-21",
+  "collected_at": "2026-12-21T05:34:17Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.353",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.179.0",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": null,
+          "text": "CVE-2026-156019 [MCP]: Birkly CMS before 0.0.3 contains a path traversal vulnerability in the MCP content.set_entry_order and sub_entries.set_order admin actions due to unvalidated collection, entry_id and sub_collection values. Authenticated attackers with an MCP connection can supply .. sequences to create directories and write order.json or .order.json files outside content/collections/."
+        },
+        {
+          "date": "2026-12-20",
+          "version": null,
+          "text": "CVE-2026-156020 [MCP]: Birkly CMS before 0.0.3 contains an incorrect authorization vulnerability in the MCP cms_admin_action tool that lets read-only connections perform write and administrative actions. Attackers holding a read-only viewer MCP API key can edit content, install or delete plugins, change Git remotes, run pull and push, and modify site settings."
+        },
+        {
+          "date": "2026-12-20",
+          "version": null,
+          "text": "CVE-2026-156152 [MCP]: Nezha before 2.9.0 contains an observable response discrepancy vulnerability in the MCP server.get and fs.list tools that allows authenticated RoleMember users to enumerate cross-tenant server IDs. Attackers holding a read-scoped MCP token can probe sequential server_id values and distinguish \"permission denied\" from \"agent offline\" errors to identify other tenants' servers."
+        },
+        {
+          "date": "2026-12-20",
+          "version": null,
+          "text": "CVE-2026-152618 [Cursor]: The Gitea Actions job view read a step's log once for every entry in a client-supplied list of log cursors, without limiting the list or skipping repeated steps, and kept every copy in memory until the response was written. Anyone who can read a repository's Actions unit, including anonymous visitors on public repositories, could make the server allocate gigabytes of memory with one small request against a job with a large log, which can end the Gitea process with an out-of-memory error. The job view now serves each step's log at most once per request."
+        }
+      ],
+      "ids": [
+        "CVE-2026-152618",
+        "CVE-2026-156019",
+        "CVE-2026-156020",
+        "CVE-2026-156152"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": false,
+      "reason": "new version without notes: v2.6.7",
+      "latest": "v2.6.7",
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": "v2.6.7",
+          "text": "notes not available"
+        },
+        {
+          "date": "2026-12-20",
+          "version": "v2.6.6",
+          "text": "### Highlights - **GUI plugins on Web and remote servers**: Experimental GUI plugins now work in OpenCode Web and with remote servers in Desktop, isolated per server while your host server's plugins stay loaded. ([#73679](https://github.com/anomalyco/opencode/pull/73679), [#73713](https://github.com/anomalyco/opencode/pull/73713)) - **Refined sidebar headers and grouping**: Collapsible **Pinned** and **Projects** headers, indented rows with a subtle guide rail, cleaner headers without inline chevrons, and **Show on row** shortened to **Show**. ([#73717](https://github.com/anomalyco/opencode/p…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "3.13.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.17.27",
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": "v3.17.27",
+          "text": "Fixed On Windows, Devin Desktop no longer flashes empty console windows while running in the background. Viewing large file edits in the transcript no longer freezes the window. Clicking on the left side of the page with the sidebar collapsed no longer triggers invisible sidebar links. Reloading or restarting Devin Desktop no longer overwrites every recent local session’s last active timestamp with the same time. Windsurf migration commands no longer appear in the Command Palette when there is no Windsurf data or workspace config to migrate."
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.16",
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.5",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.54",
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.18",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.7.4",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.9",
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": "v0.30.9",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - AOT installs now run JavaScript workers with the bundled interpreter, keep CLI relaunches on the compiled app, and report a missing interpreter instead of recursing. ([#21495](https://github.com/QwenLM/qwen-code/pull/21495)) - qwen serve now supports built-in DingTalk OAuth 2.0 login end to end, including the Web Shell login gate and 401 re-login banner on desktop and mobile. ([#21517](https://github.com/QwenLM/qwen-code/pull/21517)) - Adds an opt-in pre-warmed standby worker pool for local-process managed agents, cutting ready handoff to 13.2 ms…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.10.1",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "5.1.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.45.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.57.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.10",
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.10.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "0.4.0",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": null,
+          "text": "Dec 20 ### Point and Chat, app connecting, and bot computer New When your Tailscale key is close to expiring, your Bot warns you and offers to reconnect. Typing @ and an app's name in the message box also finds apps you have not connected, with Connect.Desktop 1.2.0+ Erase computer in Settings wipes your Bot's computer so it starts fresh.Desktop 1.12.1+ Improved After you send from Point and Chat, you can keep working in other apps while the chat stays on top.Desktop 1.14.0+ Fixed Files you attach send even on networks that block the app's usual upload.Desktop 1.14.0+ Pressing Esc once closes…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": [
+        "failIfUnavailable",
+        "allowUnsandboxedCommands",
+        "strictAllowlist",
+        "allowedDomains",
+        "denyRead",
+        "allowRead",
+        "excludedCommands",
+        "autoAllowBashIfSandboxed",
+        "runs commands unsandboxed",
+        "The sandbox covers shell commands only",
+        "doesn't stop the Read tool",
+        "status line command",
+        "shell-mode prompt runs unsandboxed",
+        "bubblewrap",
+        "socat",
+        "start Claude Code with --settings",
+        "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+      ]
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.316",
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": "v1.4.316",
+          "text": "## Polished bot folders 📁, dependable WSL reconnects and an experimental Threads view, plus terminal link previews Drag bots between folders and drop them before, after or inside a folder, and sign in to Claude straight from a bot chat. On Windows, Reconnect brings your WSL host back as soon as it's available. Try the new experimental Threads view when you just want a quick conversation from the left sidebar, no project or bot needed. Also in this release: - Pause over a link in your terminal to see what's behind it - Orca confirms what you did right where you clicked - See your GitHub label…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.22.1",
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.21",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.28.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.17.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.8.0",
+      "latest_date": "2026-12-14",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.0",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.3.1",
+      "latest_date": "2026-12-20",
+      "new": [
+        {
+          "date": "2026-12-20",
+          "version": "v1.3.1",
+          "text": "**OpenBot Desktop.** - **Security: the Node runtime OpenBot Desktop bundles is 26.15.1.** It carries Node's fix for CVE-2026-143945 (JSON.parse) and the November and December security releases. **Bots.** - **Security: the LangGraph (TypeScript) Bot runs on Node 22.24.0**, with Node's December security fixes. - **Fixed: check-ins and helpers were offered tools they weren't allowed to call, then refused when they called them.** A run that may use only some tools is now offered only those, wherever its tools are listed. This holds for every Bot, connected ones included. **Conversations.** - **Fi…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-143945"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    }
+  ],
+  "opened": 73,
+  "total": 74
+}
