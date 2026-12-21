@@ -1,5 +1,5 @@
 {
-  "$comment": "GTM-303. Texts of the review pages (observatory/reviewed_pages.py): Masover's proposal of 20-12 22:50 with the advisor's four changes, signed by Albert on 21-12. EN and ES of «checked_summary», «checked» and «version» are GTM's translations of the signed CA, pending Albert's signature.",
+  "$comment": "GTM-303. Texts of the review pages (observatory/reviewed_pages.py): Masover's proposal of 20-12 22:50 with the advisor's four changes, signed by Albert on 21-12; the EN and ES of «checked_summary», «checked» and «version», signed by Albert on 21-12 (block 512).",
   "masover": {
     "ca": {
       "path": "/ca/revisat/masover/",
@@ -53,7 +53,7 @@
       "checked": [
         "that a page by another author shows as text;",
         "that a text changed after signing carries a notice;",
-        "that fences and odd entities do not turn into a page;",
+        "that code fences and odd entities do not turn into a page;",
         "that only the first block counts;",
         "the maximum size;",
         "that the signature includes the page's fingerprint."
@@ -83,7 +83,7 @@
       "checked": [
         "que una página de otro autor se ve como texto;",
         "que un texto cambiado después de firmar lleva un aviso;",
-        "que las vallas y las entidades extrañas no se convierten en página;",
+        "que los delimitadores de bloque y las entidades extrañas no se convierten en página;",
         "que solo cuenta el primer bloque;",
         "el tamaño máximo;",
         "que la firma incluye la huella de la página."
