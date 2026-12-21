@@ -291,8 +291,11 @@ function rosmarops_agents_change_ok($c) {
 		return false;
 	}
 	$src = $c['source'];
-	if (!rosmarops_daily_keys_exact($src, ['url', 'official', 'accessed_at']) || !is_string($src['url']) || strpos($src['url'], 'https://') !== 0
-		|| filter_var($src['url'], FILTER_VALIDATE_URL) === false || !is_bool($src['official']) || !rosmarops_daily_is_day($src['accessed_at'])) {
+	// Schema v1.17 (GTM-301): the engine's revalidation (E4) may add revalidated_at, a day, to a change's source.
+	$src_keys = (is_array($src) && array_key_exists('revalidated_at', $src)) ? ['url', 'official', 'accessed_at', 'revalidated_at'] : ['url', 'official', 'accessed_at'];
+	if (!rosmarops_daily_keys_exact($src, $src_keys) || !is_string($src['url']) || strpos($src['url'], 'https://') !== 0
+		|| filter_var($src['url'], FILTER_VALIDATE_URL) === false || !is_bool($src['official']) || !rosmarops_daily_is_day($src['accessed_at'])
+		|| (isset($src['revalidated_at']) && !rosmarops_daily_is_day($src['revalidated_at']))) {
 		return false;
 	}
 	$v = $c['verified'];
