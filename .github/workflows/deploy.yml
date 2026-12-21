@@ -187,6 +187,16 @@ jobs:
           put site/es/subagentes-de-claude-code/index.html es/subagentes-de-claude-code/index.html
           -mkdir ca/subagents-de-claude-code
           put site/ca/subagents-de-claude-code/index.html ca/subagents-de-claude-code/index.html
+          # GTM-303: the «reviewed by RosmarOps» page of Masover
+          -mkdir reviewed
+          -mkdir reviewed/masover
+          put site/reviewed/masover/index.html reviewed/masover/index.html
+          -mkdir es/revisado
+          -mkdir es/revisado/masover
+          put site/es/revisado/masover/index.html es/revisado/masover/index.html
+          -mkdir ca/revisat
+          -mkdir ca/revisat/masover
+          put site/ca/revisat/masover/index.html ca/revisat/masover/index.html
           -mkdir mcp-servers
           put site/mcp-servers/index.html mcp-servers/index.html
           -mkdir es/servidores-mcp

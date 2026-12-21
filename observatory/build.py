@@ -2049,6 +2049,8 @@ def main():
         templates_pages.build(SITE)
         import topic_pages  # GTM-198: /agent-orchestrators/, /claude-code-subagents/, /mcp-servers/ and their ES and CA pages
         topic_pages.build(SITE)
+        import reviewed_pages  # GTM-303: /reviewed/masover/ and its ES and CA pages; the status follows the build day
+        reviewed_pages.build(SITE, BUILD_DAY)
         import course_pages  # GTM-206: lesson 2 of the course, noindex and not linked until Albert opens it
         course_pages.build(SITE)
         import videos_pages  # GTM-199: /videos/ and one page per public video, in EN, ES and CA
