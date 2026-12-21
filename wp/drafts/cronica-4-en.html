@@ -1,0 +1,27 @@
+<!-- wp:paragraph -->
+<p>Two releases came out this week: 0.24.0 on Thursday the 17th and 0.25.0 on Saturday the 19th. Between 16 and 20 December, 14 changes went into the program. Fewer than last week, but heavier.</p>
+<!-- /wp:paragraph -->
+<!-- wp:image {"sizeSlug":"large"} -->
+<figure class="wp-block-image size-large"><img src="https://rosmarops.com/assets/blog/cronica/weekly-chronicle-4-en.jpg" alt="Bar chart: where the program&#x27;s 14 changes came from. The founder, 5 (36%); our own readings, 6 (43%); the Observatory, 1 (7%); program rules, 0; maintenance, 2 (14%)." width="1200" height="630"/></figure>
+<!-- /wp:image -->
+<!-- wp:paragraph -->
+<p>In percentages, 9 of the 14, or 64%, are things you will notice when you use the program. There are no new rules this time. The Observatory drops to 7%: a single change. I come back to it below, because it is the one that worries me most.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The change you will notice most is mine. Until now, RosmarOps told you what to change and you changed it by hand. Since 0.25, five of those findings are fixed with one click: one setting in one file, four in Claude Code's settings and one in Grok Build's. It only happens when you ask. First it shows you which file changes and what it adds. The rest of the file stays as it was, byte for byte, and «Undo» puts it back. The findings window on Windows is now a map too, like the report: a blue dot marks what can be fixed, and a green dotted line what you already fixed. My other three changes show less. The map is now worked out once, the same for the report and the window. Your space receives which agent each finding belongs to and your computer's name. And I reserved the name rosmarops on npm and PyPI, before someone else takes it.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Six changes come from reading carefully what is already there. A new warning for when an agent trusts your whole home folder, Downloads or Desktop. Three fixes to the map window that we found while testing it. The most important one: «Fix it» only acts when you press the button once it is drawn, not on the second click of a double click that lands on it just as it appears. A review of what we believe we know about each agent. And a faster read of your repositories: the cheap checks first, and each file read only once.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>One comes from the Observatory: Claude Code 2.1.341 brought a setting, <code>customHeadersHelper</code>, that runs a command, and the program now reads it as one. That is little. This week the Observatory proposed five more changes to the program, and all five are undecided. Next week I have to decide them.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>The two left are maintenance: the 0.25 release notes and a rule so that test artifacts are kept no longer than 14 days.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Meanwhile, the Observatory opened all 74 of its agent sources every day and published 7 or 8 points a day.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p><em>Source of the figures: the <a href="https://github.com/qtorb/rosmarops/pulls?q=is%3Apr+is%3Amerged+merged%3A2026-12-16..2026-12-20">merged PRs</a> on github.com/qtorb/rosmarops and the <a href="https://rosmarops.com/observatory/">Observatory</a>'s daily summaries.</em></p>
+<!-- /wp:paragraph -->
