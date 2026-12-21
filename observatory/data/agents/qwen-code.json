@@ -316,6 +316,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-30-9-dingtalk-login",
+      "version": "v0.30.9",
+      "date": "2026-12-20",
+      "category": "credentials",
+      "before": {
+        "en": "Before v0.30.9, the Qwen Code release notes did not list a built-in DingTalk OAuth 2.0 login for qwen serve.",
+        "es": "Antes de v0.30.9, las notas de versión de Qwen Code no recogían un inicio de sesión OAuth 2.0 de DingTalk integrado en qwen serve.",
+        "ca": "Abans de v0.30.9, les notes de versió de Qwen Code no recollien cap inici de sessió OAuth 2.0 de DingTalk integrat a qwen serve."
+      },
+      "after": {
+        "en": "From v0.30.9, qwen serve supports built-in DingTalk OAuth 2.0 login, with a login gate in the Web Shell and a re-login banner on 401, according to the release notes.",
+        "es": "Desde v0.30.9, qwen serve admite el inicio de sesión OAuth 2.0 de DingTalk integrado, con una puerta de acceso en la Web Shell y un aviso para volver a entrar ante un 401, según las notas de versión.",
+        "ca": "Des de v0.30.9, qwen serve admet l'inici de sessió OAuth 2.0 de DingTalk integrat, amb una porta d'accés a la Web Shell i un avís per tornar a entrar davant d'un 401, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.9",
+        "official": true,
+        "accessed_at": "2026-12-21"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-21",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
