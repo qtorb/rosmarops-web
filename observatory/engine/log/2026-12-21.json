@@ -1,0 +1,211 @@
+{
+ "date": "2026-12-21",
+ "entries": [
+  {
+   "kind": "observation_created",
+   "file": "dos-legal-core-vietnamese-law-mcp.json",
+   "ref": "mcp:ai.dos/law",
+   "source": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@dos.ai/law",
+     "weekly": 5449,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+     "read_on": "2026-12-21",
+     "period": "2026-12-14..2026-12-20"
+    }
+   }
+  },
+  {
+   "kind": "observation_created",
+   "file": "2kw-ai-mcp-server.json",
+   "ref": "npm:@2kw/ai-mcp-server",
+   "source": "https://registry.npmjs.org/@2kw%2Fai-mcp-server",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@2kw/ai-mcp-server",
+     "weekly": 5134,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@2kw/ai-mcp-server",
+     "read_on": "2026-12-21",
+     "period": "2026-12-14..2026-12-20"
+    }
+   }
+  },
+  {
+   "kind": "observation_created",
+   "file": "agentic-kit-pi.json",
+   "ref": "npm:@agentic-kit/pi",
+   "source": "https://registry.npmjs.org/@agentic-kit%2Fpi",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@agentic-kit/pi",
+     "weekly": 5548,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
+     "read_on": "2026-12-21",
+     "period": "2026-12-14..2026-12-20"
+    }
+   }
+  },
+  {
+   "kind": "observation_created",
+   "file": "agentproto-cli.json",
+   "ref": "npm:@agentproto/cli",
+   "source": "https://registry.npmjs.org/@agentproto%2Fcli",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@agentproto/cli",
+     "weekly": 5704,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@agentproto/cli",
+     "read_on": "2026-12-21",
+     "period": "2026-12-14..2026-12-20"
+    }
+   }
+  },
+  {
+   "kind": "observation_created",
+   "file": "agentproto-harness.json",
+   "ref": "npm:@agentproto/harness",
+   "source": "https://registry.npmjs.org/@agentproto%2Fharness",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@agentproto/harness",
+     "weekly": 8855,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@agentproto/harness",
+     "read_on": "2026-12-21",
+     "period": "2026-12-14..2026-12-20"
+    }
+   }
+  },
+  {
+   "kind": "revalidated",
+   "file": "codex.json",
+   "ref": "/capabilities/1/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "codex.json",
+   "ref": "/capabilities/2/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "codex.json",
+   "ref": "/capabilities/3/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "codex.json",
+   "ref": "/capabilities/4/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "codex.json",
+   "ref": "/capabilities/5/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "codex.json",
+   "ref": "/default_mode/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "grok-build.json",
+   "ref": "/capabilities/0/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "grok-build.json",
+   "ref": "/capabilities/1/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "grok-build.json",
+   "ref": "/capabilities/2/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "grok-build.json",
+   "ref": "/capabilities/3/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "grok-build.json",
+   "ref": "/capabilities/4/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "grok-build.json",
+   "ref": "/default_mode/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "claude-code.json",
+   "ref": "/changes/0/source",
+   "how": "version"
+  },
+  {
+   "kind": "revalidated",
+   "file": "claude-code.json",
+   "ref": "/changes/1/source",
+   "how": "version"
+  },
+  {
+   "kind": "revalidated",
+   "file": "claude-code.json",
+   "ref": "/changes/2/source",
+   "how": "version"
+  },
+  {
+   "kind": "revalidated",
+   "file": "aider.json",
+   "ref": "/surfaces/0/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "aider.json",
+   "ref": "/surfaces/1/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "amp.json",
+   "ref": "/agent/sources/0/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "amp.json",
+   "ref": "/reads_from/0/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "amp.json",
+   "ref": "/reads_from/1/source",
+   "how": "opens"
+  },
+  {
+   "kind": "revalidated",
+   "file": "amp.json",
+   "ref": "/reads_from/2/source",
+   "how": "opens"
+  }
+ ]
+}

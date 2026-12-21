@@ -1,0 +1,78 @@
+{
+ "week": "2026-W51",
+ "drawn_on": "2026-12-21",
+ "entries": 50,
+ "cause_fixed": null,
+ "items": [
+  {
+   "day": "2026-12-19",
+   "n": 2,
+   "kind": "revalidated",
+   "file": "claude-code.json",
+   "ref": "/capabilities/2/source",
+   "how": "opens",
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "day": "2026-12-20",
+   "n": 1,
+   "kind": "observation_created",
+   "file": "agentistics-agentop.json",
+   "ref": "npm:@agentistics/agentop",
+   "source": "https://registry.npmjs.org/@agentistics%2Fagentop",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@agentistics/agentop",
+     "weekly": 6816,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@agentistics/agentop",
+     "read_on": "2026-12-20",
+     "period": "2026-12-12..2026-12-18"
+    }
+   },
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "day": "2026-12-20",
+   "n": 4,
+   "kind": "observation_created",
+   "file": "andocorp-cli.json",
+   "ref": "npm:@andocorp/cli",
+   "source": "https://registry.npmjs.org/@andocorp%2Fcli",
+   "relevance": {
+    "condition": "d",
+    "evidence": {
+     "package": "@andocorp/cli",
+     "weekly": 7160,
+     "url": "https://api.npmjs.org/downloads/point/last-week/@andocorp/cli",
+     "read_on": "2026-12-20",
+     "period": "2026-12-13..2026-12-19"
+    }
+   },
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "day": "2026-12-20",
+   "n": 20,
+   "kind": "revalidated",
+   "file": "kanvas.json",
+   "ref": "/storage/1/source",
+   "how": "opens",
+   "verdict": null,
+   "reason": null
+  },
+  {
+   "day": "2026-12-20",
+   "n": 24,
+   "kind": "revalidated",
+   "file": "gemini-cli.json",
+   "ref": "/versions/0/source",
+   "how": "opens",
+   "verdict": null,
+   "reason": null
+  }
+ ]
+}

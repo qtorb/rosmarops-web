@@ -1,5 +1,5 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "items": [
   {
    "id": "npm:@agentic-kit/pi-host",
@@ -7,12 +7,12 @@
    "url": "https://registry.npmjs.org/@agentic-kit%2Fpi-host",
    "downloads": {
     "package": "@agentic-kit/pi-host",
-    "weekly": 4915,
+    "weekly": 4223,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi-host",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
    },
-   "queued_on": "2026-12-19"
+   "queued_on": "2026-12-21"
   },
   {
    "id": "npm:@apso/cli",
@@ -26,6 +26,19 @@
     "period": "2026-12-13..2026-12-19"
    },
    "queued_on": "2026-12-20"
+  },
+  {
+   "id": "mcp:ai.bowmark/bowmark",
+   "name": "Bowmark web data: LinkedIn, Amazon, YouTube, Reddit, Airbnb, Instagram",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.bowmark%2Fbowmark/versions/latest",
+   "downloads": {
+    "package": "@bowmark/mcp",
+    "weekly": 2724,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@bowmark/mcp",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
+   },
+   "queued_on": "2026-12-21"
   },
   {
    "id": "npm:@agentic-kit/run-log-gate",
@@ -67,6 +80,19 @@
    "queued_on": "2026-12-19"
   },
   {
+   "id": "npm:@anbowork/ai-api-check",
+   "name": "@anbowork/ai-api-check",
+   "url": "https://registry.npmjs.org/@anbowork%2Fai-api-check",
+   "downloads": {
+    "package": "@anbowork/ai-api-check",
+    "weekly": 2174,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@anbowork/ai-api-check",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
+   },
+   "queued_on": "2026-12-21"
+  },
+  {
    "id": "npm:@agentic-kit/run-log-client",
    "name": "@agentic-kit/run-log-client",
    "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log-client",
@@ -91,6 +117,19 @@
     "period": "2026-12-12..2026-12-18"
    },
    "queued_on": "2026-12-20"
+  },
+  {
+   "id": "mcp:ai.evinor/mcp",
+   "name": "Evinor",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.evinor%2Fmcp/versions/latest",
+   "downloads": {
+    "package": "@evinor/mcp",
+    "weekly": 180,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@evinor/mcp",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
+   },
+   "queued_on": "2026-12-21"
   }
  ],
  "relevant_blocked": [
@@ -140,6 +179,21 @@
    }
   },
   {
+   "id": "npm:@aiiware/aii",
+   "name": "@aiiware/aii",
+   "url": "https://registry.npmjs.org/@aiiware%2Faii",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-21",
+   "downloads": {
+    "package": "@aiiware/aii",
+    "weekly": 9961,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po-approval",
    "name": "@agimon-ai/po-approval",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-approval",
@@ -185,6 +239,21 @@
    }
   },
   {
+   "id": "npm:@agentistics/mcp",
+   "name": "@agentistics/mcp",
+   "url": "https://registry.npmjs.org/@agentistics%2Fmcp",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-21",
+   "downloads": {
+    "package": "@agentistics/mcp",
+    "weekly": 8170,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentistics/mcp",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po",
    "name": "@agimon-ai/po",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo",
@@ -200,6 +269,21 @@
    }
   },
   {
+   "id": "npm:@andocorp/cli",
+   "name": "@andocorp/cli",
+   "url": "https://registry.npmjs.org/@andocorp%2Fcli",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-21",
+   "downloads": {
+    "package": "@andocorp/cli",
+    "weekly": 7174,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@andocorp/cli",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po-auth-server",
    "name": "@agimon-ai/po-auth-server",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-auth-server",
@@ -212,6 +296,21 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
     "read_on": "2026-12-19",
     "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@agentistics/agentop",
+   "name": "@agentistics/agentop",
+   "url": "https://registry.npmjs.org/@agentistics%2Fagentop",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-21",
+   "downloads": {
+    "package": "@agentistics/agentop",
+    "weekly": 6911,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentistics/agentop",
+    "read_on": "2026-12-21",
+    "period": "2026-12-14..2026-12-20"
    }
   },
   {
