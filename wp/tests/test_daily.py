@@ -485,6 +485,21 @@ class Agents(unittest.TestCase):
         self.assertNotIn("<img", out)
         self.assertIn("&lt;img src=x onerror=&quot;alert(1)&quot;&gt; desde 1.3.0", out)
 
+    def test_source_with_revalidated_at(self):
+        # Schema v1.17 (GTM-301): the engine's revalidation (E4) adds revalidated_at to a change's source; the file is
+        # still valid. A revalidated_at that is not a day is not.
+        base = json.loads(FIXTURE.read_text(encoding="utf-8"))
+        f = Path(self.tmp.name) / "revalidated.json"
+        d = copy.deepcopy(base)
+        d["changes"][-1]["source"]["revalidated_at"] = "2026-12-21"
+        f.write_text(json.dumps(d), encoding="utf-8")
+        self.assertNotEqual(self.cli("history", f, "en"), "invalid")
+        env = dict(os.environ, DAILY_STORE=str(Path(self.tmp.name) / "s3.json"))
+        self.assertEqual(self.cli("store-agent", f, "example-agent", env=env).strip(), "stored")
+        d["changes"][-1]["source"]["revalidated_at"] = "yesterday"
+        f.write_text(json.dumps(d), encoding="utf-8")
+        self.assertEqual(self.cli("history", f, "en"), "invalid")
+
     def test_invalid_agent_file(self):
         base = json.loads(FIXTURE.read_text(encoding="utf-8"))
         f = Path(self.tmp.name) / "bad.json"
