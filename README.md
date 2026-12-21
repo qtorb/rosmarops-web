@@ -247,6 +247,16 @@ The public keys that sign the receipts app.rosmarops.com gives the RosmarOps med
 
 Each input code of the release's map files (`observatory/data/map/exposure-potential.json`) has a text in `phrases`, in EN, ES and CA; a code without one fails `test_map_page`. Most are lowercase fragments. Some are whole sentences that name the agent, as in the program's catalog (`reviewer_model_permits`, signed by Albert with block 539): the page puts the agent's name in `{agent}` and drops their final full stop where it adds its own. When a text that starts with a capital goes in the middle of a sentence («Example: {agent}, {phrase}.»), only its first letter goes to lower case.
 
+## «Reviewed by RosmarOps» pages (GTM-303, 21-12)
+
+`/reviewed/masover/`, `/es/revisado/masover/` and `/ca/revisat/masover/`: what RosmarOps reviewed of Masover's view, what it did not, and until when the review applies. Built by `observatory/reviewed_pages.py` from the texts in `observatory/i18n/reviewed.json` (signed by Albert on 21-12) and the review in `observatory/data/reviews/masover.json` (`fingerprint`, `reviewed_on`, `expires_on`, `withdrawn_on`, `review_doc`).
+
+- **The status is computed on every build**, so the daily build changes it by itself: «Valid until …» while the day is on or before `expires_on`; «Expired on …» from the day after; «Withdrawn on …» as soon as `withdrawn_on` is set. To withdraw the review, the advisor fills `withdrawn_on` in a pull request.
+- **Nothing reads masover.tech.** The page says which version was reviewed, with its full fingerprint, and never «reviewed, today».
+- **The first line after the title** says that RosmarOps and Masover both belong to Albert Garcia Pujadas. The only action is the link to the RosmarOps home in the same language.
+- **Indexable** (Albert, 21-12): no noindex (the deploy refuses one), canonical, description and Open Graph in each language, the three addresses in `sitemap-pages.xml` with their hreflang and the English one in `llms.txt`.
+- **Words these pages never say:** certified, secure or safe, guaranteed, verified, in any of the three languages. The build stops, and a test fails, if one appears.
+
 ## The Observatory's knowledge engine (GTM-301, 18-12)
 
 Signed by Albert on 18-12 at 12:18. The rules are in `observatory/rules/engine.md` (E1–E8). Changing them, or the caps and keywords in `observatory/discovery.json`, is changing a rule. The engine runs every day at 06:50 UTC (`.github/workflows/observatory-engine.yml`), after the collector, without a model, and commits to main. It does not ask for a deploy.
