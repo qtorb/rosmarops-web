@@ -14,7 +14,8 @@ Files (all JSON, in the repository, E7.2):
   observatory/candidates/D.json   written by discover.py (E1)
   observatory/queue/D.json        E6: what did not pass, with the reason; not published
   observatory/engine/log/D.json   what the engine wrote by itself that day (read by the weekly sample)
-  observatory/engine/state.json   files «en observación» (since, source, days in a row) and sources down
+  observatory/engine/state.json   files «en observación» (since, source, days in a row), sources down and the facts
+                                  already sent to the queue for having nothing to look for (no_phrase)
   observatory/engine/sample/YYYY-Www.json   the weekly sample; the advisor writes each verdict
 
 It never deletes a file or a fact, and never changes one except agent.status (E3) and source.revalidated_at (E4).
@@ -348,17 +349,28 @@ class Engine:
     # ------------------------------------------------------------------------------------------- E4
 
     def revalidate(self):
-        """E4: the facts with the oldest revalidation first, ceil(N/30) a day. Passed: the source opens and, when the
-        fact has a version, the version is in it. Only revalidated_at is written. Nothing is deleted."""
+        """E4: the facts with the oldest revalidation first, ceil(N/30) a day. Passed: the source opens and the fact
+        is found in it: its version, or every string of source.watch. A page that opens proves nothing about the fact,
+        so a fact with neither a version nor a watched string is never marked as revalidated: it goes to the queue,
+        once, to get its strings or a review. Only revalidated_at is written. Nothing is deleted."""
+        import collect  # the same comparison as the sandbox templates' watched strings (no tags, no Markdown marks)
         files = agents(self.agents_dir)
-        points = []
+        points, blind = [], []
         for aid, data in files.items():
             for path, src, version in sourced(data):
-                points.append((src.get("revalidated_at") or "", src.get("accessed_at") or "", aid, path, src, version))
+                if version or src.get("watch"):
+                    points.append((src.get("revalidated_at") or "", src.get("accessed_at") or "", aid, path, src, version))
+                else:
+                    blind.append(f"{aid}:{path}")
+        share = self.settings["caps"]["revalidation_share"]
+        asked = self.state.setdefault("no_phrase", [])
+        pending = sorted(set(blind) - set(asked))
+        for ref in pending[:math.ceil(len(blind) / share)]:
+            self.to_queue("E4", ref, "nothing to look for: the fact has no version and no watched string; to review")
+            asked.append(ref)
         if not points:
             return []
         points.sort(key=lambda p: (p[0], p[1], p[2], p[3]))
-        share = self.settings["caps"]["revalidation_share"]
         today_points = points[:math.ceil(len(points) / share)]
         pages, done, touched, counted = {}, [], set(), set()
         for _, _, aid, path, src, version in today_points:
@@ -381,9 +393,13 @@ class Engine:
             if version and not version_in(version, body):
                 self.to_queue("E4", f"{aid}:{path}", f"the version {version} is no longer in the source", url=url)
                 continue
+            lost = collect.missing_strings(body, src.get("watch") or [])
+            if lost:
+                self.to_queue("E4", f"{aid}:{path}", "no longer in the source: " + "; ".join(lost)[:300], url=url)
+                continue
             src["revalidated_at"] = self.day.isoformat()
             touched.add(aid)
-            entry = {"kind": "revalidated", "file": f"{aid}.json", "ref": path, "how": "version" if version else "opens"}
+            entry = {"kind": "revalidated", "file": f"{aid}.json", "ref": path, "how": "version" if version else "watch"}
             self.log.append(entry)
             done.append(entry)
         for aid in sorted(touched):
@@ -397,7 +413,7 @@ class Engine:
 
 def sourced(data, path=""):
     """(json path, source object, version or None) of every sourced fact: each object with url and accessed_at. A
-    change's version (changes[i].version) goes with the change's source."""
+    change's version (changes[i].version) or a release's (versions[i].version) goes with its source."""
     out = []
 
     def walk(o, p, version):
@@ -405,7 +421,7 @@ def sourced(data, path=""):
             if isinstance(o.get("url"), str) and "accessed_at" in o:
                 out.append((p, o, version))
                 return
-            v = o.get("version") if isinstance(o.get("version"), str) and "category" in o else version
+            v = o.get("version") if isinstance(o.get("version"), str) and ("category" in o or "released_at" in o) else version
             for k, x in o.items():
                 walk(x, f"{p}/{k}", v)
         elif isinstance(o, list):
