@@ -21,6 +21,33 @@
     "reviewed_at": "2026-10-30"
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-devin-2026-12-17-mcp-identity-headers",
+      "date": "2026-12-17",
+      "category": "mcp",
+      "before": {
+        "en": "Before the note of 17 December 2026, Devin's release notes did not list identity headers on requests to HTTP and SSE MCP servers.",
+        "es": "Antes de la nota del 17 de diciembre de 2026, las notas de versión de Devin no recogían cabeceras de identidad en las peticiones a servidores MCP HTTP y SSE.",
+        "ca": "Abans de la nota del 17 de desembre de 2026, les notes de versió de Devin no recollien capçaleres d'identitat a les peticions a servidors MCP HTTP i SSE."
+      },
+      "after": {
+        "en": "From the note of 17 December 2026, admins can turn on Send Devin identity headers on HTTP and SSE MCP servers, which adds session, bot and automation ids to outgoing MCP requests; it is off by default, according to Devin's notes.",
+        "es": "Desde la nota del 17 de diciembre de 2026, los administradores pueden activar Send Devin identity headers en servidores MCP HTTP y SSE: añade los identificadores de sesión, bot y automatización a las peticiones MCP salientes y viene desactivado, según las notas de Devin.",
+        "ca": "Des de la nota del 17 de desembre de 2026, els administradors poden activar Send Devin identity headers en servidors MCP HTTP i SSE: afegeix els identificadors de sessió, bot i automatització a les peticions MCP sortints i ve desactivat, segons les notes de Devin."
+      },
+      "source": {
+        "url": "https://docs.devin.ai/release-notes/overview",
+        "official": true,
+        "accessed_at": "2026-12-22"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": []
 }

@@ -35,7 +35,34 @@
     ]
   },
   "versions": [],
-  "changes": [],
+  "changes": [
+    {
+      "id": "chg-claude-desktop-2026-12-16-managed-mcp-files",
+      "date": "2026-12-16",
+      "category": "mcp",
+      "before": {
+        "en": "Before the note of 16 December 2026, Claude's release notes did not list sending files to managed MCP servers from Claude Desktop.",
+        "es": "Antes de la nota del 16 de diciembre de 2026, las notas de versión de Claude no recogían el envío de ficheros a servidores MCP gestionados desde Claude Desktop.",
+        "ca": "Abans de la nota del 16 de desembre de 2026, les notes de versió de Claude no recollien l'enviament de fitxers a servidors MCP gestionats des de Claude Desktop."
+      },
+      "after": {
+        "en": "From the note of 16 December 2026, Claude Desktop on third-party platforms can send files to the HTTP servers among the managed MCP servers and save the files they return, according to Claude's release notes.",
+        "es": "Desde la nota del 16 de diciembre de 2026, Claude Desktop en plataformas de terceros puede enviar ficheros a los servidores HTTP de entre los servidores MCP gestionados y guardar los que devuelven, según las notas de versión de Claude.",
+        "ca": "Des de la nota del 16 de desembre de 2026, Claude Desktop en plataformes de tercers pot enviar fitxers als servidors HTTP d'entre els servidors MCP gestionats i desar els que retornen, segons les notes de versió de Claude."
+      },
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "official": true,
+        "accessed_at": "2026-12-17"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    }
+  ],
   "ratings": [],
   "surfaces": [
     {
