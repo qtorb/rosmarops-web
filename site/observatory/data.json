@@ -4407,6 +4407,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-353-deny-shortcut",
+          "version": "2.1.353",
+          "date": "2026-12-18",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before Claude Code 2.1.353, the changelog did not list a shortcut to deny a blocked site or command.",
+            "es": "Antes de Claude Code 2.1.353, el registro de cambios no recogía un atajo para denegar un sitio o un comando bloqueado.",
+            "ca": "Abans de Claude Code 2.1.353, el registre de canvis no recollia una drecera per denegar un lloc o una ordre bloquejada."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.353, ctrl+x d denies a blocked site or command and goes on to the next prompt, according to the changelog.",
+            "es": "Desde Claude Code 2.1.353, ctrl+x d deniega un sitio o un comando bloqueado y pasa a la siguiente petición, según el registro de cambios.",
+            "ca": "Des de Claude Code 2.1.353, ctrl+x d denega un lloc o una ordre bloquejada i passa a la petició següent, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-353",
+            "official": true,
+            "accessed_at": "2026-12-22"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -7878,6 +7905,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-16-install-replacements",
+          "version": "v2026.12.16",
+          "date": "2026-12-19",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before OpenClaw v2026.12.16, the release notes did not list a stop for plugin, hook and skill replacements that touch the files they are installed from.",
+            "es": "Antes de OpenClaw v2026.12.16, las notas de versión no recogían un freno a los reemplazos de plugins, hooks y skills que tocan los archivos desde los que se instalan.",
+            "ca": "Abans d'OpenClaw v2026.12.16, les notes de versió no recollien un fre als reemplaçaments de plugins, hooks i skills que toquen els fitxers des dels quals s'instal·len."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.16, plugin, hook and skill replacements are stopped before they can delete or modify the local files they are installed from, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.16, los reemplazos de plugins, hooks y skills se detienen antes de que puedan borrar o cambiar los archivos locales desde los que se instalan, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.16, els reemplaçaments de plugins, hooks i skills s'aturen abans que puguin esborrar o canviar els fitxers locals des dels quals s'instal·len, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.16",
+            "official": true,
+            "accessed_at": "2026-12-20"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -7906,7 +7960,35 @@
         "reviewed_at": "2026-11-06"
       },
       "versions": [],
-      "changes": [],
+      "changes": [
+        {
+          "id": "chg-openhands-1-55-0-session-key",
+          "version": "v1.55.0",
+          "date": "2026-12-18",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before OpenHands v1.55.0, the release notes did not list agents driving DigitalOcean sessions with the session key, or pairing another device with a one-time link.",
+            "es": "Antes de OpenHands v1.55.0, las notas de versión no recogían que los agentes manejaran sesiones de DigitalOcean con la clave de sesión, ni emparejar otro dispositivo con un enlace de un solo uso.",
+            "ca": "Abans d'OpenHands v1.55.0, les notes de versió no recollien que els agents fessin anar sessions de DigitalOcean amb la clau de sessió, ni aparellar un altre dispositiu amb un enllaç d'un sol ús."
+          },
+          "after": {
+            "en": "From OpenHands v1.55.0, agents with the session key can drive DigitalOcean sessions, and another device can be paired with a one-time link or QR code, according to the release notes.",
+            "es": "Desde OpenHands v1.55.0, los agentes con la clave de sesión pueden manejar sesiones de DigitalOcean, y se puede emparejar otro dispositivo con un enlace de un solo uso o un código QR, según las notas de versión.",
+            "ca": "Des d'OpenHands v1.55.0, els agents amb la clau de sessió poden fer anar sessions de DigitalOcean, i es pot aparellar un altre dispositiu amb un enllaç d'un sol ús o un codi QR, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/OpenHands/OpenHands/releases/tag/v1.55.0",
+            "official": true,
+            "accessed_at": "2026-12-18"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        }
+      ],
       "ratings": []
     },
     {
@@ -8170,6 +8252,87 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-21",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-309-gemini-key-billing",
+          "version": "v1.4.309",
+          "date": "2026-12-13",
+          "category": "credentials",
+          "before": {
+            "en": "Before Orca v1.4.309, the release notes did not list agy 1.5 sign-ins for Antigravity or a notice of which account pays for a chat.",
+            "es": "Antes de Orca v1.4.309, las notas de versión no recogían los inicios de sesión de agy 1.5 para Antigravity ni un aviso de qué cuenta paga un chat.",
+            "ca": "Abans d'Orca v1.4.309, les notes de versió no recollien els inicis de sessió d'agy 1.5 per a Antigravity ni un avís de quin compte paga un xat."
+          },
+          "after": {
+            "en": "From Orca v1.4.309, it recognizes agy 1.5 sign-ins for Antigravity and shows when chats bill a Gemini API key instead of the Google plan, according to the release notes.",
+            "es": "Desde Orca v1.4.309, reconoce los inicios de sesión de agy 1.5 para Antigravity y muestra cuándo los chats se cobran a una clave de API de Gemini en lugar del plan de Google, según las notas de versión.",
+            "ca": "Des d'Orca v1.4.309, reconeix els inicis de sessió d'agy 1.5 per a Antigravity i mostra quan els xats es cobren a una clau d'API de Gemini en lloc del pla de Google, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+            "official": true,
+            "accessed_at": "2026-12-14"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-310-telegram-connector",
+          "version": "v1.4.310",
+          "date": "2026-12-14",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before Orca v1.4.310, the release notes did not list a Telegram connector or Antigravity's new sign-in inside Orca.",
+            "es": "Antes de Orca v1.4.310, las notas de versión no recogían un conector de Telegram ni el nuevo inicio de sesión de Antigravity dentro de Orca.",
+            "ca": "Abans d'Orca v1.4.310, les notes de versió no recollien un connector de Telegram ni el nou inici de sessió d'Antigravity dins d'Orca."
+          },
+          "after": {
+            "en": "From Orca v1.4.310, a Telegram connector is available and Antigravity's new sign-in works inside Orca, according to the release notes.",
+            "es": "Desde Orca v1.4.310, hay un conector de Telegram y el nuevo inicio de sesión de Antigravity funciona dentro de Orca, según las notas de versión.",
+            "ca": "Des d'Orca v1.4.310, hi ha un connector de Telegram i el nou inici de sessió d'Antigravity funciona dins d'Orca, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.310",
+            "official": true,
+            "accessed_at": "2026-12-15"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-311-codex-account-switch",
+          "version": "v1.4.311",
+          "date": "2026-12-15",
+          "category": "credentials",
+          "before": {
+            "en": "Before Orca v1.4.311, the release notes did not list Codex chats changing account on their own.",
+            "es": "Antes de Orca v1.4.311, las notas de versión no recogían que los chats de Codex cambiaran de cuenta por sí solos.",
+            "ca": "Abans d'Orca v1.4.311, les notes de versió no recollien que els xats de Codex canviessin de compte tots sols."
+          },
+          "after": {
+            "en": "From Orca v1.4.311, Codex chats can switch to the person's other account on their own when they hit a usage limit, according to the release notes.",
+            "es": "Desde Orca v1.4.311, los chats de Codex pueden pasar por sí solos a la otra cuenta de la persona cuando llegan a un límite de uso, según las notas de versión.",
+            "ca": "Des d'Orca v1.4.311, els xats de Codex poden passar tots sols a l'altre compte de la persona quan arriben a un límit d'ús, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.311",
+            "official": true,
+            "accessed_at": "2026-12-16"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
