@@ -1218,8 +1218,7 @@ class SourcesFile(unittest.TestCase):
                          + ["F68", "F69", "F70", "F71"]  # GTM-208: Make, Multica, Lindy, Relevance AI
                          + ["F72", "F73"]  # GTM-212: Gumloop, Dify
                          + ["F74", "F75"]  # GTM-260: OpenBot, SenseLab
-                         + ["F76"]  # GTM-283: Google Workspace Updates, only posts about agents
-                         + ["F77"])  # GTM-305: the third page of the Claude Code sandbox template
+                         + ["F76"])  # GTM-283: Google Workspace Updates, only posts about agents
         for s in SOURCES["sources"]:
             self.assertEqual(set(s) - {"paused"}, {"id", "name", "scope", "method", "read", "public_url", "fragile", "notes"}, s["id"])
             self.assertIn(s["method"], collect.METHODS, s["id"])

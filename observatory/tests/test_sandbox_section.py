@@ -364,16 +364,16 @@ class Page(unittest.TestCase):
 
     def test_a_replaced_watch_string_no_longer_marks_review(self):
         """F49 (Albert, 17-11): the string the page dropped was replaced; the raw of that day still lists it."""
-        url = "https://code.claude.com/docs/en/sandbox-setup"  # GTM-305: the vendor split the page in three
+        url = "https://code.claude.com/docs/en/sandboxing"
         watch = next(s for s in SOURCES if s["id"] == "F49")["read"]["watch"]
         self.assertNotIn("Set it to false to prompt for sandboxed commands", watch)
-        self.assertIn("To use auto-allow, set both sandbox.enabled and sandbox.autoAllowBashIfSandboxed to true", watch)
-        self.assertEqual(len(watch), 12)
+        self.assertIn("For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true", watch)
+        self.assertEqual(len(watch), 17)
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "2026-11-17.json"
             f.write_text(json.dumps({"sources": [{"id": "F49", "missing": ["Set it to false to prompt for sandboxed commands"]}]}))
             self.assertEqual(sandbox_section.to_review(d), set())
-            f.write_text(json.dumps({"sources": [{"id": "F49", "missing": ["Install bubblewrap and socat"]}]}))
+            f.write_text(json.dumps({"sources": [{"id": "F49", "missing": ["socat"]}]}))
             self.assertEqual(sandbox_section.to_review(d), {url})
 
     def test_claude_code_second_source(self):
@@ -381,13 +381,9 @@ class Page(unittest.TestCase):
         ref = "https://code.claude.com/docs/en/settings-reference"
         f62 = next(s for s in SOURCES if s["id"] == "F62")
         self.assertEqual((f62["read"]["url"], f62["scope"], f62["method"]), (ref, "claude-code", "page-watch"))
-        self.assertEqual(f62["read"]["watch"], ["sandbox.autoAllowBashIfSandboxed", "Default: false. Before v2.1.324, the default was true",
-                                                "sandbox.filesystem.denyRead"])  # GTM-305: the sandbox pages no longer name denyRead
-        ref3 = "https://code.claude.com/docs/en/sandbox-reference"  # GTM-305 (F77): what runs outside the sandbox
-        f77 = next(s for s in SOURCES if s["id"] == "F77")
-        self.assertEqual((f77["read"]["url"], f77["scope"], f77["method"], len(f77["read"]["watch"])), (ref3, "claude-code", "page-watch", 8))
+        self.assertEqual(f62["read"]["watch"], ["sandbox.autoAllowBashIfSandboxed", "Default: false. Before v2.1.324, the default was true"])
         for s in ("macos", "linux"):
-            self.assertEqual([x["url"] for x in BY_ID["claude-code"]["templates"][s]["extra_sources"]], [ref, ref3])
+            self.assertEqual([x["url"] for x in BY_ID["claude-code"]["templates"][s]["extra_sources"]], [ref])
         self.assertIn(ref, sandbox_section.template_urls(BY_ID["claude-code"]["templates"]["macos"]))
 
     def test_links_to_the_section(self):  # noqa: the agent anchors stay #{agent}
@@ -596,12 +592,12 @@ class Watch(unittest.TestCase):
         self.assertEqual([e.message for e in Draft202012Validator(schema).iter_errors(raw)], [])
 
     def test_alert_names_the_page_and_the_strings(self):
-        fid = self.src("https://code.claude.com/docs/en/sandbox-setup")["id"]
+        fid = self.src("https://code.claude.com/docs/en/sandboxing")["id"]
         with tempfile.TemporaryDirectory() as d:
             (Path(d) / "2026-11-17.json").write_text(json.dumps({"sources": [{"id": fid, "missing": ["socat"]}, {"id": "F1"}]}))
             msgs = daily_alert.for_templates("2026-11-17", d)
             self.assertEqual(len(msgs), 1)
-            self.assertIn("https://code.claude.com/docs/en/sandbox-setup", msgs[0]["TextBody"])
+            self.assertIn("https://code.claude.com/docs/en/sandboxing", msgs[0]["TextBody"])
             self.assertIn("«socat»", msgs[0]["TextBody"])
             (Path(d) / "2026-11-17.json").write_text(json.dumps({"sources": [{"id": fid, "missing": []}]}))
             self.assertEqual(daily_alert.for_templates("2026-11-17", d), [])
