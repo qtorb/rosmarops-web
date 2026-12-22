@@ -635,6 +635,110 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2026-12-13-vscode-terminal",
+      "date": "2026-12-13",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before the note of 13 December 2026, Claude's release notes did not list asking Claude about the VS Code terminal.",
+        "es": "Antes de la nota del 13 de diciembre de 2026, las notas de versión de Claude no recogían preguntar a Claude por el terminal de VS Code.",
+        "ca": "Abans de la nota del 13 de desembre de 2026, les notes de versió de Claude no recollien preguntar a Claude pel terminal de VS Code."
+      },
+      "after": {
+        "en": "From the note of 13 December 2026, people can ask Claude why a build failed in VS Code without copying the terminal output into the prompt, according to Claude's release notes.",
+        "es": "Desde la nota del 13 de diciembre de 2026, se puede preguntar a Claude por qué falló una compilación en VS Code sin copiar la salida del terminal en el prompt, según las notas de versión de Claude.",
+        "ca": "Des de la nota del 13 de desembre de 2026, es pot preguntar a Claude per què ha fallat una compilació a VS Code sense copiar la sortida del terminal al prompt, segons les notes de versió de Claude."
+      },
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "official": true,
+        "accessed_at": "2026-12-14"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2026-12-15-mcp-events",
+      "date": "2026-12-15",
+      "category": "mcp",
+      "before": {
+        "en": "Before the note of 15 December 2026, Claude's release notes did not list Claude Code reacting to events from MCP servers.",
+        "es": "Antes de la nota del 15 de diciembre de 2026, las notas de versión de Claude no recogían que Claude Code reaccionara a eventos de servidores MCP.",
+        "ca": "Abans de la nota del 15 de desembre de 2026, les notes de versió de Claude no recollien que Claude Code reaccionés a esdeveniments de servidors MCP."
+      },
+      "after": {
+        "en": "From the note of 15 December 2026, MCP events are in beta in Claude Code: a way for it to react to events from MCP servers, according to Claude's release notes.",
+        "es": "Desde la nota del 15 de diciembre de 2026, los eventos MCP están en beta en Claude Code: una forma de que reaccione a eventos de servidores MCP, según las notas de versión de Claude.",
+        "ca": "Des de la nota del 15 de desembre de 2026, els esdeveniments MCP són en beta a Claude Code: una manera que reaccioni a esdeveniments de servidors MCP, segons les notes de versió de Claude."
+      },
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "official": true,
+        "accessed_at": "2026-12-16"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2026-12-18-agent-proxy",
+      "date": "2026-12-18",
+      "category": "credentials",
+      "before": {
+        "en": "Before the note of 18 December 2026, Claude's release notes did not list a self-hosted Agent Proxy for Claude Code.",
+        "es": "Antes de la nota del 18 de diciembre de 2026, las notas de versión de Claude no recogían un Agent Proxy autoalojado para Claude Code.",
+        "ca": "Abans de la nota del 18 de desembre de 2026, les notes de versió de Claude no recollien un Agent Proxy autoallotjat per a Claude Code."
+      },
+      "after": {
+        "en": "From the note of 18 December 2026, the self-hosted Agent Proxy for Claude Code is in beta: sessions on self-hosted runners use internal APIs and tools without being given the services' credentials, according to Claude's release notes.",
+        "es": "Desde la nota del 18 de diciembre de 2026, el Agent Proxy autoalojado de Claude Code está en beta: las sesiones en runners propios usan APIs y herramientas internas sin recibir las credenciales de los servicios, según las notas de versión de Claude.",
+        "ca": "Des de la nota del 18 de desembre de 2026, l'Agent Proxy autoallotjat de Claude Code és en beta: les sessions en runners propis fan servir APIs i eines internes sense rebre les credencials dels serveis, segons les notes de versió de Claude."
+      },
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "official": true,
+        "accessed_at": "2026-12-22"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2026-12-19-gateway-sign-in",
+      "date": "2026-12-19",
+      "category": "credentials",
+      "before": {
+        "en": "Before the note of 19 December 2026, Claude's release notes did not list company sign-in for Claude Code through an LLM gateway.",
+        "es": "Antes de la nota del 19 de diciembre de 2026, las notas de versión de Claude no recogían el inicio de sesión de empresa de Claude Code a través de una pasarela LLM.",
+        "ca": "Abans de la nota del 19 de desembre de 2026, les notes de versió de Claude no recollien l'inici de sessió d'empresa de Claude Code a través d'una passarel·la LLM."
+      },
+      "after": {
+        "en": "From the note of 19 December 2026, admins can set up company sign-in for Claude Code through their LLM gateway, according to Claude's release notes.",
+        "es": "Desde la nota del 19 de diciembre de 2026, los administradores pueden configurar el inicio de sesión de empresa de Claude Code a través de su pasarela LLM, según las notas de versión de Claude.",
+        "ca": "Des de la nota del 19 de desembre de 2026, els administradors poden configurar l'inici de sessió d'empresa de Claude Code a través de la seva passarel·la LLM, segons les notes de versió de Claude."
+      },
+      "source": {
+        "url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "official": true,
+        "accessed_at": "2026-12-22"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
