@@ -699,6 +699,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-354-connector-files",
+      "version": "2.1.354",
+      "date": "2026-12-21",
+      "category": "data_destination",
+      "before": {
+        "en": "Before Claude Code 2.1.354, the changelog listed no way to send local files to connectors.",
+        "es": "Antes de Claude Code 2.1.354, el registro de cambios no recogía ninguna forma de enviar archivos locales a los conectores.",
+        "ca": "Abans de Claude Code 2.1.354, el registre de canvis no recollia cap manera d'enviar fitxers locals als connectors."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.354, Claude can send local files to connectors that support it ; it asks before the first file to each connector, and on Team and Enterprise an owner turns on File transfers, according to the changelog.",
+        "es": "Desde Claude Code 2.1.354, Claude puede enviar archivos locales a los conectores que lo admiten y pregunta antes del primer archivo a cada conector y, en Team y Enterprise, un propietario activa File transfers, según el registro de cambios.",
+        "ca": "Des de Claude Code 2.1.354, Claude pot enviar fitxers locals als connectors que ho admeten i pregunta abans del primer fitxer a cada connector i, a Team i Enterprise, un propietari activa File transfers, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-354",
+        "official": true,
+        "accessed_at": "2026-12-22"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

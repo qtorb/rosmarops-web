@@ -4538,6 +4538,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-claude-code-2-1-354-connector-files",
+          "version": "2.1.354",
+          "date": "2026-12-21",
+          "category": "data_destination",
+          "before": {
+            "en": "Before Claude Code 2.1.354, the changelog listed no way to send local files to connectors.",
+            "es": "Antes de Claude Code 2.1.354, el registro de cambios no recogía ninguna forma de enviar archivos locales a los conectores.",
+            "ca": "Abans de Claude Code 2.1.354, el registre de canvis no recollia cap manera d'enviar fitxers locals als connectors."
+          },
+          "after": {
+            "en": "From Claude Code 2.1.354, Claude can send local files to connectors that support it ; it asks before the first file to each connector, and on Team and Enterprise an owner turns on File transfers, according to the changelog.",
+            "es": "Desde Claude Code 2.1.354, Claude puede enviar archivos locales a los conectores que lo admiten y pregunta antes del primer archivo a cada conector y, en Team y Enterprise, un propietario activa File transfers, según el registro de cambios.",
+            "ca": "Des de Claude Code 2.1.354, Claude pot enviar fitxers locals als connectors que ho admeten i pregunta abans del primer fitxer a cada connector i, a Team i Enterprise, un propietari activa File transfers, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://code.claude.com/docs/en/changelog#2-1-354",
+            "official": true,
+            "accessed_at": "2026-12-22"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -7881,6 +7908,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openbot-1-3-2-shared-conversations",
+          "version": "v1.3.2",
+          "date": "2026-12-21",
+          "category": "config_path_or_format",
+          "before": {
+            "en": "Before OpenBot v1.3.2, a self-hosted server read OPENBOT_SHARED_CONVERSATIONS_PEOPLE to decide who was offered shared conversations, according to the release notes.",
+            "es": "Antes de OpenBot v1.3.2, un servidor autoalojado leía OPENBOT_SHARED_CONVERSATIONS_PEOPLE para decidir a quién se ofrecían las conversaciones compartidas, según las notas de versión.",
+            "ca": "Abans d'OpenBot v1.3.2, un servidor autoallotjat llegia OPENBOT_SHARED_CONVERSATIONS_PEOPLE per decidir a qui s'oferien les converses compartides, segons les notes de versió."
+          },
+          "after": {
+            "en": "From OpenBot v1.3.2, shared conversations are offered to members of the organizations named in OPENBOT_TEST_ORGANIZATIONS unless an organization admin turns them off, and OPENBOT_SHARED_CONVERSATIONS_PEOPLE is ignored, according to the release notes.",
+            "es": "Desde OpenBot v1.3.2, las conversaciones compartidas se ofrecen a los miembros de las organizaciones que nombra OPENBOT_TEST_ORGANIZATIONS salvo que el administrador de una organización las desactive, y OPENBOT_SHARED_CONVERSATIONS_PEOPLE se ignora, según las notas de versión.",
+            "ca": "Des d'OpenBot v1.3.2, les converses compartides s'ofereixen als membres de les organitzacions que anomena OPENBOT_TEST_ORGANIZATIONS tret que l'administrador d'una organització les desactivi, i OPENBOT_SHARED_CONVERSATIONS_PEOPLE s'ignora, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.3.2",
+            "official": true,
+            "accessed_at": "2026-12-22"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -9028,6 +9082,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-18",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-2-2-policy-mcp",
+          "version": "1.2.2",
+          "date": "2026-12-21",
+          "category": "mcp",
+          "before": {
+            "en": "Before Qoder CLI 1.2.2, sessions already open could still reach MCP services restricted by an updated enterprise policy, according to the changelog.",
+            "es": "Antes de Qoder CLI 1.2.2, las sesiones ya abiertas aún podían acceder a servicios MCP restringidos por una política de empresa actualizada, según el registro de cambios.",
+            "ca": "Abans de Qoder CLI 1.2.2, les sessions ja obertes encara podien accedir a serveis MCP restringits per una política d'empresa actualitzada, segons el registre de canvis."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.2.2, open sessions no longer reach MCP services restricted by an updated enterprise policy, according to the changelog.",
+            "es": "Desde Qoder CLI 1.2.2, las sesiones abiertas ya no acceden a servicios MCP restringidos por una política de empresa actualizada, según el registro de cambios.",
+            "ca": "Des de Qoder CLI 1.2.2, les sessions obertes ja no accedeixen a serveis MCP restringits per una política d'empresa actualitzada, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/",
+            "official": true,
+            "accessed_at": "2026-12-22"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-22",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

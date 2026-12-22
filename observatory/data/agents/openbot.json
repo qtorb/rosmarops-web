@@ -153,6 +153,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openbot-1-3-2-shared-conversations",
+      "version": "v1.3.2",
+      "date": "2026-12-21",
+      "category": "config_path_or_format",
+      "before": {
+        "en": "Before OpenBot v1.3.2, a self-hosted server read OPENBOT_SHARED_CONVERSATIONS_PEOPLE to decide who was offered shared conversations, according to the release notes.",
+        "es": "Antes de OpenBot v1.3.2, un servidor autoalojado leía OPENBOT_SHARED_CONVERSATIONS_PEOPLE para decidir a quién se ofrecían las conversaciones compartidas, según las notas de versión.",
+        "ca": "Abans d'OpenBot v1.3.2, un servidor autoallotjat llegia OPENBOT_SHARED_CONVERSATIONS_PEOPLE per decidir a qui s'oferien les converses compartides, segons les notes de versió."
+      },
+      "after": {
+        "en": "From OpenBot v1.3.2, shared conversations are offered to members of the organizations named in OPENBOT_TEST_ORGANIZATIONS unless an organization admin turns them off, and OPENBOT_SHARED_CONVERSATIONS_PEOPLE is ignored, according to the release notes.",
+        "es": "Desde OpenBot v1.3.2, las conversaciones compartidas se ofrecen a los miembros de las organizaciones que nombra OPENBOT_TEST_ORGANIZATIONS salvo que el administrador de una organización las desactive, y OPENBOT_SHARED_CONVERSATIONS_PEOPLE se ignora, según las notas de versión.",
+        "ca": "Des d'OpenBot v1.3.2, les converses compartides s'ofereixen als membres de les organitzacions que anomena OPENBOT_TEST_ORGANIZATIONS tret que l'administrador d'una organització les desactivi, i OPENBOT_SHARED_CONVERSATIONS_PEOPLE s'ignora, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.3.2",
+        "official": true,
+        "accessed_at": "2026-12-22"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
