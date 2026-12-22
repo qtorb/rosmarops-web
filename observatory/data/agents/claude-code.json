@@ -1203,9 +1203,9 @@
       ],
       "measure": "guided",
       "source": {
-        "url": "https://code.claude.com/docs/en/sandboxing",
+        "url": "https://code.claude.com/docs/en/sandbox-setup",
         "official": true,
-        "accessed_at": "2026-11-16",
+        "accessed_at": "2026-12-22",
         "page_date": null
       },
       "extra_sources": [
@@ -1216,36 +1216,48 @@
           "page_date": null,
           "watch": [
             "sandbox.autoAllowBashIfSandboxed",
-            "Default: false. Before v2.1.324, the default was true"
+            "Default: false. Before v2.1.324, the default was true",
+            "sandbox.filesystem.denyRead"
+          ]
+        },
+        {
+          "url": "https://code.claude.com/docs/en/sandbox-reference",
+          "official": true,
+          "accessed_at": "2026-12-22",
+          "page_date": null,
+          "watch": [
+            "filesystem.allowRead",
+            "Sandboxing covers the shell commands Claude runs with the Bash, PowerShell, and Monitor tools",
+            "Claude's file and web tools, such as Read, Edit, Write, WebFetch, and WebSearch, run outside the sandbox",
+            "Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations",
+            "Command hooks",
+            "Local MCP servers",
+            "status line command",
+            "after ! at the Claude Code prompt"
           ]
         }
       ],
       "watch": [
-        "failIfUnavailable",
-        "allowUnsandboxedCommands",
-        "strictAllowlist",
-        "allowedDomains",
-        "denyRead",
-        "allowRead",
-        "excludedCommands",
-        "autoAllowBashIfSandboxed",
-        "runs commands unsandboxed",
-        "The sandbox covers shell commands only",
-        "doesn't stop the Read tool",
-        "status line command",
-        "shell-mode prompt runs unsandboxed",
-        "bubblewrap",
-        "socat",
-        "start Claude Code with --settings",
-        "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+        "sandbox.failIfUnavailable",
+        "sandbox.allowUnsandboxedCommands",
+        "sandbox.network.strictAllowlist",
+        "sandbox.network.allowedDomains",
+        "sandbox.excludedCommands",
+        "To use auto-allow, set both sandbox.enabled and sandbox.autoAllowBashIfSandboxed to true",
+        "Regular permissions is the default",
+        "commands run outside the sandbox when sandboxing is unavailable",
+        "Install bubblewrap and socat",
+        "sandbox.credentials",
+        "A command can send anything it reads to a host you allow",
+        "isn't a security boundary"
       ],
       "session": {
         "command": "claude --settings '{\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true,\"allowUnsandboxedCommands\":false,\"autoAllowBashIfSandboxed\":false,\"network\":{\"allowedDomains\":[],\"strictAllowlist\":true},\"filesystem\":{\"denyRead\":[\"~/\"],\"allowRead\":[\"/RUTA/DEL/PROYECTO\"]}},\"permissions\":{\"blockReadsOutsideWorkingDirectories\":true,\"deny\":[\"WebFetch\",\"WebSearch\"]}}'",
         "requires": [],
         "source": {
-          "url": "https://code.claude.com/docs/en/sandboxing",
+          "url": "https://code.claude.com/docs/en/sandbox-setup",
           "official": true,
-          "accessed_at": "2026-11-16",
+          "accessed_at": "2026-12-22",
           "page_date": null
         }
       },
@@ -1294,9 +1306,9 @@
       ],
       "measure": "guided",
       "source": {
-        "url": "https://code.claude.com/docs/en/sandboxing",
+        "url": "https://code.claude.com/docs/en/sandbox-setup",
         "official": true,
-        "accessed_at": "2026-11-16",
+        "accessed_at": "2026-12-22",
         "page_date": null
       },
       "extra_sources": [
@@ -1307,28 +1319,40 @@
           "page_date": null,
           "watch": [
             "sandbox.autoAllowBashIfSandboxed",
-            "Default: false. Before v2.1.324, the default was true"
+            "Default: false. Before v2.1.324, the default was true",
+            "sandbox.filesystem.denyRead"
+          ]
+        },
+        {
+          "url": "https://code.claude.com/docs/en/sandbox-reference",
+          "official": true,
+          "accessed_at": "2026-12-22",
+          "page_date": null,
+          "watch": [
+            "filesystem.allowRead",
+            "Sandboxing covers the shell commands Claude runs with the Bash, PowerShell, and Monitor tools",
+            "Claude's file and web tools, such as Read, Edit, Write, WebFetch, and WebSearch, run outside the sandbox",
+            "Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations",
+            "Command hooks",
+            "Local MCP servers",
+            "status line command",
+            "after ! at the Claude Code prompt"
           ]
         }
       ],
       "watch": [
-        "failIfUnavailable",
-        "allowUnsandboxedCommands",
-        "strictAllowlist",
-        "allowedDomains",
-        "denyRead",
-        "allowRead",
-        "excludedCommands",
-        "autoAllowBashIfSandboxed",
-        "runs commands unsandboxed",
-        "The sandbox covers shell commands only",
-        "doesn't stop the Read tool",
-        "status line command",
-        "shell-mode prompt runs unsandboxed",
-        "bubblewrap",
-        "socat",
-        "start Claude Code with --settings",
-        "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+        "sandbox.failIfUnavailable",
+        "sandbox.allowUnsandboxedCommands",
+        "sandbox.network.strictAllowlist",
+        "sandbox.network.allowedDomains",
+        "sandbox.excludedCommands",
+        "To use auto-allow, set both sandbox.enabled and sandbox.autoAllowBashIfSandboxed to true",
+        "Regular permissions is the default",
+        "commands run outside the sandbox when sandboxing is unavailable",
+        "Install bubblewrap and socat",
+        "sandbox.credentials",
+        "A command can send anything it reads to a host you allow",
+        "isn't a security boundary"
       ],
       "session": {
         "command": "claude --settings '{\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true,\"allowUnsandboxedCommands\":false,\"autoAllowBashIfSandboxed\":false,\"network\":{\"allowedDomains\":[],\"strictAllowlist\":true},\"filesystem\":{\"denyRead\":[\"~/\"],\"allowRead\":[\"/RUTA/DEL/PROYECTO\"]}},\"permissions\":{\"blockReadsOutsideWorkingDirectories\":true,\"deny\":[\"WebFetch\",\"WebSearch\"]}}'",
@@ -1336,9 +1360,9 @@
           "bubblewrap_socat"
         ],
         "source": {
-          "url": "https://code.claude.com/docs/en/sandboxing",
+          "url": "https://code.claude.com/docs/en/sandbox-setup",
           "official": true,
-          "accessed_at": "2026-11-16",
+          "accessed_at": "2026-12-22",
           "page_date": null
         }
       },
