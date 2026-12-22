@@ -1048,7 +1048,8 @@
         "hooks_mcp_statusline_outside_sandbox",
         "excluded_commands_outside_sandbox",
         "bang_prompt_outside_sandbox",
-        "allowlisted_destinations_open"
+        "allowlisted_destinations_open",
+        "git_data_written_inside_sandbox"
       ],
       "measure": "guided",
       "source": {
@@ -1061,12 +1062,17 @@
         {
           "url": "https://code.claude.com/docs/en/settings-reference",
           "official": true,
-          "accessed_at": "2026-11-17",
+          "accessed_at": "2026-12-22",
           "page_date": null,
           "watch": [
             "sandbox.autoAllowBashIfSandboxed",
             "Default: false. Before v2.1.324, the default was true",
-            "sandbox.filesystem.denyRead"
+            "sandbox.filesystem.denyRead",
+            "Claude Code denies them read access to your home directory",
+            "`allowRead` and `allowWrite` entries from repository settings don't count",
+            "Re-open reading for specific paths inside a region that",
+            "A repository can't turn it on or off",
+            "starts in `default` instead"
           ]
         },
         {
@@ -1082,7 +1088,8 @@
             "Command hooks",
             "Local MCP servers",
             "status line command",
-            "after ! at the Claude Code prompt"
+            "after ! at the Claude Code prompt",
+            "git may write files or run programs outside the sandbox"
           ]
         }
       ],
@@ -1098,16 +1105,24 @@
         "Install bubblewrap and socat",
         "sandbox.credentials",
         "A command can send anything it reads to a host you allow",
-        "isn't a security boundary"
+        "isn't a security boundary",
+        "To make Claude Code refuse to start in that case",
+        "To set strict sandbox mode in a settings file",
+        "can still run outside it",
+        "run Claude Code in WSL2 to use Bash sandboxing",
+        "Bash sandboxing runs on macOS with nothing to install"
       ],
       "session": {
         "command": "claude --settings '{\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true,\"allowUnsandboxedCommands\":false,\"autoAllowBashIfSandboxed\":false,\"network\":{\"allowedDomains\":[],\"strictAllowlist\":true},\"filesystem\":{\"denyRead\":[\"~/\"],\"allowRead\":[\"/RUTA/DEL/PROYECTO\"]}},\"permissions\":{\"blockReadsOutsideWorkingDirectories\":true,\"deny\":[\"WebFetch\",\"WebSearch\"]}}'",
         "requires": [],
         "source": {
-          "url": "https://code.claude.com/docs/en/sandbox-setup",
+          "url": "https://code.claude.com/docs/en/cli-reference",
           "official": true,
           "accessed_at": "2026-12-22",
-          "page_date": null
+          "page_date": null,
+          "watch": [
+            "Path to a settings JSON file or an inline JSON string"
+          ]
         }
       },
       "checks": {
@@ -1151,7 +1166,8 @@
         "hooks_mcp_statusline_outside_sandbox",
         "excluded_commands_outside_sandbox",
         "bang_prompt_outside_sandbox",
-        "allowlisted_destinations_open"
+        "allowlisted_destinations_open",
+        "git_data_written_inside_sandbox"
       ],
       "measure": "guided",
       "source": {
@@ -1164,12 +1180,17 @@
         {
           "url": "https://code.claude.com/docs/en/settings-reference",
           "official": true,
-          "accessed_at": "2026-11-17",
+          "accessed_at": "2026-12-22",
           "page_date": null,
           "watch": [
             "sandbox.autoAllowBashIfSandboxed",
             "Default: false. Before v2.1.324, the default was true",
-            "sandbox.filesystem.denyRead"
+            "sandbox.filesystem.denyRead",
+            "Claude Code denies them read access to your home directory",
+            "`allowRead` and `allowWrite` entries from repository settings don't count",
+            "Re-open reading for specific paths inside a region that",
+            "A repository can't turn it on or off",
+            "starts in `default` instead"
           ]
         },
         {
@@ -1185,7 +1206,8 @@
             "Command hooks",
             "Local MCP servers",
             "status line command",
-            "after ! at the Claude Code prompt"
+            "after ! at the Claude Code prompt",
+            "git may write files or run programs outside the sandbox"
           ]
         }
       ],
@@ -1201,7 +1223,12 @@
         "Install bubblewrap and socat",
         "sandbox.credentials",
         "A command can send anything it reads to a host you allow",
-        "isn't a security boundary"
+        "isn't a security boundary",
+        "To make Claude Code refuse to start in that case",
+        "To set strict sandbox mode in a settings file",
+        "can still run outside it",
+        "run Claude Code in WSL2 to use Bash sandboxing",
+        "Bash sandboxing runs on macOS with nothing to install"
       ],
       "session": {
         "command": "claude --settings '{\"sandbox\":{\"enabled\":true,\"failIfUnavailable\":true,\"allowUnsandboxedCommands\":false,\"autoAllowBashIfSandboxed\":false,\"network\":{\"allowedDomains\":[],\"strictAllowlist\":true},\"filesystem\":{\"denyRead\":[\"~/\"],\"allowRead\":[\"/RUTA/DEL/PROYECTO\"]}},\"permissions\":{\"blockReadsOutsideWorkingDirectories\":true,\"deny\":[\"WebFetch\",\"WebSearch\"]}}'",
@@ -1209,10 +1236,13 @@
           "bubblewrap_socat"
         ],
         "source": {
-          "url": "https://code.claude.com/docs/en/sandbox-setup",
+          "url": "https://code.claude.com/docs/en/cli-reference",
           "official": true,
           "accessed_at": "2026-12-22",
-          "page_date": null
+          "page_date": null,
+          "watch": [
+            "Path to a settings JSON file or an inline JSON string"
+          ]
         }
       },
       "checks": {
