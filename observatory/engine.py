@@ -14,8 +14,7 @@ Files (all JSON, in the repository, E7.2):
   observatory/candidates/D.json   written by discover.py (E1)
   observatory/queue/D.json        E6: what did not pass, with the reason; not published
   observatory/engine/log/D.json   what the engine wrote by itself that day (read by the weekly sample)
-  observatory/engine/state.json   files «en observación» (since, source, days in a row), sources down and the facts
-                                  already sent to the queue for having nothing to look for (no_phrase)
+  observatory/engine/state.json   files «en observación» (since, source, days in a row) and sources down
   observatory/engine/sample/YYYY-Www.json   the weekly sample; the advisor writes each verdict
 
 It never deletes a file or a fact, and never changes one except agent.status (E3) and source.revalidated_at (E4).
@@ -351,23 +350,16 @@ class Engine:
     def revalidate(self):
         """E4: the facts with the oldest revalidation first, ceil(N/30) a day. Passed: the source opens and the fact
         is found in it: its version, or every string of source.watch. A page that opens proves nothing about the fact,
-        so a fact with neither a version nor a watched string is never marked as revalidated: it goes to the queue,
-        once, to get its strings or a review. Only revalidated_at is written. Nothing is deleted."""
+        so a fact with neither a version nor a watched string is left alone: no date, no queue, until someone gives
+        it its strings. Only revalidated_at is written. Nothing is deleted."""
         import collect  # the same comparison as the sandbox templates' watched strings (no tags, no Markdown marks)
         files = agents(self.agents_dir)
-        points, blind = [], []
+        points = []
         for aid, data in files.items():
             for path, src, version in sourced(data):
                 if version or src.get("watch"):
                     points.append((src.get("revalidated_at") or "", src.get("accessed_at") or "", aid, path, src, version))
-                else:
-                    blind.append(f"{aid}:{path}")
         share = self.settings["caps"]["revalidation_share"]
-        asked = self.state.setdefault("no_phrase", [])
-        pending = sorted(set(blind) - set(asked))
-        for ref in pending[:math.ceil(len(blind) / share)]:
-            self.to_queue("E4", ref, "nothing to look for: the fact has no version and no watched string; to review")
-            asked.append(ref)
         if not points:
             return []
         points.sort(key=lambda p: (p[0], p[1], p[2], p[3]))

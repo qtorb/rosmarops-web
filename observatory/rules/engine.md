@@ -87,7 +87,7 @@ Una ficha «en observación» pasa sola a completa cuando se cumplen cuatro cosa
    - **por la frase:** el dato lleva en `source.watch` una o varias frases literales de la fuente, de 10 palabras como máximo (R7), y todas están en la página.
 3. **Si la fuente se abre y el dato ya no aparece** (falta la versión o falta alguna frase), el dato se marca para revisar y va a la cola de E6. Nunca se borra ni se cambia sin `correction`.
 
-   **Si el dato no tiene ni versión ni frase,** el motor no puede comprobarlo: no anota `revalidated_at` y lo manda a la cola de E6, una sola vez, con el motivo «sin nada que buscar». El advisor le pone su frase al revisarlo, o lo corrige. El reparto es el de E4.1: 1/30 de esos datos al día.
+   **Si el dato no tiene ni versión ni frase,** el motor no puede comprobarlo y no hace nada con él: no anota `revalidated_at` y no lo manda a la cola. El dato se queda sin fecha de revalidación, y nada lo llama «revalidado». Las frases se añaden poco a poco, ficha a ficha (GTM-305, addenda 1, decidida por Albert el 22-12).
 4. **Si la fuente no se abre** 3 revalidaciones seguidas, el dato se marca «fuente caída» y va a la cola de E6.
 5. La revalidación no publica nada nuevo: solo confirma o marca.
 

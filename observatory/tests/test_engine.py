@@ -417,15 +417,13 @@ class Revalidate(Base):
         for _, src, version in engine.sourced(data):
             self.fake.pages[src["url"]] = version or "x"
         n = sum(1 for p in engine.sourced(data) if p[2])  # a fact with nothing to look for is never revalidated
-        blind = len(engine.sourced(data)) - n
         for i in range(30):
             e = self.eng(DAY + datetime.timedelta(days=i))
             e.revalidate()
             e.write()
         data = json.loads((self.agents / "n8n.json").read_text())
         self.assertEqual(sum(1 for _, s, _ in engine.sourced(data) if s.get("revalidated_at")), n)
-        self.assertEqual(len(e.state["no_phrase"]), blind)  # each of them went to the queue, once
-        self.assertEqual(len(set(e.state["no_phrase"])), blind)
+        self.assertNotIn("no_phrase", e.state)  # and it does not go to the queue either (GTM-305, addenda 1)
 
     def test_a_page_that_opens_is_not_enough(self):
         """GTM-305: the fact is found by its watched strings, or it goes to the queue; never «it opens»."""
@@ -440,7 +438,9 @@ class Revalidate(Base):
         done = e.revalidate()
         self.assertIn({"kind": "revalidated", "file": "n8n.json", "ref": path, "how": "watch"}, done)
         self.assertNotIn("opens", {d["how"] for d in done})
-        self.assertTrue(any(q["reason"].startswith("nothing to look for") for q in e.queue))
+        self.assertEqual(e.queue, [])  # the facts with nothing to look for are left alone
+        self.assertEqual(sum(1 for _, s, v in engine.sourced(json.loads((self.agents / "n8n.json").read_text())) if not v and not s.get("watch")),
+                         sum(1 for _, s, v in engine.sourced(data) if not v and not s.get("watch")))
         self.fake.pages[src["url"]] = "<html><body><p>Outside your working directories, most commands prompt.</p></body></html>"
         e = engine.Engine(DAY, root=self.root, settings=settings, valid=lambda d: [])
         done = e.revalidate()
@@ -475,7 +475,7 @@ class Revalidate(Base):
         settings = {**json.loads((ROOT / "observatory/discovery.json").read_text()), "caps": {"revalidation_share": 1, "observation_per_day": 5}}
         e = engine.Engine(DAY, root=self.root, settings=settings)
         e.revalidate()
-        self.assertEqual([q for q in e.queue if not q["reason"].startswith("nothing to look for")], [])
+        self.assertEqual(e.queue, [])
         self.assertEqual(set(e.state["down"].values()), {1})
 
     def test_down_three_times(self):
