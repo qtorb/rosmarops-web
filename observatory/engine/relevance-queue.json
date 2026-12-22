@@ -1,5 +1,5 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "items": [
   {
    "id": "npm:@agentic-kit/pi-host",
@@ -9,10 +9,10 @@
     "package": "@agentic-kit/pi-host",
     "weekly": 4223,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi-host",
-    "read_on": "2026-12-21",
+    "read_on": "2026-12-22",
     "period": "2026-12-14..2026-12-20"
    },
-   "queued_on": "2026-12-21"
+   "queued_on": "2026-12-22"
   },
   {
    "id": "npm:@apso/cli",
@@ -35,10 +35,10 @@
     "package": "@bowmark/mcp",
     "weekly": 2724,
     "url": "https://api.npmjs.org/downloads/point/last-week/@bowmark/mcp",
-    "read_on": "2026-12-21",
+    "read_on": "2026-12-22",
     "period": "2026-12-14..2026-12-20"
    },
-   "queued_on": "2026-12-21"
+   "queued_on": "2026-12-22"
   },
   {
    "id": "npm:@agentic-kit/run-log-gate",
@@ -93,6 +93,19 @@
    "queued_on": "2026-12-21"
   },
   {
+   "id": "npm:@apex-inc/mcp-server",
+   "name": "@apex-inc/mcp-server",
+   "url": "https://registry.npmjs.org/@apex-inc%2Fmcp-server",
+   "downloads": {
+    "package": "@apex-inc/mcp-server",
+    "weekly": 2135,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@apex-inc/mcp-server",
+    "read_on": "2026-12-22",
+    "period": "2026-12-14..2026-12-20"
+   },
+   "queued_on": "2026-12-22"
+  },
+  {
    "id": "npm:@agentic-kit/run-log-client",
    "name": "@agentic-kit/run-log-client",
    "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log-client",
@@ -106,30 +119,17 @@
    "queued_on": "2026-12-19"
   },
   {
-   "id": "mcp:ai.haymon/dbmcp",
-   "name": "ai.haymon/dbmcp",
-   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.haymon%2Fdbmcp/versions/latest",
+   "id": "npm:@antoneeo/agentic-sdlc-skill",
+   "name": "@antoneeo/agentic-sdlc-skill",
+   "url": "https://registry.npmjs.org/@antoneeo%2Fagentic-sdlc-skill",
    "downloads": {
-    "package": "@haymon-ai/dbmcp",
-    "weekly": 581,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@haymon-ai/dbmcp",
-    "read_on": "2026-12-20",
-    "period": "2026-12-12..2026-12-18"
-   },
-   "queued_on": "2026-12-20"
-  },
-  {
-   "id": "mcp:ai.evinor/mcp",
-   "name": "Evinor",
-   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.evinor%2Fmcp/versions/latest",
-   "downloads": {
-    "package": "@evinor/mcp",
-    "weekly": 180,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@evinor/mcp",
-    "read_on": "2026-12-21",
+    "package": "@antoneeo/agentic-sdlc-skill",
+    "weekly": 1227,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@antoneeo/agentic-sdlc-skill",
+    "read_on": "2026-12-22",
     "period": "2026-12-14..2026-12-20"
    },
-   "queued_on": "2026-12-21"
+   "queued_on": "2026-12-22"
   }
  ],
  "relevant_blocked": [
@@ -244,12 +244,12 @@
    "url": "https://registry.npmjs.org/@agentistics%2Fmcp",
    "condition": "d",
    "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-21",
+   "queued_on": "2026-12-22",
    "downloads": {
     "package": "@agentistics/mcp",
     "weekly": 8170,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentistics/mcp",
-    "read_on": "2026-12-21",
+    "read_on": "2026-12-22",
     "period": "2026-12-14..2026-12-20"
    }
   },
@@ -304,12 +304,12 @@
    "url": "https://registry.npmjs.org/@agentistics%2Fagentop",
    "condition": "d",
    "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-21",
+   "queued_on": "2026-12-22",
    "downloads": {
     "package": "@agentistics/agentop",
     "weekly": 6911,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentistics/agentop",
-    "read_on": "2026-12-21",
+    "read_on": "2026-12-22",
     "period": "2026-12-14..2026-12-20"
    }
   },
@@ -333,14 +333,29 @@
    "name": "@agentic-kit/pi",
    "url": "https://registry.npmjs.org/@agentic-kit%2Fpi",
    "condition": "d",
-   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
-   "queued_on": "2026-12-19",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-22",
    "downloads": {
     "package": "@agentic-kit/pi",
-    "weekly": 5449,
+    "weekly": 5548,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
+    "read_on": "2026-12-22",
+    "period": "2026-12-14..2026-12-20"
+   }
+  },
+  {
+   "id": "npm:@apso/cli",
+   "name": "@apso/cli",
+   "url": "https://registry.npmjs.org/@apso%2Fcli",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-22",
+   "downloads": {
+    "package": "@apso/cli",
+    "weekly": 5080,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@apso/cli",
+    "read_on": "2026-12-22",
+    "period": "2026-12-14..2026-12-20"
    }
   }
  ]
