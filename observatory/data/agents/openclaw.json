@@ -208,6 +208,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-12-16-install-replacements",
+      "version": "v2026.12.16",
+      "date": "2026-12-19",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before OpenClaw v2026.12.16, the release notes did not list a stop for plugin, hook and skill replacements that touch the files they are installed from.",
+        "es": "Antes de OpenClaw v2026.12.16, las notas de versión no recogían un freno a los reemplazos de plugins, hooks y skills que tocan los archivos desde los que se instalan.",
+        "ca": "Abans d'OpenClaw v2026.12.16, les notes de versió no recollien un fre als reemplaçaments de plugins, hooks i skills que toquen els fitxers des dels quals s'instal·len."
+      },
+      "after": {
+        "en": "From OpenClaw v2026.12.16, plugin, hook and skill replacements are stopped before they can delete or modify the local files they are installed from, according to the release notes.",
+        "es": "Desde OpenClaw v2026.12.16, los reemplazos de plugins, hooks y skills se detienen antes de que puedan borrar o cambiar los archivos locales desde los que se instalan, según las notas de versión.",
+        "ca": "Des d'OpenClaw v2026.12.16, els reemplaçaments de plugins, hooks i skills s'aturen abans que puguin esborrar o canviar els fitxers locals des dels quals s'instal·len, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.16",
+        "official": true,
+        "accessed_at": "2026-12-20"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

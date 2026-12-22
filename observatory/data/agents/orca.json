@@ -277,6 +277,87 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-309-gemini-key-billing",
+      "version": "v1.4.309",
+      "date": "2026-12-13",
+      "category": "credentials",
+      "before": {
+        "en": "Before Orca v1.4.309, the release notes did not list agy 1.5 sign-ins for Antigravity or a notice of which account pays for a chat.",
+        "es": "Antes de Orca v1.4.309, las notas de versión no recogían los inicios de sesión de agy 1.5 para Antigravity ni un aviso de qué cuenta paga un chat.",
+        "ca": "Abans d'Orca v1.4.309, les notes de versió no recollien els inicis de sessió d'agy 1.5 per a Antigravity ni un avís de quin compte paga un xat."
+      },
+      "after": {
+        "en": "From Orca v1.4.309, it recognizes agy 1.5 sign-ins for Antigravity and shows when chats bill a Gemini API key instead of the Google plan, according to the release notes.",
+        "es": "Desde Orca v1.4.309, reconoce los inicios de sesión de agy 1.5 para Antigravity y muestra cuándo los chats se cobran a una clave de API de Gemini en lugar del plan de Google, según las notas de versión.",
+        "ca": "Des d'Orca v1.4.309, reconeix els inicis de sessió d'agy 1.5 per a Antigravity i mostra quan els xats es cobren a una clau d'API de Gemini en lloc del pla de Google, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.309",
+        "official": true,
+        "accessed_at": "2026-12-14"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-310-telegram-connector",
+      "version": "v1.4.310",
+      "date": "2026-12-14",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before Orca v1.4.310, the release notes did not list a Telegram connector or Antigravity's new sign-in inside Orca.",
+        "es": "Antes de Orca v1.4.310, las notas de versión no recogían un conector de Telegram ni el nuevo inicio de sesión de Antigravity dentro de Orca.",
+        "ca": "Abans d'Orca v1.4.310, les notes de versió no recollien un connector de Telegram ni el nou inici de sessió d'Antigravity dins d'Orca."
+      },
+      "after": {
+        "en": "From Orca v1.4.310, a Telegram connector is available and Antigravity's new sign-in works inside Orca, according to the release notes.",
+        "es": "Desde Orca v1.4.310, hay un conector de Telegram y el nuevo inicio de sesión de Antigravity funciona dentro de Orca, según las notas de versión.",
+        "ca": "Des d'Orca v1.4.310, hi ha un connector de Telegram i el nou inici de sessió d'Antigravity funciona dins d'Orca, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.310",
+        "official": true,
+        "accessed_at": "2026-12-15"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-311-codex-account-switch",
+      "version": "v1.4.311",
+      "date": "2026-12-15",
+      "category": "credentials",
+      "before": {
+        "en": "Before Orca v1.4.311, the release notes did not list Codex chats changing account on their own.",
+        "es": "Antes de Orca v1.4.311, las notas de versión no recogían que los chats de Codex cambiaran de cuenta por sí solos.",
+        "ca": "Abans d'Orca v1.4.311, les notes de versió no recollien que els xats de Codex canviessin de compte tots sols."
+      },
+      "after": {
+        "en": "From Orca v1.4.311, Codex chats can switch to the person's other account on their own when they hit a usage limit, according to the release notes.",
+        "es": "Desde Orca v1.4.311, los chats de Codex pueden pasar por sí solos a la otra cuenta de la persona cuando llegan a un límite de uso, según las notas de versión.",
+        "ca": "Des d'Orca v1.4.311, els xats de Codex poden passar tots sols a l'altre compte de la persona quan arriben a un límit d'ús, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.311",
+        "official": true,
+        "accessed_at": "2026-12-16"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

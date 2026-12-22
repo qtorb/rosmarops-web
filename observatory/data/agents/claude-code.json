@@ -608,6 +608,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-claude-code-2-1-353-deny-shortcut",
+      "version": "2.1.353",
+      "date": "2026-12-18",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Claude Code 2.1.353, the changelog did not list a shortcut to deny a blocked site or command.",
+        "es": "Antes de Claude Code 2.1.353, el registro de cambios no recogía un atajo para denegar un sitio o un comando bloqueado.",
+        "ca": "Abans de Claude Code 2.1.353, el registre de canvis no recollia una drecera per denegar un lloc o una ordre bloquejada."
+      },
+      "after": {
+        "en": "From Claude Code 2.1.353, ctrl+x d denies a blocked site or command and goes on to the next prompt, according to the changelog.",
+        "es": "Desde Claude Code 2.1.353, ctrl+x d deniega un sitio o un comando bloqueado y pasa a la siguiente petición, según el registro de cambios.",
+        "ca": "Des de Claude Code 2.1.353, ctrl+x d denega un lloc o una ordre bloquejada i passa a la petició següent, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://code.claude.com/docs/en/changelog#2-1-353",
+        "official": true,
+        "accessed_at": "2026-12-22"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-22",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
