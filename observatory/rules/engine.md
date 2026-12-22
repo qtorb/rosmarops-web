@@ -82,8 +82,12 @@ Una ficha «en observación» pasa sola a completa cuando se cumplen cuatro cosa
 ## E4 · Revalidación mensual
 
 1. Cada dato con fuente se vuelve a abrir una vez cada 30 días: las fuentes de las fichas, `changes[]`, `default_mode`, `storage` y el resto. Para repartir el trabajo, cada día se revalida 1/30 de los datos, por orden de fecha de última revalidación.
-2. **Si la fuente se abre y el dato sigue apareciendo,** se anota la fecha de la revalidación. Hace falta un campo nuevo, `revalidated_at`, junto a `verified`; es un cambio del esquema y lo firma Albert con el de E2.2.
-3. **Si la fuente se abre y el dato ya no aparece,** el dato se marca para revisar y va a la cola de E6. Nunca se borra ni se cambia sin `correction`.
+2. **Si la fuente se abre y el dato sigue apareciendo,** se anota la fecha de la revalidación (`revalidated_at`). Que la página se abra no basta: revalidar es encontrar el dato. El motor lo encuentra de dos maneras:
+   - **por la versión:** el dato tiene versión (un cambio de `changes[]` o una entrada de `versions[]`) y esa versión está en la página;
+   - **por la frase:** el dato lleva en `source.watch` una o varias frases literales de la fuente, de 10 palabras como máximo (R7), y todas están en la página.
+3. **Si la fuente se abre y el dato ya no aparece** (falta la versión o falta alguna frase), el dato se marca para revisar y va a la cola de E6. Nunca se borra ni se cambia sin `correction`.
+
+   **Si el dato no tiene ni versión ni frase,** el motor no puede comprobarlo: no anota `revalidated_at` y lo manda a la cola de E6, una sola vez, con el motivo «sin nada que buscar». El advisor le pone su frase al revisarlo, o lo corrige. El reparto es el de E4.1: 1/30 de esos datos al día.
 4. **Si la fuente no se abre** 3 revalidaciones seguidas, el dato se marca «fuente caída» y va a la cola de E6.
 5. La revalidación no publica nada nuevo: solo confirma o marca.
 

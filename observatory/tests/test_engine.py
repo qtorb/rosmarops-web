@@ -404,7 +404,8 @@ class Revalidate(Base):
         e = self.eng()
         done = e.revalidate()
         e.write()
-        self.assertEqual(len(done), math.ceil(len(points) / 30))
+        self.assertEqual(len(done), math.ceil(sum(1 for p in points if p[2]) / 30))  # only what can be found
+        self.assertTrue(all(d["how"] == "version" for d in done))
         after = json.loads((self.agents / "n8n.json").read_text())
         for p, src, _ in engine.sourced(after):
             src.pop("revalidated_at", None)
@@ -415,13 +416,40 @@ class Revalidate(Base):
         data = json.loads((self.agents / "n8n.json").read_text())
         for _, src, version in engine.sourced(data):
             self.fake.pages[src["url"]] = version or "x"
-        n = len(engine.sourced(data))
+        n = sum(1 for p in engine.sourced(data) if p[2])  # a fact with nothing to look for is never revalidated
+        blind = len(engine.sourced(data)) - n
         for i in range(30):
             e = self.eng(DAY + datetime.timedelta(days=i))
             e.revalidate()
             e.write()
         data = json.loads((self.agents / "n8n.json").read_text())
         self.assertEqual(sum(1 for _, s, _ in engine.sourced(data) if s.get("revalidated_at")), n)
+        self.assertEqual(len(e.state["no_phrase"]), blind)  # each of them went to the queue, once
+        self.assertEqual(len(set(e.state["no_phrase"])), blind)
+
+    def test_a_page_that_opens_is_not_enough(self):
+        """GTM-305: the fact is found by its watched strings, or it goes to the queue; never «it opens»."""
+        data = json.loads((self.agents / "n8n.json").read_text())
+        path, src, _ = next(p for p in engine.sourced(data) if not p[2])
+        src["watch"] = ["runs on any path", "blockReadsOutside"]
+        (self.agents / "n8n.json").write_text(json.dumps(data, indent=2))
+        settings = {**json.loads((ROOT / "observatory/discovery.json").read_text()), "caps": {"revalidation_share": 1, "observation_per_day": 5}}
+        for _, s, version in engine.sourced(data):
+            self.fake.pages[s["url"]] = "<html><body><p>It runs on <b>any</b> path. <code>blockReadsOutside</code> " + (version or "") + "</p></body></html>"
+        e = engine.Engine(DAY, root=self.root, settings=settings, valid=lambda d: [])
+        done = e.revalidate()
+        self.assertIn({"kind": "revalidated", "file": "n8n.json", "ref": path, "how": "watch"}, done)
+        self.assertNotIn("opens", {d["how"] for d in done})
+        self.assertTrue(any(q["reason"].startswith("nothing to look for") for q in e.queue))
+        self.fake.pages[src["url"]] = "<html><body><p>Outside your working directories, most commands prompt.</p></body></html>"
+        e = engine.Engine(DAY, root=self.root, settings=settings, valid=lambda d: [])
+        done = e.revalidate()
+        self.assertNotIn(path, [d["ref"] for d in done])
+        self.assertTrue(any(q["ref"] == f"n8n:{path}" and q["reason"].startswith("no longer in the source: runs on") for q in e.queue))
+
+    def test_a_release_is_found_by_its_version(self):
+        data = {"versions": [{"version": "0.66.0", "released_at": "2026-10-27", "source": {"url": "https://x.test/r", "official": True, "accessed_at": "2026-10-30"}}]}
+        self.assertEqual([(p, v) for p, _, v in engine.sourced(data)], [("/versions/0/source", "0.66.0")])
 
     def test_a_version_no_longer_there_goes_to_the_queue(self):
         data = json.loads((self.agents / "n8n.json").read_text())
@@ -447,7 +475,7 @@ class Revalidate(Base):
         settings = {**json.loads((ROOT / "observatory/discovery.json").read_text()), "caps": {"revalidation_share": 1, "observation_per_day": 5}}
         e = engine.Engine(DAY, root=self.root, settings=settings)
         e.revalidate()
-        self.assertEqual(e.queue, [])
+        self.assertEqual([q for q in e.queue if not q["reason"].startswith("nothing to look for")], [])
         self.assertEqual(set(e.state["down"].values()), {1})
 
     def test_down_three_times(self):
