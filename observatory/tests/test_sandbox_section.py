@@ -70,7 +70,7 @@ class Data(unittest.TestCase):
         for lang in LANGS:
             have = {k.split(".", 1)[1] for k in T[lang] if k.startswith("uncovered.") and k != "uncovered.h"}
             self.assertEqual(have, used, lang)
-        self.assertEqual(len(used), 31)
+        self.assertEqual(len(used), 32)  # GTM-306: git_data_written_inside_sandbox
         self.assertNotIn("project_edits_without_asking", used)  # GTM-175 §6
         self.assertNotIn("mcp_read_url_browser_by_rules", used)
         self.assertEqual(set(T["en"]), set(T["es"]))
@@ -182,7 +182,13 @@ class Page(unittest.TestCase):
         self.assertIn("Copiar la plantilla", cc)
         self.assertIn("(~/.claude/settings.json)", cc)  # GTM-179: one text, paste.one
         self.assertIn(G["es"]["fold.session"], cc)
-        self.assertIn("Lo que el sandbox no cubre en Claude Code (5)", cc)
+        self.assertIn("Lo que el sandbox no cubre en Claude Code (6)", cc)
+        # GTM-306 (after CTO-99, signed by Albert 22-12): the maker's own sentence, said and not only watched
+        self.assertIn("<p>La documentación de Claude Code dice que su sandbox «no es una frontera de seguridad»: quien puede elegir", cc)
+        self.assertIn("puede escribir en partes de la carpeta .git de tu proyecto", cc)
+        self.assertNotIn("frontera de seguridad", combo(page("es"), "codex-macos"))
+        self.assertIn("esa orden puede chocar con las paredes", page("es"))
+        self.assertIn("No es una garantía frente a un repositorio hecho para rodearlo.", page("es"))
         self.assertIn("<code>claude --version</code>", cc)
         self.assertNotIn("bubblewrap y socat instalados", cc)  # cc_linux_deps is Linux only
         self.assertIn("bubblewrap y socat instalados", combo(page("es"), "claude-code-linux"))
@@ -368,7 +374,7 @@ class Page(unittest.TestCase):
         watch = next(s for s in SOURCES if s["id"] == "F49")["read"]["watch"]
         self.assertNotIn("Set it to false to prompt for sandboxed commands", watch)
         self.assertIn("To use auto-allow, set both sandbox.enabled and sandbox.autoAllowBashIfSandboxed to true", watch)
-        self.assertEqual(len(watch), 12)
+        self.assertEqual(len(watch), 17)  # GTM-306: five more, what each key does
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "2026-11-17.json"
             f.write_text(json.dumps({"sources": [{"id": "F49", "missing": ["Set it to false to prompt for sandboxed commands"]}]}))
@@ -381,14 +387,22 @@ class Page(unittest.TestCase):
         ref = "https://code.claude.com/docs/en/settings-reference"
         f62 = next(s for s in SOURCES if s["id"] == "F62")
         self.assertEqual((f62["read"]["url"], f62["scope"], f62["method"]), (ref, "claude-code", "page-watch"))
-        self.assertEqual(f62["read"]["watch"], ["sandbox.autoAllowBashIfSandboxed", "Default: false. Before v2.1.324, the default was true",
-                                                "sandbox.filesystem.denyRead"])  # GTM-305: the sandbox pages no longer name denyRead
+        self.assertEqual(f62["read"]["watch"][:3], ["sandbox.autoAllowBashIfSandboxed", "Default: false. Before v2.1.324, the default was true",
+                                                    "sandbox.filesystem.denyRead"])  # GTM-305: the sandbox pages no longer name denyRead
+        self.assertEqual(len(f62["read"]["watch"]), 8)  # GTM-306 (CTO-99): the terminal's read limit, allowRead, strictAllowlist, disableAutoMode
+        self.assertIn("Claude Code denies them read access to your home directory", f62["read"]["watch"])
         ref3 = "https://code.claude.com/docs/en/sandbox-reference"  # GTM-305 (F77): what runs outside the sandbox
         f77 = next(s for s in SOURCES if s["id"] == "F77")
-        self.assertEqual((f77["read"]["url"], f77["scope"], f77["method"], len(f77["read"]["watch"])), (ref3, "claude-code", "page-watch", 8))
+        self.assertEqual((f77["read"]["url"], f77["scope"], f77["method"], len(f77["read"]["watch"])), (ref3, "claude-code", "page-watch", 9))  # GTM-306: the .git limit
         for s in ("macos", "linux"):
             self.assertEqual([x["url"] for x in BY_ID["claude-code"]["templates"][s]["extra_sources"]], [ref, ref3])
         self.assertIn(ref, sandbox_section.template_urls(BY_ID["claude-code"]["templates"]["macos"]))
+        cli = "https://code.claude.com/docs/en/cli-reference"  # GTM-306 (F78): the session command's own source
+        f78 = next(s for s in SOURCES if s["id"] == "F78")
+        self.assertEqual((f78["read"]["url"], f78["read"]["watch"]), (cli, ["Path to a settings JSON file or an inline JSON string"]))
+        for s in ("macos", "linux"):
+            self.assertEqual(BY_ID["claude-code"]["templates"][s]["session"]["source"]["url"], cli)
+            self.assertIn("git_data_written_inside_sandbox", BY_ID["claude-code"]["templates"][s]["uncovered"])
 
     def test_links_to_the_section(self):  # noqa: the agent anchors stay #{agent}
         site = ROOT / "site"

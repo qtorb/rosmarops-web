@@ -639,8 +639,11 @@ class Combo:
         unc = self.t["uncovered"]
         if unc:
             lis = "".join(f'<li>{code(T["uncovered." + c])}</li>' for c in unc)
+            # What the maker itself says about its sandbox, before the list (GTM-306: Claude Code, «isn't a security boundary»).
+            lead = T.get("lead.uncovered." + self.a["agent"]["id"])
+            lead = f'<p>{esc(lead)}</p>' if lead else ""
             out.append(f'<details><summary>{esc(self.g("fold.uncovered", n=len(unc)))}</summary>'
-                       f'<div class="sg-dbody"><ul>{lis}</ul></div></details>')
+                       f'<div class="sg-dbody">{lead}<ul>{lis}</ul></div></details>')
         out += self.source()
         return f'<div class="sg-foot">{"".join(out)}</div>'
 
