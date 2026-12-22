@@ -512,6 +512,11 @@ class Sample(Base):
         self.assertEqual(engine.current_mode(self.root), "auto")
         self.sample_file("2027-W01", ["ok", None])  # not reviewed yet: does not count
         self.assertEqual(engine.current_mode(self.root), "auto")
+        # one error in five is 20 % whatever the two missing verdicts say: the cut does not wait for them
+        self.sample_file("2027-W02", ["error", "ok", "ok", None, None])
+        self.assertEqual(engine.current_mode(self.root), "propose")
+        self.sample_file("2027-W02", ["error"] + ["ok"] * 18 + [None])  # 1 of 20 so far: still not over the cut
+        self.assertEqual(engine.current_mode(self.root), "auto")
 
 
 class Real(unittest.TestCase):

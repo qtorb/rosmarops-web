@@ -494,14 +494,18 @@ def sample(day, root=ROOT):
 
 def current_mode(root=ROOT):
     """E5.4-5: «propose» from the first sample whose error is over 5 %, until the advisor marks its cause as fixed
-    (cause_fixed: true) and a later sample is at 5 % or less. A sample counts once every item has its verdict."""
+    (cause_fixed: true) and a later sample is at 5 % or less. A sample counts once every item has its verdict, or
+    earlier when the errors already marked are over 5 % of the whole sample: the verdicts still missing cannot bring
+    it back under the cut, and the cut does not wait (E5.4)."""
     mode, failing = "auto", None
     for f in sorted((Path(root) / "observatory" / "engine" / "sample").glob("*.json")):
         s = load(f)
         items = s.get("items") or []
-        if not items or any(i.get("verdict") not in ("ok", "error") for i in items):
+        if not items:
             continue
-        rate = sum(i["verdict"] == "error" for i in items) / len(items)
+        rate = sum(i.get("verdict") == "error" for i in items) / len(items)
+        if rate <= CUT and any(i.get("verdict") not in ("ok", "error") for i in items):
+            continue
         if rate > CUT:
             mode, failing = "propose", s  # the latest sample over 5 % is the one whose cause must be fixed
         elif mode == "propose" and failing.get("cause_fixed") is True:

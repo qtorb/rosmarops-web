@@ -282,6 +282,7 @@ Signed by Albert on 18-12 at 12:18. The rules are in `observatory/rules/engine.m
   - On Mondays it draws 10 % of the previous week's automatic entries, at least 5, into `observatory/engine/sample/<week>.json`. The week is the seed, so the draw is always the same.
   - The advisor writes each `verdict` («ok» or «error»).
   - If a reviewed sample is over 5 %, the engine only proposes: nothing enters by itself.
+  - A sample counts once every item has its verdict. It counts earlier if the errors already marked are over 5 % of the whole sample, because the missing verdicts cannot bring it back under the cut.
   - It writes by itself again after the advisor sets `cause_fixed: true` on that sample and a later sample is at 5 % or less.
   - `python3 observatory/engine.py mode` prints the mode.
 - **On the web.** A file «en observación» has its own page in EN, ES and CA, with the mark of E2.1. It is noindex, like every page not yet published. It is not in the index, the families, `data.json`, the sitemap, `llms.txt` or the agent lists. Its history is the one built with the page: it does not ask the daily plugin for a live one (`data-live`), because the plugin serves only complete files (`_agents` in `wp/daily/i18n.json`); `test_daily` checks the live history only of the pages that ask for it. The EN and CA texts of the mark (`agent.observation`) are pending Albert's signature; the ES text is the one in the rule.
