@@ -682,14 +682,19 @@
       "scope": "read_only_commands",
       "default": "allow",
       "note": {
-        "en": "Built-in read-only shell commands run on any path unless permissions.blockReadsOutsideWorkingDirectories is set.",
-        "es": "Las órdenes de shell de solo lectura integradas se ejecutan en cualquier ruta salvo que esté activado permissions.blockReadsOutsideWorkingDirectories.",
-        "ca": "Les ordres de shell de només lectura integrades s'executen a qualsevol ruta tret que estigui activat permissions.blockReadsOutsideWorkingDirectories."
+        "en": "Built-in read-only shell commands run without a prompt on paths in the working directories. In Manual mode, outside them, most of these commands prompt; the page does not name the ones that do not. In auto mode they can also wait for the classifier's review.",
+        "es": "Las órdenes de shell de solo lectura integradas se ejecutan sin preguntar en rutas de los directorios de trabajo. En modo Manual, fuera de ellos, la mayoría pregunta; la página no nombra las que no. En modo auto también pueden esperar la revisión del clasificador.",
+        "ca": "Les ordres de shell de només lectura integrades s'executen sense preguntar en rutes dels directoris de treball. En mode Manual, fora d'aquests, la majoria pregunta; la pàgina no anomena les que no. En mode auto també poden esperar la revisió del classificador."
       },
       "source": {
         "url": "https://code.claude.com/docs/en/permissions",
         "official": true,
-        "accessed_at": "2026-10-23"
+        "accessed_at": "2026-12-22",
+        "watch": [
+          "can run without a prompt on paths in your working directories",
+          "most of these commands prompt",
+          "these commands can also wait for the classifier's review"
+        ]
       }
     },
     {
