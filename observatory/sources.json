@@ -742,7 +742,10 @@
       "id": "F43",
       "name": "Comet",
       "scope": "comet",
-      "paused": {"since": "2026-11-13", "reason": "www.perplexity.ai answers HTTP 403 to the GitHub runners since 07-11; no other official source with Comet's notes (GTM-157, Albert 13-11)"},
+      "paused": {
+        "since": "2026-11-13",
+        "reason": "www.perplexity.ai answers HTTP 403 to the GitHub runners since 07-11; no other official source with Comet's notes (GTM-157, Albert 13-11)"
+      },
       "method": "changelog-web",
       "read": {
         "urls": [
@@ -833,34 +836,29 @@
     },
     {
       "id": "F49",
-      "name": "Sandbox template: claude-code (code.claude.com)",
+      "name": "Sandbox template: claude-code (code.claude.com, sandbox setup)",
       "scope": "claude-code",
       "method": "page-watch",
       "read": {
-        "url": "https://code.claude.com/docs/en/sandboxing",
+        "url": "https://code.claude.com/docs/en/sandbox-setup",
         "watch": [
-          "failIfUnavailable",
-          "allowUnsandboxedCommands",
-          "strictAllowlist",
-          "allowedDomains",
-          "denyRead",
-          "allowRead",
-          "excludedCommands",
-          "autoAllowBashIfSandboxed",
-          "runs commands unsandboxed",
-          "The sandbox covers shell commands only",
-          "doesn't stop the Read tool",
-          "status line command",
-          "shell-mode prompt runs unsandboxed",
-          "bubblewrap",
-          "socat",
-          "start Claude Code with --settings",
-          "For auto-allow mode, also set sandbox.autoAllowBashIfSandboxed to true"
+          "sandbox.failIfUnavailable",
+          "sandbox.allowUnsandboxedCommands",
+          "sandbox.network.strictAllowlist",
+          "sandbox.network.allowedDomains",
+          "sandbox.excludedCommands",
+          "To use auto-allow, set both sandbox.enabled and sandbox.autoAllowBashIfSandboxed to true",
+          "Regular permissions is the default",
+          "commands run outside the sandbox when sandboxing is unavailable",
+          "Install bubblewrap and socat",
+          "sandbox.credentials",
+          "A command can send anything it reads to a host you allow",
+          "isn't a security boundary"
         ]
       },
-      "public_url": "https://code.claude.com/docs/en/sandboxing",
+      "public_url": "https://code.claude.com/docs/en/sandbox-setup",
       "fragile": false,
-      "notes": "GTM-175 (Albert, 16-11): watch only, after CTO-58 «Cómo se avisa». The collector checks that each watch string (key names and the quotes each template value rests on) is still in the page; a missing one goes to missing, and the template on /sandbox/ shows «Por revisar». Not a changelog: it never goes to checked or not_checked of the daily."
+      "notes": "GTM-175 (Albert, 16-11): watch only, after CTO-58 «Cómo se avisa». The collector checks that each watch string (key names and the quotes each template value rests on) is still in the page; a missing one goes to missing, and the template on /sandbox/ shows «Por revisar». Not a changelog: it never goes to checked or not_checked of the daily. GTM-305 (22-12): the vendor split the sandboxing page in three on 12-12; F49 now watches the setup page and F77 the reference page."
     },
     {
       "id": "F50",
@@ -1087,7 +1085,8 @@
         "url": "https://code.claude.com/docs/en/settings-reference",
         "watch": [
           "sandbox.autoAllowBashIfSandboxed",
-          "Default: false. Before v2.1.324, the default was true"
+          "Default: false. Before v2.1.324, the default was true",
+          "sandbox.filesystem.denyRead"
         ]
       },
       "public_url": "https://code.claude.com/docs/en/settings-reference",
@@ -1305,6 +1304,28 @@
       "public_url": "https://workspaceupdates.googleblog.com/",
       "fragile": true,
       "notes": "GTM-283 (signed by Albert 10-12; source chosen by the advisor 10-12 after the reading). Fragile: Google Workspace's general release-notes blog (Workspace Updates), not a changelog of the minis; Google has no official page that lists their changes by date. Fixed rule: only posts whose title contains «agent» (any case; it covers «Gemini agent», «personal and coworker agents» and «agentic»); the body does not count. Read from the blog's own Atom feed, post by post, because the page groups the posts by day and shows only the latest few. No agent file: it never gives items to the daily."
+    },
+    {
+      "id": "F77",
+      "name": "Sandbox template: claude-code (code.claude.com, sandbox reference)",
+      "scope": "claude-code",
+      "method": "page-watch",
+      "read": {
+        "url": "https://code.claude.com/docs/en/sandbox-reference",
+        "watch": [
+          "filesystem.allowRead",
+          "Sandboxing covers the shell commands Claude runs with the Bash, PowerShell, and Monitor tools",
+          "Claude's file and web tools, such as Read, Edit, Write, WebFetch, and WebSearch, run outside the sandbox",
+          "Claude's Read tool, unsandboxed retries, and other things that run outside the sandbox can still read these locations",
+          "Command hooks",
+          "Local MCP servers",
+          "status line command",
+          "after ! at the Claude Code prompt"
+        ]
+      },
+      "public_url": "https://code.claude.com/docs/en/sandbox-reference",
+      "fragile": false,
+      "notes": "GTM-305 (22-12): third source of the Claude Code template, for what runs outside the sandbox (the sandboxing page no longer says it). Watch only, like F48-F62: a missing string goes to missing, and the template on /sandbox/ shows «Por revisar». Not a changelog: it never goes to checked or not_checked of the daily."
     }
   ]
 }
