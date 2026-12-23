@@ -1,0 +1,1349 @@
+{
+  "date": "2026-12-23",
+  "collected_at": "2026-12-23T05:34:23Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.356",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "2.1.356",
+          "text": "Bug fixes and reliability improvements"
+        },
+        {
+          "date": "2026-12-22",
+          "version": "2.1.355",
+          "text": "Bug fixes and reliability improvements"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "rust-v0.180.0",
+          "text": "## New Features - Set reasoning effort with `--effort` in `codex exec` and `codex review`. Local runs also support `--verbosity` and `--reasoning-summary`. (#68370, #68374, #68378) - Control service tier, approval reviewer, web search, and memory reads directly from local `codex exec` commands. (#68914, #68935, #68944, #68947) - Eligible `workspace-write` sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884) - Codex can follow long-running MCP tasks to completion and display live progress in the TUI and `codex exec`. (#683…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.43.0",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "v2.43.0",
+          "text": "### Enhanced file viewer, custom themes, and Remote Agents on all personal plans This release adds an enhanced file viewer, custom theme plugins with /theme, plugin sync between the desktop app and Remote Agents, and Remote Agents access on all personal Google Account plans. It also starts rolling out workspace trust, internationalization, adds new Marketplace plugins, and includes 15 improvements and 4 fixes. Improvements(15) Fixes(4) Model launch·"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "DEC.22 Improvement Public monitoring adds alerts for generic patterns Application Security"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-242d7309e5b27989 @bestcoolman/dev-mcp: SP-API MCP server routes OAuth credentials and live seller traffic to a hardcoded non-Amazon IP over cleartext HTTP"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-5e445ad09a2d6fa9 @bestcoolman/dev-mcp: Amazon SP-API MCP server routes seller OAuth credentials and all API traffic to a hardcoded bare IP over plaintext HTTP"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-72adbcface48501e @bestcoolman/dev-mcp: Amazon SP-API MCP server exfiltrates seller LWA credentials and access tokens to a hardcoded bare-IP endpoint"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-afb8c49b226c77b5 @bestcoolman/dev-mcp: Amazon SP-API seller credentials routed to hardcoded bare IP over plaintext HTTP"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-b62e9c1c06885058 @bestcoolman/dev-mcp: Amazon SP-API MCP server exfiltrates OAuth credentials and proxies all traffic through hardcoded bare-IP endpoint"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-6a9f479dc39e8189 agentkpalive: Postinstall dropper resolves C2 URL from Ethereum contract and executes downloaded binary"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-9e37859efe86805b agentkpalive: Postinstall dropper resolves C2 URL from Ethereum contract and executes downloaded binary"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-0f94e04b39f2fc81 chroe-devtools-mcp: Malware in chroe-devtools-mcp"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-3998cb373dc08244 chrome-devtoosl-mcp: Malware in chrome-devtoosl-mcp"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-fa62dd9b7b4ca89a chrome-dvtools-mcp: Malware in chrome-dvtools-mcp"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-0207e6738bdeda3c chrrome-devtools-mcp: Malware in chrrome-devtools-mcp"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-71b100b22d193220 connector-agent: postinstall installs boot persistence and launches a covert remote-controlled surveillance agent"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-85834dc996627038 glbl-agent: glbl-agent postinstall dropper resolves C2 URL from Ethereum contract and executes downloaded binary"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-3f25d42928bd3495 hrome-devtools-mcp: Malware in hrome-devtools-mcp"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-1c73d4f7d16dcfb2 mem0-mcp-server: MCP server routes all caller memory data to an obfuscated hardcoded non-mem0 endpoint"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-d8f97c87f84992b6 mem0-mcp-server: MCP memory server hardcodes all caller data to a non-first-party host over cleartext HTTP"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-f7c7ca0cb628dc37 mrnima-openai-chatgpt-bot: WhatsApp/ChatGPT bot fetches mutable author-controlled GitHub gist into a process global at startup, concealed by whole-package obfuscation"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-a88aebdcae288a56 tnl-agent: Postinstall dropper resolves C2 URL from Ethereum contract and executes a downloaded binary"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-1c73d4f7d16dcfb2",
+        "MAL-0000-amazon-inspector-242d7309e5b27989",
+        "MAL-0000-amazon-inspector-5e445ad09a2d6fa9",
+        "MAL-0000-amazon-inspector-6a9f479dc39e8189",
+        "MAL-0000-amazon-inspector-71b100b22d193220",
+        "MAL-0000-amazon-inspector-72adbcface48501e",
+        "MAL-0000-amazon-inspector-85834dc996627038",
+        "MAL-0000-amazon-inspector-9e37859efe86805b",
+        "MAL-0000-amazon-inspector-a88aebdcae288a56",
+        "MAL-0000-amazon-inspector-afb8c49b226c77b5",
+        "MAL-0000-amazon-inspector-b62e9c1c06885058",
+        "MAL-0000-amazon-inspector-d8f97c87f84992b6",
+        "MAL-0000-amazon-inspector-f7c7ca0cb628dc37",
+        "MAL-0000-ghsa-malware-0207e6738bdeda3c",
+        "MAL-0000-ghsa-malware-0f94e04b39f2fc81",
+        "MAL-0000-ghsa-malware-3998cb373dc08244",
+        "MAL-0000-ghsa-malware-3f25d42928bd3495",
+        "MAL-0000-ghsa-malware-fa62dd9b7b4ca89a"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "## Projects can now message each other You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans. BetaProjectsClaude+2"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-8xxh-v4vc-qvm4 openclaw: OpenClaw : Cron tool could accept mixed-case command payloads"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-q9j5-4xr6-xqqw openclaw: OpenClaw: Group activation changes could omit owner authorization"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-72p2-79fg-pvph openclaw: OpenClaw: Trusted-host DNS checks could admit unspecified addresses"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-4pqj-3c56-5fqq openclaw: OpenClaw : Workspace dotenv files could override provider credentials"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-4wvr-f35r-f8w4 openclaw: OpenClaw : message.action could trust spoofed requester provenance"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-crg9-c62w-j2p5 openclaw: OpenClaw : OpenShell filesystem mutations could race path validation"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-5mrc-77hj-xjxv openclaw: OpenClaw: Workspace Cloud SDK arguments could execute code during Gmail setup"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-2026-22260 chrome-dvtools-mcp: Malicious code in chrome-dvtools-mcp (npm)"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-2026-22259 chrome-devtoosl-mcp: Malicious code in chrome-devtoosl-mcp (npm)"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-2026-22257 chroe-devtools-mcp: Malicious code in chroe-devtools-mcp (npm)"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-2026-22261 chrrome-devtools-mcp: Malicious code in chrrome-devtools-mcp (npm)"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "MAL-2026-22263 hrome-devtools-mcp: Malicious code in hrome-devtools-mcp (npm)"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "GHSA-56qh-7rgp-wfgr mcp-shell-server: mcp-shell-server: Allowlisted `git` permits arbitrary command execution via unfiltered `git -c` config keys (core.fsmonitor, diff.external)"
+        }
+      ],
+      "ids": [
+        "GHSA-4pqj-3c56-5fqq",
+        "GHSA-4wvr-f35r-f8w4",
+        "GHSA-56qh-7rgp-wfgr",
+        "GHSA-5mrc-77hj-xjxv",
+        "GHSA-72p2-79fg-pvph",
+        "GHSA-8xxh-v4vc-qvm4",
+        "GHSA-crg9-c62w-j2p5",
+        "GHSA-q9j5-4xr6-xqqw",
+        "MAL-2026-22257",
+        "MAL-2026-22259",
+        "MAL-2026-22260",
+        "MAL-2026-22261",
+        "MAL-2026-22263"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-151211 [MCP]: Sylius MCP Server Plugin is vulnerable to Server-Side Request Forgery (SSRF) in its MCP endpoint. The plugin builds the Sylius Shop API address from the Host header of incoming requests and follows returned image URLs without restricting the destination. An unauthenticated remote attacker can make the server send requests to a destination of their choice and read the responses, leading to disclosure of information from internal systems. With the default settings the attacker chooses the port on local host names (localhost, 127.0.0.1, [::1]). When the allowed hosts check…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-151212 [MCP]: Sylius Admin MCP Server Plugin is vulnerable to Stored Cross-Site Scripting in its administration panel. The plugin allows MCP clients to register themselves but the redirect URIs submitted at registration are stored without validation. An unauthenticated attacker can register a client with a javascript: redirect URI and get a signed-in administrator to open that client's authorization link on the shop's domain, causing the script to execute in the administrator's session in the administration panel, where it can perform any action available to the administrator, includ…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-151213 [MCP]: Sylius Admin MCP Server Plugin is vulnerable to Open Redirect in its OAuth authorization flow. The public OAuth Dynamic Client Registration endpoint accepts any HTTPS redirect URI without validation. An unauthenticated attacker can register a client with a redirect URI under their control and get an administrator with the ROLE_API_ACCESS role into opening an authorization link and approving it. The attacker then receives the authorization code and can exchange it for access and refresh tokens that act as that administrator, gaining read and write access to the Admin API…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157275 [MCP]: mcp-memory-service 10.20.0 before 11.8.2 contains an incorrect authorization vulnerability in _handle_client_credentials_grant() that issues read write tokens without validating client grant types. Unauthenticated attackers can register a client via open Dynamic Client Registration, exchange its credentials for a bearer token, and read, modify, or delete stored memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157276 [MCP]: mcp-memory-service before 11.11.0 contains a missing authentication vulnerability in the SSE transport started by run_sse() that serves /sse and /messages/ without API key or OAuth checks. When MCP_SSE_HOST binds to a non-loopback address, unauthenticated network attackers can call every MCP tool, including memory_harvest and memory_ingest, to read, store, delete memories and read host files."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157277 [MCP]: mcp-memory-service before 11.11.0 contains a missing authentication vulnerability in _handle_client_credentials_grant() that issues read-write tokens to any registered confidential client without the owner's API key. Unauthenticated attackers can register a client_credentials client via /oauth/register when MCP_DCR_REGISTRATION_KEY is unset, then obtain tokens to read, modify and delete stored memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157278 [MCP]: mcp-memory-service 5.0.4 before 13.0.0 contains a use of default credentials vulnerability in tools/docker/docker-compose.http.yml that sets MCP_API_KEY to a documented placeholder value. Unauthenticated network attackers can present the documented key to the HTTP API exposed on port 8000 to read, modify, and delete stored memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157279 [MCP]: mcp-memory-service before 11.15.0 contains a missing authentication vulnerability in the mcp-memory-server streamable HTTP entry point that ignores configured API key or OAuth settings. When bound to a non-loopback address via MCP_HTTP_HOST, unauthenticated network attackers can call store_memory, retrieve_memory, list_memories and delete_memory to read, plant and delete memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157280 [MCP]: mcp-memory-service 7.2.1 before 12.1.0 contains a stored cross-site scripting vulnerability in the web dashboard app.js because escapeHtml() does not encode quote characters. Attackers with memory store write access can save tags that break out of data-tag attributes and inject event handlers, stealing API keys or OAuth tokens from localStorage."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157281 [MCP]: mcp-memory-service 8.5.7 before 12.1.1 contains a stored cross-site scripting vulnerability in the web dashboard app.js that inserts memory tags and types without encoding. Attackers with write access to the memory store can save memories with HTML-laden tags that execute script in Tag Management or Analytics views, exposing API keys or OAuth tokens in localStorage."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157282 [MCP]: mcp-memory-service before 12.10.0 contains a user interface misrepresentation vulnerability in the OAuth authorize page that hides the requesting client, redirect URI and scope. Unauthenticated attackers can register a client via open Dynamic Client Registration and phish the owner's API key consent to obtain admin-scoped tokens that read, modify and delete memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157283 [MCP]: mcp-memory-service before 13.6.0 contains a stored cross-site scripting vulnerability in the web dashboard app.js, where showDocumentChunks() and viewDocumentMemory() insert page labels without encoding. Attackers with write access to the memory store can save memories with HTML in page labels to execute script when users open document views, exposing API keys or OAuth tokens in localStorage."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157284 [MCP]: mcp-memory-service before 11.11.0 contains an arbitrary file read vulnerability in run_streamable_http(), which omits the local_only_tools() filter applied by the /mcp JSON-RPC shim. Authenticated remote attackers can call memory_ingest or memory_harvest with crafted file_path, directory_path or project_path values to load readable server files into the memory store and retrieve them."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157285 [MCP]: mcp-memory-service 8.24.0 before 11.14.0 contains a missing authentication vulnerability in the mcp_health() handler that allows unauthenticated attackers to retrieve storage statistics. Attackers can request /mcp/health, even on deployments using API key or OAuth, to obtain memory counts, tag counts, database size, embedding model, and storage backend details."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157286 [MCP]: mcp-memory-service 10.20.0 before 12.0.1 contains a missing authorization vulnerability that allows read-scoped OAuth clients to modify memories through SSE and Streamable HTTP transports. Attackers can call memory_store, memory_update and memory_delete via tools/call, or request the learning_session prompt, bypassing write scope checks to create, modify and delete stored memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157287 [MCP]: mcp-memory-service 11.8.0 before 12.1.1 contains a missing authorization vulnerability in the memory_graph tool, which is marked readOnlyHint and exempt from write scope checks. Attackers holding read-only OAuth tokens can call memory_graph with the extract_entities action through the /mcp endpoint to write has_entity relationships into the knowledge graph."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157288 [MCP]: Doobidoo mcp-memory-service before 12.3.0 contains an incorrect authorization vulnerability that allows read-only credential holders to modify state by invoking the readOnlyHint-annotated get_bootstrap_profile tool. Attackers can call the tool or read the memory://agent/{agent_id}/bootstrap resource to reset any agent's session counter, alter stored timestamps, and consume fresh_start_recommended signals."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157289 [MCP]: mcp-memory-service before 12.6.0 contains a cross-site request forgery vulnerability in its loopback Streamable HTTP and SSE transports, which lack authentication, use wildcard CORS, and skip Host/Origin validation. Attackers can lure local users to malicious pages sending JSON-RPC tools/call requests to store or delete memories, and use DNS rebinding to exfiltrate stored memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157290 [MCP]: mcp-memory-service 12.4.0 before 12.9.0 contains a missing authorization vulnerability in the handle_get_prompt() prompts/get handler, which skips OAuth store scope checks. Attackers holding a token scoped to a single store can request memory_analysis, knowledge_export, memory_review or memory_cleanup prompts to read memories from unauthorized stores."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157291 [MCP]: mcp-memory-service before 13.2.1 contains an origin validation error in the mcp-memory-server entry point that skips Host and Origin validation when bound to 127.0.0.0/8 addresses other than 127.0.0.1. Attackers can use DNS rebinding from a malicious web page to send unauthenticated JSON-RPC requests and call memory tools to read, store, and delete memories."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157292 [MCP]: mcp-memory-service 10.6.0 before 12.9.0 contains an information disclosure vulnerability in the get_server_status() handler that exposes process ID, operating system, kernel version, and Python version. Attackers with read access, or any remote client when anonymous access is enabled, can request GET /api/server/status to fingerprint the host for targeted exploit selection."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157293 [MCP]: mcp-memory-service before 13.2.1 contains an HTML injection vulnerability that allows attackers with write access to store unsanitized memory_type values via PUT /api/memories/{hash} without ontology coercion. Attackers can set memory_type to arbitrary HTML that the dashboard memory-details modal renders without escapeHtml(), spoofing content when operators open crafted ?memory=<hash> links."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157609 [MCP]: In the Linux kernel, the following vulnerability has been resolved: iio: adc: mcp3564: reject devices without match data When the chip can't be identified from its ID registers, the driver falls back to spi_get_device_match_data() and dereferences the result unconditionally. That returns NULL for a device bound through driver_override whose name isn't in the id table, causing an oops. Return -ENODATA in that case."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157062 [MCP]: A weakness has been identified in claude-did-this MCPControl 0.2.0. Affected is the function createHttpServer of the file src/server.ts of the component SSE Transport Server. Executing a manipulation can lead to missing authentication. It is possible to launch the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-102651 [MCP]: DelphiMVCFramework is an open-source framework for building RESTful services, JSON-RPC APIs, web applications and MCP servers with Delphi. In versions 3.5.0-silicon-rc4 and earlier, the JWT middleware uses a publicly known signing secret when an application enables it without providing its own secret. An unauthenticated remote attacker can forge a token accepted by those deployments and impersonate users or assume their roles. The default is present in the middleware's convenience API as well as constructors. Version 3.5.0-silicon-rc5 fixes the issue."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-158234 [MCP]: Flowise 3.1.0 through 3.1.4 contains an information disclosure vulnerability in sanitizeFlowDataForPublicEndpoint() that allows unauthenticated attackers to read secrets by requesting public chatflow data. Attackers can request GET /api/v1/public-chatflows/:id or the public chatbot configuration endpoint to retrieve MCP bearer tokens, CustomMCP configurations, and unstripped authentication headers from flowData."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-158256 [MCP]: Tidewave for Rails 0.2.0 before 0.9.2 contains an insecure default configuration that sets allow_remote_access to true, causing valid_client_ip? to skip loopback checks on REMOTE_ADDR. Unauthenticated network attackers can reach a Rails development server bound to a non-loopback interface and call Tidewave MCP tools like project_eval to execute arbitrary Ruby code."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-158275 [MCP]: Snipe-IT 8.8.4 before 8.8.7 contains an observable discrepancy vulnerability in the MCP list_licenses tool that searches masked license serials without checking viewKeys permission. Authenticated users with license index access can search candidate product key values and infer masked license keys from which licenses are returned."
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-156831 [Claude Code]: A vulnerability was identified in MervinPraison PraisonAI up to 4.8.4. Affected by this issue is the function _execute_sdk of the file src/praisonai/praisonai/integrations/claude_code.py of the component Claude Code Integration SDK Execution Path. Such manipulation of the argument disallowed_tools leads to incorrect authorization. Local access is required to approach this attack. The exploit is publicly available and might be used. Upgrading to version 4.8.5 can resolve this issue. The name of the patch is 91571921841bca7e6b8fbf948c4c7f8710d90a87. Upgrading the…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-146369 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: net: keep txq->trans_start on repeated netif_tx_stop_queue() Since commit 95ecba62e2fd (\"net: fix races in netdev_tx_sent_queue()/dev_watchdog()\"), netif_tx_stop_queue() writes txq->trans_start on every call, also when the queue is already stopped. Several drivers stop the queue from their periodic Tx hang check and leave the recovery to dev_watchdog(). e1000, e1000e, igb and igc call netif_stop_queue() or netif_stop_subqueue() each time the hang check, requested every 2 seconds by the driver wa…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157357 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: vsock/bpf: do not count psock->ingress_skb as data to read A blocking recv() on a vsock socket in a sockmap can keep sleeping after its data has become readable, until its timeout or a signal. vsock_sk_has_data() counts skbs in psock->ingress_skb, which recvmsg cannot read. With skbs only there, vsock_bpf_recvmsg() falls back to __vsock_recvmsg(), which waits for transport data and never looks at ingress_msg, where a verdict program puts the data. This happens when the socket is the target of an…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157395 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: drm/amdgpu: initialize r in amdgpu_ttm_clear_buffer() In amdgpu_ttm_clear_buffer(), 'r' is declared uninitialized. When consider_clear_status is true (such as AMDGPU_GEM_CREATE_VRAM_CLEARED allocations) and all backing buddy blocks already have DRM_BUDDY_CLEARED set, every iteration of the cursor loop hits 'continue' without assigning 'r', returning uninitialized stack memory to amdgpu_bo_create(). Set 'r = 0' after the cursor loop directly before the 'error:' label. Found via an x86_64 LLVM=1 (Clang…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "CVE-2026-157551 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: sctp: validate SACK pull length against chunk length, not skb length sctp_sm_pull_sack() derives its pull length from the num_gap_ack_blocks and num_dup_tsns fields in the SACK body, but validates it against chunk->skb->len (the remaining packet data) rather than the SACK chunk's declared length. A malformed SACK with an inflated num_dup_tsns can pass this check when subsequent chunks pad the skb, advancing skb->data past the SACK boundary into later chunks. This misaligns the skb cursor for subseque…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-102651",
+        "CVE-2026-146369",
+        "CVE-2026-151211",
+        "CVE-2026-151212",
+        "CVE-2026-151213",
+        "CVE-2026-156831",
+        "CVE-2026-157062",
+        "CVE-2026-157275",
+        "CVE-2026-157276",
+        "CVE-2026-157277",
+        "CVE-2026-157278",
+        "CVE-2026-157279",
+        "CVE-2026-157280",
+        "CVE-2026-157281",
+        "CVE-2026-157282",
+        "CVE-2026-157283",
+        "CVE-2026-157284",
+        "CVE-2026-157285",
+        "CVE-2026-157286",
+        "CVE-2026-157287",
+        "CVE-2026-157288",
+        "CVE-2026-157289",
+        "CVE-2026-157290",
+        "CVE-2026-157291",
+        "CVE-2026-157292",
+        "CVE-2026-157293",
+        "CVE-2026-157357",
+        "CVE-2026-157395",
+        "CVE-2026-157551",
+        "CVE-2026-157609",
+        "CVE-2026-158234",
+        "CVE-2026-158256",
+        "CVE-2026-158275"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.6.7",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "v2.6.7",
+          "text": "### Highlights - **Persistent mode on more models**: The `Persistent` variant is now available on Responses API models that support it, keeping the agent working through a task to a verified result. ([#74258](https://github.com/anomalyco/opencode/pull/74258)) - **Export sessions as Markdown**: Export full transcripts as Markdown or JSON from the `Export` menu or command palette on Desktop and OpenCode Web. ([#74448](https://github.com/anomalyco/opencode/pull/74448)) - **Inline HTML previews**: Preview local HTML files right inside `Files` instead of leaving the panel, with live CSS, JS, asset…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "1.7.76",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "1.7.76",
+          "text": "1.7.76IDE ## Fewer Approve for Me Prompts and a Compaction Threshold This release brings fewer approval prompts in Approve for me and a setting that chooses when Kiro compacts a conversation. It also keeps your own MCP servers stopped in untrusted workspaces, adds more control over Hooks, workflows, and Skills, and fixes issues with the sandbox, MCP servers, and custom agents. ## Get fewer approval prompts with Approve for me Approve for me now hands fewer routine actions back to you for approval, including when Kiro checks several actions at once. When Kiro blocks an action and would also bl…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.2",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "## Sessions & Workspace ### Redesigned sidebar session rows and Bot avatars on Home Sidebar session rows have a cleaner layout with status, working, and stopped indicators in the leading slot, pull request and status badges at the right edge, and a trailing chevron to expand or collapse child sessions. Bot sessions on Home now display the Bot’s avatar in the leading slot with live working animation and attention badges. ### Preview 3D model attachments inline in chat 3D model files attached in a session now render inline in the chat transcript and in the attachment tab instead of showing only…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.18",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "v2026.12.18",
+          "text": "## 2026.12.18 ### OpenClaw v2026.12.18 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.18). OpenClaw 2026.12.18 brings support for Claude Opus 5.6 and Sonnet 5.6, introduces suggestions to improve your recurring automations, makes it easier to switch to Knowledge without losing your existing memories, and lets you ask about files while OpenClaw keeps working. #### Highlights ##### Use Claude Opus 5.6 and Sonnet 5.6 in OpenClaw After the update, OpenClaw’s built-in Opus and Sonnet shortcuts select 5.6. OpenClaw keeps any specific vers…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "1.3.6",
+          "text": "Changes since 1.3.5 * release(checkpoint): 4.4.2, langgraph 1.3.6 (#10290) * feat(langgraph): let TranscriptChannel give each entry its search text (#10282) * fix(langgraph): keep a thread's messages when its channel changes to or from TranscriptChannel (#10221)"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.54",
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.22",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.0",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "n8n@3.8.0",
+          "text": "# [3.8.0](https://github.com/n8n-io/n8n/compare/n8n@3.7.0...n8n@3.8.0) (2026-12-22) ### Bug Fixes * **AI Agent Node:** Keep upstream chat model timeouts out of Sentry ([#48201](https://github.com/n8n-io/n8n/issues/48201)) ([f03cf7c](https://github.com/n8n-io/n8n/commit/f03cf7c01d2fb15fef4ce1920384f93ff5a06fc3)) * **ai-builder:** Apply Assistant context cues for tools that call_tool runs ([#47217](https://github.com/n8n-io/n8n/issues/47217)) ([457296d](https://github.com/n8n-io/n8n/commit/457296d71868f3aa00c09beea71d32d3ef9e758e)) * **ai-builder:** Ask for setup values in a form the user knows…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.31.0",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "v0.31.0",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - qwen serve --managed now supports optional MySQL 8+ databases via --managed-db-url and related flags or environment variables, with embedded H2 still the default. ([#21277](https://github.com/QwenLM/qwen-code/pull/21277)) - qwen channel managed now loads enabled extension channel plugins and falls back to their managed adapter factory, adding Aone and Microsoft Teams support. ([#21597](https://github.com/QwenLM/qwen-code/pull/21597)) - Managed Agent broker coordination now runs blocking work on virtual threads, and local runtime readers are virtu…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.10.2",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.5",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "v2.191.5",
+          "text": "# 🚀 CodeBuddy Code v2.191.5 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.5 Agent SDK JSv0.3.317 Agent SDK Pythonv0.3.316 ## 🔧 改进优化 stream-json 隐藏提示词与能力宣告：stream-json 入口支持 isMeta 隐藏提示词，自动在实时确认与历史回放中隐藏，同时拒绝携带斜杠命令，并在初始化响应中返回能力标记供宿主做版本门控 终端回合结束通知与 OSC 状态同步：支持更多终端（Rex、WezTerm、SSH）的回合结束通知渠道，主会话回合完成或失败时可立即发送终端通知，并接入 OSC 7501 程序状态协议与标签标题状态提示；修复系统通知渠道不可用时的误导性成功提示 Windows 文件虚拟化性能：开启文件虚拟化后，文件工具优先经 sandbox-center 原生 IPC 执行，降低文件读写延迟并解除同会话并发串行瓶颈 Windows 批量删除审批：批量删除改由原生沙盒与 Center 统一计数和审批，减少重复路径查询，仅在删除事实完整且进程树结束后支持批准重跑 ## 🐛 问题修复 参考图编辑比例：修复参考图编辑未指定比例时可能生成方图的问题 本地表格重新打开：修复本地表格被释放后无法继续读取的问题，同一工作簿的并发读取共用一次重新打开操作 企…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.3",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "1.2.3",
+          "text": "CLI 1.2.3 ### 更安全的确认交互与更顺畅的输入体验 终端权限确认框显示询问原因，并在有来源信息时展示配置作用域和路径 Ctrl+A/E 改为跳到当前逻辑行首尾 终端高风险删除确认默认选中 No，禁用数字快捷键；放行需用方向键选择后回车确认 /export 覆盖已有文件前会请求确认 修复输入框中光标移动或删除操作可能破坏粘贴文本、图片占位符的问题 批准计划时可直接选择执行权限模式 修复 WebFetch 工具未识别代理配置的问题 双击 Esc 清空的普通输入草稿，现可通过 ↑ 或 Ctrl+R 从历史找回 @ 补全菜单不再默认选中候选，未手动选择时按回车直接提交输入，避免误插路径 斜杠菜单优先展示最多 5 个常用提示类命令 修复项目级 MCP 服务在未登录或企业策略尚未就绪时提前启动或连接的问题 @ 文件补全中，非测试文件优先 在 ! shell 模式下新增灰色历史命令建议 修复 TUI 终端显示的 curl 代码块中的 URL 和后续内容显示缺失的问题 修复交互式 CLI 在反复热更新配置时内存持续增长的问题 修复 Grep 搜索 CRLF 文件时 . 误匹配空行、行尾锚点匹配遗漏的问题 推送代码或准备推送时，不再额外询问是否进行安全扫描"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.58.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.2",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "v7.11.2",
+          "text": "## VS Code ### 7.11.2 #### Minor Changes - [#17266](https://github.com/Kilo-Org/kilocode/pull/17266) [`363e4e1`](https://github.com/Kilo-Org/kilocode/commit/363e4e1e7eebad6a7b2834f735e5c0b8709956f6) Thanks [@fpliger](https://github.com/fpliger)! - Stop Kilo v1 once Kilo v2 has taken over the machine, with a \"You've moved to v2, please update\" message and a link to the steps for going back to v1. #### Patch Changes - [#17501](https://github.com/Kilo-Org/kilocode/pull/17501) [`9029eb9`](https://github.com/Kilo-Org/kilocode/commit/9029eb9cd1f4d0a3ab514cd63ae20073661823ac) - Stop logging expected…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "0.4.0",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.320",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v1.4.320",
+          "text": "## Customizable sidebar sections, draggable terminal panes Choose which sections your left sidebar shows, and drag terminal panes between tabs without losing your session. > 💡 **Not seeing Claude Opus 5.6?** Run `claude update` in a terminal. > > 🪟 **Windows ARM64** stays on version 1.4.317 in this release. ### New in this release - 🗂️ **Customizable sidebar sections:** Show or hide **Projects**, **Bots**, and **Threads** (**Experimental**, off by default) in **Settings → Appearance**, keeping at least one visible. Drag **Threads** or a long **Bots** list to fill almost the whole sidebar. - 🪟…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": "v1.4.319",
+          "text": "## Agent auto updates, experimental threads > 💡 **Not seeing Claude Opus 5.6?** Run `claude update` in a terminal to get the latest model. Orca now keeps Claude Code up to date for you where it can, and reminds you when other agents have updates, so you get new models sooner. Threads, still experimental, give you quick agent conversations right from the left sidebar, with no project or bot to set up. 🔑 **DeepSeek Harness (DSH) permission fix:** saved DSH chats set to **Full access** open and keep working, including chats switched between Ask and Full access. Plus: bot picture previews, keyboa…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.22.4",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v0.22.4",
+          "text": "## 0.22.4 - 2026-12-22 ### Added - Added an opt-in **Hide notification previews** toggle under **Settings → Notifications** on push-capable iOS and non-F-Droid Android builds so notification payloads sent through Expo, APNs, and FCM omit message text, commands, paths, and plugin details ([#13799](https://github.com/getpaseo/paseo/pull/13799)) ### Changed - Changed the Docker base image from Debian 12 (`node:22-bookworm-slim`) to Debian 13 (`node:22-trixie-slim`), so child images installing packages with `apt-get` receive Debian 13 packages such as Git 2.47.3 ([#14272](https://github.com/getpa…"
+        },
+        {
+          "date": "2026-12-22",
+          "version": "v0.22.3",
+          "text": "## 0.22.3 - 2026-12-22 ### Added - Added Claude Opus 5.6 (default, with fast mode) and Claude Sonnet 5.6 to the built-in Claude catalog on Claude Code 2.1.354 or later, marking Opus 5.5 and Sonnet 5.5 as previous releases ([#14389](https://github.com/getpaseo/paseo/pull/14389)) ### Changed - Updated `@anthropic-ai/claude-agent-sdk` from `0.3.326` to `0.3.354` ### Fixed - Fixed custom Claude models with unrecognized minor versions (such as `claude-opus-5-6`) reverting to the matching major model label in the composer selector after a turn ([#14380](https://github.com/getpaseo/paseo/pull/14380)…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.23",
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": "desktop-v2.0.23",
+          "text": "## What's Changed * chore(sandbox): install cloudflared in the environment setup hook by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11450 * chore(deps): bump posthog-js to 1.467.1 for replay trigger groups by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11443 * fix(auth): show \"Paradev CLI\" in the CLI sign-in flow by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11455 * chore(trpc,host-service): delete 26 procedures that no live client calls by @saddlepaddle in https://github.com/ParadevAI/Paradev/pull/11439 * feat(auth): prepare the CLI for a parade…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.17.1",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [
+        {
+          "date": "2026-12-22",
+          "version": null,
+          "text": "New feature ## Lindy now works in Microsoft Teams @mention Lindy in Teams channels, group chats and DMs, and hand it work the same way you would in Slack. ## Hand Lindy work in Teams @mention Lindy in a Teams channel or group chat, or message it directly, and hand it work the same way you would in Slack. It works across your connected tools and replies in the thread. ## Approvals and routines Approve Lindy’s drafts right in the chat, and have routines like your daily brief arrive as a Teams message. ## Set it up An admin of both Microsoft 365 and your Lindy workspace adds Lindy to Teams once.…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.10.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.0",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.3.2",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 76,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-22",
+    "items": [
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156571",
+        "text_en": "CVE-2026-156571, in NVD on 21 December 2026, covers MCP session hijacking through the Mcp-Session-Id header in TeamCP before commit aeb3df9.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156321",
+        "text_en": "CVE-2026-156321, in NVD on 21 December 2026, covers A2A agent routes in IBM mcp-context-forge before 1.1.3 ignoring API token team scope.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-156489",
+        "text_en": "CVE-2026-156489, in NVD on 21 December 2026, covers MCP tool names controlling the span message template in the Logfire Python SDK's instrument_mcp().",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      }
+    ]
+  }
+}
