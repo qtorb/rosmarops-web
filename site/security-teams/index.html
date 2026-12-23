@@ -65,7 +65,7 @@ footer nav{gap:20px;font-size:15px}
 
 <main><div class="wrap">
 <article class="doc"><h1>RosmarOps for security teams</h1>
-<p>RosmarOps is a read-only program that checks what AI agents can do on a computer. To do that it opens credential files and starts PowerShell, which is exactly what a credential stealer does. So this page sets out exactly what it does, so you can check it before you allow it.</p>
+<p>RosmarOps checks what AI agents can do on a computer. It reads their settings. It changes one only when the person asks, after showing them the change. To do that it opens credential files and starts PowerShell, which is exactly what a credential stealer does. So this page sets out exactly what it does, so you can check it before you allow it.</p>
 <h2 id="ficheros">1. Which files it opens and why</h2>
 <ul><li><strong>The configuration of AI agents:</strong> Claude Code, Cursor, Cline, GitHub Copilot, Codex, Grok Build, Antigravity CLI, Gemini CLI and Hermes Agent. Their permissions, MCP servers, hooks, skills and instructions (<code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>GEMINI.md</code> and similar). The full list, file by file, is in the README: <a href="https://github.com/qtorb/rosmarops#what-it-reads" rel="noopener">https://github.com/qtorb/rosmarops#what-it-reads</a></li><li><strong>Credential files</strong>, to know which keys each agent can read:<ul><li>the <code>.env</code> files in repositories;</li><li>those of npm, AWS, GitHub CLI, git, Railway and Supabase;</li><li>the agents' own session files.</li></ul></li><li><strong>Repositories:</strong> the files tracked by git and their history, to find saved keys, plus their hooks and workflows.</li><li><strong>On Windows:</strong> scheduled tasks, Microsoft Defender exclusions and some registry policy keys that configure agents. It only reads them.</li></ul>
 <p>It never shows a whole key: the report shows the first 4 and the last 4 characters. It doesn't open files larger than 2 MB. It skips <code>node_modules</code>, <code>.git</code> and the other dependency and build folders.</p>
@@ -73,10 +73,11 @@ footer nav{gap:20px;font-size:15px}
 <p>On Windows:</p>
 <ul><li><code>powershell.exe -NonInteractive -NoProfile</code>, with no window, for read-only queries (<code>Get-ScheduledTask</code>, <code>Get-MpPreference</code>, <code>Get-ItemProperty</code>). It also uses it to show its own windows and alerts: connecting the space, sending a problem, choosing the projects folder and the notification when it finishes.</li><li><code>code --list-extensions</code>, to know which AI extensions VS Code has.</li><li><code>git</code>, only with local read commands (<code>rev-parse</code>, <code>ls-files</code>, <code>rev-list</code>, <code>config</code>) and with hooks turned off.</li><li><code>explorer.exe</code>, to open the report in the browser.</li></ul>
 <p>On macOS and Linux it starts <code>git</code> the same way, and the system command to open the report and show the notification (<code>open</code>, <code>xdg-open</code>, <code>notify-send</code>).</p>
-<p>It installs no services, drivers or scheduled tasks. It doesn't change the registry or any program's configuration.</p>
+<p>It installs no services, drivers or scheduled tasks. It doesn't change the Windows registry. It changes an agent's settings only when the person presses «Fix it», one setting at a time, in one of two files: Claude Code's user settings (<code>~/.claude/settings.json</code>) or Grok Build's sandbox file (<code>~/.cursor/sandbox.json</code>).</p>
 <h2 id="escritura">3. What it writes and where</h2>
 <p>Only inside <code>%USERPROFILE%\.rosmarops</code> (on macOS and Linux, <code>~/.rosmarops</code>):</p>
 <ul><li>its state, <code>state.json</code>;</li><li>the reports, in HTML and JSON;</li><li>in the <code>data</code> folder, the send log (<code>rosmarops-sends.log</code>) and the local list of problems it runs into.</li></ul>
+<p>And, only when the person presses «Fix it», one setting in one of the two agent files named above; each fix is recorded in <code>.rosmarops\guard\log.jsonl</code> and can be undone.</p>
 <p>Nothing else.</p>
 <h2 id="red">4. When it connects and where to</h2>
 <p><strong>By default, never.</strong> It connects only in three cases, always over HTTPS and only to <code>app.rosmarops.com</code>, port 443:</p>
