@@ -1,18 +1,44 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "items": [
+  {
+   "id": "npm:12306-mcp",
+   "name": "12306-mcp",
+   "url": "https://registry.npmjs.org/12306-mcp",
+   "downloads": {
+    "package": "12306-mcp",
+    "weekly": 4393,
+    "url": "https://api.npmjs.org/downloads/point/last-week/12306-mcp",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   },
+   "queued_on": "2026-12-23"
+  },
   {
    "id": "npm:@agentic-kit/pi-host",
    "name": "@agentic-kit/pi-host",
    "url": "https://registry.npmjs.org/@agentic-kit%2Fpi-host",
    "downloads": {
     "package": "@agentic-kit/pi-host",
-    "weekly": 4223,
+    "weekly": 4234,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi-host",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
    },
-   "queued_on": "2026-12-22"
+   "queued_on": "2026-12-23"
+  },
+  {
+   "id": "npm:@averyyy/pi-coding-agent",
+   "name": "@averyyy/pi-coding-agent",
+   "url": "https://registry.npmjs.org/@averyyy%2Fpi-coding-agent",
+   "downloads": {
+    "package": "@averyyy/pi-coding-agent",
+    "weekly": 3763,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@averyyy/pi-coding-agent",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   },
+   "queued_on": "2026-12-23"
   },
   {
    "id": "npm:@apso/cli",
@@ -26,6 +52,19 @@
     "period": "2026-12-13..2026-12-19"
    },
    "queued_on": "2026-12-20"
+  },
+  {
+   "id": "mcp:ai.getmarrow/marrow",
+   "name": "Marrow AI: Control Layer for AI Agents",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.getmarrow%2Fmarrow/versions/latest",
+   "downloads": {
+    "package": "@getmarrow/mcp",
+    "weekly": 2804,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@getmarrow/mcp",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   },
+   "queued_on": "2026-12-23"
   },
   {
    "id": "mcp:ai.bowmark/bowmark",
@@ -91,45 +130,6 @@
     "period": "2026-12-14..2026-12-20"
    },
    "queued_on": "2026-12-21"
-  },
-  {
-   "id": "npm:@apex-inc/mcp-server",
-   "name": "@apex-inc/mcp-server",
-   "url": "https://registry.npmjs.org/@apex-inc%2Fmcp-server",
-   "downloads": {
-    "package": "@apex-inc/mcp-server",
-    "weekly": 2135,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@apex-inc/mcp-server",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
-   },
-   "queued_on": "2026-12-22"
-  },
-  {
-   "id": "npm:@agentic-kit/run-log-client",
-   "name": "@agentic-kit/run-log-client",
-   "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log-client",
-   "downloads": {
-    "package": "@agentic-kit/run-log-client",
-    "weekly": 1881,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/run-log-client",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
-   },
-   "queued_on": "2026-12-19"
-  },
-  {
-   "id": "npm:@antoneeo/agentic-sdlc-skill",
-   "name": "@antoneeo/agentic-sdlc-skill",
-   "url": "https://registry.npmjs.org/@antoneeo%2Fagentic-sdlc-skill",
-   "downloads": {
-    "package": "@antoneeo/agentic-sdlc-skill",
-    "weekly": 1227,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@antoneeo/agentic-sdlc-skill",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
-   },
-   "queued_on": "2026-12-22"
   }
  ],
  "relevant_blocked": [
@@ -164,6 +164,21 @@
    }
   },
   {
+   "id": "npm:@bitkyc08/opencodex",
+   "name": "@bitkyc08/opencodex",
+   "url": "https://registry.npmjs.org/@bitkyc08%2Fopencodex",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-23",
+   "downloads": {
+    "package": "@bitkyc08/opencodex",
+    "weekly": 21723,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@bitkyc08/opencodex",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po-artifact",
    "name": "@agimon-ai/po-artifact",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-artifact",
@@ -184,13 +199,13 @@
    "url": "https://registry.npmjs.org/@aiiware%2Faii",
    "condition": "d",
    "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-21",
+   "queued_on": "2026-12-23",
    "downloads": {
     "package": "@aiiware/aii",
-    "weekly": 9961,
+    "weekly": 10375,
     "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
-    "read_on": "2026-12-21",
-    "period": "2026-12-14..2026-12-20"
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
    }
   },
   {
@@ -254,6 +269,21 @@
    }
   },
   {
+   "id": "npm:@askalf/dario",
+   "name": "@askalf/dario",
+   "url": "https://registry.npmjs.org/@askalf%2Fdario",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-23",
+   "downloads": {
+    "package": "@askalf/dario",
+    "weekly": 7941,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@askalf/dario",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po",
    "name": "@agimon-ai/po",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo",
@@ -266,6 +296,36 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po",
     "read_on": "2026-12-19",
     "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "npm:@bakers-build/addon-codex",
+   "name": "@bakers-build/addon-codex",
+   "url": "https://registry.npmjs.org/@bakers-build%2Faddon-codex",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-23",
+   "downloads": {
+    "package": "@bakers-build/addon-codex",
+    "weekly": 7655,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@bakers-build/addon-codex",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   }
+  },
+  {
+   "id": "npm:@burdenoff/mcp-libs",
+   "name": "@burdenoff/mcp-libs",
+   "url": "https://registry.npmjs.org/@burdenoff%2Fmcp-libs",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-23",
+   "downloads": {
+    "package": "@burdenoff/mcp-libs",
+    "weekly": 7613,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@burdenoff/mcp-libs",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
    }
   },
   {
@@ -284,6 +344,21 @@
    }
   },
   {
+   "id": "npm:@boxes-dev/cli",
+   "name": "@boxes-dev/cli",
+   "url": "https://registry.npmjs.org/@boxes-dev%2Fcli",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-23",
+   "downloads": {
+    "package": "@boxes-dev/cli",
+    "weekly": 7086,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@boxes-dev/cli",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po-auth-server",
    "name": "@agimon-ai/po-auth-server",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-auth-server",
@@ -296,6 +371,21 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
     "read_on": "2026-12-19",
     "period": "2026-12-11..2026-12-17"
+   }
+  },
+  {
+   "id": "mcp:ai.dos/law",
+   "name": "DOS Legal Core (Vietnamese Law MCP)",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-23",
+   "downloads": {
+    "package": "@dos.ai/law",
+    "weekly": 7022,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
    }
   },
   {
@@ -334,13 +424,13 @@
    "url": "https://registry.npmjs.org/@agentic-kit%2Fpi",
    "condition": "d",
    "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-22",
+   "queued_on": "2026-12-23",
    "downloads": {
     "package": "@agentic-kit/pi",
-    "weekly": 5548,
+    "weekly": 5556,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
+    "read_on": "2026-12-23",
+    "period": "2026-12-15..2026-12-21"
    }
   },
   {
