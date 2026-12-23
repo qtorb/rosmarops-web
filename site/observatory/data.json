@@ -2474,6 +2474,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-codex-0-180-0-auto-review",
+          "version": "rust-v0.180.0",
+          "date": "2026-12-23",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before rust-v0.180.0, the Codex release notes did not say that eligible workspace-write sessions use automatic approval review by default.",
+            "es": "Antes de rust-v0.180.0, las notas de versión de Codex no decían que las sesiones workspace-write elegibles usan por defecto la revisión automática de aprobaciones.",
+            "ca": "Abans de rust-v0.180.0, les notes de versió de Codex no deien que les sessions workspace-write elegibles fan servir per defecte la revisió automàtica d'aprovacions."
+          },
+          "after": {
+            "en": "From rust-v0.180.0, eligible workspace-write sessions use automatic approval review by default, keeping explicit reviewer choices and managed policies, according to the release notes.",
+            "es": "Desde rust-v0.180.0, las sesiones workspace-write elegibles usan por defecto la revisión automática de aprobaciones, respetando la elección explícita de revisor y las políticas gestionadas, según las notas de versión.",
+            "ca": "Des de rust-v0.180.0, les sessions workspace-write elegibles fan servir per defecte la revisió automàtica d'aprovacions, respectant l'elecció explícita de revisor i les polítiques gestionades, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0",
+            "official": true,
+            "accessed_at": "2026-12-23"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-23",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": [],
@@ -5906,6 +5933,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-antigravity-2-43-0-workspace-trust",
+          "version": "v2.43.0",
+          "date": "2026-12-22",
+          "category": "permissions",
+          "before": {
+            "en": "Before Antigravity v2.43.0, the changelog did not list workspace trust.",
+            "es": "Antes de Antigravity v2.43.0, el registro de cambios no recogía la confianza en el espacio de trabajo.",
+            "ca": "Abans d'Antigravity v2.43.0, el registre de canvis no recollia la confiança en l'espai de treball."
+          },
+          "after": {
+            "en": "From Antigravity v2.43.0, workspace trust starts rolling out, according to the changelog.",
+            "es": "Desde Antigravity v2.43.0, empieza a llegar la confianza en el espacio de trabajo, según el registro de cambios.",
+            "ca": "Des d'Antigravity v2.43.0, comença a arribar la confiança en l'espai de treball, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://antigravity.google/docs/changelog",
+            "official": true,
+            "accessed_at": "2026-12-23"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-23",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -6139,6 +6193,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-16",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-codebuddy-2-191-5-batch-delete",
+          "version": "v2.191.5",
+          "date": "2026-12-22",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before CodeBuddy Code v2.191.5, the release notes did not say that the native sandbox and Center count and approve batch deletions on Windows.",
+            "es": "Antes de CodeBuddy Code v2.191.5, las notas de versión no decían que el sandbox nativo y Center cuentan y aprueban los borrados por lotes en Windows.",
+            "ca": "Abans de CodeBuddy Code v2.191.5, les notes de versió no deien que el sandbox natiu i Center compten i aproven els esborraments per lots a Windows."
+          },
+          "after": {
+            "en": "From CodeBuddy Code v2.191.5, the native sandbox and Center count and approve batch deletions on Windows, with re-runs approved only once the deletion facts are complete, according to the release notes.",
+            "es": "Desde CodeBuddy Code v2.191.5, el sandbox nativo y Center cuentan y aprueban los borrados por lotes en Windows, y solo se aprueba repetirlos cuando los datos del borrado están completos, según las notas de versión.",
+            "ca": "Des de CodeBuddy Code v2.191.5, el sandbox natiu i Center compten i aproven els esborraments per lots a Windows, i només s'aprova repetir-los quan les dades de l'esborrament són completes, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.5",
+            "official": true,
+            "accessed_at": "2026-12-23"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-23",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -7481,6 +7562,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-kiro-1-7-76-untrusted-mcp",
+          "version": "1.7.76",
+          "date": "2026-12-22",
+          "category": "mcp",
+          "before": {
+            "en": "Before Kiro 1.7.76, the changelog did not say that the user's own MCP servers stay stopped in untrusted workspaces.",
+            "es": "Antes de Kiro 1.7.76, el registro de cambios no decía que los servidores MCP propios del usuario se quedan detenidos en espacios de trabajo no confiables.",
+            "ca": "Abans de Kiro 1.7.76, el registre de canvis no deia que els servidors MCP propis de l'usuari es queden aturats en espais de treball no fiables."
+          },
+          "after": {
+            "en": "From Kiro 1.7.76, the user's own MCP servers stay stopped in untrusted workspaces, according to the changelog.",
+            "es": "Desde Kiro 1.7.76, los servidores MCP propios del usuario se quedan detenidos en espacios de trabajo no confiables, según el registro de cambios.",
+            "ca": "Des de Kiro 1.7.76, els servidors MCP propis de l'usuari es queden aturats en espais de treball no fiables, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://kiro.dev/changelog/",
+            "official": true,
+            "accessed_at": "2026-12-23"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-23",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -8818,6 +8926,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paseo-0-22-4-notification-previews",
+          "version": "v0.22.4",
+          "date": "2026-12-22",
+          "category": "data_destination",
+          "before": {
+            "en": "Before Paseo v0.22.4, the release notes did not list a setting to leave message text, commands, paths and plugin details out of push notification payloads.",
+            "es": "Antes de Paseo v0.22.4, las notas de versión no recogían un ajuste para dejar el texto de los mensajes, los comandos, las rutas y los detalles de plugins fuera de las notificaciones push.",
+            "ca": "Abans de Paseo v0.22.4, les notes de versió no recollien un ajust per deixar el text dels missatges, les ordres, les rutes i els detalls de plugins fora de les notificacions push."
+          },
+          "after": {
+            "en": "From Paseo v0.22.4, an opt-in Hide notification previews setting leaves message text, commands, paths and plugin details out of payloads sent through Expo, APNs and FCM, according to the release notes.",
+            "es": "Desde Paseo v0.22.4, un ajuste opcional Hide notification previews deja el texto de los mensajes, los comandos, las rutas y los detalles de plugins fuera de lo que se envía por Expo, APNs y FCM, según las notas de versión.",
+            "ca": "Des de Paseo v0.22.4, un ajust opcional Hide notification previews deixa el text dels missatges, les ordres, les rutes i els detalls de plugins fora del que s'envia per Expo, APNs i FCM, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.4",
+            "official": true,
+            "accessed_at": "2026-12-23"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-23",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -9112,6 +9247,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qoder-cn-1-2-3-mcp-early-start",
+          "version": "1.2.3",
+          "date": "2026-12-22",
+          "category": "mcp",
+          "before": {
+            "en": "Before Qoder CLI 1.2.3, project MCP services could start or connect before sign-in or before the enterprise policy was ready, according to the changelog.",
+            "es": "Antes de Qoder CLI 1.2.3, los servicios MCP del proyecto podían iniciarse o conectarse antes de iniciar sesión o de que la política de empresa estuviera lista, según el registro de cambios.",
+            "ca": "Abans de Qoder CLI 1.2.3, els serveis MCP del projecte podien iniciar-se o connectar-se abans d'iniciar sessió o que la política d'empresa estigués a punt, segons el registre de canvis."
+          },
+          "after": {
+            "en": "From Qoder CLI 1.2.3, project MCP services no longer start or connect before sign-in or before the enterprise policy is ready, according to the changelog.",
+            "es": "Desde Qoder CLI 1.2.3, los servicios MCP del proyecto ya no se inician ni se conectan antes de iniciar sesión o de que la política de empresa esté lista, según el registro de cambios.",
+            "ca": "Des de Qoder CLI 1.2.3, els serveis MCP del projecte ja no s'inicien ni es connecten abans d'iniciar sessió o que la política d'empresa estigui a punt, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://changelog.qoder.cn/",
+            "official": true,
+            "accessed_at": "2026-12-23"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-23",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

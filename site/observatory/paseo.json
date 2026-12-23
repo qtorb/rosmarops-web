@@ -154,6 +154,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-paseo-0-22-4-notification-previews",
+      "version": "v0.22.4",
+      "date": "2026-12-22",
+      "category": "data_destination",
+      "before": {
+        "en": "Before Paseo v0.22.4, the release notes did not list a setting to leave message text, commands, paths and plugin details out of push notification payloads.",
+        "es": "Antes de Paseo v0.22.4, las notas de versión no recogían un ajuste para dejar el texto de los mensajes, los comandos, las rutas y los detalles de plugins fuera de las notificaciones push.",
+        "ca": "Abans de Paseo v0.22.4, les notes de versió no recollien un ajust per deixar el text dels missatges, les ordres, les rutes i els detalls de plugins fora de les notificacions push."
+      },
+      "after": {
+        "en": "From Paseo v0.22.4, an opt-in Hide notification previews setting leaves message text, commands, paths and plugin details out of payloads sent through Expo, APNs and FCM, according to the release notes.",
+        "es": "Desde Paseo v0.22.4, un ajuste opcional Hide notification previews deja el texto de los mensajes, los comandos, las rutas y los detalles de plugins fuera de lo que se envía por Expo, APNs y FCM, según las notas de versión.",
+        "ca": "Des de Paseo v0.22.4, un ajust opcional Hide notification previews deixa el text dels missatges, les ordres, les rutes i els detalls de plugins fora del que s'envia per Expo, APNs i FCM, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.4",
+        "official": true,
+        "accessed_at": "2026-12-23"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-23",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

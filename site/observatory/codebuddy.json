@@ -130,6 +130,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-codebuddy-2-191-5-batch-delete",
+      "version": "v2.191.5",
+      "date": "2026-12-22",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before CodeBuddy Code v2.191.5, the release notes did not say that the native sandbox and Center count and approve batch deletions on Windows.",
+        "es": "Antes de CodeBuddy Code v2.191.5, las notas de versión no decían que el sandbox nativo y Center cuentan y aprueban los borrados por lotes en Windows.",
+        "ca": "Abans de CodeBuddy Code v2.191.5, les notes de versió no deien que el sandbox natiu i Center compten i aproven els esborraments per lots a Windows."
+      },
+      "after": {
+        "en": "From CodeBuddy Code v2.191.5, the native sandbox and Center count and approve batch deletions on Windows, with re-runs approved only once the deletion facts are complete, according to the release notes.",
+        "es": "Desde CodeBuddy Code v2.191.5, el sandbox nativo y Center cuentan y aprueban los borrados por lotes en Windows, y solo se aprueba repetirlos cuando los datos del borrado están completos, según las notas de versión.",
+        "ca": "Des de CodeBuddy Code v2.191.5, el sandbox natiu i Center compten i aproven els esborraments per lots a Windows, i només s'aprova repetir-los quan les dades de l'esborrament són completes, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.5",
+        "official": true,
+        "accessed_at": "2026-12-23"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-23",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

@@ -291,6 +291,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-2-3-mcp-early-start",
+      "version": "1.2.3",
+      "date": "2026-12-22",
+      "category": "mcp",
+      "before": {
+        "en": "Before Qoder CLI 1.2.3, project MCP services could start or connect before sign-in or before the enterprise policy was ready, according to the changelog.",
+        "es": "Antes de Qoder CLI 1.2.3, los servicios MCP del proyecto podían iniciarse o conectarse antes de iniciar sesión o de que la política de empresa estuviera lista, según el registro de cambios.",
+        "ca": "Abans de Qoder CLI 1.2.3, els serveis MCP del projecte podien iniciar-se o connectar-se abans d'iniciar sessió o que la política d'empresa estigués a punt, segons el registre de canvis."
+      },
+      "after": {
+        "en": "From Qoder CLI 1.2.3, project MCP services no longer start or connect before sign-in or before the enterprise policy is ready, according to the changelog.",
+        "es": "Desde Qoder CLI 1.2.3, los servicios MCP del proyecto ya no se inician ni se conectan antes de iniciar sesión o de que la política de empresa esté lista, según el registro de cambios.",
+        "ca": "Des de Qoder CLI 1.2.3, els serveis MCP del projecte ja no s'inicien ni es connecten abans d'iniciar sessió o que la política d'empresa estigui a punt, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/",
+        "official": true,
+        "accessed_at": "2026-12-23"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-23",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
