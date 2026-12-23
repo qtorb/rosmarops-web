@@ -174,7 +174,7 @@ Source: https://rosmarops.com/faq/
 ### Does RosmarOps send my data anywhere?
 Only with your permission, and never your keys. It can send three things, always to app.rosmarops.com: your encrypted results, if you connect your space; the problem list, if something fails and you press «Send»; and usage statistics, if you say yes when it asks. It never sends your keys, files, paths or settings. What exactly it sends is in the program's privacy policy. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
 ### Does it change anything on my machine?
-No. It only writes its own reports to its own folder. RosmarOps suggests; you make the change.
+Only what you approve. It reads your settings and tells you what to change. If you ask, it makes the change for you: it shows you what it is first, and you can undo it. Besides that, it only writes its own reports and records to its own folder.
 ### Which agents does it evaluate?
 It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
 ### Can I use it on a work computer?
@@ -194,11 +194,11 @@ With a public, versioned formula. The whole method is on the methodology page.
 ### Can I download it?
 Yes. On Windows, from the Microsoft Store: it installs in one click and without the blue window. If you want the newest version right away, it's on GitHub, but Windows will warn you because the program isn't signed yet. On Linux, and on Mac in preview, from their download page. Before opening it, you can check it's authentic.
 ### Is it an antivirus?
-No. RosmarOps doesn't block anything or watch your agents while they work. It gives you clarity: what each one can do with the configuration you have today and what to change first. You make the change.
+No. RosmarOps doesn't block anything or watch your agents while they work. It gives you clarity: what each one can do with the configuration you have today and what to change first.
 ### Do I need to know how to code?
 Not to read your score and the first change. Most changes come with instructions to paste into your agent, which shows you the change before making it. Keys are changed by hand, on purpose.
 ### Can my antivirus warn me?
-It can. RosmarOps reads files where keys are usually kept, and that's what antivirus software watches. It only reads and doesn't connect to anything without your permission. We explain each alert here.
+It can. RosmarOps reads files where keys are usually kept, and that's what antivirus software watches. It reads them and doesn't connect to anything without your permission. We explain each alert here.
 ### What is an AI agent orchestrator?
 An AI agent orchestrator is a program that launches several AI agents at once, such as Claude Code or Codex, and hands each one part of the work. More: What is an AI agent orchestrator?
 ### What can Claude Code subagents do without asking you?
@@ -1141,7 +1141,7 @@ It reads the MCP configuration of Claude Code, Cursor, Cline, Codex, Grok Build,
 - What can Claude Code subagents do without asking you?
 - Can one AI agent change another agent's configuration?
 - Download RosmarOps
-RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+RosmarOps is free and open source. It changes something only when you ask, and nothing leaves your computer unless you approve it.
 
 ## What can Claude Code subagents do without asking you?
 Source: https://rosmarops.com/claude-code-subagents/
@@ -1172,7 +1172,7 @@ Three of these four findings count in your score. A subagent that can use every 
 - What is an MCP server, and why does it give an AI agent power?
 - What your AI agent's sandbox is and how to turn it on
 - Download RosmarOps
-RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+RosmarOps is free and open source. It changes something only when you ask, and nothing leaves your computer unless you approve it.
 
 ## What is an AI agent orchestrator?
 Source: https://rosmarops.com/agent-orchestrators/
@@ -1208,7 +1208,7 @@ No. A worktree keeps each agent's files apart, but each agent still sees your ho
 - What your AI agent's sandbox is and how to turn it on
 - When one agent puts other agents to work
 - Download RosmarOps
-RosmarOps is free and open source. It only reads, and nothing leaves your computer unless you approve it.
+RosmarOps is free and open source. It changes something only when you ask, and nothing leaves your computer unless you approve it.
 
 ## Understand what an AI agent can do on your computer
 Source: https://rosmarops.com/academy/
@@ -1301,7 +1301,7 @@ It reads the settings each agent keeps in files on your computer and writes you 
 - The Windows Credential Manager.
 - And what it couldn't read, it doesn't count as clean: it tells you it couldn't read it.
 #### What it doesn't do
-- It doesn't change your files or your agents. It tells you what to change and you decide.
+- It doesn't change your files or your agents on its own. It tells you what to change; if you ask, it makes the change for you, after showing it to you.
 - What it reads from your computer doesn't leave without your permission, and your keys never do.
 Step 3 of 6 · Try it
 ### Who decides?
@@ -1368,7 +1368,7 @@ If it says “No score:”, the report tells you why. For example: “no AI agen
 Step 6 of 6 · What you take away
 - An AI agent does things on your computer, and some of them without asking you.
 - Who gives permission depends on the mode: you, another AI model or nobody.
-- RosmarOps reads what each agent is allowed to do, not what it does while it works, and changes nothing.
+- RosmarOps reads what each agent is allowed to do, not what it does while it works.
 ### New terms
 AI agent · Without asking · Asks first · Classifier model · MCP server · Key or credential · Key fingerprint
 Next: Lesson 2 · The chain
@@ -1699,7 +1699,7 @@ Think of the seal on an electricity meter. It doesn't tell you everything inside
 #### The four promises
 As they are written in “What it never does”:
 - It sends nothing unless you approve it first. Without your permission it connects to nothing, not even to check for updates.
-- It never changes your files, settings, keys or agents. The report tells you what to change; you make the change.
+- It never changes your files, settings, keys or agents, unless you press “Fix it”. The report tells you what to change; you make the change, or RosmarOps makes it when you press “Fix it”, after showing it to you.
 - It never shows a key in full: only its first and last four characters.
 - It only writes in its own folder (~/.rosmarops/) and in the reports folder you choose.
 #### What does leave your computer, with your permission
