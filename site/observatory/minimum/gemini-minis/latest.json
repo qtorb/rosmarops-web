@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "criteria_version": 4,
+  "candidate": {
+    "id": "gemini-minis",
+    "name": "Google Workspace Gemini agent minis (personal and coworker agents)"
+  },
+  "kind": "hosted_agent",
+  "tested_plan": "Preview, organizations headquartered in the United States",
+  "measured_at": "2026-12-10",
+  "expires_at": "2027-03-10",
+  "measured_by": "rosmarops",
+  "reviewed_by": "cto",
+  "reviewed_at": "2026-12-10",
+  "applies": {
+    "third_party_agents": {
+      "value": "no",
+      "evidence_url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "accessed_at": "2026-12-10"
+    },
+    "runs_on": {
+      "value": "vendor_cloud",
+      "evidence_url": "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      "accessed_at": "2026-12-14"
+    }
+  },
+  "criteria": [
+    {
+      "id": "M1",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14",
+      "unknown_reason": "Google's help pages, rewritten on 10 December 2026, no longer list which Workspace actions ask for approval, and none says whether commands in the agent's cloud computer ask before they run."
+    },
+    {
+      "id": "M2",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M3",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M4",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14",
+      "unknown_reason": "The help pages don't say where connector credentials are kept, whether one connection can be removed on its own, or whether the model sees them."
+    },
+    {
+      "id": "M5",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14",
+      "unknown_reason": "Agents can run scheduled tasks, but the help pages don't say how to list them or turn one off without deleting the agent. During the beta, an agent can't be suspended for a while: it has to be deleted."
+    },
+    {
+      "id": "M6",
+      "result": "no",
+      "how": "official_doc",
+      "evidence_url": "https://knowledge.workspace.google.com/admin/ai-and-agents/agent-management/about-custom-agents",
+      "accessed_at": "2026-12-14"
+    },
+    {
+      "id": "M7",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://bughunters.google.com/report",
+      "accessed_at": "2026-12-10",
+      "unknown_reason": "How to report a flaw is stated (Google Bug Hunters); a fixed place where security advisories for Workspace agents are published was not found. The Gemini Enterprise security bulletins cover the Cloud platform, not Workspace."
+    }
+  ],
+  "met": 0,
+  "total": 5,
+  "passes": false,
+  "vendor": {
+    "notified_at": "2026-12-10",
+    "notified_via": "github_issue",
+    "publish_after": "2026-12-24",
+    "reply": "none",
+    "reply_at": "",
+    "notice_url": "https://github.com/qtorb/rosmarops/issues/213"
+  },
+  "supersedes": ""
+}

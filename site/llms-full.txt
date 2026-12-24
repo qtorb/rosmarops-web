@@ -274,10 +274,10 @@ Method · This version's data (exposure-potential.json)
 
 ## The RosmarOps Control Baseline
 Source: https://rosmarops.com/observatory/control-baseline/
-Updated: 2026-11-30
+Updated: 2026-12-10
 
 Observatory › Control Baseline
-Criteria version 4 · last measured: 30 November 2026
+Criteria version 4 · last measured: 10 December 2026
 Seven yes-or-no questions about a product that puts AI agents to work: what it does out of the box, what its agents inherit, where the keys are, and whether the work it does on its own can be seen and stopped. It is not a score and it does not say whether a product is good or bad. It says whether the minimum needed to control it exists and is written down.
 ### The seven criteria
 No.
@@ -337,6 +337,11 @@ In the vendor's cloud, Professional plan
 3 of 5
 30 November 2026
 Notified on 26 November 2026; no reply
+Google Workspace Gemini agent minis (personal and coworker agents)
+In the vendor's cloud, Preview, organizations headquartered in the United States plan
+0 of 5
+10 December 2026
+Notified on 10 December 2026; no reply
 Grok Bot
 In the vendor's cloud
 3 of 5
@@ -378,8 +383,6 @@ Installed by whoever uses it
 30 November 2026
 Notified on 30 November 2026; no reply
 The order is alphabetical. It is not a ranking.
-The next results come out on 24 December 2026. Before that, each vendor sees its result and has 14 days to correct it. These are the vendors we have notified:
-- Google Workspace Gemini agent minis (personal and coworker agents) · Preview, organizations headquartered in the United States plan · notified on 10 December 2026 · published on 24 December 2026 · public notice
 Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
 RosmarOps is open source. If it's useful, give it a star on GitHub.
 ### If you are the vendor
@@ -475,6 +478,11 @@ How it is used
 Result
 Measured
 The vendor
+Google Workspace Gemini agent minis (personal and coworker agents)
+In the vendor's cloud, Preview, organizations headquartered in the United States plan
+0 of 5
+10 December 2026
+Notified on 10 December 2026; no reply
 Grok Bot
 In the vendor's cloud
 3 of 5
@@ -566,6 +574,78 @@ Notified on 26 November 2026; no reply
 - See the notice
 ### History
 - 30 November 2026: 3 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## Google Workspace Gemini agent minis (personal and coworker agents): Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/gemini-minis/
+Updated: 2026-12-10
+
+Observatory › Control Baseline › Agents on the vendor's computer › Google Workspace Gemini agent minis (personal and coworker agents)
+In the vendor's cloud · Preview, organizations headquartered in the United States plan · measured on 10 December 2026 · expires on 10 March 2027
+Result
+### 0 of 5 criteria
+It does not meet the Control Baseline: 5 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (10 December 2026)
+- Its agents run in the vendor's cloud. See the source (14 December 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+No answer
+In the official documentation
+See the source (14 December 2026)
+Reason, as it is in the data:
+Google's help pages, rewritten on 10 December 2026, no longer list which Workspace actions ask for approval, and none says whether commands in the agent's cloud computer ask before they run.
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (14 December 2026)
+Reason, as it is in the data:
+The help pages don't say where connector credentials are kept, whether one connection can be removed on its own, or whether the model sees them.
+M5 · Work with nobody watching
+No answer
+In the official documentation
+See the source (14 December 2026)
+Reason, as it is in the data:
+Agents can run scheduled tasks, but the help pages don't say how to list them or turn one off without deleting the agent. During the beta, an agent can't be suspended for a while: it has to be deleted.
+M6 · Stopping
+No
+In the official documentation
+See the source (14 December 2026)
+M7 · Security advisories
+No answer
+In the official documentation
+See the source (10 December 2026)
+Reason, as it is in the data:
+How to report a flaw is stated (Google Bug Hunters); a fixed place where security advisories for Workspace agents are published was not found. The Gemini Enterprise security bulletins cover the Cloud platform, not Workspace.
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M1 · What it does out of the box: the public documentation does not say it yet. It has to show this: The official documentation says what an agent can do without asking with the product as it comes, just installed or turned on.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- M5 · Work with nobody watching: the public documentation does not say it yet. It has to show this: Runs that are scheduled or triggered by an event can be listed and turned off one by one from the product.
+- M6 · Stopping: the product does not meet it today. It needs a change in the product: One agent can be stopped, and every run at once, from the product.
+- M7 · Security advisories: the public documentation does not say it yet. It has to show this: The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+### The vendor's reply
+Notified on 10 December 2026; no reply
+- See the notice
+### History
+- 10 December 2026: 0 of 5 (this one)
 ### The data
 - This result in JSON
 RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
