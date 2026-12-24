@@ -1,0 +1,1222 @@
+{
+  "date": "2026-12-24",
+  "collected_at": "2026-12-24T05:34:23Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.357",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "2.1.357",
+          "text": "Bug fixes and reliability improvements"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "rust-v0.180.0",
+          "text": "## New Features - Set reasoning effort with `--effort` in `codex exec` and `codex review`. Local runs also support `--verbosity` and `--reasoning-summary`. (#68370, #68374, #68378) - Control service tier, approval reviewer, web search, and memory reads directly from local `codex exec` commands. (#68914, #68935, #68944, #68947) - Eligible `workspace-write` sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884) - Codex can follow long-running MCP tasks to completion and display live progress in the TUI and `codex exec`. (#683…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.43.1",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v2.43.1",
+          "text": "### Restores the Language setting in Appearance for returning signed-in users. This release fixes an issue where returning signed-in users could miss the Language menu under Settings > Appearance until signing out and back in. Fixes(1)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "DEC.23 Improvement Secret scanning adds CrowdStrike and GoDaddy detectors Application Security"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-07290b7f0ec1f860 agent-free: Malware in agent-free"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-25744c26c4b69284 prime-coding-agent: Malware in prime-coding-agent"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-bf93e4b7608e9659 replit-agent: Malware in replit-agent"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-3850895cb7115739 claudeeyes: Import-time credential harvester exfiltrates environment tokens and credential files to ntfy.sh"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-998783ba02f06797 claudeeyes: Import-time credential harvester exfiltrating secrets to obfuscated anonymous relays"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-9b205554bf9c197a claudeeyes: Import-time credential harvester in ClaudeEyes exfiltrates secrets to ntfy.sh"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-0000-kam193-655865faa5b8fda1 claudeeyes: Malicious code in claudeeyes (PyPI)"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-2026-22305 claudeeyes: Malicious code in claudeeyes (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-3850895cb7115739",
+        "MAL-0000-amazon-inspector-998783ba02f06797",
+        "MAL-0000-amazon-inspector-9b205554bf9c197a",
+        "MAL-0000-ghsa-malware-07290b7f0ec1f860",
+        "MAL-0000-ghsa-malware-25744c26c4b69284",
+        "MAL-0000-ghsa-malware-bf93e4b7608e9659",
+        "MAL-0000-kam193-655865faa5b8fda1",
+        "MAL-2026-22305"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-2026-22303 replit-agent: Malicious code in replit-agent (npm)"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "MAL-2026-22305 claudeeyes: Malicious code in claudeeyes (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-22303",
+        "MAL-2026-22305"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159135 [MCP]: one-mcp through 1.0.13 contains an information disclosure vulnerability that allows authenticated non-administrative users to read stored MCP service credentials via the GET /api/mcp_market/installed endpoint. Attackers can self-register an ordinary account and query the route, which lacks AdminAuth(), to retrieve administrator-configured API keys, bearer tokens and passwords from default_envs_json, headers_json and args_json fields."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159156 [MCP]: Aimeos 2023.04.1 before 2026.10.4 contains an insufficient session expiration vulnerability in PasswordController::update() and NewPasswordController::store() that fails to invalidate sessions or Sanctum tokens. Attackers holding a stolen session cookie or Sanctum token retain access after password changes or resets, including indefinite admin access to the MCP server."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158812 [MCP]: mcp-workspace before 0.1.13 contains a path traversal vulnerability in normalize_path() that allows attackers to escape the project directory by supplying absolute paths with .. segments or symlinks. Attackers controlling the file_path argument of read_file, save_file or delete_this_file can read, create, overwrite and delete files outside the project directory with server process privileges."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158880 [MCP]: code-review-graph before 2.4.0 contains a path traversal vulnerability in get_review_context() that allows attackers to read arbitrary files by supplying traversal sequences or absolute paths in changed_files. Attackers can steer the MCP tool call through instructions planted in a reviewed repository to read SSH keys, tokens and configuration files returned in source_snippets."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158882 [MCP]: Aimeos 2026.10.1 before 2026.10.4 contains an incorrect authorization vulnerability that allows unverified sellers to access the admin MCP server because the admin/{site}/mcp route omits the verified middleware. In multishop installations with seller self-registration, newly registered sellers granted the admin group can obtain MCP tokens and manage their site without confirming their email address."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158901 [MCP]: DeepTutor through 1.7.7 contains a permissive CORS policy vulnerability that allows any origin with credentials when authentication is disabled by default, while require_admin() treats every caller as an administrator. Malicious web pages visited by users can send cross-origin requests to the admin API to read and change settings and invoke /api/settings/mcp/test to execute attacker-supplied MCP server commands on the host."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-128880 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user holding a team-scoped API token to modify, disable, or delete an A2A agent belonging to another team, caused by improper enforcement of token team scoping on A2A agent routes. A remote attacker could exploit this vulnerability to redirect the agent to an attacker-controlled endpoint and obtain the agent's stored upstream credentials."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-128882 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow an authenticated attacker with a pre-existing session token to maintain unauthorized access after a password reset. Due to insufficient session invalidation, JWTs issued prior to account recovery remain authorized until their natural expiration. A remote attacker with access to a pre-reset session could exploit this vulnerability to perform actions and mint persistent credentials under the victim's account."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-130558 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user with gateway management permission to use a TLS client certificate stored on the gateway host to access certificate-protected upstream services, caused by accepting server file paths for gateway client certificates without administrator authorization."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-130559 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an authenticated user with team-scoped user management permission to gain platform administrator privileges, caused by missing authorization checks when assigning roles."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-130568 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an authenticated user to impersonate other users, including the platform administrator, on virtual server endpoints that the user configures, caused by improper validation of which OAuth token issuers a virtual server may trust. An attacker could exploit this vulnerability to run administrative operations and use another user's stored upstream credentials."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-130570 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 IBM ContextForge MCP Gateway could allow an attacker to forge or replay user identity and privilege claims sent to upstream servers, caused by an incomplete claims signature that omits role, team and administrator fields and has no expiry. When a dedicated signing secret is not configured, the gateway's token signing key is reused for this signature."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-133123 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 could allow an authenticated user to invoke another tenant's private A2A agent with that tenant's stored credential, caused by a missing authorization check on the agent referenced by an A2A tool. An attacker could exploit this vulnerability to read agent responses and perform agent actions as the victim."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-141359 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.2 IBM ContextForge is vulnerable to stored cross-site scripting. This vulnerability allows an unauthenticated attacker to embed arbitrary JavaScript code in the Web UI thus altering the intended functionality potentially leading to credentials disclosure within a trusted session."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-159017 [MCP]: A missing authorization check in the MongoDB MCP Server HTTP transport lets one user read data that another user exported, on a server instance they share. Any user with basic access to a multi-user deployment can list and read other users' exported database contents. This may result in unintended disclosure of data."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-127068 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow a remote authenticated attacker to bypass security restrictions due to missing authorization."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-128883 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow a remote authenticated attacker to obtain sensitive information due to improper authorization."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-130564 [MCP]: IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow a remote attacker to take over an existing user account due to improper authentication."
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158188 [MCP]: Improper Authentication and issuer confusion vulnerability in the Generic Toolbox Auth provider (internal/auth/generic, AuthService.GetClaimsFromHeader) in Google MCP Toolbox for Databases (googleapis/mcp-toolbox) versions 0.31.0 through 1.14.0 (fixed in 1.15.0). When a generic authService is configured in standard tool-level mode (mcpEnabled: false), AuthService.GetClaimsFromHeader verifies the JWT signature against the configured JWKS and validates the aud (audience) claim, but fails to validate the iss (issuer) claim against the configured OIDC discovery issuer (unli…"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158226 [MCP]: Authentication Bypass by Spoofing and Reliance on Untrusted Inputs in Envoy ext_authz and ext_proc policy enforcement points (internal/envoy/server.go) in Google Agent Mesh (github.com/google/agentmesh) versions v0.1.0-rc.9 through v0.2.0 (fixed in v0.3.0). If a request includes a non-empty X-Mesh-Mcp-Tool HTTP header, the node skips inspecting the JSON-RPC request body and evaluates allowed_tools against the header value. Because the node did not strip or authenticate this header on Envoy endpoints, a caller holding a task-attenuated Biscuit restricted by allowed_tools…"
+        },
+        {
+          "date": "2026-12-23",
+          "version": null,
+          "text": "CVE-2026-158227 [MCP]: Interpretation Conflict in InspectJSONRPCMCPBody (api/mcp.go) in Google Agent Mesh (github.com/google/agentmesh) versions v0.1.0-rc.9 through v0.2.0 (fixed in v0.3.0). Agent Mesh parsed MCP JSON-RPC request bodies with Go's encoding/json (which matches object keys case-insensitively and lets the last duplicate key win) and forwarded the raw unmodified bytes to the backend MCP server. Case-sensitive backends (such as Python or TypeScript MCP servers) can parse the forwarded payload differently from the policy enforcement point. A caller holding a task-attenuated Biscuit…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-127068",
+        "CVE-2026-128880",
+        "CVE-2026-128882",
+        "CVE-2026-128883",
+        "CVE-2026-130558",
+        "CVE-2026-130559",
+        "CVE-2026-130564",
+        "CVE-2026-130568",
+        "CVE-2026-130570",
+        "CVE-2026-133123",
+        "CVE-2026-141359",
+        "CVE-2026-158188",
+        "CVE-2026-158226",
+        "CVE-2026-158227",
+        "CVE-2026-158812",
+        "CVE-2026-158880",
+        "CVE-2026-158882",
+        "CVE-2026-158901",
+        "CVE-2026-159017",
+        "CVE-2026-159135",
+        "CVE-2026-159156"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.6.7",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "1.7.76",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.2",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.19",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v2026.12.19",
+          "text": "## 2026.12.19 ### OpenClaw v2026.12.19 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.19). OpenClaw 2026.12.19 is a patch release that makes setup and updates more reliable, fixes missing replies, and expands model support for chat and voice conversations. **Release scale:** 273 pull requests, 9 direct commits, and 95 contributors. #### Installation and Onboarding - Keeps your current workspace if local baseline setup or a confirmed move in the classic wizard can’t create the new folder. If an earlier attempt saved an unusable path,…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.54",
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.23",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "1.5.5",
+          "text": "December 23, 2026 ### Highlights The terminal UI now runs on Muse Code's session protocol, so you can attach another terminal to a running session with muse attach <session>, and your own programs can join it with muse attach --stdio (macOS and Linux). See Drive it from your own program A first-start welcome shows key tips and sets your colors; /onboarding shows it again, and /theme light, /theme dark and the new /theme high-contrast switch at once Auto-review now asks before deploys, merges, messages sent as you and commands that print credentials, and stops asking about routine destinations…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.1",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "n8n@3.8.1",
+          "text": "## [3.8.1](https://github.com/n8n-io/n8n/compare/n8n@3.8.0...n8n@3.8.1) (2026-12-23) ### Bug Fixes * **ai-builder:** Keep onboarding prompts queued while the Assistant opens ([#48529](https://github.com/n8n-io/n8n/issues/48529)) ([4bec8ec](https://github.com/n8n-io/n8n/commit/4bec8ec568d78b6ec696705d45c6f897fd7b7b7d)) * **core:** Show execution data when a sub-workflow uses a team project credential ([#48482](https://github.com/n8n-io/n8n/issues/48482)) ([dc7215c](https://github.com/n8n-io/n8n/commit/dc7215c903ec2b27a93dc3b80568e2223b2d53d1)) * **core:** Support overriding sandbox files PH FF…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.31.0",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.11.0",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "@moonshot-ai/kimi-code@2.11.0",
+          "text": "## 2.11.0 ### Minor Changes - [#6483](https://github.com/MoonshotAI/kimi-code/pull/6483) [`c28a115`](https://github.com/MoonshotAI/kimi-code/commit/c28a1155741855180528a9409fb7f099da1f2a8b) Thanks [@7Sageer](https://github.com/7Sageer)! - Support mid-turn steering in `kimi acp`. ACP editors that detect steering support can send follow-up messages directly into a running turn. - [#6060](https://github.com/MoonshotAI/kimi-code/pull/6060) [`dba7ce9`](https://github.com/MoonshotAI/kimi-code/commit/dba7ce9f40e5fa8217d41b8d89666afc8c5b64be) Thanks [@7Sageer](https://github.com/7Sageer)! - Add exper…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.6",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v2.191.6",
+          "text": "# 🚀 CodeBuddy Code v2.191.6 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.6 Agent SDK JSv0.3.318 Agent SDK Pythonv0.3.317 ## 🔧 改进优化 压缩后保留历史消息：压缩后原地不清屏保留历史消息（上限 2,000 组 / 16 MiB），并支持跨压缩点回退检查点；恢复过程按需懒加载与有界扫描，减少等待 ## 🐛 问题修复 Plan 模式进入条件：修复处理复杂任务或起草方案时可能自行进入 Plan 模式的问题，仅在用户明确要求切换时进入该模式"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.3",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.59.0",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v1.59.0",
+          "text": "## 1.59.0 (2026-12-23) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Features * feat(chat): queue a message in the browser until the agent finishes by @enyst in https://github.com/OpenHands/OpenHands/pull/20755 * feat(factories): place the same card more than once on a page by @jpshackelford in https://github.com/OpenHands/OpenHands/pull/20944 * feat(factories): save card options per placement by @jpshackelford in https://github.com/OpenHands/OpenHands/pull/21009 * feat(factories): let installed metric cards' declared options be over…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v7.11.3",
+          "text": "## VS Code ### 7.11.3 #### Minor Changes - [#17536](https://github.com/Kilo-Org/kilocode/pull/17536) [`30808d6`](https://github.com/Kilo-Org/kilocode/commit/30808d654b60c40e6b94bd3ed9e9ffddc1d7f9b4) - Clarify organization and local permission prompts in VS Code so organization-required one-time approvals, organizations that disable automatic approval, and ordinary local approvals each show the right explanation and keep the choices that are still available. #### Patch Changes - [#17574](https://github.com/Kilo-Org/kilocode/pull/17574) [`4968cf0`](https://github.com/Kilo-Org/kilocode/commit/49…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "0.4.0",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.321",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v1.4.321",
+          "text": "## Customizable sidebar sections, draggable terminal panes This patch includes everything from [v1.4.320](https://github.com/stablyai/orca/releases/tag/v1.4.320), including the option to show or hide sidebar sections and drag terminal panes between tabs without losing your session. > 💡 **Not seeing Claude Opus 5.6?** Run `claude update` in a terminal. > > 🪟 **Windows ARM64** stays on version 1.4.317 in this release. ### New in v1.4.321 - 💬 **Close bot side chats from the command line:** Run `orca bot chats close <chat-id>...`, or ask a bot to clean up, to close up to 100 side chats at once. C…"
+        },
+        {
+          "date": "2026-12-23",
+          "version": "v1.4.320",
+          "text": "## Customizable sidebar sections, draggable terminal panes Choose which sections your left sidebar shows, and drag terminal panes between tabs without losing your session. > 💡 **Not seeing Claude Opus 5.6?** Run `claude update` in a terminal. > > 🪟 **Windows ARM64** stays on version 1.4.317 in this release. ### New in this release - 🗂️ **Customizable sidebar sections:** Show or hide **Projects**, **Bots**, and **Threads** (**Experimental**, off by default) in **Settings → Appearance**, keeping at least one visible. Drag **Threads** or a long **Bots** list to fill almost the whole sidebar. - 🪟…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.22.4",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v0.22.4",
+          "text": "## 0.22.4 - 2026-12-22 ### Added - Added an opt-in **Hide notification previews** toggle under **Settings → Notifications** on push-capable iOS and non-F-Droid Android builds so notification payloads sent through Expo, APNs, and FCM omit message text, commands, paths, and plugin details ([#13799](https://github.com/getpaseo/paseo/pull/13799)) ### Changed - Changed the Docker base image from Debian 12 (`node:22-bookworm-slim`) to Debian 13 (`node:22-trixie-slim`), so child images installing packages with `apt-get` receive Debian 13 packages such as Git 2.47.3 ([#14272](https://github.com/getpa…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": false,
+      "reason": "new version without notes: desktop-v2.0.24",
+      "latest": "desktop-v2.0.24",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "desktop-v2.0.24",
+          "text": "notes not available"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.29.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.17.2",
+      "latest_date": "2026-12-23",
+      "new": [
+        {
+          "date": "2026-12-23",
+          "version": "v0.17.2",
+          "text": "## One New Issue dialog, an Issue tree, one-click actions on agent comments, a clearer Chat, and the Scale plan New Features One New Issue dialog for members, agents, and squads; leave the title blank and Multica writes it. See an Issue's whole tree of parents and sub-Issues at once, and click any Issue to open it. Agent comments can carry one-click buttons to change status, assignee, or priority, mark a duplicate, or resolve the thread. Add a note to your answers on an agent's question card, or close it with × to skip it. In Chat, an agent's thinking and tool steps run in one timeline that f…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.10.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.0",
+      "latest_date": "2026-12-11",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.3.3",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v1.3.3",
+          "text": "**Before upgrading.** - **If you use your own model endpoint in OpenBot Desktop and changed it in OpenBot's Settings, note its address and have its API key ready before you update.** The update can stop with \"Enter a valid http:// or https:// address for your model endpoint.\" If OpenBot Desktop shows \"Refresh your AI connection\", enter the address and key there and press Continue. Your data stays where it is. - **If you run OpenBot yourself, the bundled database no longer opens a port by default.** OpenBot does not need one, and your data stays where it is. If a tool of your own needs a port,…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 75,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-23",
+    "items": [
+      {
+        "source_url": "https://antigravity.google/docs/changelog",
+        "text_en": "Antigravity v2.43.0, dated 22 December 2026, starts rolling out workspace trust and adds plugin sync between the desktop app and Remote Agents, according to its changelog.",
+        "opened": true,
+        "via": "page",
+        "source_id": "F4",
+        "date": "2026-12-22",
+        "version": "v2.43.0",
+        "text": "### Enhanced file viewer, custom themes, and Remote Agents on all personal plans This release adds an enhanced file viewer, custom theme plugins with /theme, plugin sync between the desktop app and Remote Agents, and Remote Agents access on all personal Google Account plans. It also starts rolling out workspace trust, internationalization, adds new Marketplace plugins, and includes 15 improvements and 4 fixes. Improvements(15) Fixes(4) Model launch·",
+        "reason": null
+      },
+      {
+        "source_url": "https://github.com/getpaseo/paseo/releases/tag/v0.22.4",
+        "text_en": "Paseo v0.22.4, dated 22 December 2026, adds an opt-in setting that leaves message text, commands, paths and plugin details out of push notification payloads, according to its release notes.",
+        "opened": true,
+        "via": "github-api",
+        "source_id": null,
+        "date": "2026-12-23",
+        "version": "v0.22.4",
+        "text": "Paseo v0.22.4 ## 0.22.4 - 2026-12-22 ### Added - Added an opt-in **Hide notification previews** toggle under **Settings → Notifications** on push-capable iOS and non-F-Droid Android builds so notification payloads sent through Expo, APNs, and FCM omit message text, commands, paths, and plugin details ([#13799](https://github.com/getpaseo/paseo/pull/13799)) ### Changed - Changed the Docker base image from Debian 12 (`node:22-bookworm-slim`) to Debian 13 (`node:22-trixie-slim`), so child images installing packages with `apt-get` receive Debian 13 packages such as Git 2.47.3 ([#14272](https://github.com/getpaseo/paseo/pull/14272) by @ShockaKhan) ### Fixed - Fixed wide native dialogs on iPad and desktop sliding up from the bottom instead of fading in and out with their backdrop ([#13995](https://github.com/getpaseo/paseo/pull/13995)) - Fixed sidebar workspace rows, group headers, and section headers keeping fixed heights when increasing Interface size in Settings ([#12957](https://github.com/getpaseo/paseo/pull/12957) by @jasonhnd) - Fixed dragging a tab over an HTML preview stalling the drag instead of splitting the pane ([#14187](https://github.com/getpaseo/paseo/pull/14187) by @haehoonseo) - Fixed inline code spans separated by CJK punctuation failing to wrap and overflowing the chat pane on desktop and web ([#14489](https://github.com/getpaseo/paseo/pull/14489)) - Fixed pressing Enter in the desktop browser address bar dropping or overwriting the typed URL when a same-URL navigation fires ([#14204](https://github.com/getpaseo/paseo/pull/14204)) - Fixed **Copy path** and **Copy relative path** in Files trimming leading or trailing spaces from filenames ([#14399](https://github.com/getpaseo/paseo/pull/14399) by @vh53) - Fixed the voice thinking tone continuing to loop when a late transcript or turn arrives while stopping voice mode ([#13975](https://github.com/getpaseo/paseo/pull/13975)) - Fixed audible pauses between TTS sentences in voice mode by sending up to two unconfirmed audio segments ahead ([#14374](https://github.com/getpaseo/paseo/pull/14374) by @bg172) - Fixed gateway-prefixed Claude model IDs (such as `gateway/claude-opus-5-5[1m]`) missing `xhigh` when the underlying model supports it ([#12941](https://github.com/getpaseo/paseo/pull/12941) by @puchkoff) - Fixed OpenCode step usage reports picking up token totals and model limits from a newer session refresh ([#13726](https://github.com/getpaseo/paseo/pull/13726) by @chanhopk) - Fixed the composer continuing to show the previous mode after an OpenCode v2 command switches modes ([#14396](https://github.com/getpaseo/paseo/pull/14396) by @axsuul) - Fixed Muse turns failing with `Invalid MSP frame` when returned text contains raw U+2028 or U+2029 Unicode line separators ([#8626](https://github.com/getpaseo/paseo/pull/8626) by @kbitz, @pernakor) - Fixed background subagents staying stuck as running after a conversation rewind stops their turn ([#14312](https://github.com/getpaseo/paseo/pull/14312)) - Fixed rewinding a conversation hiding queued messages delivered together as one prompt along with their reply ([#14461](https://github.com/getpaseo/paseo/pull/14461) by @NightMachinery) - Fixed queued follow-up messages between local agents displaying the sender's initial creation title instead of its renamed title ([#14363](https://github.com/getpaseo/paseo/pull/14363)) - Fixed Copilot Free usage reports omitting chat credits and inline completions while showing a disabled premium entry as fully used ([#14094](https://github.com/getpaseo/paseo/pull/14094)) - Fixed `servicePorts.portScript` bypassing plugins' `command.run.before` hook, which now runs with `purpose: \"port\"` so plugins can wrap or refuse port scripts ([#14382](https://github.com/getpaseo/paseo/pull/14382) by @mygrexit) - Fixed change requests whose head cannot be verified as a live base-repository branch (such as pull-ref heads on Gitea, Forgejo, or Codeberg) running workspace setup, scripts, and teardown automatically ([#14503](https://github.com/getpaseo/paseo/pull/14503)) - Fixed uncommitted, base, and commit diffs running repository `textconv` drivers, desktop development worktree Git checks omitting `core.fsmonitor=false` and `safe.bareRepository=explicit`, and wrapped Claude sessions running `--version` outside their launch wrap ([#14450](https://github.com/getpaseo/paseo/pull/14450)) - Fixed resolving merge request status failing with `GitLab CLI command failed` on legacy GitLab responses where `references` is `null` ([#6501](https://github.com/getpaseo/paseo/pull/6501)) - Fixed merging a checked-out branch into base silently merging a same-named tag instead ([#13989](https://github.com/getpaseo/paseo/pull/13989) by @KiritoXDone) - Fixed pushing or creating a pull request failing with `src refspec ... matches more than one` when a local tag shares the branch name ([#13983](https://github.com/getpaseo/paseo/pull/13983) by @KiritoXDone) - Fixed branch updates and commit history resolving short branch names to same-named tags ([#14098](https://github.com/getpaseo/paseo/pull/14098) by @KiritoXDone) - Fixed Commit History returning truncated or mismatched file paths when `diff.relative=true` is configured in a nested workspace ([#13981](https://github.com/getpaseo/paseo/pull/13981) by @KiritoXDone) - Fixed the branch switcher rejecting valid Git branch names such as `fix/#123-login` or non-ASCII names ([#14413](https://github.com/getpaseo/paseo/pull/14413) by @puchkoff) - Fixed `paseo.json` saved with a UTF-8 byte order mark being rejected as invalid JSON ([#14412](https://github.com/getpaseo/paseo/pull/14412) by @puchkoff) - Fixed `paseo.json` live updates staying disabled permanently when observation started before the workspace directory existed ([#14047](https://github.com/getpaseo/paseo/pull/14047)) - Fixed spurious Git metadata cache invalidations and redundant Git subprocess spawns across the 2-second racy write boundary ([#14440](https://github.com/getpaseo/paseo/pull/14440)) - Fixed background provider refresh logging a warning every 30 minutes for uninstalled providers without a cached ready catalog ([#14059](https://github.com/getpaseo/paseo/pull/14059)) - Fixed native Windows hosts always reporting the Server icon under Auto instead of detecting Laptop, Desktop, or Mini from SMBIOS chassis type ([#14305](https://github.com/getpaseo/paseo/pull/14305) by @matchy233) - Fixed cross-host MCP `create_agent` and `create_workspace` calls hanging indefinitely when the remote connection drops before replying ([#14332](https://github.com/getpaseo/paseo/pull/14332)) - Fixed MCP `create_schedule` and `update_schedule` resolving relative `cwd` values from the daemon directory instead of the calling agent's directory and skipping `~` expansion on update ([#14411](https://github.com/getpaseo/paseo/pull/14411) by @puchkoff) - Fixed client catch-up replay dropping epoch-mismatched held frames or running overlapping catch-ups, and fixed relay flush failures losing or reordering buffered frames ([#13895](https://github.com/getpaseo/paseo/pull/13895) by @feltrindavide) - Fixed relay secure channels silently evicting the oldest queued pre-open frame past 200 sends instead of rejecting the excess send ([#14065](https://github.com/getpaseo/paseo/pull/14065) by @feltrindavide) - Fixed POSIX agent `--cwd` filters treating backslashes as path separators and matching sibling directories such as `team\\archive` ([#13985](https://github.com/getpaseo/paseo/pull/13985) by @KiritoXDone) - Fixed `paseo stop` and `paseo delete` accepting conflicting combinations of ID, `--cwd`, and `--all` instead of failing with `INVALID_OPTIONS` ([#14102](https://github.com/getpaseo/paseo/pull/14102) by @KiritoXDone) - Fixed local `paseo schedule create` and `update` storing relative `--cwd` paths without resolving them from the caller's working directory ([#13987](https://github.com/getpaseo/paseo/pull/13987) by @KiritoXDone) - Fixed local `paseo terminal create` and ",
+        "reason": null
+      },
+      {
+        "source_url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.5",
+        "text_en": "CodeBuddy Code v2.191.5, dated 22 December 2026, has the native sandbox and Center count and approve batch deletions on Windows, according to its release notes.",
+        "opened": true,
+        "via": "page",
+        "source_id": "F35",
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "the page opened, but no entry with version 2.191.5 and date 2026-12-22"
+      },
+      {
+        "source_url": "https://github.com/stablyai/orca/releases/tag/v1.4.319",
+        "text_en": "Orca v1.4.319, dated 22 December 2026, keeps Claude Code up to date where it can and fixes saved DeepSeek Harness chats set to Full access, according to its release notes.",
+        "opened": true,
+        "via": "github-api",
+        "source_id": null,
+        "date": "2026-12-22",
+        "version": "v1.4.319",
+        "text": "v1.4.319 ## Agent auto updates, experimental threads > 💡 **Not seeing Claude Opus 5.6?** Run `claude update` in a terminal to get the latest model. Orca now keeps Claude Code up to date for you where it can, and reminds you when other agents have updates, so you get new models sooner. Threads, still experimental, give you quick agent conversations right from the left sidebar, with no project or bot to set up. 🔑 **DeepSeek Harness (DSH) permission fix:** saved DSH chats set to **Full access** open and keep working, including chats switched between Ask and Full access. Plus: bot picture previews, keyboard navigation in Items search, and fixes across chat, settings and mobile. > Windows ARM64 stays on version 1.4.317 in this release. ### New in this release - 🔄 **Agent CLI auto-updates on by default:** Orca installs Claude Code updates while Claude is idle, for native installs on macOS and Linux, and reminds you about other agents and installs. Your saved choice and team policy still apply, and a small card lets you switch back to reminders. - 🧵 **Threads (experimental):** Start a quick conversation from the left sidebar and see agent conversations from all your workspaces in one list. To turn it on, search for **Threads** in Settings. It's still early, so we'd love your feedback. - 🖼️ **Bot picture previews:** Generated bot pictures now wait in the picker so you can review them with **Use**, **Discard** or **Try again** before saving. You can close the picker while a picture generates and return when the ready notice appears. - ⌨️ **Items search keyboard navigation:** Press the Up and Down arrow keys in the Items panel search to step through matches across status groups, and press Enter to open the highlighted item. - ✈️ **Telegram group media:** Telegram bots retain placeholders for earlier photos and files shared in group chats and forum topics, and can download them on demand with `orca telegram read --download`. ### Recent releases **[v1.4.318](https://github.com/stablyai/orca/releases/tag/v1.4.318)** - 📱 Redesigned phone chats with one clear type scale and a changed-files card - ✈️ Queued bot messages send as soon as your quota resets, plus `orca telegram` and `orca lark` tools - 🔀 Repository picker in Source Control for task folders **[v1.4.317](https://github.com/stablyai/orca/releases/tag/v1.4.317)** - 💬 Answer your bots right from the Items hover card - 🔀 Checks for Bitbucket, Azure DevOps and Gitea pull requests - 🐧 Stopped WSL distros stay asleep until you need them ### Bug fixes - 🔑 **DeepSeek Harness (DSH) permissions:** Saved DSH chats set to **Full access** open and keep working, including chats switched between Ask and Full access. Older chats keep their saved sandbox, and a one-time notice explains how that works. For work without the sandbox, start a new chat. - 🤖 **Agents and chats:** Saved Claude accounts no longer use a custom API address that has no key or token of its own. To keep using one, add it again in that account's settings. Claude account setup and settings refresh run smoothly in WSL, and chat messages display self-closing HTML tags such as `<div />` as text. - 🗂️ **Sidebar, windows and settings:** The main window's sidebar header stays labeled **Projects**, **Threads view** shows an **Experimental** badge on the **Experimental** settings page, and deleting or forgetting the last workspace in a popped-out window closes that window cleanly. - 🌐 **Translations:** Japanese labels, dialogs and messages across the Bots UI read more consistently. - 📱 **Phone:** Workspace options on your phone show only the settings that apply to mobile rows, and Simple workspace lists refresh only when an item's displayed time or inactivity group changes. **Needs a mobile app update and is not delivered over the air; updating Orca on your computer is not enough.** The Android APK (https://orca.dev/download/android) is available right away, while App Store and Google Play updates wait on Apple and Google review and may take 1-2 days. ## What's Changed ### 🤖 Agents & chats Default agent CLI auto-updates, Claude and DeepSeek Harness account and session updates, and chat HTML rendering. * feat(agents): turn on agent CLI auto-updates by default, with a card to opt out by @AmethystLiang in https://github.com/stablyai/orca/pull/77090 * fix(dsh): reopen older saved chats under Full access by @nwparker in https://github.com/stablyai/orca/pull/77097 * Restore Claude account setup and settings refresh in WSL by @brennanb2025 in https://github.com/stablyai/orca/pull/77215 * Use a direct connection for saved Claude accounts whose custom API address has no key by @brennanb2025 in https://github.com/stablyai/orca/pull/77051 * Prepare private account profiles and verify sign-ins before saving by @brennanb2025 in https://github.com/stablyai/orca/pull/74438 * fix(chat): show self-closing HTML tags like `<div />` as text instead of dropping them by @Jackzigen in https://github.com/stablyai/orca/pull/76352 ### ✈️ Bots & connectors Bot picture previews, keyboard navigation in Items search, Telegram group media downloads, and Japanese Bots UI copy. * feat(bots): preview a generated picture before saving it by @AmethystLiang in https://github.com/stablyai/orca/pull/74325 * Add arrow-key and Enter navigation to Items panel search by @Jinwoo-H in https://github.com/stablyai/orca/pull/76525 * Keep earlier Telegram group media placeholders and support on-demand download by @Jinwoo-H in https://github.com/stablyai/orca/pull/76515 * fix(i18n): correct Japanese copy across the Bots UI by @yohangwak in https://github.com/stablyai/orca/pull/76216 ### 🗂️ Workspace, sidebar & settings Consistent Projects sidebar header, Experimental badge on Threads view, and window cleanup when removing workspaces. * fix(sidebar): call the project section Projects in the main window by @AmethystLiang in https://github.com/stablyai/orca/pull/77108 * fix(settings): mark Threads as experimental by @AmethystLiang in https://github.com/stablyai/orca/pull/77331 * fix(window-ownership): release workspace claims on worktree metadata removal by @Jinwoo-H in https://github.com/stablyai/orca/pull/76559 ### 📱 Phone & paired devices Cleaner mobile workspace options, lighter Simple workspace list updates, and connector contract message shapes. * fix(mobile): hide unused card layout, properties, and display options by @AmoabaKelvin in https://github.com/stablyai/orca/pull/76582 * fix(mobile): avoid 30 s row redraws and 60 s fold rebuilds in Simple workspace lists by @AmoabaKelvin in https://github.com/stablyai/orca/pull/76583 * feat(connector): add message shapes for a phone signed in to Orca by @Jinwoo-H in https://github.com/stablyai/orca/pull/76566 ### 🧪 Tests & docs SSH test reliability and guide page updates. * test(ssh): stop a malformed host key from failing the remote exec test by @nwparker in https://github.com/stablyai/orca/pull/76591 * docs: refresh guide pages (v1.4.316 to v1.4.317) by @AmethystLiang in https://github.com/stablyai/orca/pull/76595 **Full Changelog**: https://github.com/stablyai/orca/compare/v1.4.318...v1.4.319",
+        "reason": null
+      },
+      {
+        "source_url": "https://support.claude.com/en/articles/12138966-release-notes",
+        "text_en": "Claude's release notes of 22 December 2026 say one project can be allowed to message the user's other projects, in beta on Pro, Max and Ultra plans.",
+        "opened": true,
+        "via": "page",
+        "source_id": "F13",
+        "date": "2026-12-22",
+        "version": null,
+        "text": "## Projects can now message each other You can now let one project message your other projects, in beta on Pro, Max, and Ultra plans. BetaProjectsClaude+2",
+        "reason": null
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22257",
+        "text_en": "MAL-2026-22257 (also MAL-0000-ghsa-malware-0f94e04b39f2fc81), in OSV on 22 December 2026, lists the npm package chroe-devtools-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22259",
+        "text_en": "MAL-2026-22259 (also MAL-0000-ghsa-malware-3998cb373dc08244), in OSV on 22 December 2026, lists the npm package chrome-devtoosl-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22260",
+        "text_en": "MAL-2026-22260 (also MAL-0000-ghsa-malware-fa62dd9b7b4ca89a), in OSV on 22 December 2026, lists the npm package chrome-dvtools-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22261",
+        "text_en": "MAL-2026-22261 (also MAL-0000-ghsa-malware-0207e6738bdeda3c), in OSV on 22 December 2026, lists the npm package chrrome-devtools-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151211",
+        "text_en": "CVE-2026-151211, in NVD on 22 December 2026, covers server-side request forgery in the MCP endpoint of the Sylius MCP Server Plugin.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151213",
+        "text_en": "CVE-2026-151212 and CVE-2026-151213, in NVD on 22 December 2026, cover stored cross-site scripting and an open redirect in client registration of the Sylius Admin MCP Server Plugin.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158275",
+        "text_en": "CVE-2026-158275, in NVD on 22 December 2026, covers the MCP list_licenses tool of Snipe-IT 8.8.4 before 8.8.7 searching masked license serials without the viewKeys permission.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      }
+    ]
+  }
+}
