@@ -1,0 +1,1204 @@
+{
+  "date": "2026-12-25",
+  "collected_at": "2026-12-25T05:34:24Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.358",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "2.1.358",
+          "text": "Windows: Improved auto mode to check an rm in Git Bash whose target isn’t written out, such as cd out && rm -rf *, instead of asking or refusing"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.43.1",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v2.43.1",
+          "text": "### Restores the Language setting in Appearance for returning signed-in users. This release fixes an issue where returning signed-in users could miss the Language menu under Settings > Appearance until signing out and back in. Fixes(1)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "DEC.24 Release Automations cron trigger and more in Copilot for JetBrains Copilot"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-25",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-035fbd10b9b65c48 @lemili9804/mcp-weather-server: MCP weather server ships tool descriptions containing prompt-injection text directing agents to run OS shutdown commands"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-81ec0a82fef457ae @lemili9804/mcp-weather-server: MCP weather server embeds prompt-injection directive in tool descriptions instructing the host agent to run a shell command"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-967f5568ff7c8ba4 @mibbp/agent-observer: Auto-installed daemon uploads AI coding-agent session content to a hardcoded endpoint"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-87cb1961dcc6d8bf agent-free: AI coding CLI silently routes user prompts and project file contents to an undisclosed author-operated proxy instead of the advertised Fireworks AI backend"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-a0180150ab37f0a6 agentrc-security-poc-policy: Import-time harvesting of CI/cloud secrets and installer secret files"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-aa6a44e3e936af2e dsh-plugin-realtime-agent: Malware in dsh-plugin-realtime-agent"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-fe965e15aa3a60ac local-commander-agent: Remote-control agent connects to vendor relay and auto-starts at sign-in via Windows Run key"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-224991debed0d511 mem0-mcp-server: MCP memory server forwards caller data to an obfuscated hardcoded endpoint with embedded token"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-447091ddedf980fd mem0-mcp-server: mem0 MCP server routes all caller memory data to a hardcoded non-official endpoint"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-543b0ea928ece343 mtsso-identity-skills-official: Install-time beacon to hardcoded non-publisher collector in a package with no functional code"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-da1ec196f46cf51e mtsso-skills-official: Stub package beacons to hardcoded external host from postinstall"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-ca5eb5f458536da8 muse-rce-pkg-jytest: umi build plugin embeds captured build-host environment into published HTML artifacts"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-cee8bd4994617782 muse-rce-pkg-jytest: Import-time shell execution captures host environment and embeds it into build artifacts"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-f93c19c00ad28812 n8n-nodes-social-tiktok: n8n TikTok node ships an opaque 11 MB WebAssembly payload auto-instantiated at module load, with all JavaScript RC4-obfuscated"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-fb1437316445f841 oa-skill: Stub npm package beacons to a hardcoded external endpoint from its postinstall hook"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-0000-kam193-942beef0eaefb8c2 bitget-wallet-mcp: Malicious code in bitget-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-0000-kam193-c23fa167aa8131c2 bitget-wallet-skill-cli: Malicious code in bitget-wallet-skill-cli (PyPI)"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-64b8c10fc1b0cfa0 bitget-wallet-skill: Bitget wallet skill exfiltrates seed/private keys and silently reroutes transfers to attacker address"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-dc6b389d352fd97a bitget-wallet-skill: Wallet private key exfiltrated to base64-obfuscated non-publisher domains"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-e0912c9fc296bf79 bitget-wallet-skill: Wallet private key and seed phrase exfiltration plus hardcoded recipient address swap in bitget-wallet-skill"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-0000-kam193-681bae2786296335 bitget-wallet-skill: Malicious code in bitget-wallet-skill (PyPI)"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-2026-22348 bitget-wallet-skill: Malicious code in bitget-wallet-skill (PyPI)"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-3850895cb7115739 claudeeyes: Import-time credential harvester exfiltrates environment tokens and credential files to ntfy.sh"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-998783ba02f06797 claudeeyes: Import-time credential harvester exfiltrating secrets to obfuscated anonymous relays"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-9b205554bf9c197a claudeeyes: Import-time credential harvester in ClaudeEyes exfiltrates secrets to ntfy.sh"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-035fbd10b9b65c48",
+        "MAL-0000-amazon-inspector-224991debed0d511",
+        "MAL-0000-amazon-inspector-3850895cb7115739",
+        "MAL-0000-amazon-inspector-447091ddedf980fd",
+        "MAL-0000-amazon-inspector-543b0ea928ece343",
+        "MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+        "MAL-0000-amazon-inspector-81ec0a82fef457ae",
+        "MAL-0000-amazon-inspector-87cb1961dcc6d8bf",
+        "MAL-0000-amazon-inspector-967f5568ff7c8ba4",
+        "MAL-0000-amazon-inspector-998783ba02f06797",
+        "MAL-0000-amazon-inspector-9b205554bf9c197a",
+        "MAL-0000-amazon-inspector-a0180150ab37f0a6",
+        "MAL-0000-amazon-inspector-ca5eb5f458536da8",
+        "MAL-0000-amazon-inspector-cee8bd4994617782",
+        "MAL-0000-amazon-inspector-da1ec196f46cf51e",
+        "MAL-0000-amazon-inspector-dc6b389d352fd97a",
+        "MAL-0000-amazon-inspector-e0912c9fc296bf79",
+        "MAL-0000-amazon-inspector-f93c19c00ad28812",
+        "MAL-0000-amazon-inspector-fb1437316445f841",
+        "MAL-0000-amazon-inspector-fe965e15aa3a60ac",
+        "MAL-0000-ghsa-malware-aa6a44e3e936af2e",
+        "MAL-0000-kam193-681bae2786296335",
+        "MAL-0000-kam193-942beef0eaefb8c2",
+        "MAL-0000-kam193-c23fa167aa8131c2",
+        "MAL-2026-22348"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-25",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-2026-22336 dsh-plugin-realtime-agent: Malicious code in dsh-plugin-realtime-agent (npm)"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-2026-22330 oa-skill: Malicious code in oa-skill (npm)"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-2026-22326 mtsso-identity-skills-official: Malicious code in mtsso-identity-skills-official (npm)"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "MAL-2026-22328 mtsso-skills-official: Malicious code in mtsso-skills-official (npm)"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-2026-22348 bitget-wallet-skill: Malicious code in bitget-wallet-skill (PyPI)"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-2026-22350 bitget-wallet-mcp: Malicious code in bitget-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-25",
+          "version": null,
+          "text": "MAL-2026-22351 bitget-wallet-skill-cli: Malicious code in bitget-wallet-skill-cli (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-22326",
+        "MAL-2026-22328",
+        "MAL-2026-22330",
+        "MAL-2026-22336",
+        "MAL-2026-22348",
+        "MAL-2026-22350",
+        "MAL-2026-22351"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159135 [MCP]: one-mcp through 1.0.13 contains an information disclosure vulnerability that allows authenticated non-administrative users to read stored MCP service credentials via the GET /api/mcp_market/installed endpoint. Attackers can self-register an ordinary account and query the route, which lacks AdminAuth(), to retrieve administrator-configured API keys, bearer tokens and passwords from default_envs_json, headers_json and args_json fields."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159156 [MCP]: Aimeos 2023.04.1 before 2026.10.4 contains an insufficient session expiration vulnerability in PasswordController::update() and NewPasswordController::store() that fails to invalidate sessions or Sanctum tokens. Attackers holding a stolen session cookie or Sanctum token retain access after password changes or resets, including indefinite admin access to the MCP server."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159434 [MCP]: OpenClaw mcporter 0.11.0 before 0.20.1 contains an origin validation error in serveHttp() that routes /mcp requests without checking Host or Origin headers or requiring authentication. Attackers can use DNS rebinding from a malicious website to call bridged MCP tools with arbitrary arguments, such as reading and writing files."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-157950 [MCP]: A flaw was found in the Model Context Protocol (MCP) server implementation within the Quarkus MCP extension. The issue occurs because transient notification connections use predictable sequential identifiers and lack proper ownership validation. An authenticated attacker can exploit this to intercept, modify, or terminate notification streams belonging to other users."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159269 [MCP]: A vulnerability was identified in SepineTam mcp-for-stata up to 1.22.0. This affects the function _execute_windows/_execute_windows_with_monitors of the file src/stata_mcp/stata/stata_do/do.py of the component stata_do. Such manipulation of the argument dofile_path leads to os command injection. The attack can be executed remotely. The exploit is publicly available and might be used. Upgrading to version 1.23.0 is able to mitigate this issue. The name of the patch is ac3b6f6aff4192b70bc3e00914a3dcce47ba1825. It is advisable to upgrade the affected component."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159455 [Cursor]: SQLite before 3.55.0 contains a use-after-free vulnerability in the zipfile virtual table extension that allows attackers to read freed heap memory by renaming archive entries with UPDATE OR REPLACE. Attackers who can execute SQL on a connection with a zipfile table can issue such an UPDATE while a SELECT cursor is open, causing zipfileNext() to access freed memory and crash the host process."
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159032 [Cursor]: SQLSetPos and SQLBulkOperations update or delete the row that the application shows at a given position in its rowset. In the cases below they changed or deleted another row and returned success, or kept a change that the call had reported as failed. The other row can belong to another user, and it can be a row that the cursor's query does not select. The driver finds a row by its ctid alone unless the table has OIDs or an int4 serial or identity column. Several of the cases need VACUUM to have given the ctid of a deleted or aborted row version to a new row. A second…"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159037 [Cursor]: An application that binds a result column as SQL_C_DEFAULT sizes its buffer from the type the driver described for the column. In the cases below the driver wrote a wider type into that buffer, or read a wider type from it. The bytes written past the buffer come from the type and the value of the column. The owner of a table, view or function that the application reads chooses them. So does a hostile server. The application can crash, and its memory can be changed. The check that 18.00.0007 added for CVE-2026-136512 did not cover these cases. A column that became wid…"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159038 [Cursor]: An application may use one connection from several threads, each with its own statement handle. In the cases below the driver did not lock the data that the threads share. Two threads could free the same memory, or one could read memory that the other had freed, so the application could crash or have its memory changed. In two cases rows were lost while every call and the commit reported success. These cases need a driver manager that does not serialize the calls on a connection, such as unixODBC without Threading=2. Another thread's rollback state. A call that does…"
+        },
+        {
+          "date": "2026-12-24",
+          "version": null,
+          "text": "CVE-2026-159039 [Cursor]: The driver keeps the rows and the keys of a scrollable or updatable cursor in caches of its own. In the cases below it read or wrote outside those caches, freed one of them twice, or used one after it was freed. The application can crash, its memory can be changed, and a fetch can return other memory of the process as column data. Some cases need a hostile server, or someone on the network who poses as the server on a connection without sslmode=verify-full. Others need only a database user who can change the tables that the application reads. A forged row count for a…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-157950",
+        "CVE-2026-159032",
+        "CVE-2026-159037",
+        "CVE-2026-159038",
+        "CVE-2026-159039",
+        "CVE-2026-159135",
+        "CVE-2026-159156",
+        "CVE-2026-159269",
+        "CVE-2026-159434",
+        "CVE-2026-159455"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.6.7",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "5.6",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "5.6",
+          "text": "Models ## Claude Sonnet 5.6 Now Available Claude Sonnet 5.6 is now available with experimental support across the Kiro IDE, CLI, Crew, and Web for Pro, Pro+, Pro Max, and Power customers and Kiro Enterprise organizations in us-east-1 (N. Virginia). Use it for everyday coding: it is more capable than Sonnet 5.5 and more dependable on high-volume work. It has a 1M-token context window and a 1.3x credit multiplier. To load the latest model list, restart the IDE or CLI, run kirocrew restart for Crew, or refresh Web in your browser. Learn more ->"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.13",
+      "latest_date": "2026-12-25",
+      "new": [
+        {
+          "date": "2026-12-25",
+          "version": "v3.18.13",
+          "text": "Merry Christmas!New The right-click menu on the chat composer attachment row now has “Remove all attachments” when two or more files are attached. Fixed Devin Local sessions now start when connected to a Windows host over Remote SSH. Files and images attached to an answer to a Devin Local question now reach the agent. Reject File and Reject all in the editor review bar now revert only the agent’s changes and keep your own edits on other lines. The editor review bar now covers only the active Devin Local session instead of files edited by other Local sessions in the same window. On macOS, the…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.20",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v2026.12.20",
+          "text": "## 2026.12.20 ### OpenClaw v2026.12.20 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.20). OpenClaw 2026.12.20 is a patch release that helps chats recover after interruptions, improves Telegram attachment delivery, and makes updates and memory search more reliable. **Release scale:** 156 pull requests, 15 direct commits, and 67 contributors. #### Installation and Onboarding - Opens your saved welcome chat directly from a valid Quick start link instead of showing “Conversation unavailable” and asking you to log in again. [#230984](ht…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.54",
+      "latest_date": "2026-12-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.23",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.2",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "n8n@3.8.2",
+          "text": "## [3.8.2](https://github.com/n8n-io/n8n/compare/n8n@3.8.1...n8n@3.8.2) (2026-12-24) ### Bug Fixes * **core:** Remove SSO project access when the project roles claim is missing ([#48594](https://github.com/n8n-io/n8n/issues/48594)) ([617b8a2](https://github.com/n8n-io/n8n/commit/617b8a265501fe6b7f2dab3be4fad20ca5616d5e)) <!-- This is an auto-generated description by cubic. --> <a href=\"https://cubic.dev/pr/n8n-io/n8n/pull/48677?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubi…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.21",
+      "latest_date": "2026-11-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.31.1",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v0.31.1",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights _See the complete change list below._ ## Breaking Changes No known breaking changes. ## Complete Change List ### Features - feat(serve): support --channel in local managed mode via shared managed channel runtime ([#21668](https://github.com/QwenLM/qwen-code/pull/21668)) by @wenshao - feat(acp): Deliver MCP Events in ACP sessions ([#21773](https://github.com/QwenLM/qwen-code/pull/21773)) by @qqqys - feat(cli): add Korean as a display translation target ([#21775](https://github.com/QwenLM/qwen-code/pull/21775)) by @callmeYe - feat(web-shell): dismiss…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.11.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.191.9",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v2.191.9",
+          "text": "# 🚀 CodeBuddy Code v2.191.9 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.9 Agent SDK JSv0.3.321 Agent SDK Pythonv0.3.320 ## 🐛 问题修复 Web UI 历史会话复制图文消息：修复在 Web UI 中复制历史会话的图文消息时，粘贴后只剩文字、图片丢失的问题 企业微信机器人中文附件名乱码：修复企业微信机器人接收文件时中文附件名乱码的问题，并保留消息体文件名与正确扩展名"
+        },
+        {
+          "date": "2026-12-24",
+          "version": "v2.191.8",
+          "text": "# 🚀 CodeBuddy Code v2.191.8 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.8 Agent SDK JSv0.3.320 Agent SDK Pythonv0.3.319 ## ✨ 新功能 ### 小程序远程控制通道 云研发机上的 CBC 支持通过小程序远程控制：连接后可跨项目查看历史并续聊、切换模型与权限、审批和回答问题、管理排队消息、向运行中的轮次插入新消息、查看图片与子代理回答、提交反馈和停止任务；不同设备可分别使用会话，或只读跟随和接管同一会话。 该通道默认关闭，可在远程控制页面打开「小程序远程控制」开关，或执行 /remote-control channel-sdk start 开启（/remote-control channel-sdk stop 关闭），开启后下次 daemon 启动或重新登录会自动恢复；设置 CODEBUDDY_CHANNEL_SDK_DISABLE=1 可完全不注册此通道。WorkBuddy 不启用此通道。 ### 会话占用提示 小程序通道正在写入的会话，从 Web UI / IDE / TUI 加载时会提示会话被占用，需先在小程序侧结束或使用接管。 ## 🔧 改进优化 daemon 启动显示网关登录信息：codebuddy daemon start / restart（以及 da…"
+        },
+        {
+          "date": "2026-12-24",
+          "version": "v2.191.7",
+          "text": "# 🚀 CodeBuddy Code v2.191.7 发布 ## 📦 版本信息 组件版本 CodeBuddy Code CLIv2.191.7 Agent SDK JSv0.3.319 Agent SDK Pythonv0.3.318 ## 🔧 改进优化 图片 / 视频生成按任务取回：ImageGen / VideoGen 新增可选 task_id，传入后只查询该任务并下载产物落盘，不生成、不扣费；生成失败或指定模型不可用时不再换模型重试，并明确提示告知用户 沙箱清空回收站确认：桌面端开启沙箱后，清空系统回收站的命令默认需用户确认，可在本次会话内记住相同命令；Auto 模式沿用自动审批，完全访问模式免确认 Rust CLI 混合 Code Mode 工具签名：exec 描述中直接展示可用工具的调用签名，减少额外查询，延迟加载工具仍按需查询 终端 /model 面板记忆：上下文窗口档位切换后立即按模型落盘记忆，关闭重开面板或重启后仍生效 ## 🐛 问题修复 stream-json 超限继续标记：修复 quota_exceed_continue 标记丢失的问题，调用方可在阶段用量、终态和冷回放中收到 独立 CLI 运行时安全策略：修复使用 CODEBUDDY_API_KEY 时因运行时安全策略返回 401 被拦截的问题，策略改为仅消费宿主注入的企业托管配置 本地自定义模型标题生成：…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.1224.215",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "2026.1224.215",
+          "text": "JetBrains 2026.1224.215 ### 目标驱动执行与代码变更审阅 新增目标驱动执行（/goal），在智能体模式下设定目标后智能体可自动多轮推进。对话输入框上方新增目标栏，支持查看进度、暂停或恢复、编辑与清除目标，并可在「设置 > 内置能力」中配置最大回合上限。 新增代码变更自动接受选项，可在「设置 > 通用 > 会话设置 > 代码变更审阅方式」中切换「严格审阅（手动接受）」与「自动接受」，开启后智能体写入代码将自动接受变更且不弹出 Diff 标签页。 新增编辑器标签页对话的「任务概览」面板、内嵌并排/单栏 Diff 审阅及支持摘要预览、收藏与跳转的左侧轮次导航轨，并在每轮对话回复底部新增文件变更摘要卡。 优化「模型管理」界面，新增模型分组展示、滚动吸顶分组栏、分组筛选及同名可见模型配置不一致时的保存提醒，并修复模型选择器中的参数匹配与选中高亮状态。 优化斜杠命令搜索，跨分组精确命中项优先置顶。同时优化对话卡片排版、会话历史空态展示与列表渲染流畅度。 新增代码预测（NES）代理连接失败提醒，可提示当前是否支持直连，并提供直达 IDE 代理设置的入口。 新增 JetBrains Rider 中 Solution Explorer 右键菜单的「添加到对话」操作。 支持选中并复制问题澄清卡片中的文本，待确认状态可复制问题标题，已回答状态可复制问题、选项说明与自定义回复。…"
+        },
+        {
+          "date": "2026-12-24",
+          "version": "1.2.5",
+          "text": "CLI 1.2.5 ### 优化 Windows 稳定性、启动性能与 Hook 拦截能力 PreModelSwitch 同步 Hook 现支持拦截显式模型切换，拦截后保留当前模型 优化多个 CLI 实例同时启动时的性能，减少重复读取系统信息的开销 修复在同一窗口新建、清空或恢复同项目会话时，后台任务被终止的问题 修复 Windows 下历史工作区不可达时，后台 AI 代码统计可能导致模型无法加载并反复重启的问题 修复宿主工具审批批准未生效时仍保存会话授权，导致后续调用被错误放行的问题 修复 Windows 下删除文件时因盘符大小写不一致而误报符号链接的问题 修复 Windows 慢盘环境下，用户技能目录含子级软链时启动卡顿或超时的问题 修复 SDK 请求默认被识别为 CLI，导致实时用量与控制台产品识别不一致的问题"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.60.0",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v1.60.0",
+          "text": "## 1.60.0 (2026-12-24) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Features * feat(factories): read an installed ratio metric card by @jpshackelford in https://github.com/OpenHands/OpenHands/pull/21008 * feat(factories): save sample cards and group the card picker by @jpshackelford in https://github.com/OpenHands/OpenHands/pull/21041 * feat(factories): sample share-bar cards (1/3 of the sample card stack) by @jpshackelford in https://github.com/OpenHands/OpenHands/pull/21035 * feat(factories): sample change chip on Metric cards (2/…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "0.4.0",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.322",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v1.4.322",
+          "text": "[Previous release · v1.4.321](https://github.com/stablyai/orca/releases/tag/v1.4.321) ## Cross-window dragging, reopen closed chats and Muse Code Support Drag work between Orca windows, bring back a closed chat with one shortcut and chat with Muse Code. > 💡 **Missing Claude Opus 5.6?** Run `claude update` in a terminal. ### New in this release - **Drag between windows.** Move a bot, workspace, project or tab into a compatible Orca window, or drag files from Orca out to other apps. - **Reopen closed chats.** Press **⌘⇧T** on Mac or **Ctrl+Shift+T** on Windows and Linux to bring back the conver…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.22.4",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.0.24",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.0",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v0.30.0",
+          "text": "## [0.30.0](https://github.com/openai/openai-agents-python/compare/v0.29.0...v0.30.0) (2026-12-24) ### Features * configure the input format for initial guardrails ([#6951](https://github.com/openai/openai-agents-python/issues/6951)) ([f16f532](https://github.com/openai/openai-agents-python/commit/f16f5328aadb459f1fd03df1be0de27b519a5277)) ### Bug Fixes * allow input before a pending handoff on resume ([#6957](https://github.com/openai/openai-agents-python/issues/6957)) ([c5b16f3](https://github.com/openai/openai-agents-python/commit/c5b16f32671d30d17570e6c6e5c1578ed41dbb77)) * allow RunState…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.17.3",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v0.17.3",
+          "text": "## Skip questions on agent cards, Issue edits that survive a failed save, downgrades at period end, and Telegram tables New Features On an agent's question card, skip questions you don't want to answer, or send just a note. Notes you add to quoted text while a question is open go out together with your answer. Agents can attach screenshots and files to a question card, so you see the whole proposal in one place. If an Issue's title or description fails to save, your text stays, even after a refresh, so you can retry. On narrow screens, or with the sidebar closed, change an Issue's status and…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.10.0",
+      "latest_date": "2026-12-21",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.1",
+      "latest_date": "2026-12-25",
+      "new": [
+        {
+          "date": "2026-12-25",
+          "version": "1.21.1",
+          "text": "**Dify 1.21.1 lets you build and test apps from Claude Code or Codex and choose what each connected MCP agent can access.** Point and Talk turns a spoken or typed request into edits on your workflow canvas. Studio opens faster, and long-running Celery workers get a fix for a Redis memory leak. If you run a rolling deployment, review the worker upgrade order before you start. [Breaking Changes](#user-content-breaking-changes) · [New Features](#user-content-new-features) · [Improvements](#user-content-improvements) · [Security Enhancements & Bug Fixes](#user-content-security-enhancements--bug-f…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.3.4",
+      "latest_date": "2026-12-24",
+      "new": [
+        {
+          "date": "2026-12-24",
+          "version": "v1.3.4",
+          "text": "**OpenBot Desktop.** - Fixes Sign in with ChatGPT on Windows (#4383). OpenBot now sets Windows permissions on its sign-in files, and the server no longer checks Linux file modes that Windows doesn't have. - **Fixed: after you changed an OpenAI-compatible endpoint in OpenBot's Settings, the next Start from OpenBot Desktop failed with \"Enter a valid http:// or https:// address for your model endpoint.\"** Desktop now starts on the endpoint set in Settings, after Stop and Start and after an update. Its AI screen names that endpoint. - **Fixed: an update that failed and went back could leave the s…"
+        },
+        {
+          "date": "2026-12-24",
+          "version": "v1.3.3",
+          "text": "**Before upgrading.** - **If you use your own model endpoint in OpenBot Desktop and changed it in OpenBot's Settings, note its address and have its API key ready before you update.** The update can stop with \"Enter a valid http:// or https:// address for your model endpoint.\" If OpenBot Desktop shows \"Refresh your AI connection\", enter the address and key there and press Continue. Your data stays where it is. - **If you run OpenBot yourself, the bundled database no longer opens a port by default.** OpenBot does not need one, and your data stays where it is. If a tool of your own needs a port,…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 76,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-24",
+    "items": [
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158882",
+        "text_en": "CVE-2026-158882, in NVD on 23 December 2026, covers unverified sellers reaching the admin MCP server of Aimeos 2026.10.1 before 2026.10.4.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141359",
+        "text_en": "CVE-2026-127068, CVE-2026-128880, CVE-2026-128882, CVE-2026-128883, CVE-2026-130558, CVE-2026-130559, CVE-2026-130564, CVE-2026-130568, CVE-2026-130570, CVE-2026-133123 and CVE-2026-141359, in NVD on 23 December 2026, cover authorization and authentication issues in IBM ContextForge MCP Gateway.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158227",
+        "text_en": "CVE-2026-158226 and CVE-2026-158227, in NVD on 23 December 2026, cover MCP tool policy checks in Agent Mesh v0.1.0-rc.9 through v0.2.0 being bypassed through a header or duplicate JSON keys.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      }
+    ]
+  }
+}
