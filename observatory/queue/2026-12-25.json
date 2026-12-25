@@ -1,0 +1,833 @@
+{
+ "date": "2026-12-25",
+ "items": [
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+    "name": "MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-dc6b389d352fd97a",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-dc6b389d352fd97a",
+    "name": "MAL-0000-amazon-inspector-dc6b389d352fd97a",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-e0912c9fc296bf79",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-e0912c9fc296bf79",
+    "name": "MAL-0000-amazon-inspector-e0912c9fc296bf79",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-681bae2786296335",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-681bae2786296335",
+    "name": "MAL-0000-kam193-681bae2786296335",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-942beef0eaefb8c2",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-942beef0eaefb8c2",
+    "name": "MAL-0000-kam193-942beef0eaefb8c2",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-c23fa167aa8131c2",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-c23fa167aa8131c2",
+    "name": "MAL-0000-kam193-c23fa167aa8131c2",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22348",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22348",
+    "name": "MAL-2026-22348",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22348",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22350",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22350",
+    "name": "MAL-2026-22350",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22350",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F14"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22351",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22351",
+    "name": "MAL-2026-22351",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22351",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F14"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-157950",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-157950",
+    "name": "CVE-2026-157950",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157950",
+    "date": "2026-12-24",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:version-history",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:version-history",
+    "name": "version-history",
+    "url": "https://registry.npmjs.org/version-history",
+    "date": "2026-12-24",
+    "kind": "package",
+    "note": "keyword gemini-cli",
+    "packages": [
+     "version-history"
+    ],
+    "npm_packages": [
+     "version-history"
+    ],
+    "cited_by": [
+     "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger"
+    ],
+    "relevance": {
+     "condition": "b",
+     "evidence": [
+      "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger"
+     ]
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.lindy.ai/integrations/mcp",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.lindy.ai/integrations/mcp",
+    "name": "https://docs.lindy.ai/integrations/mcp",
+    "url": "https://docs.lindy.ai/integrations/mcp",
+    "date": null,
+    "kind": "source",
+    "scope": "lindy"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'p",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac",
+    "name": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac",
+    "url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles",
+    "name": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles",
+    "url": "https://docs.n8n.io/administer/manage-users-and-access/set-permissions-and-roles-rbac/understand-instance-roles",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/build/integrate-ai/build-custom-mcp-servers",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.n8n.io/build/integrate-ai/build-custom-mcp-servers' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/build/integrate-ai/build-custom-mcp-servers",
+    "name": "https://docs.n8n.io/build/integrate-ai/build-custom-mcp-servers",
+    "url": "https://docs.n8n.io/build/integrate-ai/build-custom-mcp-servers",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/build/integrate-ai/mcp-servers",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/build/integrate-ai/mcp-servers",
+    "name": "https://docs.n8n.io/build/integrate-ai/mcp-servers",
+    "url": "https://docs.n8n.io/build/integrate-ai/mcp-servers",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/build/manage-workflows/configure-workflow-settings",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://docs.n8n.io/build/manage-workflows/configure-workflow-settings' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/build/manage-workflows/configure-workflow-settings",
+    "name": "https://docs.n8n.io/build/manage-workflows/configure-workflow-settings",
+    "url": "https://docs.n8n.io/build/manage-workflows/configure-workflow-settings",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/changelog",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/changelog",
+    "name": "https://docs.n8n.io/changelog",
+    "url": "https://docs.n8n.io/changelog",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/changelog/release-notes",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/changelog/release-notes",
+    "name": "https://docs.n8n.io/changelog/release-notes",
+    "url": "https://docs.n8n.io/changelog/release-notes",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/changelog/release-notes-0.x",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/changelog/release-notes-0.x",
+    "name": "https://docs.n8n.io/changelog/release-notes-0.x",
+    "url": "https://docs.n8n.io/changelog/release-notes-0.x",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://docs.n8n.io/changelog/release-notes-2.x",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://docs.n8n.io/changelog/release-notes-2.x",
+    "name": "https://docs.n8n.io/changelog/release-notes-2.x",
+    "url": "https://docs.n8n.io/changelog/release-notes-2.x",
+    "date": null,
+    "kind": "source",
+    "scope": "n8n"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.adequata/axolotl-agent-api",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.adequata/axolotl-agent-api",
+    "name": "Axolotl Agent API by ADEQUATA",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.adequata%2Faxolotl-agent-api/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.adequata/axolotl-agent-api"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.agent-reach/agent-reach",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.agent-reach/agent-reach",
+    "name": "Agent Reach Cloud",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agent-reach%2Fagent-reach/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.agent-reach/agent-reach"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.aizona/directory",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.aizona/directory",
+    "name": "AIZona",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.aizona%2Fdirectory/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.aizona/directory"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.allgas/mcp",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.allgas/mcp",
+    "name": "allgas",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.allgas%2Fmcp/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.allgas/mcp"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.cortega/security",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.cortega/security",
+    "name": "Cortega Security",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.cortega%2Fsecurity/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.cortega/security"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.dos/law",
+   "reason": "C5: duplicate of a file or a candidate",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.dos/law",
+    "name": "DOS Legal Core (Vietnamese Law MCP)",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "@dos.ai/law",
+     "ai.dos/law"
+    ],
+    "npm_packages": [
+     "@dos.ai/law"
+    ],
+    "downloads": [
+     {
+      "package": "@dos.ai/law",
+      "weekly": 8300,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@dos.ai/law",
+      "weekly": 8300,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.filmai/filmai",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.filmai/filmai",
+    "name": "電影大師 filmai",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.filmai%2Ffilmai/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.filmai/filmai"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.getshorty/get-shorty",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.getshorty/get-shorty",
+    "name": "Get Shorty",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.getshorty%2Fget-shorty/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.getshorty/get-shorty"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.holonlabs/docs",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.holonlabs/docs",
+    "name": "docs",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.holonlabs%2Fdocs/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.holonlabs/docs"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.holonlabs/tutorial-agent",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.holonlabs/tutorial-agent",
+    "name": "tutorial-agent",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.holonlabs%2Ftutorial-agent/versions/latest",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.holonlabs/tutorial-agent"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@21st-dev/cli",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@21st-dev/cli",
+    "name": "@21st-dev/cli",
+    "url": "https://registry.npmjs.org/@21st-dev%2Fcli",
+    "date": "2026-12-25",
+    "kind": "package",
+    "note": "keyword model-context-protocol",
+    "packages": [
+     "@21st-dev/cli"
+    ],
+    "npm_packages": [
+     "@21st-dev/cli"
+    ],
+    "downloads": [
+     {
+      "package": "@21st-dev/cli",
+      "weekly": 20742,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@21st-dev/cli",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@21st-dev/cli",
+      "weekly": 20742,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@21st-dev/cli",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@aiiware/aii",
+   "reason": "C5: duplicate of a file or a candidate",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@aiiware/aii",
+    "name": "@aiiware/aii",
+    "url": "https://registry.npmjs.org/@aiiware%2Faii",
+    "date": "2026-12-25",
+    "kind": "package",
+    "note": "keyword ai-agent",
+    "packages": [
+     "@aiiware/aii"
+    ],
+    "npm_packages": [
+     "@aiiware/aii"
+    ],
+    "downloads": [
+     {
+      "package": "@aiiware/aii",
+      "weekly": 8426,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@aiiware/aii",
+      "weekly": 8426,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@anbowork/ai-api-check",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@anbowork/ai-api-check",
+    "name": "@anbowork/ai-api-check",
+    "url": "https://registry.npmjs.org/@anbowork%2Fai-api-check",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "note": "keyword gemini-cli",
+    "packages": [
+     "@anbowork/ai-api-check"
+    ],
+    "npm_packages": [
+     "@anbowork/ai-api-check"
+    ],
+    "downloads": [
+     {
+      "package": "@anbowork/ai-api-check",
+      "weekly": 2327,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@anbowork/ai-api-check",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@ardennguyen/zalo-agent-cli",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@ardennguyen/zalo-agent-cli",
+    "name": "@ardennguyen/zalo-agent-cli",
+    "url": "https://registry.npmjs.org/@ardennguyen%2Fzalo-agent-cli",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "note": "keyword mcp-server",
+    "packages": [
+     "@ardennguyen/zalo-agent-cli"
+    ],
+    "npm_packages": [
+     "@ardennguyen/zalo-agent-cli"
+    ],
+    "downloads": [
+     {
+      "package": "@ardennguyen/zalo-agent-cli",
+      "weekly": 1590,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@ardennguyen/zalo-agent-cli",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@caddis/cli",
+   "reason": "C4: sin relevancia demostrada; C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@caddis/cli",
+    "name": "@caddis/cli",
+    "url": "https://registry.npmjs.org/@caddis%2Fcli",
+    "date": "2026-12-25",
+    "kind": null,
+    "note": "keyword ai-agent",
+    "packages": [
+     "@caddis/cli"
+    ],
+    "npm_packages": [
+     "@caddis/cli"
+    ],
+    "downloads": [
+     {
+      "package": "@caddis/cli",
+      "weekly": 4203,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@caddis/cli",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@chatpanel/gateway",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@chatpanel/gateway",
+    "name": "@chatpanel/gateway",
+    "url": "https://registry.npmjs.org/@chatpanel%2Fgateway",
+    "date": "2026-12-25",
+    "kind": "package",
+    "note": "keyword codex",
+    "packages": [
+     "@chatpanel/gateway"
+    ],
+    "npm_packages": [
+     "@chatpanel/gateway"
+    ],
+    "downloads": [
+     {
+      "package": "@chatpanel/gateway",
+      "weekly": 9848,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@chatpanel/gateway",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@chatpanel/gateway",
+      "weekly": 9848,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@chatpanel/gateway",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@clipwright/mcp-server",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@clipwright/mcp-server",
+    "name": "@clipwright/mcp-server",
+    "url": "https://registry.npmjs.org/@clipwright%2Fmcp-server",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "note": "keyword mcp-server",
+    "packages": [
+     "@clipwright/mcp-server"
+    ],
+    "npm_packages": [
+     "@clipwright/mcp-server"
+    ],
+    "downloads": [
+     {
+      "package": "@clipwright/mcp-server",
+      "weekly": 1615,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@clipwright/mcp-server",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@code-yeongyu/senpi",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@code-yeongyu/senpi",
+    "name": "@code-yeongyu/senpi",
+    "url": "https://registry.npmjs.org/@code-yeongyu%2Fsenpi",
+    "date": "2026-12-25",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@code-yeongyu/senpi"
+    ],
+    "npm_packages": [
+     "@code-yeongyu/senpi"
+    ],
+    "downloads": [
+     {
+      "package": "@code-yeongyu/senpi",
+      "weekly": 113034,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@code-yeongyu/senpi",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@code-yeongyu/senpi",
+      "weekly": 113034,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@code-yeongyu/senpi",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@contextstream/mcp-server",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@contextstream/mcp-server",
+    "name": "@contextstream/mcp-server",
+    "url": "https://registry.npmjs.org/@contextstream%2Fmcp-server",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "note": "keyword mcp-server",
+    "packages": [
+     "@contextstream/mcp-server"
+    ],
+    "npm_packages": [
+     "@contextstream/mcp-server"
+    ],
+    "downloads": [
+     {
+      "package": "@contextstream/mcp-server",
+      "weekly": 11503,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@contextstream/mcp-server",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@contextstream/mcp-server",
+      "weekly": 11503,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@contextstream/mcp-server",
+      "read_on": "2026-12-25",
+      "period": "2026-12-17..2026-12-23"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E4",
+   "ref": "devin-desktop:/changes/0/source",
+   "reason": "the version 3.12.17 is no longer in the source",
+   "url": "https://docs.devin.ai/desktop/changelog"
+  },
+  {
+   "origin": "E4",
+   "ref": "qoder-cn:/changes/0/source",
+   "reason": "the version 1.39.1 is no longer in the source",
+   "url": "https://changelog.qoder.cn/"
+  }
+ ]
+}

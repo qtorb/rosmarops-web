@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "items": [
   {
    "id": "npm:@agentistics/agentop",
@@ -26,6 +26,19 @@
     "period": "2026-12-15..2026-12-21"
    },
    "queued_on": "2026-12-23"
+  },
+  {
+   "id": "npm:@caddis/cli",
+   "name": "@caddis/cli",
+   "url": "https://registry.npmjs.org/@caddis%2Fcli",
+   "downloads": {
+    "package": "@caddis/cli",
+    "weekly": 4203,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@caddis/cli",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   },
+   "queued_on": "2026-12-25"
   },
   {
    "id": "npm:@agentic-kit/pi-host",
@@ -117,22 +130,24 @@
     "period": "2026-12-13..2026-12-19"
    },
    "queued_on": "2026-12-20"
-  },
-  {
-   "id": "npm:@agentic-kit/run-log",
-   "name": "@agentic-kit/run-log",
-   "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log",
-   "downloads": {
-    "package": "@agentic-kit/run-log",
-    "weekly": 2351,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/run-log",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
-   },
-   "queued_on": "2026-12-19"
   }
  ],
  "relevant_blocked": [
+  {
+   "id": "npm:@code-yeongyu/senpi",
+   "name": "@code-yeongyu/senpi",
+   "url": "https://registry.npmjs.org/@code-yeongyu%2Fsenpi",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-25",
+   "downloads": {
+    "package": "@code-yeongyu/senpi",
+    "weekly": 113034,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@code-yeongyu/senpi",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   }
+  },
   {
    "id": "npm:@augmentcode/auggie",
    "name": "@augmentcode/auggie",
@@ -179,6 +194,21 @@
    }
   },
   {
+   "id": "npm:@21st-dev/cli",
+   "name": "@21st-dev/cli",
+   "url": "https://registry.npmjs.org/@21st-dev%2Fcli",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-25",
+   "downloads": {
+    "package": "@21st-dev/cli",
+    "weekly": 20742,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@21st-dev/cli",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   }
+  },
+  {
    "id": "npm:@100xprompt/sdk",
    "name": "@100xprompt/sdk",
    "url": "https://registry.npmjs.org/@100xprompt%2Fsdk",
@@ -191,6 +221,21 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@100xprompt/sdk",
     "read_on": "2026-12-24",
     "period": "2026-12-16..2026-12-22"
+   }
+  },
+  {
+   "id": "npm:@contextstream/mcp-server",
+   "name": "@contextstream/mcp-server",
+   "url": "https://registry.npmjs.org/@contextstream%2Fmcp-server",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-25",
+   "downloads": {
+    "package": "@contextstream/mcp-server",
+    "weekly": 11503,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@contextstream/mcp-server",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
    }
   },
   {
@@ -209,6 +254,21 @@
    }
   },
   {
+   "id": "npm:@chatpanel/gateway",
+   "name": "@chatpanel/gateway",
+   "url": "https://registry.npmjs.org/@chatpanel%2Fgateway",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-25",
+   "downloads": {
+    "package": "@chatpanel/gateway",
+    "weekly": 9848,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@chatpanel/gateway",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po-approval",
    "name": "@agimon-ai/po-approval",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-approval",
@@ -221,21 +281,6 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-approval",
     "read_on": "2026-12-19",
     "period": "2026-12-11..2026-12-17"
-   }
-  },
-  {
-   "id": "npm:@aiiware/aii",
-   "name": "@aiiware/aii",
-   "url": "https://registry.npmjs.org/@aiiware%2Faii",
-   "condition": "d",
-   "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-24",
-   "downloads": {
-    "package": "@aiiware/aii",
-    "weekly": 9302,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
-    "read_on": "2026-12-24",
-    "period": "2026-12-16..2026-12-22"
    }
   },
   {
@@ -254,6 +299,36 @@
    }
   },
   {
+   "id": "npm:@aiiware/aii",
+   "name": "@aiiware/aii",
+   "url": "https://registry.npmjs.org/@aiiware%2Faii",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-25",
+   "downloads": {
+    "package": "@aiiware/aii",
+    "weekly": 8426,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   }
+  },
+  {
+   "id": "mcp:ai.dos/law",
+   "name": "DOS Legal Core (Vietnamese Law MCP)",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-25",
+   "downloads": {
+    "package": "@dos.ai/law",
+    "weekly": 8300,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   }
+  },
+  {
    "id": "npm:@burtson-labs/bandit-stealth-cli",
    "name": "@burtson-labs/bandit-stealth-cli",
    "url": "https://registry.npmjs.org/@burtson-labs%2Fbandit-stealth-cli",
@@ -266,21 +341,6 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@burtson-labs/bandit-stealth-cli",
     "read_on": "2026-12-20",
     "period": "2026-12-13..2026-12-19"
-   }
-  },
-  {
-   "id": "mcp:ai.dos/law",
-   "name": "DOS Legal Core (Vietnamese Law MCP)",
-   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
-   "condition": "d",
-   "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-24",
-   "downloads": {
-    "package": "@dos.ai/law",
-    "weekly": 7984,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
-    "read_on": "2026-12-24",
-    "period": "2026-12-16..2026-12-22"
    }
   },
   {
@@ -485,6 +545,14 @@
    "condition": "b",
    "reason": "E5: the engine only proposes (mode propose)",
    "queued_on": "2026-12-24"
+  },
+  {
+   "id": "npm:version-history",
+   "name": "version-history",
+   "url": "https://registry.npmjs.org/version-history",
+   "condition": "b",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-25"
   }
  ]
 }
