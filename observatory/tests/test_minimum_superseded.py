@@ -22,6 +22,18 @@ import minimum  # noqa: E402
 from test_minimum import CRIT, FIX, PASS, load, run_build  # noqa: E402
 
 DAYS = ("2026-11-30", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-13", "2026-12-14")
+# GTM-308: the first results that replace a published one (n8n and n8n Cloud, notified on 25-12, out on 8-1-2027).
+DAYS_AGAIN = ("2026-12-24", "2027-01-07", "2027-01-08")
+
+
+def known(res, d):
+    """The files that existed on day d: a file is in the data from the day its vendor was notified."""
+    return [(f, r) for f, r in res if r["vendor"]["notified_at"] <= d]
+
+
+def current(res, today):
+    """The file each product shows as its result on a day: the latest one published."""
+    return {rid: rs[-1] for rid, rs in minimum.published(res, today).items()}
 
 
 def latest(res, today):
@@ -53,14 +65,21 @@ class Rule(unittest.TestCase):
                                 ("grok-bot-cloud", "2026-11-29")})
 
     def test_the_announcement_of_each_day_matches_its_table(self):
-        """What the criterion page announces for a day is what comes out that day, and nothing else does."""
-        for before, d in zip(DAYS, DAYS[1:]):
-            due = sorted(r["candidate"]["id"] for r in minimum.pending(self.res, before) if r["vendor"]["publish_after"] <= d)
-            new = sorted(set(minimum.published(self.res, d)) - set(minimum.published(self.res, before)))
+        """What the criterion page announces for a day is what comes out that day, and nothing else does. Each day is
+        read with the files that existed then (known), and «comes out» is a product's result changing (current), so a
+        product measured again counts like a new one (GTM-308)."""
+        days = DAYS + DAYS_AGAIN
+        for before, d in zip(days, days[1:]):
+            res = known(self.res, before)
+            due = sorted(r["candidate"]["id"] for r in minimum.pending(res, before) if r["vendor"]["publish_after"] <= d)
+            was, now = current(res, before), current(res, d)
+            new = sorted(rid for rid in now if now[rid] is not was.get(rid))
             self.assertEqual(due, new, (before, d))
             for rid in new:  # and it comes out with the file that was announced
-                ann = next(r for r in minimum.pending(self.res, before) if r["candidate"]["id"] == rid)
-                self.assertIs(minimum.published(self.res, d)[rid][-1], ann)
+                ann = next(r for r in minimum.pending(res, before) if r["candidate"]["id"] == rid)
+                self.assertIs(now[rid], ann)
+        self.assertEqual(sorted(current(self.res, "2027-01-08")[i]["measured_at"] for i in ("n8n", "n8n-cloud")),
+                         ["2026-12-23", "2026-12-23"])
 
     def test_nothing_is_published_today(self):
         """The rule hides nothing already on rosmarops.com: on 30-11 no result is out yet."""
