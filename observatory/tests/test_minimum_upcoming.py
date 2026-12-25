@@ -190,7 +190,9 @@ class BuiltPage(unittest.TestCase):
         s = (ROOT / "site/llms-full.txt").read_text(encoding="utf-8")
         if not published_today():
             self.assertNotRegex(s, r"\d of \d criteria")
-        for rid in waiting_today():
+        # GTM-308: a product measured again already has its page, with the result that is out; only a product with
+        # nothing published yet has no address in the full text.
+        for rid in waiting_today() - set(published_today()):
             self.assertNotIn(f"/control-baseline/{rid}/", s)
 
 
