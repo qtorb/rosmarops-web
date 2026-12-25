@@ -90,6 +90,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-n8n-3-8-2-sso-roles-claim",
+      "version": "3.8.2",
+      "date": "2026-12-24",
+      "category": "permissions",
+      "before": {
+        "en": "Before n8n 3.8.2, SSO project access was kept when the project roles claim was missing, according to the release notes.",
+        "es": "Antes de n8n 3.8.2, el acceso a proyectos por SSO se mantenía cuando faltaba el claim de roles de proyecto, según las notas de versión.",
+        "ca": "Abans d'n8n 3.8.2, l'accés a projectes per SSO es mantenia quan faltava el claim de rols de projecte, segons les notes de versió."
+      },
+      "after": {
+        "en": "From n8n 3.8.2, SSO project access is removed when the project roles claim is missing, according to the release notes.",
+        "es": "Desde n8n 3.8.2, el acceso a proyectos por SSO se retira cuando falta el claim de roles de proyecto, según las notas de versión.",
+        "ca": "Des d'n8n 3.8.2, l'accés a projectes per SSO es retira quan falta el claim de rols de projecte, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.2",
+        "official": true,
+        "accessed_at": "2026-12-25"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-25",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

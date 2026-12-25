@@ -157,6 +157,60 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-codebuddy-2-191-8-remote-channel",
+      "version": "v2.191.8",
+      "date": "2026-12-24",
+      "category": "agent_scope",
+      "before": {
+        "en": "Before CodeBuddy Code v2.191.8, the release notes listed no mini program remote control channel for CodeBuddy Code on cloud development machines.",
+        "es": "Antes de CodeBuddy Code v2.191.8, las notas de versión no recogían ningún canal de control remoto por miniprograma para CodeBuddy Code en máquinas de desarrollo en la nube.",
+        "ca": "Abans de CodeBuddy Code v2.191.8, les notes de versió no recollien cap canal de control remot per miniprograma per a CodeBuddy Code en màquines de desenvolupament al núvol."
+      },
+      "after": {
+        "en": "From CodeBuddy Code v2.191.8, a mini program remote control channel, off by default, can switch models and permissions and approve requests; CODEBUDDY_CHANNEL_SDK_DISABLE=1 keeps it from registering, according to the release notes.",
+        "es": "Desde CodeBuddy Code v2.191.8, un canal de control remoto por miniprograma, desactivado por defecto, puede cambiar modelos y permisos y aprobar solicitudes; CODEBUDDY_CHANNEL_SDK_DISABLE=1 impide que se registre, según las notas de versión.",
+        "ca": "Des de CodeBuddy Code v2.191.8, un canal de control remot per miniprograma, desactivat per defecte, pot canviar models i permisos i aprovar sol·licituds; CODEBUDDY_CHANNEL_SDK_DISABLE=1 n'impedeix el registre, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.8",
+        "official": true,
+        "accessed_at": "2026-12-25"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-25",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-codebuddy-2-191-7-recycle-bin",
+      "version": "v2.191.7",
+      "date": "2026-12-24",
+      "category": "sandbox",
+      "before": {
+        "en": "Before CodeBuddy Code v2.191.7, the release notes did not say that commands emptying the system recycle bin need confirmation with the desktop sandbox on.",
+        "es": "Antes de CodeBuddy Code v2.191.7, las notas de versión no decían que los comandos que vacían la papelera del sistema necesiten confirmación con el sandbox de escritorio activado.",
+        "ca": "Abans de CodeBuddy Code v2.191.7, les notes de versió no deien que les ordres que buiden la paperera del sistema necessitin confirmació amb el sandbox d'escriptori activat."
+      },
+      "after": {
+        "en": "From CodeBuddy Code v2.191.7, with the desktop sandbox on, commands that empty the system recycle bin ask for confirmation by default; Auto mode keeps automatic approval and full access mode skips it, according to the release notes.",
+        "es": "Desde CodeBuddy Code v2.191.7, con el sandbox de escritorio activado, los comandos que vacían la papelera del sistema piden confirmación por defecto; el modo Auto mantiene la aprobación automática y el modo de acceso completo no la pide, según las notas de versión.",
+        "ca": "Des de CodeBuddy Code v2.191.7, amb el sandbox d'escriptori activat, les ordres que buiden la paperera del sistema demanen confirmació per defecte; el mode Auto manté l'aprovació automàtica i el mode d'accés complet no la demana, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.191.7",
+        "official": true,
+        "accessed_at": "2026-12-25"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-25",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

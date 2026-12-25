@@ -44,6 +44,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-dify-1-21-1-mcp-agent-access",
+      "version": "1.21.1",
+      "date": "2026-12-25",
+      "category": "mcp",
+      "before": {
+        "en": "Before Dify 1.21.1, the release notes listed no setting for what each connected MCP agent can access.",
+        "es": "Antes de Dify 1.21.1, las notas de versión no recogían ningún ajuste sobre a qué puede acceder cada agente MCP conectado.",
+        "ca": "Abans de Dify 1.21.1, les notes de versió no recollien cap ajust sobre a què pot accedir cada agent MCP connectat."
+      },
+      "after": {
+        "en": "From Dify 1.21.1, users can choose what each connected MCP agent can access, according to the release notes.",
+        "es": "Desde Dify 1.21.1, se puede elegir a qué puede acceder cada agente MCP conectado, según las notas de versión.",
+        "ca": "Des de Dify 1.21.1, es pot triar a què pot accedir cada agent MCP connectat, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+        "official": true,
+        "accessed_at": "2026-12-25"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-25",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
