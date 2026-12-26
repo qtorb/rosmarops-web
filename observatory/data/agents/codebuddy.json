@@ -211,6 +211,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-codebuddy-2-192-0-agents-skills",
+      "version": "v2.192.0",
+      "date": "2026-12-25",
+      "category": "instructions",
+      "before": {
+        "en": "Before CodeBuddy Code v2.192.0, skills were not discovered by default from .agents/skills or ~/.agents/skills, according to the release notes.",
+        "es": "Antes de CodeBuddy Code v2.192.0, las habilidades no se descubrían por defecto desde .agents/skills ni ~/.agents/skills, según las notas de versión.",
+        "ca": "Abans de CodeBuddy Code v2.192.0, les habilitats no es descobrien per defecte des de .agents/skills ni ~/.agents/skills, segons les notes de versió."
+      },
+      "after": {
+        "en": "From CodeBuddy Code v2.192.0, skills are discovered by default from .agents/skills in a trusted workspace and from ~/.agents/skills, and hosts can turn this off with skills.dotAgentsEnabled, according to the release notes.",
+        "es": "Desde CodeBuddy Code v2.192.0, las habilidades se descubren por defecto desde .agents/skills en un espacio de trabajo de confianza y desde ~/.agents/skills, y los anfitriones pueden desactivarlo con skills.dotAgentsEnabled, según las notas de versión.",
+        "ca": "Des de CodeBuddy Code v2.192.0, les habilitats es descobreixen per defecte des de .agents/skills en un espai de treball de confiança i des de ~/.agents/skills, i els amfitrions ho poden desactivar amb skills.dotAgentsEnabled, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://www.codebuddy.cn/docs/cli/release-notes/v2.192.0",
+        "official": true,
+        "accessed_at": "2026-12-26"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-26",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
