@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "items": [
   {
    "id": "npm:@agentistics/agentop",
@@ -106,19 +106,6 @@
    "queued_on": "2026-12-22"
   },
   {
-   "id": "npm:@agentic-kit/run-log-gate",
-   "name": "@agentic-kit/run-log-gate",
-   "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log-gate",
-   "downloads": {
-    "package": "@agentic-kit/run-log-gate",
-    "weekly": 2546,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/run-log-gate",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
-   },
-   "queued_on": "2026-12-19"
-  },
-  {
    "id": "mcp:ai.dos/law",
    "name": "DOS Legal Core (Vietnamese Law MCP)",
    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
@@ -130,6 +117,19 @@
     "period": "2026-12-13..2026-12-19"
    },
    "queued_on": "2026-12-20"
+  },
+  {
+   "id": "npm:@anbowork/ai-api-check",
+   "name": "@anbowork/ai-api-check",
+   "url": "https://registry.npmjs.org/@anbowork%2Fai-api-check",
+   "downloads": {
+    "package": "@anbowork/ai-api-check",
+    "weekly": 2327,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@anbowork/ai-api-check",
+    "read_on": "2026-12-25",
+    "period": "2026-12-17..2026-12-23"
+   },
+   "queued_on": "2026-12-25"
   }
  ],
  "relevant_blocked": [
@@ -168,14 +168,14 @@
    "name": "@agimon-ai/po-agent",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-agent",
    "condition": "d",
-   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
-   "queued_on": "2026-12-19",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
    "downloads": {
     "package": "@agimon-ai/po-agent",
-    "weekly": 26098,
+    "weekly": 27566,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-agent",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
    }
   },
   {
@@ -194,6 +194,21 @@
    }
   },
   {
+   "id": "npm:@100xprompt/sdk",
+   "name": "@100xprompt/sdk",
+   "url": "https://registry.npmjs.org/@100xprompt%2Fsdk",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
+   "downloads": {
+    "package": "@100xprompt/sdk",
+    "weekly": 21038,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@100xprompt/sdk",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
+   }
+  },
+  {
    "id": "npm:@21st-dev/cli",
    "name": "@21st-dev/cli",
    "url": "https://registry.npmjs.org/@21st-dev%2Fcli",
@@ -206,21 +221,6 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@21st-dev/cli",
     "read_on": "2026-12-25",
     "period": "2026-12-17..2026-12-23"
-   }
-  },
-  {
-   "id": "npm:@100xprompt/sdk",
-   "name": "@100xprompt/sdk",
-   "url": "https://registry.npmjs.org/@100xprompt%2Fsdk",
-   "condition": "d",
-   "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-24",
-   "downloads": {
-    "package": "@100xprompt/sdk",
-    "weekly": 20029,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@100xprompt/sdk",
-    "read_on": "2026-12-24",
-    "period": "2026-12-16..2026-12-22"
    }
   },
   {
@@ -243,14 +243,14 @@
    "name": "@agimon-ai/po-artifact",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-artifact",
    "condition": "d",
-   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
-   "queued_on": "2026-12-19",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
    "downloads": {
     "package": "@agimon-ai/po-artifact",
-    "weekly": 11007,
+    "weekly": 10373,
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-artifact",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
    }
   },
   {
@@ -269,21 +269,6 @@
    }
   },
   {
-   "id": "npm:@agimon-ai/po-approval",
-   "name": "@agimon-ai/po-approval",
-   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-approval",
-   "condition": "d",
-   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
-   "queued_on": "2026-12-19",
-   "downloads": {
-    "package": "@agimon-ai/po-approval",
-    "weekly": 9605,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-approval",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
-   }
-  },
-  {
    "id": "npm:@canonry/canonry",
    "name": "@canonry/canonry",
    "url": "https://registry.npmjs.org/@canonry%2Fcanonry",
@@ -296,6 +281,36 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@canonry/canonry",
     "read_on": "2026-12-20",
     "period": "2026-12-12..2026-12-18"
+   }
+  },
+  {
+   "id": "mcp:ai.dos/law",
+   "name": "DOS Legal Core (Vietnamese Law MCP)",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-26",
+   "downloads": {
+    "package": "@dos.ai/law",
+    "weekly": 8900,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po-approval",
+   "name": "@agimon-ai/po-approval",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-approval",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
+   "downloads": {
+    "package": "@agimon-ai/po-approval",
+    "weekly": 8762,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-approval",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
    }
   },
   {
@@ -314,18 +329,18 @@
    }
   },
   {
-   "id": "mcp:ai.dos/law",
-   "name": "DOS Legal Core (Vietnamese Law MCP)",
-   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+   "id": "npm:@agimon-ai/po-author",
+   "name": "@agimon-ai/po-author",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-author",
    "condition": "d",
-   "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-25",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
    "downloads": {
-    "package": "@dos.ai/law",
-    "weekly": 8300,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
-    "read_on": "2026-12-25",
-    "period": "2026-12-17..2026-12-23"
+    "package": "@agimon-ai/po-author",
+    "weekly": 8313,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-author",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
    }
   },
   {
@@ -341,21 +356,6 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@burtson-labs/bandit-stealth-cli",
     "read_on": "2026-12-20",
     "period": "2026-12-13..2026-12-19"
-   }
-  },
-  {
-   "id": "npm:@agimon-ai/po",
-   "name": "@agimon-ai/po",
-   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo",
-   "condition": "d",
-   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
-   "queued_on": "2026-12-19",
-   "downloads": {
-    "package": "@agimon-ai/po",
-    "weekly": 7849,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
    }
   },
   {
@@ -389,6 +389,36 @@
    }
   },
   {
+   "id": "npm:@agimon-ai/po-autocompact",
+   "name": "@agimon-ai/po-autocompact",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-autocompact",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
+   "downloads": {
+    "package": "@agimon-ai/po-autocompact",
+    "weekly": 7604,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-autocompact",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po",
+   "name": "@agimon-ai/po",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
+   "downloads": {
+    "package": "@agimon-ai/po",
+    "weekly": 7494,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
+   }
+  },
+  {
    "id": "npm:@andocorp/cli",
    "name": "@andocorp/cli",
    "url": "https://registry.npmjs.org/@andocorp%2Fcli",
@@ -416,21 +446,6 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@boxes-dev/cli",
     "read_on": "2026-12-23",
     "period": "2026-12-15..2026-12-21"
-   }
-  },
-  {
-   "id": "npm:@agimon-ai/po-auth-server",
-   "name": "@agimon-ai/po-auth-server",
-   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-auth-server",
-   "condition": "d",
-   "reason": "C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
-   "queued_on": "2026-12-19",
-   "downloads": {
-    "package": "@agimon-ai/po-auth-server",
-    "weekly": 7074,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
-    "read_on": "2026-12-19",
-    "period": "2026-12-11..2026-12-17"
    }
   },
   {
@@ -476,6 +491,21 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@askalf/dario",
     "read_on": "2026-12-24",
     "period": "2026-12-16..2026-12-22"
+   }
+  },
+  {
+   "id": "npm:@agimon-ai/po-auth-server",
+   "name": "@agimon-ai/po-auth-server",
+   "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-auth-server",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26",
+   "downloads": {
+    "package": "@agimon-ai/po-auth-server",
+    "weekly": 6820,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
+    "read_on": "2026-12-26",
+    "period": "2026-12-18..2026-12-24"
    }
   },
   {
@@ -537,6 +567,14 @@
     "read_on": "2026-12-22",
     "period": "2026-12-14..2026-12-20"
    }
+  },
+  {
+   "id": "npm:@bytebase/dbhub",
+   "name": "@bytebase/dbhub",
+   "url": "https://registry.npmjs.org/@bytebase%2Fdbhub",
+   "condition": "b",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-26"
   },
   {
    "id": "npm:@kilocode/cli",

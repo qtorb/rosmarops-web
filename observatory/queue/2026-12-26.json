@@ -1,0 +1,868 @@
+{
+ "date": "2026-12-26",
+ "items": [
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-160107",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-160107",
+    "name": "CVE-2026-160107",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160107",
+    "date": "2026-12-26",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-159313",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-159313",
+    "name": "CVE-2026-159313",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159313",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+    "name": "MAL-0000-amazon-inspector-64b8c10fc1b0cfa0",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-dc6b389d352fd97a",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-dc6b389d352fd97a",
+    "name": "MAL-0000-amazon-inspector-dc6b389d352fd97a",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-e0912c9fc296bf79",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-e0912c9fc296bf79",
+    "name": "MAL-0000-amazon-inspector-e0912c9fc296bf79",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-681bae2786296335",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-681bae2786296335",
+    "name": "MAL-0000-kam193-681bae2786296335",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-942beef0eaefb8c2",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-942beef0eaefb8c2",
+    "name": "MAL-0000-kam193-942beef0eaefb8c2",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-kam193-c23fa167aa8131c2",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-kam193-c23fa167aa8131c2",
+    "name": "MAL-0000-kam193-c23fa167aa8131c2",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22348",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22348",
+    "name": "MAL-2026-22348",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22348",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22350",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22350",
+    "name": "MAL-2026-22350",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22350",
+    "date": "2026-12-25",
+    "kind": "advisory",
+    "note": "F14"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@bytebase/dbhub",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@bytebase/dbhub",
+    "name": "@bytebase/dbhub",
+    "url": "https://registry.npmjs.org/@bytebase%2Fdbhub",
+    "date": "2026-12-25",
+    "kind": "mcp_server",
+    "note": "keyword mcp-server",
+    "packages": [
+     "@bytebase/dbhub"
+    ],
+    "npm_packages": [
+     "@bytebase/dbhub"
+    ],
+    "cited_by": [
+     "https://code.claude.com/docs/en/mcp"
+    ],
+    "relevance": {
+     "condition": "b",
+     "evidence": [
+      "https://code.claude.com/docs/en/mcp"
+     ]
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/agent-sdk/hooks",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/agent-sdk/hooks",
+    "name": "https://code.claude.com/docs/en/agent-sdk/hooks",
+    "url": "https://code.claude.com/docs/en/agent-sdk/hooks",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/agent-sdk/mcp",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/agent-sdk/mcp",
+    "name": "https://code.claude.com/docs/en/agent-sdk/mcp",
+    "url": "https://code.claude.com/docs/en/agent-sdk/mcp",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/agent-sdk/permissions",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/agent-sdk/permissions",
+    "name": "https://code.claude.com/docs/en/agent-sdk/permissions",
+    "url": "https://code.claude.com/docs/en/agent-sdk/permissions",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/auto-mode-config",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/auto-mode-config",
+    "name": "https://code.claude.com/docs/en/auto-mode-config",
+    "url": "https://code.claude.com/docs/en/auto-mode-config",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/claude-apps-gateway-config",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/claude-apps-gateway-config",
+    "name": "https://code.claude.com/docs/en/claude-apps-gateway-config",
+    "url": "https://code.claude.com/docs/en/claude-apps-gateway-config",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/debug-your-config",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/debug-your-config",
+    "name": "https://code.claude.com/docs/en/debug-your-config",
+    "url": "https://code.claude.com/docs/en/debug-your-config",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/hooks",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/hooks",
+    "name": "https://code.claude.com/docs/en/hooks",
+    "url": "https://code.claude.com/docs/en/hooks",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/hooks-guide",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/hooks-guide",
+    "name": "https://code.claude.com/docs/en/hooks-guide",
+    "url": "https://code.claude.com/docs/en/hooks-guide",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/managed-mcp",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/managed-mcp",
+    "name": "https://code.claude.com/docs/en/managed-mcp",
+    "url": "https://code.claude.com/docs/en/managed-mcp",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.claude.com/docs/en/managed-settings",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.claude.com/docs/en/managed-settings",
+    "name": "https://code.claude.com/docs/en/managed-settings",
+    "url": "https://code.claude.com/docs/en/managed-settings",
+    "date": null,
+    "kind": "source",
+    "scope": "claude-code"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ac.compare/air-conditioners",
+   "reason": "C4: sin relevancia demostrada; C7: 'compare.ac: HVAC Quote Check, 2027 Rebates, Central & Diesel Heaters, AC Prices' is too long",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ac.compare/air-conditioners",
+    "name": "compare.ac: HVAC Quote Check, 2027 Rebates, Central & Diesel Heaters, AC Prices",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ac.compare%2Fair-conditioners/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ac.compare/air-conditioners"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.askmycal/calendar",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.askmycal/calendar",
+    "name": "AskMyCal",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.askmycal%2Fcalendar/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.askmycal/calendar"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.cloudbutler/cloud-butler",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.cloudbutler/cloud-butler",
+    "name": "Cloud Butler",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.cloudbutler%2Fcloud-butler/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.cloudbutler/cloud-butler"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.contentsweep/production-readiness-inspector",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.contentsweep/production-readiness-inspector",
+    "name": "Inspector",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.contentsweep%2Fproduction-readiness-inspector/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.contentsweep/production-readiness-inspector",
+     "https://github.com/SameagolStudios/production-readiness-inspector-examples/releases/download/v1.0.1/contentsweep-production-readiness-inspector-1.0.1.mcpb"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.contentsweep/schema-mapper",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.contentsweep/schema-mapper",
+    "name": "Schema Mapper",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.contentsweep%2Fschema-mapper/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.contentsweep/schema-mapper",
+     "https://github.com/SameagolStudios/contentsweep-schema-mapper-examples/releases/download/v1.0.1/contentsweep-schema-mapper-1.0.1.mcpb"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.dos/law",
+   "reason": "C5: duplicate of a file or a candidate",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.dos/law",
+    "name": "DOS Legal Core (Vietnamese Law MCP)",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.dos%2Flaw/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "@dos.ai/law",
+     "ai.dos/law"
+    ],
+    "npm_packages": [
+     "@dos.ai/law"
+    ],
+    "downloads": [
+     {
+      "package": "@dos.ai/law",
+      "weekly": 8900,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@dos.ai/law",
+      "weekly": 8900,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@dos.ai/law",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.hammerthis/hammerthis",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.hammerthis/hammerthis",
+    "name": "hammerthis.ai",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.hammerthis%2Fhammerthis/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.hammerthis/hammerthis"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.hitpost/hitpost",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.hitpost/hitpost",
+    "name": "HitPost",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.hitpost%2Fhitpost/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.hitpost/hitpost"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.holonlabs/docs",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.holonlabs/docs",
+    "name": "docs",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.holonlabs%2Fdocs/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.holonlabs/docs"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.holonlabs/tutorial-agent",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.holonlabs/tutorial-agent",
+    "name": "tutorial-agent",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.holonlabs%2Ftutorial-agent/versions/latest",
+    "date": "2026-12-26",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.holonlabs/tutorial-agent"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@100xprompt/sdk",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@100xprompt/sdk",
+    "name": "@100xprompt/sdk",
+    "url": "https://registry.npmjs.org/@100xprompt%2Fsdk",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@100xprompt/sdk"
+    ],
+    "npm_packages": [
+     "@100xprompt/sdk"
+    ],
+    "downloads": [
+     {
+      "package": "@100xprompt/sdk",
+      "weekly": 21038,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@100xprompt/sdk",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@100xprompt/sdk",
+      "weekly": 21038,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@100xprompt/sdk",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@240xu/dsh-websearch",
+   "reason": "C4: sin relevancia demostrada; C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@240xu/dsh-websearch",
+    "name": "@240xu/dsh-websearch",
+    "url": "https://registry.npmjs.org/@240xu%2Fdsh-websearch",
+    "date": "2026-12-26",
+    "kind": null,
+    "note": "keyword codex",
+    "packages": [
+     "@240xu/dsh-websearch"
+    ],
+    "npm_packages": [
+     "@240xu/dsh-websearch"
+    ],
+    "downloads": [
+     {
+      "package": "@240xu/dsh-websearch",
+      "weekly": 1845,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@240xu/dsh-websearch",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po",
+    "name": "@agimon-ai/po",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po",
+      "weekly": 7494,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po",
+      "weekly": 7494,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po-agent",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po-agent",
+    "name": "@agimon-ai/po-agent",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-agent",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po-agent"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po-agent"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po-agent",
+      "weekly": 27566,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-agent",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po-agent",
+      "weekly": 27566,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-agent",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po-approval",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po-approval",
+    "name": "@agimon-ai/po-approval",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-approval",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po-approval"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po-approval"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po-approval",
+      "weekly": 8762,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-approval",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po-approval",
+      "weekly": 8762,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-approval",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po-artifact",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po-artifact",
+    "name": "@agimon-ai/po-artifact",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-artifact",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po-artifact"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po-artifact"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po-artifact",
+      "weekly": 10373,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-artifact",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po-artifact",
+      "weekly": 10373,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-artifact",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po-auth-server",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po-auth-server",
+    "name": "@agimon-ai/po-auth-server",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-auth-server",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po-auth-server"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po-auth-server"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po-auth-server",
+      "weekly": 6820,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po-auth-server",
+      "weekly": 6820,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po-author",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po-author",
+    "name": "@agimon-ai/po-author",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-author",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po-author"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po-author"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po-author",
+      "weekly": 8313,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-author",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po-author",
+      "weekly": 8313,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-author",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agimon-ai/po-autocompact",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agimon-ai/po-autocompact",
+    "name": "@agimon-ai/po-autocompact",
+    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-autocompact",
+    "date": "2026-12-26",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agimon-ai/po-autocompact"
+    ],
+    "npm_packages": [
+     "@agimon-ai/po-autocompact"
+    ],
+    "downloads": [
+     {
+      "package": "@agimon-ai/po-autocompact",
+      "weekly": 7604,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-autocompact",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agimon-ai/po-autocompact",
+      "weekly": 7604,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-autocompact",
+      "read_on": "2026-12-26",
+      "period": "2026-12-18..2026-12-24"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E4",
+   "ref": "devin-desktop:/changes/0/source",
+   "reason": "the version 3.12.17 is no longer in the source",
+   "url": "https://docs.devin.ai/desktop/changelog"
+  },
+  {
+   "origin": "E4",
+   "ref": "qoder-cn:/changes/0/source",
+   "reason": "the version 1.39.1 is no longer in the source",
+   "url": "https://changelog.qoder.cn/"
+  },
+  {
+   "origin": "E4",
+   "ref": "https://antigravity.google/docs/changelog",
+   "reason": "fuente caída: 3 revalidations in a row without opening",
+   "url": "https://antigravity.google/docs/changelog"
+  }
+ ]
+}
