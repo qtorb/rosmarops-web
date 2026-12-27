@@ -360,7 +360,7 @@ a{color:var(--ink)}a:hover{color:var(--brand)}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding-top:24px;padding-bottom:24px}
-header img{height:40px;width:auto;display:block}
+header img{height:30px;width:auto;display:block}
 nav{display:flex;flex-wrap:wrap;gap:24px;font-size:16px}
 nav a[aria-current]{font-weight:700;text-decoration:none}
 main .wrap{display:flex;flex-direction:column;gap:56px;padding-top:48px;padding-bottom:64px}
@@ -503,9 +503,9 @@ def page(lang, t, *, path, title, description, alternates, jsonld, body, og_type
         "<body>",
     ]
     logo = (
-        f'<a href="{esc(t.text("site.home_url"))}"><img src="/assets/brand/rosmarops-logo.png" '
-        'srcset="/assets/brand/rosmarops-logo.png 1x, /assets/brand/rosmarops-logo@2x.png 2x" '
-        f'width="512" height="131" alt="{t("site.logo_alt")}"></a>'
+        f'<a href="{esc(t.text("site.home_url"))}"><img src="/assets/brand/rosmarops-logo.png?v=2" '
+        'srcset="/assets/brand/rosmarops-logo.png?v=2 1x, /assets/brand/rosmarops-logo@2x.png?v=2 2x" '
+        f'width="542" height="90" alt="{t("site.logo_alt")}"></a>'
     )
     links = nav_links(t, lang, alternates)
     import academy  # GTM-230: «Academy» in the header menu once RosmarOps Academy is open
@@ -1304,7 +1304,7 @@ def build_static_about():
 {style}</head>
 <body>
 <header><div class="wrap">
-<a href="{home}"><img src="/assets/brand/rosmarops-logo.png" srcset="/assets/brand/rosmarops-logo.png 1x, /assets/brand/rosmarops-logo@2x.png 2x" width="512" height="131" alt="RosmarOps"></a>
+<a href="{home}"><img src="/assets/brand/rosmarops-logo.png?v=2" srcset="/assets/brand/rosmarops-logo.png?v=2 1x, /assets/brand/rosmarops-logo@2x.png?v=2 2x" width="542" height="90" alt="RosmarOps"></a>
 <nav>{nav}{switch}</nav>
 </div></header>
 

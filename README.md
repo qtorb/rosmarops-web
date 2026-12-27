@@ -288,3 +288,21 @@ Signed by Albert on 18-12 at 12:18. The rules are in `observatory/rules/engine.m
 - **On the web.** A file «en observación» has its own page in EN, ES and CA, with the mark of E2.1. It is noindex, like every page not yet published. It is not in the index, the families, `data.json`, the sitemap, `llms.txt` or the agent lists. Its history is the one built with the page: it does not ask the daily plugin for a live one (`data-live`), because the plugin serves only complete files (`_agents` in `wp/daily/i18n.json`); `test_daily` checks the live history only of the pages that ask for it. The EN and CA texts of the mark (`agent.observation`) are pending Albert's signature; the ES text is the one in the rule.
 - **Schema.** `observatory.v1` v1.18: with `agent.status: observation`, `vendor`, `platforms` and `local_footprint` are optional; `kinds` gains `mcp_server`. v1.17 gains the optional `agent.status` (missing means complete) and `revalidated_at` in `source` and `template_source`. The 53 files validate unchanged.
 - **Tests:** `observatory/tests/test_discover.py`, `test_engine.py` and `test_engine_pages.py`, with no network.
+
+## The logo (27-12)
+
+Signed by Albert on 27-12 («reforçat, en caixa»). It replaces the logo of 24-10. The favicon, the sprig alone on the homes' dark band (`rosmarops-sprig-on-dark.svg`) and the Observatory mark do not change.
+
+- **Files,** cut to the drawing with no margin:
+  - `site/assets/brand/rosmarops-logo.svg` and `rosmarops-logo.png`, 542×90;
+  - `rosmarops-logo@2x.png`, 1084×180;
+  - `rosmarops-social.png`, 1200×630, with the same logo centred and capitals 72 px high.
+- **Construction** (C is the height of the capitals):
+  - the name is the same outlines as before (IBM Plex Sans Bold), with the letters 14 units of 1000 closer;
+  - the sprig keeps its shape and its five leaves, with the stem at 56 (it was 40) and the leaves 42 wide (they were 30), and no flowers;
+  - the sprig is 9/7 C high and centred on the capitals: it goes C/7 above them and C/7 below the baseline;
+  - 0.20 C between the tip of the leaf and the R.
+- **Header:** `header img{height:30px}` (it was 40px). The image is 180.7×30 px and the capitals 21 px (they were 13.4). The homes' header goes from 88 to 86 px; a page whose menu has no «Your space» button, from 88 to 78 px.
+- **`?v=2` on the image's addresses:** the files keep their names and the server caches them for 15 minutes, so a new page never shows the old image.
+- **Where:** the 286 pages with a header, and `observatory/build.py` (the header's style and its two `<img>`).
+- **Not here:** the blogs' header is an image in each WordPress media library (three sites, shown with `.site-header .header-image{width:180px}`). It is changed from WordPress.
