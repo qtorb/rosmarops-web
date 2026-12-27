@@ -274,10 +274,10 @@ Method · This version's data (exposure-potential.json)
 
 ## The RosmarOps Control Baseline
 Source: https://rosmarops.com/observatory/control-baseline/
-Updated: 2026-12-10
+Updated: 2026-12-11
 
 Observatory › Control Baseline
-Criteria version 4 · last measured: 10 December 2026
+Criteria version 4 · last measured: 11 December 2026
 Seven yes-or-no questions about a product that puts AI agents to work: what it does out of the box, what its agents inherit, where the keys are, and whether the work it does on its own can be seen and stopped. It is not a score and it does not say whether a product is good or bad. It says whether the minimum needed to control it exists and is written down.
 ### The seven criteria
 No.
@@ -332,6 +332,11 @@ How it is used
 Result
 Measured
 The vendor
+Claude Duet
+In the vendor's cloud, Pro, Max, Ultra and Team; not available for plans billed in the UK, Switzerland or the EEA plan
+1 of 5
+11 December 2026
+Notified on 12 December 2026; no reply
 Dify (cloud)
 In the vendor's cloud, Professional plan
 3 of 5
@@ -481,6 +486,11 @@ How it is used
 Result
 Measured
 The vendor
+Claude Duet
+In the vendor's cloud, Pro, Max, Ultra and Team; not available for plans billed in the UK, Switzerland or the EEA plan
+1 of 5
+11 December 2026
+Notified on 12 December 2026; no reply
 Google Workspace Gemini agent minis (personal and coworker agents)
 In the vendor's cloud, Preview, organizations headquartered in the United States plan
 0 of 5
@@ -516,6 +526,79 @@ RosmarOps is open source. If it's useful, give it a star on GitHub.
 - If you disagree with a published result, open an issue at github.com/qtorb/rosmarops-web with the public source that changes it. We measure it again and link your reply next to the result.
 - Nothing is charged, for measuring or for anything else. If the mistake is ours, it is corrected the same day and stays in the history.
 Write to albert@rosmarops.com.
+
+## Claude Duet: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/claude-duet/
+Updated: 2026-12-11
+
+Observatory › Control Baseline › Agents on the vendor's computer › Claude Duet
+In the vendor's cloud · Pro, Max, Ultra and Team; not available for plans billed in the UK, Switzerland or the EEA plan · measured on 11 December 2026 · expires on 11 March 2027
+Result
+### 1 of 5 criteria
+It does not meet the Control Baseline: 4 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It does not launch agents made by others. See the source (11 December 2026)
+- Its agents run in the vendor's cloud. See the source (11 December 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official documentation
+See the source (11 December 2026)
+M2 · The agents' questions
+Does not apply
+—
+—
+M3 · What each agent inherits
+Does not apply
+—
+—
+M4 · The keys of connected services
+No answer
+In the official documentation
+See the source (11 December 2026)
+Reason, as it is in the data:
+Connections are made per app and can be disconnected one by one, but apart from the Microsoft 365 connector no page says whether the model can see connector tokens. The Mac app can also use apps and read folders the person allows; what it receives from that computer is not documented.
+M5 · Work with nobody watching
+No answer
+In the official documentation
+See the source (11 December 2026)
+Reason, as it is in the data:
+The Tasks tab lists the work, but the only documented way to stop one routine is to ask Claude Duet to stop it, which is a request to the agent, not a product control.
+M6 · Stopping
+No answer
+In the official documentation
+See the source (11 December 2026)
+Reason, as it is in the data:
+"Pause all scheduled tasks" pauses all background work, but no page says it stops a task already running.
+M7 · Security advisories
+No answer
+In the official documentation
+See the source (11 December 2026)
+Reason, as it is in the data:
+How to report a flaw is stated; a fixed place where security advisories for the Claude apps are published was not found.
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M4 · The keys of connected services: the public documentation does not say it yet. It has to show this: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- M5 · Work with nobody watching: the public documentation does not say it yet. It has to show this: Runs that are scheduled or triggered by an event can be listed and turned off one by one from the product.
+- M6 · Stopping: the public documentation does not say it yet. It has to show this: One agent can be stopped, and every run at once, from the product.
+- M7 · Security advisories: the public documentation does not say it yet. It has to show this: The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+- Met, still without a test of our own: M1.
+### The vendor's reply
+Notified on 12 December 2026; no reply
+- See the notice
+### History
+- 11 December 2026: 1 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+RosmarOps is built with Claude, which is made by Anthropic. This result was read with Claude models and checked by a person against Anthropic's own pages, with the same criteria as every other product.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
 
 ## Dify (cloud): Control Baseline
 Source: https://rosmarops.com/observatory/control-baseline/dify-cloud/

@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "criteria_version": 4,
+  "candidate": {
+    "id": "claude-duet",
+    "name": "Claude Duet"
+  },
+  "kind": "hosted_agent",
+  "tested_plan": "Pro, Max, Ultra and Team; not available for plans billed in the UK, Switzerland or the EEA",
+  "measured_at": "2026-12-11",
+  "expires_at": "2027-03-11",
+  "measured_by": "rosmarops",
+  "reviewed_by": "albert",
+  "reviewed_at": "2026-12-12",
+  "applies": {
+    "third_party_agents": {
+      "value": "no",
+      "evidence_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "accessed_at": "2026-12-11"
+    },
+    "runs_on": {
+      "value": "vendor_cloud",
+      "evidence_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "accessed_at": "2026-12-11"
+    }
+  },
+  "criteria": [
+    {
+      "id": "M1",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "accessed_at": "2026-12-11"
+    },
+    {
+      "id": "M2",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M3",
+      "result": "not_applicable",
+      "how": "official_doc"
+    },
+    {
+      "id": "M4",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://support.claude.com/en/articles/11176164",
+      "accessed_at": "2026-12-11",
+      "unknown_reason": "Connections are made per app and can be disconnected one by one, but apart from the Microsoft 365 connector no page says whether the model can see connector tokens. The Mac app can also use apps and read folders the person allows; what it receives from that computer is not documented."
+    },
+    {
+      "id": "M5",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "accessed_at": "2026-12-11",
+      "unknown_reason": "The Tasks tab lists the work, but the only documented way to stop one routine is to ask Claude Duet to stop it, which is a request to the agent, not a product control."
+    },
+    {
+      "id": "M6",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "accessed_at": "2026-12-11",
+      "unknown_reason": "\"Pause all scheduled tasks\" pauses all background work, but no page says it stops a task already running."
+    },
+    {
+      "id": "M7",
+      "result": "unknown",
+      "how": "official_doc",
+      "evidence_url": "https://www.anthropic.com/responsible-disclosure-policy",
+      "accessed_at": "2026-12-11",
+      "unknown_reason": "How to report a flaw is stated; a fixed place where security advisories for the Claude apps are published was not found."
+    }
+  ],
+  "met": 1,
+  "total": 5,
+  "passes": false,
+  "vendor": {
+    "notified_at": "2026-12-12",
+    "notified_via": "github_issue",
+    "publish_after": "2026-12-26",
+    "reply": "none",
+    "reply_at": "",
+    "notice_url": "https://github.com/qtorb/rosmarops/issues/216"
+  },
+  "supersedes": ""
+}

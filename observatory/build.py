@@ -1379,6 +1379,15 @@ def min_cta(lang, t, cls):
     return f'<p class="{cls}">' + e.replace(l, f'<a href="{home}">{l}</a>') + "</p>"
 
 
+def min_conflict(t, rid):
+    """A conflict-of-interest note for one product, shown next to the owner sentence on its result page. It exists only
+    when the catalog has the key minimum.x.conflict.<product id>: there is no field for it in the result file, so a
+    product without the key keeps its page as it was. Used where the product's vendor also makes a tool RosmarOps is
+    built with, so the reader sees that tie on the page itself."""
+    key = "minimum.x.conflict." + rid
+    return f'\n<p class="disclaimer">{t(key)}</p>' if key in t.c else ""
+
+
 def min_result_path(lang, rid):
     return MIN_PATH[lang] + rid + "/"
 
@@ -1928,7 +1937,7 @@ def build_min_result(lang, t, rid, history):
 <h2 id="data-h">{k("d.h2")}</h2>
 <ul class="plain"><li><a href="{json_url}">{k("j.link")}</a></li></ul>
 </section>
-<p class="disclaimer">{t("minimum.x.owner", **{"enlace a la página del criterio": crit_link})}</p>
+<p class="disclaimer">{t("minimum.x.owner", **{"enlace a la página del criterio": crit_link})}</p>{min_conflict(t, rid)}
 {min_cta(lang, t, "disclaimer")}
 {github_line.html_line(lang, "disclaimer")}
 </article>
