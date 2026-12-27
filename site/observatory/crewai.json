@@ -73,6 +73,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-crewai-1-15-55-mcp-client",
+      "version": "1.15.55",
+      "date": "2026-12-26",
+      "category": "mcp",
+      "before": {
+        "en": "Before 1.15.55, CrewAI used the MCP SDK for its MCP connections, according to the release notes.",
+        "es": "Antes de 1.15.55, CrewAI usaba el SDK de MCP para sus conexiones MCP, según las notas de versión.",
+        "ca": "Abans de 1.15.55, CrewAI feia servir l'SDK de MCP per a les seves connexions MCP, segons les notes de versió."
+      },
+      "after": {
+        "en": "From 1.15.55, CrewAI replaces the MCP SDK with its own MCP client, according to the release notes.",
+        "es": "Desde 1.15.55, CrewAI sustituye el SDK de MCP por su propio cliente MCP, según las notas de versión.",
+        "ca": "Des de 1.15.55, CrewAI substitueix l'SDK de MCP pel seu propi client MCP, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.55",
+        "official": true,
+        "accessed_at": "2026-12-27"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-27",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
