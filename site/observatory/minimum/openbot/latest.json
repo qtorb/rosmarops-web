@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "criteria_version": 4,
+  "candidate": {
+    "id": "openbot",
+    "name": "OpenBot"
+  },
+  "kind": "orchestrator",
+  "tested_version": "1.2.3",
+  "measured_at": "2026-11-30",
+  "expires_at": "2027-02-28",
+  "measured_by": "rosmarops",
+  "reviewed_by": "cto",
+  "reviewed_at": "2026-11-30",
+  "applies": {
+    "third_party_agents": {
+      "value": "yes",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/configuration.md#L99-L101",
+      "accessed_at": "2026-11-30"
+    },
+    "runs_on": {
+      "value": "user_machine",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/personal-edition.md#L33-L34",
+      "accessed_at": "2026-11-30"
+    }
+  },
+  "criteria": [
+    {
+      "id": "M1",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L99-L107",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M2",
+      "result": "no",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/approvals.md#L70-L72",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M3",
+      "result": "no",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/personal-edition.md#L115",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M4",
+      "result": "no",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/plugins/google-drive.md#L99-L101",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M5",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/routines.md#L10-L11",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M6",
+      "result": "yes",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/blob/5e5bf0b4f5f18f454cf92c29289a1034d157f8b6/docs/desktop-install.md#L334",
+      "accessed_at": "2026-11-30"
+    },
+    {
+      "id": "M7",
+      "result": "no",
+      "how": "official_doc",
+      "evidence_url": "https://github.com/CopilotKit/OpenBot/security",
+      "accessed_at": "2026-11-30"
+    }
+  ],
+  "met": 3,
+  "total": 7,
+  "passes": false,
+  "vendor": {
+    "notified_at": "2026-12-01",
+    "notified_via": "github_issue",
+    "publish_after": "2026-12-15",
+    "reply": "none",
+    "reply_at": "",
+    "notice_url": "https://github.com/CopilotKit/OpenBot/issues/2628"
+  },
+  "supersedes": ""
+}
