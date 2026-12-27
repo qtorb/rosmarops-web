@@ -1,5 +1,5 @@
 <!-- wp:paragraph -->
-<p>RosmarOps shows what the AI coding agents on your computer can do: what each one can read and change, which keys it can reach, where its MCP servers send data, and whether one agent can change another agent’s configuration or instructions. Everything is computed on your computer. It is made by Albert Garcia Pujadas.</p>
+<p>RosmarOps does two things. On your computer, it shows what your AI agents can do: what each one can read and change, which keys it can reach, where its MCP servers send data, and whether one agent can change another agent’s configuration or instructions. When you ask, it fixes some of those things for you, after showing you the change. Everything is computed on your computer. In public, it measures how much control products that put AI agents to work give you, including the ones that run in the cloud, with seven yes-or-no criteria and a source for each answer. It is made by Albert Garcia Pujadas.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -7,15 +7,23 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>A free, open-source program (AGPL-3.0) for Windows and Linux, and for macOS in preview. You install it from the Microsoft Store, with Homebrew on macOS and Linux, or by downloading it from GitHub (<a href="/">download</a>). It reads the configuration your agents leave on disk and gives you a one-sheet report: your computer’s control score, from 0 to 100, a class from A to D that says how much your agents do without asking you, and the findings that weigh most, with how much the score would go up if you change them.</p>
+<p>A free, open-source program (AGPL-3.0) for Windows and Linux, and for macOS in preview. You install it from the Microsoft Store, with Homebrew on macOS and Linux, or by downloading it from GitHub (<a href="/">download</a>). It reads the configuration your agents leave on disk and gives you a report that opens on a map of your computer: your projects’ keys and files, your agents and the outside services they use, joined by lines coloured by what is urgent. Each agent gets a score from 0 to 100 and a class from A to D. The report groups its findings by problem and tells you the first thing worth changing, with the exact setting, and who decides what each agent does: you, another AI model, or nobody. At your next check it tells you what you fixed.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>If you don’t want to adjust permissions one by one, you tell it what you use your agents for and it suggests a profile for each one, with a text to paste into the agent itself. The agent shows you the change before saving it: RosmarOps touches nothing. If you want, you connect the program to your space at app.rosmarops.com and see the results of all your computers there.</p>
+<p>RosmarOps can fix some findings itself. On Windows you press “Fix it”; on macOS and Linux you type the command the report gives you. First it shows you which file changes and what it adds or changes, then it changes that one setting, and you can undo it. Today it does this with settings of Claude Code, Grok Build (ex Cursor) and Codex; the rest it explains so that you can change them yourself.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>It runs on Windows and Linux, and on macOS in preview. Today it evaluates <!-- agents:scored -->Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode<!-- /agents:scored -->. It detects <!-- agents:detected -->Antigravity and n8n<!-- /agents:detected -->, but doesn’t score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. More on the <a href="https://rosmarops.com/">home page</a>.</p>
+<p>If you don’t want to adjust permissions one by one, you tell it what you use your agents for and it suggests a <a href="/sandbox/">template</a>, with a text to paste into the agent itself. The agent shows you the change before saving it. If you want, you connect the program to your space at app.rosmarops.com and see the results of all your computers there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Today it evaluates <!-- agents:scored -->Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode<!-- /agents:scored -->. It also reads the <a href="https://rosmarops.com/agent-orchestrators/">orchestrators</a> Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. It detects <!-- agents:detected -->Antigravity and n8n<!-- /agents:detected -->, but doesn’t score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. More on the <a href="https://rosmarops.com/">home page</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you ask, it also lists the devices on your home network and draws them in a second map, “My home”. It does this only when you start it, on a network you confirm is yours, and what it finds stays on your computer. It is not available on macOS yet.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -24,11 +32,7 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>It sends nothing unless you approve it first. Without your permission it connects to nothing, not even to check for updates. With your permission it can send your encrypted results to your space, the problem list and usage statistics, always only to app.rosmarops.com; never your keys.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>It sends nothing unless you approve it. If something fails, it asks whether to send the list of errors: codes, version, system and day, never files, paths, names or keys.</li>
+<li>It sends nothing unless you approve it first. Without your permission it connects to nothing, not even to check for updates. With your permission, and always only to app.rosmarops.com, it can send three things: your encrypted results to your space; the list of errors when something fails (codes, version, system and day, never files, paths, names or keys); and usage statistics, if you turn them on. Never your keys.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -40,7 +44,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>It only writes in its own folder (~/.rosmarops/) and in the reports folder you choose.</li>
+<li>It only writes in its own folder (~/.rosmarops/) and in the reports folder you choose; and, only when you press “Fix it”, in the one agent settings file it has just shown you.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -76,21 +80,41 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li><a href="https://rosmarops.com/observatory/">The Observatory</a>: what each AI agent can do by default, company by company, what protections it has (sandbox, read-only mode, whether it asks first, network cut) and its security changes, each value with its date and source. With a published criterion, it says which agents to start with. No one pays to appear.</li>
+<li><a href="https://rosmarops.com/observatory/">The Observatory</a>: what each AI agent can do by default, company by company, what protections it has (sandbox, read-only mode, whether it asks first, network cut) and its security changes, each value with its date and source. With a published criterion, it says which agents to start with.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="/try-an-ai-agent/">How to try an AI agent in a test environment</a>: a guide to see what an agent could touch before you give it your folders.</li>
+<li><a href="https://rosmarops.com/observatory/control-baseline/">The Control Baseline</a>: seven public yes-or-no criteria, with a source for each answer, that we measure on products that put AI agents to work. We notify each vendor 14 days before publishing, and a result only changes with a public source. Each result is published with its date, the date we notified the vendor and the vendor’s reply, if there is one. A product that meets every criterion that applies to it, each one checked by us, can show the <a href="https://rosmarops.com/observatory/control-baseline/verified/">“Verified”</a> badge. It is free, we review it every day and it is not a certification.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="https://rosmarops.com/methodology/">The methodology</a>: how the control score and the class are calculated, what they don’t measure and how we recommend an agent.</li>
+<li>Guides: <a href="/try-an-ai-agent/">how to try an AI agent in a test environment</a>, <a href="https://rosmarops.com/blog/when-another-program-launches-your-agents/">what happens when another program launches your agents</a> and <a href="https://rosmarops.com/blog/before-you-install-openbot/">what OpenBot does without asking you</a>, among others.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>This blog: product news, in English, <a href="https://rosmarops.com/es/blog/">Spanish</a> and <a href="https://rosmarops.com/ca/blog/">Catalan</a>.</li>
+<li><a href="/sandbox/">Sandbox</a>: what your AI agent’s sandbox is, what changes in your day and how to turn it on, with a template for each agent and system that has one.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/cloud-access/">What apps and AI agents can access in your accounts</a>: agents that run in the cloud, and the apps you connected with “Sign in with Google” or similar, keep their access in each provider’s account, where RosmarOps cannot see it. This guide takes you to each provider’s page and tells you what to look for.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/videos/">Videos</a>: short videos about AI agents, one real question each, and what to do about it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="https://rosmarops.com/methodology/">The methodology</a>: how the score and the class are calculated, what they don’t measure and how we recommend an agent.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>This blog, in English, <a href="https://rosmarops.com/es/blog/">Spanish</a> and <a href="https://rosmarops.com/ca/blog/">Catalan</a>: product news and, every week, a chronicle of what changed and where each change came from.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>No one pays to appear, and we sell nothing to vendors.</p>
+<!-- /wp:paragraph -->
 
 <!-- wp:heading -->
 <h2 class="wp-block-heading">Where it comes from</h2>
@@ -102,7 +126,7 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>Adversarial SEO and AI SEO: how what search engines and assistants read, cite and recommend gets manipulated.</li>
+<li>Adversarial SEO and AI SEO: how what search engines and AI chatbots read, cite and recommend gets manipulated.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -154,6 +178,10 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
+<li>To correct a Control Baseline result: an issue at <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, with the public source that changes it.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
 <li>To report a security problem, or anything that contradicts the trust model: privately through GitHub, as the <a href="https://github.com/qtorb/rosmarops/blob/master/SECURITY.md">security policy</a> explains.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
@@ -163,5 +191,5 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>This blog publishes RosmarOps news, what your agent can do and the methodology, in English, <a href="/es/blog/">Spanish</a> and <a href="/ca/blog/">Catalan</a>. The archive from before October 2026 was retired in November; the articles about agents that still hold are being rewritten here. The first post: <a href="https://rosmarops.com/blog/my-machine-scored-18-of-100/">I audited my own AI agents. My machine scored 18/100.</a></p>
+<p>This blog publishes RosmarOps news, what your agent can do and the methodology, in English, <a href="/es/blog/">Spanish</a> and <a href="/ca/blog/">Catalan</a>. The archive from before October 2026 was retired in November; the articles about agents that still hold are being rewritten here.</p>
 <!-- /wp:paragraph -->

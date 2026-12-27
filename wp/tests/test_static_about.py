@@ -4,6 +4,7 @@ observatory/build.py from wp/pages/*.html, and wp/htaccess-static.txt maps their
 Run from the repository root:  python3 -m unittest wp/tests/test_static_about.py
 """
 
+import html
 import re
 import sys
 import unittest
@@ -15,6 +16,12 @@ import agent_lists  # noqa: E402
 
 PAGES = {"en": ("about-en.html", "/blog/about/"), "es": ("about-es.html", "/es/blog/que-es-rosmarops/"),
          "ca": ("about-ca.html", "/ca/blog/que-es-rosmarops/")}
+# GTM-313 (signed by Albert on 27-12): each page's description, written in ABOUT_PAGES, literal.
+DESC = {
+    "en": "RosmarOps shows what the AI agents on your computer can do, and measures in public how much control products that put agents to work give you. Free and open source.",
+    "es": "RosmarOps te muestra qué pueden hacer los agentes de IA de tu ordenador, y mide en público cuánto control te dan los productos que ponen agentes a trabajar. Gratis y de código abierto.",
+    "ca": "RosmarOps et mostra què poden fer els agents d'IA del teu ordinador, i mesura en públic quant control et donen els productes que posen agents a treballar. Gratuït i de codi obert."
+}
 
 
 class StaticAbout(unittest.TestCase):
@@ -30,6 +37,9 @@ class StaticAbout(unittest.TestCase):
             self.assertNotIn("<!-- wp:", t)
             self.assertNotIn("wp-block-", t)
             self.assertIn("/assets/visits/visits.js", t)
+            d = html.escape(DESC[lang], quote=True)
+            self.assertIn(f'<meta name="description" content="{d}">', t, lang)
+            self.assertIn(f'<meta property="og:description" content="{d}">', t, lang)
             scored = agent_lists.join(agent_lists.names(agents, "scored", lang), lang)
             self.assertIn(scored, t.replace("&amp;", "&"), lang)  # the lists are the current generated ones
 
