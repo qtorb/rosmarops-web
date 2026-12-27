@@ -1,5 +1,5 @@
 <!-- wp:paragraph -->
-<p>RosmarOps fa dues coses. Al teu ordinador, et mostra què poden fer els teus agents d'IA: què pot llegir i canviar cadascun, quines claus té a l'abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d'un altre. Tot es calcula al teu ordinador. En públic, mesura quant control et donen els productes que posen agents a treballar, també els que funcionen al núvol, amb set criteris de sí o no i una font per a cada resposta. El fa Albert Garcia Pujadas.</p>
+<p>RosmarOps fa dues coses. Al teu ordinador, et mostra què poden fer els teus agents d'IA: què pot llegir i canviar cadascun, quines claus té a l'abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d'un altre. Quan l'hi demanes, arregla algunes d'aquestes coses per tu, després d'ensenyar-te el canvi. Tot es calcula al teu ordinador. En públic, mesura quant control et donen els productes que posen agents a treballar, també els que funcionen al núvol, amb set criteris de sí o no i una font per a cada resposta. El fa Albert Garcia Pujadas.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -7,15 +7,23 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Un programa gratuït de codi obert (AGPL-3.0) per a Windows i Linux, i per a macOS en vista prèvia. S'instal·la des de la Microsoft Store, amb Homebrew a macOS i Linux, o descarregant-lo de GitHub (<a href="/ca/">descarregar</a>). Llegeix la configuració que els teus agents deixen al disc i et dona un informe: una nota de 0 a 100 i una classe de l'A a la D per a cada agent, el primer que convé canviar, amb l'ajust exacte, i qui decideix què fa cada agent: tu, un altre model d'IA o ningú.</p>
+<p>Un programa gratuït de codi obert (AGPL-3.0) per a Windows i Linux, i per a macOS en vista prèvia. S'instal·la des de la Microsoft Store, amb Homebrew a macOS i Linux, o descarregant-lo de GitHub (<a href="/ca/">descarregar</a>). Llegeix la configuració que els teus agents deixen al disc i et dona un informe que s'obre amb un mapa del teu ordinador: les claus i els fitxers dels teus projectes, els teus agents i els serveis de fora que fan servir, units per línies amb el color del que és urgent. Cada agent té una nota de 0 a 100 i una classe de l'A a la D. L'informe agrupa els avisos per problema i et diu el primer que convé canviar, amb l'ajust exacte, i qui decideix què fa cada agent: tu, un altre model d'IA o ningú. A la revisió següent et diu què has resolt.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Si no vols ajustar els permisos un per un, li dius per a què fas servir els teus agents i et proposa un perfil per a cadascun, amb un text per enganxar al mateix agent. L'agent t'ensenya el canvi abans de desar-lo. Si vols, connectes el programa al teu espai a app.rosmarops.com i hi veus els resultats de tots els teus ordinadors.</p>
+<p>Alguns avisos els pot arreglar RosmarOps. A Windows prems «Arreglar-ho»; a macOS i Linux escrius l'ordre que et dona l'informe. Abans t'ensenya quin fitxer canvia i què hi afegeix o hi canvia, després canvia aquest únic ajust, i el pots desfer. Avui ho fa amb ajustos de Claude Code, Grok Build (ex Cursor) i Codex; la resta te l'explica perquè la canviïs tu.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Avui avalua <!-- agents:scored -->Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot a VS Code, Cline a VS Code, Gemini CLI, Claude Desktop, Kilo Code i OpenCode<!-- /agents:scored -->. Detecta <!-- agents:detected -->Antigravity i n8n<!-- /agents:detected -->, però encara no els posa nota. També troba Continue i en llegeix els servidors MCP, però no li posa nota, perquè Continue ja no es manté. Més a la <a href="https://rosmarops.com/ca/">portada</a>.</p>
+<p>Si no vols ajustar els permisos un per un, li dius per a què fas servir els teus agents i et proposa una <a href="/ca/sandbox/">plantilla</a>, amb un text per enganxar al mateix agent. L'agent t'ensenya el canvi abans de desar-lo. Si vols, connectes el programa al teu espai a app.rosmarops.com i hi veus els resultats de tots els teus ordinadors.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Avui avalua <!-- agents:scored -->Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot a VS Code, Cline a VS Code, Gemini CLI, Claude Desktop, Kilo Code i OpenCode<!-- /agents:scored -->. A més, llegeix els <a href="https://rosmarops.com/ca/orquestradors-dagents/">orquestradors</a> Paperclip, Paseo, Claude Squad i Orca, i els subagents de Claude Code. Detecta <!-- agents:detected -->Antigravity i n8n<!-- /agents:detected -->, però encara no els posa nota. També troba Continue i en llegeix els servidors MCP, però no li posa nota, perquè Continue ja no es manté. Més a la <a href="https://rosmarops.com/ca/">portada</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Si l'hi demanes, també llista els aparells de la xarxa de casa teva i els dibuixa en un segon mapa, el de casa teva. Només ho fa quan tu ho poses en marxa, en una xarxa que confirmes que és teva, i el que hi troba es queda al teu ordinador. A macOS encara no està disponible.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading -->
@@ -36,7 +44,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>Només escriu a la seva pròpia carpeta (~/.rosmarops/) i a la carpeta d'informes que triïs.</li>
+<li>Només escriu a la seva pròpia carpeta (~/.rosmarops/) i a la carpeta d'informes que triïs; i, només quan prems «Arreglar-ho», a l'únic fitxer d'ajustos de l'agent que t'acaba d'ensenyar.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -76,11 +84,23 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li><a href="https://rosmarops.com/ca/observatori/minim-de-control/">El mínim de control</a>: set criteris públics de sí o no, amb font per a cada resposta, que mesurem a productes que posen agents a treballar. Avisem cada fabricant 14 dies abans de publicar, i un resultat només canvia amb una font pública. Els primers resultats surten el 10 de desembre de 2026. Un producte que passa tots els criteris que li apliquen, comprovats un per un per nosaltres, pot mostrar el segell <a href="https://rosmarops.com/ca/observatori/minim-de-control/verificat/">«Verificat»</a>. És gratuït, el revisem cada dia i no és una certificació.</li>
+<li><a href="https://rosmarops.com/ca/observatori/minim-de-control/">El mínim de control</a>: set criteris públics de sí o no, amb font per a cada resposta, que mesurem a productes que posen agents a treballar. Avisem cada fabricant 14 dies abans de publicar, i un resultat només canvia amb una font pública. Cada resultat es publica amb la seva data, la data de l'avís al fabricant i la seva resposta, si n'hi ha. Un producte que passa tots els criteris que li apliquen, comprovats un per un per nosaltres, pot mostrar el segell <a href="https://rosmarops.com/ca/observatori/minim-de-control/verificat/">«Verificat»</a>. És gratuït, el revisem cada dia i no és una certificació.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
 <li>Guies: <a href="/ca/provar-un-agent-dia/">com provar un agent d'IA en un entorn de proves</a>, <a href="https://rosmarops.com/ca/blog/quan-un-altre-programa-llanca-els-teus-agents/">què passa quan un altre programa llança els teus agents</a> i <a href="https://rosmarops.com/ca/blog/abans-dinstallar-openbot/">què fa OpenBot sense preguntar-te</a>, entre d'altres.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/ca/sandbox/">Sandbox</a>: què és el sandbox del teu agent d'IA, què canvia en el teu dia a dia i com encendre'l, amb una plantilla per a cada agent i sistema que en té.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/ca/acces-al-nuvol/">Quines apps i agents d'IA tenen accés als teus comptes</a>: els agents que funcionen al núvol, i les apps que vas connectar amb «Inicia la sessió amb Google» o semblants, desen el seu accés al compte de cada proveïdor, on RosmarOps no el veu. Aquesta guia et porta a la pàgina de cada proveïdor i et diu què cal mirar.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><a href="/ca/academy/">RosmarOps Academy</a>: un curs per passos i <a href="/ca/videos/">vídeos curts</a> per saber què fa un agent d'IA sense preguntar-te, i decidir tu què li deixes fer. Gratis, sense registre i sense saber programar.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -106,7 +126,7 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li>SEO adversarial i AI SEO: com es manipula el que cercadors i assistents llegeixen, citen i recomanen.</li>
+<li>SEO adversarial i AI SEO: com es manipula el que cercadors i xatbots d'IA llegeixen, citen i recomanen.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -155,6 +175,10 @@
 
 <!-- wp:list-item -->
 <li>Per corregir una dada de l'Observatori: <a href="mailto:legal@rosmarops.com">legal@rosmarops.com</a>, amb la font.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Per corregir un resultat del mínim de control: una issue a <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, amb la font pública que el canvia.</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->

@@ -168,5 +168,35 @@
     "page": "observatory/data/llms.txt",
     "contains": "Malware seen on 13 December goes first for the session files of Claude Code, Codex, Gemini CLI and Antigravity.",
     "reason": "Excerpt of the Vite guide (GTM-297): the agents whose session files the malware goes for, according to Lupovis; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "wp/pages/about-en.html",
+    "contains": "Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents",
+    "reason": "About (GTM-313): the home page's signed sentence about orchestrators and Claude Code subagents; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "wp/pages/about-en.html",
+    "contains": "Today it does this with settings of Claude Code, Grok Build (ex Cursor) and Codex",
+    "reason": "About (GTM-313): the agents whose settings «Fix it» can change (v0.25.0 and v0.26.2 release notes); not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "wp/pages/que-es-rosmarops-es.html",
+    "contains": "Paperclip, Paseo, Claude Squad y Orca, y los subagentes de Claude Code",
+    "reason": "About (GTM-313): the home page's signed sentence about orchestrators and Claude Code subagents; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "wp/pages/que-es-rosmarops-es.html",
+    "contains": "Hoy lo hace con ajustes de Claude Code, Grok Build (ex Cursor) y Codex",
+    "reason": "About (GTM-313): the agents whose settings «Fix it» can change (v0.25.0 and v0.26.2 release notes); not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "wp/pages/que-es-rosmarops-ca.html",
+    "contains": "Paperclip, Paseo, Claude Squad i Orca, i els subagents de Claude Code",
+    "reason": "About (GTM-313): the home page's signed sentence about orchestrators and Claude Code subagents; not a list of agents RosmarOps scores or detects."
+  },
+  {
+    "page": "wp/pages/que-es-rosmarops-ca.html",
+    "contains": "Avui ho fa amb ajustos de Claude Code, Grok Build (ex Cursor) i Codex",
+    "reason": "About (GTM-313): the agents whose settings «Fix it» can change (v0.25.0 and v0.26.2 release notes); not a list of agents RosmarOps scores or detects."
   }
 ]
