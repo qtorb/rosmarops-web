@@ -195,7 +195,9 @@ class Published(unittest.TestCase):
         are published on 24-12-2026.
         GTM-308: n8n and n8n Cloud, already published, were measured again on 23-12 and notified on 25-12. Those are the
         first files that supersede a published one: until 8-1-2027 the result of 30-11 stays, and then both are in the
-        history."""
+        history.
+        GTM-311: OpenBot, an orchestrator installed by whoever uses it, measured on 30-11 and notified on 1-12, is
+        published from 15-12-2026 on."""
         res = minimum.load()
         again = ["n8n", "n8n-cloud"]  # measured again on 23-12, after their result of 30-11 came out
         first = ["dify-cloud", "gumloop", "n8n", "n8n-cloud"]
@@ -203,8 +205,9 @@ class Published(unittest.TestCase):
         third = ["grok-bot-cloud", "instinct"]
         fourth = ["paperclip"]
         fifth = ["gemini-minis"]
+        openbot = ["openbot"]
         on_disk = sorted(r["candidate"]["id"] for _, r in res)
-        self.assertEqual(sorted(set(on_disk)), sorted(first + second + third + fourth + fifth))
+        self.assertEqual(sorted(set(on_disk)), sorted(first + second + third + fourth + fifth + openbot))
         n8n = sorted((r for _, r in res if r["candidate"]["id"] == "n8n"), key=lambda r: r["measured_at"])
         self.assertEqual([(r["measured_at"], r["supersedes"]) for r in n8n],
                          [("2026-11-25", ""), ("2026-11-29", "2026-11-25"), ("2026-11-30", "2026-11-29"),
@@ -214,7 +217,8 @@ class Published(unittest.TestCase):
                                 if r["measured_at"] == "2026-12-23"), [(i, "2027-01-08") for i in again])
         shown = [(f, r) for f, r in every if r["measured_at"] != "2026-12-23"]
         # one file per candidate is left: the latest; meta-muse has only its file of 27-11
-        self.assertEqual(sorted(r["candidate"]["id"] for _, r in shown), sorted(first + second + third + fourth + fifth))
+        self.assertEqual(sorted(r["candidate"]["id"] for _, r in shown),
+                         sorted(first + second + third + fourth + fifth + openbot))
         self.assertEqual({r["measured_at"] for _, r in shown if r["candidate"]["id"] not in ["meta-muse"] + fifth},
                          {"2026-11-30"})
         after = {r["candidate"]["id"]: r["vendor"]["publish_after"] for _, r in shown}
@@ -223,22 +227,24 @@ class Published(unittest.TestCase):
         self.assertEqual({after[i] for i in third}, {"2026-12-13"})
         self.assertEqual(after["paperclip"], "2026-12-14")
         self.assertEqual(after["gemini-minis"], "2026-12-24")
+        self.assertEqual(after["openbot"], "2026-12-15")
         self.assertEqual(minimum.published(res, "2026-12-09"), {})
         self.assertEqual(sorted(minimum.published(res, "2026-12-10")), sorted(first + ["copilot-autopilot"]))
         self.assertEqual(sorted(minimum.published(res, "2026-12-11")), sorted(first + second))
         self.assertEqual(sorted(minimum.published(res, "2026-12-12")), sorted(first + second))
         self.assertEqual(sorted(minimum.published(res, "2026-12-13")), sorted(first + second + third))
         self.assertEqual(sorted(minimum.published(res, "2026-12-14")), sorted(first + second + third + fourth))
-        self.assertEqual(sorted(minimum.published(res, "2026-12-23")), sorted(first + second + third + fourth))
+        self.assertEqual(sorted(minimum.published(res, "2026-12-15")), sorted(first + second + third + fourth + openbot))
+        self.assertEqual(sorted(minimum.published(res, "2026-12-23")), sorted(first + second + third + fourth + openbot))
         self.assertEqual(sorted(minimum.published(res, "2026-12-24")),
-                         sorted(first + second + third + fourth + fifth))
+                         sorted(first + second + third + fourth + fifth + openbot))
         for i in again:
             self.assertEqual([r["measured_at"] for r in minimum.published(res, "2027-01-07")[i]], ["2026-11-30"])
             self.assertEqual([r["measured_at"] for r in minimum.published(res, "2027-01-08")[i]],
                              ["2026-11-30", "2026-12-23"])
         fam = {i: minimum.family_of(r, minimum.families())["id"] for i, r in ((r["candidate"]["id"], r) for _, r in res)}
         self.assertEqual({fam[i] for i in second + third + fifth}, {"agents-on-the-vendors-computer"})
-        self.assertEqual({fam[i] for i in first}, {"orchestrators-and-automation"})
+        self.assertEqual({fam[i] for i in first + openbot}, {"orchestrators-and-automation"})
 
 
 def committed_day():

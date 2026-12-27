@@ -140,7 +140,8 @@ class Built(unittest.TestCase):
             self.assertNotIn(c["minimum.x.pass"], page)
             self.assertNotIn(c["minimum.x.count"].replace("{n}", "7").replace("{t}", "7"), page)
             crit = self.page("2027-01-31", lang)
-            results = text(crit.split('id="results-h"')[1].split("</section>")[0])
+            # GTM-311: from 8-1-2027 the index replaces the «Results» section; the expired row goes last in it
+            results = text(crit.split('id="index-h"')[1].split("</section>")[0])
             self.assertIn(line, results)
             self.assertNotIn(c["minimum.r.count"].replace("{n}", "7").replace("{t}", "7"), results)
         # the published JSON is never deleted

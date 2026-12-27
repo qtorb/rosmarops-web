@@ -377,6 +377,11 @@ In the vendor's cloud, Starter plan
 4 of 5
 30 November 2026
 Notified on 26 November 2026; no reply
+OpenBot
+Installed by whoever uses it
+3 of 7
+30 November 2026
+Notified on 1 December 2026; no reply
 Paperclip
 Installed by whoever uses it
 4 of 7
@@ -401,7 +406,7 @@ Write to albert@rosmarops.com.
 - How a model behaves when it meets a hidden instruction
 - Whether the product does its job well
 ### Who does this
-It is measured by RosmarOps, a project by Albert Garcia Pujadas. Masover, which uses this baseline to choose an orchestrator, has the same owner. No vendor pays for or sponsors anything here.
+It is measured by RosmarOps, a project by Albert Garcia Pujadas. Masover, which uses this baseline to choose an orchestrator, has the same owner. RosmarOps is built with Claude Code, and the results are read with Anthropic's models, including the result of Anthropic's own Claude Duet. No vendor pays for or sponsors anything here.
 ### The data
 Every result is in JSON, with its source and its date, and earlier ones are never deleted. You can reuse them under the CC BY 4.0 licence, citing RosmarOps.
 - The file format
@@ -445,6 +450,11 @@ In the vendor's cloud, Starter plan
 4 of 5
 30 November 2026
 Notified on 26 November 2026; no reply
+OpenBot
+Installed by whoever uses it
+3 of 7
+30 November 2026
+Notified on 1 December 2026; no reply
 Paperclip
 Installed by whoever uses it
 4 of 7
@@ -1123,6 +1133,70 @@ Notified on 26 November 2026; no reply
 - See the notice
 ### History
 - 30 November 2026: 4 of 5 (this one)
+### The data
+- This result in JSON
+RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.
+Do you also run agents on your own computer? RosmarOps shows what each one can do and reach, without sending anything. It's free: download it.
+RosmarOps is open source. If it's useful, give it a star on GitHub.
+
+## OpenBot: Control Baseline
+Source: https://rosmarops.com/observatory/control-baseline/openbot/
+Updated: 2026-11-30
+
+Observatory › Control Baseline › Orchestrators and automation › OpenBot
+Installed by whoever uses it · version 1.2.3 · measured on 30 November 2026 · expires on 28 February 2027
+Result
+### 3 of 7 criteria
+It does not meet the Control Baseline: 4 criteria do not have a “Yes”.
+This does not say whether the product is good or bad. It says whether the minimum needed to control it exists and is written down.
+### What was measured
+- It launches agents made by others. See the source (30 November 2026)
+- Its agents run on the computer or server of whoever uses it. See the source (30 November 2026)
+### Criterion by criterion
+Criterion
+Result
+How it was checked
+Evidence
+M1 · What it does out of the box
+Yes
+In the official documentation
+See the source (30 November 2026)
+M2 · The agents' questions
+No
+In the official documentation
+See the source (30 November 2026)
+M3 · What each agent inherits
+No
+In the official documentation
+See the source (30 November 2026)
+M4 · The keys of connected services
+No
+In the official documentation
+See the source (30 November 2026)
+M5 · Work with nobody watching
+Yes
+In the official documentation
+See the source (30 November 2026)
+M6 · Stopping
+Yes
+In the official documentation
+See the source (30 November 2026)
+M7 · Security advisories
+No
+In the official documentation
+See the source (30 November 2026)
+### What's missing for Verified
+Verified means passing every criterion that applies, each one with a test of our own, for 90 days. It is free, and a result only changes with a public source.
+- M2 · The agents' questions: the product does not meet it today. It needs a change in the product: The documentation says whether the product removes the approval questions from the agents it launches, and there is a documented way to keep them.
+- M3 · What each agent inherits: the product does not meet it today. It needs a change in the product: The documentation says what an agent receives from the place it runs in (environment variables, open sessions, keys), and there is a documented way to limit it per agent.
+- M4 · The keys of connected services: the product does not meet it today. It needs a change in the product: They are kept per connection, they can be removed one by one, and the documentation says whether the agent sees them in clear.
+- M7 · Security advisories: the product does not meet it today. It needs a change in the product: The vendor publishes its security advisories in a fixed place and says how to report a flaw to it.
+- Met, still without a test of our own: M1, M5, M6.
+### The vendor's reply
+Notified on 1 December 2026; no reply
+- See the notice
+### History
+- 30 November 2026: 3 of 7 (this one)
 ### The data
 - This result in JSON
 RosmarOps and Masover have the same owner. How it is measured and how to reply: The RosmarOps Control Baseline.

@@ -1752,8 +1752,174 @@ def min_vendor_section(t):
 </section>"""
 
 
+MIN_INDEX_FILE = ROOT / "observatory" / "data" / "minimum-index.json"
+MIN_INDEX_CSS = """.mindex{gap:20px}
+.mindex-h{display:flex;flex-direction:column;gap:12px;max-width:680px;font-size:26px;line-height:1.25}
+.mindex-fig{font-size:88px;line-height:1;letter-spacing:-.03em}
+.mindex-fig b{color:var(--brand)}
+.mindex-names{margin:0;max-width:680px;font-size:18px;line-height:1.55;color:var(--ink2)}
+.mindex-list{list-style:none;margin:0;padding:0}
+.mindex-list li{display:grid;grid-template-columns:minmax(0,1fr) 232px 88px;column-gap:24px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.mindex-list li:last-child{border-bottom:0}
+.mindex-list li.pass{background:var(--brand-tint)}
+.mindex-list li.mindex-head{padding-top:12px;padding-bottom:12px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.mindex-name{font-size:18px;font-weight:700;line-height:1.3}
+.mindex-use{display:block;margin-top:4px;font-size:14px;font-weight:400;line-height:1.45;color:var(--muted)}
+.mindex-pill{display:inline-block;margin-left:8px;padding:3px 10px;border-radius:999px;background:var(--brand);color:var(--on-ink);font-size:13px;font-weight:700;line-height:1.4;vertical-align:2px;white-space:nowrap}
+.mindex-strip{display:grid;grid-template-columns:repeat(7,28px);gap:6px}
+.mindex-strip span,.mindex-key span{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;font-size:15px;font-weight:700;line-height:1}
+.mindex-head .mindex-strip span{height:auto;font-size:12px;letter-spacing:0}
+.c-yes{background:var(--brand);color:var(--on-ink)}
+.c-no{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.c-unknown{background:var(--card);color:var(--muted);border:1px dashed var(--muted)}
+.c-na{color:var(--muted)}
+.mindex-count{font-size:20px;font-weight:700;text-align:right;white-space:nowrap}
+.mindex-head .mindex-count{font-size:13px}
+.pass .mindex-count{color:var(--brand-on)}
+.mindex-legend{display:flex;flex-wrap:wrap;gap:8px 20px}
+.mindex-key{display:inline-flex;align-items:center;gap:8px}
+.mindex-key span{width:22px;height:22px;border-radius:5px;font-size:13px}
+.mindex-key svg{width:13px;height:13px}
+@media (max-width:700px){.mindex-fig{font-size:64px}.mindex-h{font-size:22px}
+.mindex-list li{grid-template-columns:minmax(0,1fr) auto;row-gap:12px;padding:16px}
+.mindex-list li.mindex-head{display:none}
+.mindex-strip{grid-column:1 / -1;grid-row:2}
+.mindex-count{grid-column:2;grid-row:1;align-self:start}
+.layout.mindex-page .toc{order:2}}
+.mindex-expired{grid-column:2 / -1;font-size:15px;color:var(--muted)}
+@media (max-width:700px){.mindex-expired{grid-column:1 / -1;grid-row:2}}"""
+MIN_SVG_CHECK = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" '
+                 'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+MIN_SVG_CROSS = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" '
+                 'stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>')
+# result in the data -> (class, content, catalog key of its name)
+MIN_CELL = {"yes": ("c-yes", MIN_SVG_CHECK, "res.yes"), "no": ("c-no", MIN_SVG_CROSS, "res.no"),
+            "unknown": ("c-unknown", "?", "res.unknown"), "not_applicable": ("c-na", "\u2013", "res.na")}
+
+
+def min_index_load(path=None):
+    """The edition of the index (observatory/data/minimum-index.json): its number, the day it comes out, the count it
+    was written for and its own texts (names, changes, next) in each language. The build stops on a malformed file."""
+    d = json.loads(Path(path or MIN_INDEX_FILE).read_text(encoding="utf-8"))
+    ok = (isinstance(d.get("edition"), int) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(d.get("date")))
+          and isinstance(d.get("expects"), dict) and all(isinstance(d["expects"].get(x), int) for x in ("met", "total")))
+    for lang in LANGS:
+        L = d.get(lang)
+        ok = ok and isinstance(L, dict) and isinstance(L.get("names"), str) and isinstance(L.get("next"), str) \
+            and isinstance(L.get("changes"), list) and all(isinstance(x, str) and x for x in L["changes"])
+    if not ok:
+        raise SystemExit(f"{path or MIN_INDEX_FILE}: needs edition, date, expects (met, total) and, per language, names, changes and next")
+    return d
+
+
+def min_index_on(idx):
+    """The index is shown from its date on; before, the criterion page stays as it was."""
+    return BUILD_DAY is not None and BUILD_DAY >= idx["date"]
+
+
+def min_index_count(latest):
+    """(n, t): products with a published result that has not expired, and those of them that meet the baseline."""
+    live = [r for r in latest if not min_is_expired(r)]
+    return sum(1 for r in live if r["passes"]), len(live)
+
+
+def min_index_order(latest):
+    """Those that meet it first, then the rest; each group by name (case ignored), then id. Expired results last."""
+    key = lambda r: (min_is_expired(r), not r["passes"], r["candidate"]["name"].lower(), r["candidate"]["id"])
+    return sorted(latest, key=key)
+
+
+def min_index_names(t, text, latest):
+    """The edition's «best-known» sentence: each {id} becomes that product's count. If one has no published result in
+    force today, the sentence is not shown at all."""
+    by = {r["candidate"]["id"]: r for r in latest if not min_is_expired(r)}
+    ids = re.findall(r"\{([a-z0-9-]+)\}", text)
+    if any(i not in by for i in ids):
+        return ""
+    s = esc(text)
+    for i in ids:
+        s = s.replace("{" + i + "}", t("minimum.r.count", n=str(by[i]["met"]), t=str(by[i]["total"])))
+    return s
+
+
+def min_index_use(t, r):
+    """Where it is used, under the name: no plan in the index (the plan stays on the result page)."""
+    return t({"self": "minimum.use.self", "unknown": "minimum.use.unknown", "cloud": "minimum.use.cloud.noplan"}[min_where(r)])
+
+
+def min_index_cell(t, cid, result, legend=False):
+    cls, inner, key = MIN_CELL[result]
+    if legend:
+        return f'<span class="{cls}">{inner}</span>'
+    return f'<span class="{cls}" role="img" aria-label="{cid}: {t("minimum." + key)}">{inner}</span>'
+
+
+def min_index_row(lang, t, r):
+    k = lambda key, **kw: t("minimum." + key, **kw)
+    passes = r["passes"] and not min_is_expired(r)
+    name = (f'<span class="mindex-name"><a href="{min_result_path(lang, r["candidate"]["id"])}">{esc(r["candidate"]["name"])}</a>'
+            + (f' <span class="mindex-pill">{k("index.pill")}</span>' if passes else "")
+            + f'<span class="mindex-use">{min_index_use(t, r)}</span></span>')
+    if min_is_expired(r):
+        return f'<li>{name}<span class="mindex-expired">{min_expired_line(t, r)}</span></li>'
+    res = {c["id"]: c["result"] for c in r["criteria"]}
+    strip = "".join(min_index_cell(t, cid, res[cid]) for cid in __import__("minimum").IDS)
+    count = k("r.count", n=str(r["met"]), t=str(r["total"]))
+    cls = ' class="pass"' if passes else ""
+    return f'<li{cls}>{name}<span class="mindex-strip">{strip}</span><span class="mindex-count">{count}</span></li>'
+
+
+def min_index_conflict(t):
+    """minimum.index.conflict, with the words of minimum.w.h2 linked to «Who does this» (#who). They must be in the
+    text exactly once, or the build stops, as in min_cta."""
+    text, link = t.raw("minimum.index.conflict"), t.raw("minimum.w.h2")
+    if text.count(link) != 1:
+        raise SystemExit("minimum.index.conflict must contain minimum.w.h2 once")
+    return esc(text).replace(esc(link), f'<a href="#who">{esc(link)}</a>')
+
+
+def min_index_section(lang, t, latest, idx):
+    """The index (GTM-311): edition and date, the count of products that meet the baseline, the edition's
+    «best-known» sentence, one row per product with its seven criteria, the legend, the order note and, only when
+    the data still gives the count the edition was written for, what has changed and the next edition."""
+    import minimum
+    k = lambda key, **kw: t("minimum." + key, **kw)
+    L = idx[lang]
+    n, tot = min_index_count(latest)
+    fig = k("r.count", n=Markup(f"<b>{n}</b>"), t=str(tot))
+    h2 = k("index.h2.one" if n == 1 else "index.h2.many")
+    names = min_index_names(t, L["names"], latest)
+    head = ('<li class="mindex-head" aria-hidden="true">'
+            f'<span>{k("index.th.product")}</span>'
+            '<span class="mindex-strip">' + "".join(f"<span>{c}</span>" for c in minimum.IDS) + "</span>"
+            f'<span class="mindex-count">{k("index.th.result")}</span></li>')
+    rows = "\n".join(min_index_row(lang, t, r) for r in min_index_order(latest))
+    legend = "".join(f'<span class="mindex-key">{min_index_cell(t, None, res, legend=True)} {k(MIN_CELL[res][2])}</span>'
+                     for res in ("yes", "no", "unknown", "not_applicable"))
+    exp = idx["expects"]
+    if (n, tot) == (exp["met"], exp["total"]):
+        changes = (f'\n<div class="box panel"><h3>{k("index.changes.h3")}</h3><ul class="plain">'
+                   + "".join(f"<li>{esc(x)}</li>" for x in L["changes"]) + f'</ul><p class="note">{esc(L["next"])}</p></div>')
+    else:
+        changes = ""
+        if lang == LANGS[0]:  # once per build
+            print(f'minimum index: edition {idx["edition"]} expects {exp["met"]} of {exp["total"]}, the data says {n} of {tot}', file=sys.stderr)
+    return f"""<section id="index" class="mindex" aria-labelledby="index-h">
+<p class="eyebrow">{k("index.eyebrow", n=str(idx["edition"]), date=t.date(idx["date"]))}</p>
+<h2 id="index-h" class="mindex-h"><span class="mindex-fig">{fig}</span> <span>{h2}</span></h2>
+{f'<p class="mindex-names">{names}</p>' + chr(10) if names else ""}<div class="box"><ul class="mindex-list">
+{head}
+{rows}
+</ul></div>
+<p class="note mindex-legend">{legend}</p>
+<p class="note">{k("index.order")} {min_index_conflict(t)}</p>{changes}
+</section>"""
+
+
 def build_min_criterion(lang, t):
-    """The criterion page (GTM-223 point 3): published with or without results."""
+    """The criterion page (GTM-223 point 3): published with or without results. GTM-311: from the edition's date on,
+    the index goes right after the first section, the lead gets a section of its own after it, and the «Results»
+    section is replaced by a section without a heading that keeps what came after its table."""
     k = lambda key, **kw: t("minimum." + key, **kw)
     latest = [rs[-1] for rs in MIN_PUBLISHED.values()]
     import minimum
@@ -1767,22 +1933,46 @@ def build_min_criterion(lang, t):
         [[cid, k(cid + ".name"), k(cid + ".text"), k(when.get(cid, "when.always"))] for cid in minimum.IDS],
         widths=(8, 24, 44, 24),  # GTM-224 point 1, from 700 px
     )
-    results = min_criterion_results(lang, t, latest, minimum.pending(minimum.load(MIN_DATA), BUILD_DAY))
+    pending = minimum.pending(minimum.load(MIN_DATA), BUILD_DAY)
+    idx = min_index_load()
+    index_on = min_index_on(idx)
     plain = lambda items: '<ul class="plain">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
     # GTM-232 §4: the family's name (link, bold) on one line and its fam.line on the next, 2 px below, in the block's text.
     fam_items = [f'<strong><a href="{f["path"][lang]}">{esc(f[lang]["h1"])}</a></strong><span class="fam-line">{esc(f[lang]["fam.line"])}</span>'
                  for f in MIN_FAMILIES]
-    toc = min_toc(t, [("criteria", "minimum.c.h2"), ("who-meets", "minimum.p.h2"), ("families", "minimum.family.fam.h2"),
-                      ("how", "minimum.m.h2"), ("results", "minimum.r.h2"),
-                      ("vendor", "minimum.f.h2"), ("not", "minimum.n.h2"), ("who", "minimum.w.h2"), ("data", "minimum.d.h2")])
-    body = f"""<div class="layout">
+    toc = min_toc(t, ([("index", "minimum.index.toc")] if index_on else [])
+                  + [("criteria", "minimum.c.h2"), ("who-meets", "minimum.p.h2"), ("families", "minimum.family.fam.h2"),
+                     ("how", "minimum.m.h2")] + ([] if index_on else [("results", "minimum.r.h2")])
+                  + [("vendor", "minimum.f.h2"), ("not", "minimum.n.h2"), ("who", "minimum.w.h2"), ("data", "minimum.d.h2")])
+    if index_on:
+        top = f"""{min_crumbs(lang, t, k("crumb"))}
+<h1>{k("h1")}</h1>
+<p class="pagemeta">{meta}</p>
+</section>
+{min_index_section(lang, t, latest, idx)}
+<section>
+<p class="lead">{k("lead")}</p>"""
+        upcoming = (min_upcoming_html(lang, t, pending, bool(latest)) + "\n") if pending else ""
+        results = f"""<section>
+{upcoming}{min_cta(lang, t, "note")}
+{github_line.html_line(lang, "note")}
+</section>"""
+    else:
+        top = f"""{min_crumbs(lang, t, k("crumb"))}
+<h1>{k("h1")}</h1>
+<p class="pagemeta">{meta}</p>
+<p class="lead">{k("lead")}</p>"""
+        results = f"""<section id="results" aria-labelledby="results-h">
+<h2 id="results-h">{k("r.h2")}</h2>
+{min_criterion_results(lang, t, latest, pending)}
+{min_cta(lang, t, "note")}
+{github_line.html_line(lang, "note")}
+</section>"""
+    body = f"""<div class="layout{' mindex-page' if index_on else ''}">
 {toc}
 <article class="article">
 <section>
-{min_crumbs(lang, t, k("crumb"))}
-<h1>{k("h1")}</h1>
-<p class="pagemeta">{meta}</p>
-<p class="lead">{k("lead")}</p>
+{top}
 </section>
 <section id="criteria" aria-labelledby="criteria-h">
 <h2 id="criteria-h">{k("c.h2")}</h2>
@@ -1803,12 +1993,7 @@ def build_min_criterion(lang, t):
 <p>{k("m.rules")}</p>
 <p><a href="{VERIFIED_PATH[lang]}">{k("verified.link")}</a></p>
 </section>
-<section id="results" aria-labelledby="results-h">
-<h2 id="results-h">{k("r.h2")}</h2>
 {results}
-{min_cta(lang, t, "note")}
-{github_line.html_line(lang, "note")}
-</section>
 {min_vendor_section(t)}
 <section id="not" class="box panel" aria-labelledby="not-h">
 <h2 id="not-h">{k("n.h2")}</h2>
@@ -1829,11 +2014,16 @@ def build_min_criterion(lang, t):
     h1 = t.text("minimum.h1")
     shown = max(r["measured_at"] for r in latest) if latest else None  # GTM-238 §4: «last measured: …»
     desc = min_first_sentence(t.text("minimum.lead"))
+    meta_desc = desc
+    if index_on:  # GTM-311 §3.2: only the page's meta description; the Dataset keeps its description
+        n, tot = min_index_count(latest)
+        meta_desc = t.text("minimum.index.desc.one" if n == 1 else "minimum.index.desc.many", n=str(n), t=str(tot))
     jsonld = [dataset_ld(h1, desc, BASE + path, lang, date=shown, downloads=min_latest_urls(latest)),
               min_breadcrumbs(lang, t, [(t.text("index.breadcrumb_home"), t.text("site.home_url")), (t.text("site.nav.observatory"), INDEX_PATH[lang]),
                                          (t.text("minimum.crumb"), path)])]
-    write(path, page(lang, t, path=path, title=min_title(t, h1), description=desc, alternates=MIN_PATH,
-                     jsonld=jsonld, body=body, noindex=False, modified=shown))
+    write(path, page(lang, t, path=path, title=min_title(t, h1), description=meta_desc, alternates=MIN_PATH,
+                     jsonld=jsonld, body=body, noindex=False, modified=shown,
+                     extra_head=[f"<style>{MIN_INDEX_CSS}</style>"] if index_on else None))
 
 
 def build_min_result(lang, t, rid, history):
@@ -2014,9 +2204,13 @@ def main():
     ap.add_argument("--out", type=Path, default=SITE, help="output root (default: site/)")
     ap.add_argument("--minimum", type=Path, default=MIN_DATA, help="folder with the Control Baseline results (GTM-223)")
     ap.add_argument("--today", default=None, help="the day of the build, YYYY-MM-DD (default: today, UTC)")
+    ap.add_argument("--minimum-index", type=Path, default=None, help="the edition of the Control Baseline index (GTM-311; default: observatory/data/minimum-index.json)")
     args = ap.parse_args()
     default_out = args.out == SITE
     DATA, SITE, MIN_DATA = args.data, args.out, args.minimum
+    if args.minimum_index:
+        global MIN_INDEX_FILE
+        MIN_INDEX_FILE = args.minimum_index
     BUILD_DAY = args.today or datetime.datetime.now(datetime.timezone.utc).date().isoformat()
     MIN_PUBLISHED = min_results()
     import minimum
