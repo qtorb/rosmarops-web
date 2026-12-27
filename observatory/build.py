@@ -1237,11 +1237,16 @@ def build_download_sources(agents):
 
 
 # GTM-114: «About RosmarOps» served from the repository (site/_static/, mapped to its WordPress addresses by
-# wp/htaccess-static.txt). The text is wp/pages/*.html, whose agent lists agent_lists.render() keeps current.
+# wp/htaccess-static.txt). The text is wp/pages/*.html, whose agent lists agent_lists.render() keeps current. The
+# sixth element is the page's description (meta description and og:description), written here, not taken from the
+# page's first sentence (GTM-313, signed by Albert on 27-12).
 ABOUT_PAGES = {
-    "en": ("about-en.html", "/blog/about/", "About RosmarOps", "en_US", "RosmarOps logo"),
-    "es": ("que-es-rosmarops-es.html", "/es/blog/que-es-rosmarops/", "Qué es RosmarOps", "es_ES", "Logotipo de RosmarOps"),
-    "ca": ("que-es-rosmarops-ca.html", "/ca/blog/que-es-rosmarops/", "Què és RosmarOps", "ca_ES", "Logotip de RosmarOps"),
+    "en": ("about-en.html", "/blog/about/", "About RosmarOps", "en_US", "RosmarOps logo",
+           "RosmarOps shows what the AI agents on your computer can do, and measures in public how much control products that put agents to work give you. Free and open source."),
+    "es": ("que-es-rosmarops-es.html", "/es/blog/que-es-rosmarops/", "Qué es RosmarOps", "es_ES", "Logotipo de RosmarOps",
+           "RosmarOps te muestra qué pueden hacer los agentes de IA de tu ordenador, y mide en público cuánto control te dan los productos que ponen agentes a trabajar. Gratis y de código abierto."),
+    "ca": ("que-es-rosmarops-ca.html", "/ca/blog/que-es-rosmarops/", "Què és RosmarOps", "ca_ES", "Logotip de RosmarOps",
+           "RosmarOps et mostra què poden fer els agents d'IA del teu ordinador, i mesura en públic quant control et donen els productes que posen agents a treballar. Gratuït i de codi obert."),
 }
 ABOUT_NAV = {
     "en": ('<a href="/blog/">Blog</a><a href="/blog/about/">About</a><a href="/observatory/">Observatory</a><a href="/sandbox/">Sandbox</a><a href="/methodology/">Methodology</a><a href="/faq/">FAQ</a>',
@@ -1268,10 +1273,8 @@ def build_static_about():
     style = css[css.index('<link rel="stylesheet"'):css.index("</head>")]
     out = SITE / "_static"
     out.mkdir(parents=True, exist_ok=True)
-    for lang, (src, path, title, locale, alt) in ABOUT_PAGES.items():
+    for lang, (src, path, title, locale, alt, desc) in ABOUT_PAGES.items():
         body = _about_body((ROOT / "wp" / "pages" / src).read_text(encoding="utf-8"))
-        first = re.search(r"<p>(.*?)</p>", body, re.S).group(1)
-        desc = re.sub(r"<[^>]+>", "", first).split(". ")[0].rstrip(".") + "."
         url = "https://rosmarops.com" + path
         nav, extra, home = ABOUT_NAV[lang]
         switch = "".join(f'<a href="{ABOUT_PAGES[o][1]}" hreflang="{o}" lang="{o}" aria-label="{ABOUT_SWITCH_LABEL[o]}">{o.upper()}</a>'

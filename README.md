@@ -183,6 +183,13 @@ Two files at the root of `site/` prove to search engines that the site is ours. 
 - `google5cd09a19ba35efb6.html`: verification of the property https://rosmarops.com/ in Google Search Console (GTM-116, 23-11-2026). Its whole content is the line `google-site-verification: google5cd09a19ba35efb6.html`.
 - `24a8c2078ff9b0ee590acf6cd5901e32.txt`: the IndexNow key, used by `wp/mu-plugins/rosmarops-seo.php`.
 
+## «About RosmarOps» (GTM-114; description since GTM-313, 27-12)
+
+`/blog/about/`, `/es/blog/que-es-rosmarops/` and `/ca/blog/que-es-rosmarops/` are served from the repository, not from WordPress: `build_static_about()` in `observatory/build.py` turns `wp/pages/about-en.html`, `que-es-rosmarops-es.html` and `que-es-rosmarops-ca.html` into `site/_static/about-{en,es,ca}.html`, and `wp/htaccess-static.txt` maps each address to its file. The agent lists inside the pages are kept current by `observatory/agent_lists.py render`; sentences that name agents without being one of those lists go in `observatory/data/agent-list-exclusions.json`.
+
+- **The description** (`meta description` and `og:description`) is written by hand, one per language, as the sixth element of each entry of `ABOUT_PAGES` in `observatory/build.py`. It is no longer taken from the page's first sentence. Changing it is changing that text, signed like any other; `wp/tests/test_static_about.py` checks each page carries its own.
+- **No link to Academy in the text:** Academy is behind its switch and only the header menu links to it (`observatory/tests/test_academy.py`, `test_course_pages.py`).
+
 ## The homes' header (GTM-261)
 
 Signed by Albert on 01-12, with the second adjustment from block 306; brief in vigil `docs/briefs/GTM-261.md`. Only the section `<section class="hw hero" id="comprobar">` of `site/index.html`, `site/es/index.html` and `site/ca/index.html` changed. The download band at the end of the page is as before.
