@@ -343,6 +343,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-33-1-envkey",
+      "version": "v0.33.1",
+      "date": "2026-12-28",
+      "category": "credentials",
+      "before": {
+        "en": "Before v0.33.1, the Qwen Code release notes did not say that provider sign-in stores API keys in env referenced by envKey.",
+        "es": "Antes de v0.33.1, las notas de versión de Qwen Code no decían que el inicio de sesión de proveedores guardara las claves de API en env, referenciadas por envKey.",
+        "ca": "Abans de v0.33.1, les notes de versió de Qwen Code no deien que l'inici de sessió de proveïdors desés les claus d'API a env, referenciades per envKey."
+      },
+      "after": {
+        "en": "From v0.33.1, provider sign-in, add, edit and delete write to the 0.28 settings keys, with API keys stored in env and referenced by envKey, according to the release notes.",
+        "es": "Desde v0.33.1, iniciar sesión, añadir, editar y borrar proveedores escribe en las claves de ajustes de 0.28, con las claves de API guardadas en env y referenciadas por envKey, según las notas de versión.",
+        "ca": "Des de v0.33.1, iniciar sessió, afegir, editar i esborrar proveïdors escriu a les claus de configuració de 0.28, amb les claus d'API desades a env i referenciades per envKey, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+        "official": true,
+        "accessed_at": "2026-12-28"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-28",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

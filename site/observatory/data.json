@@ -6510,6 +6510,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-crewai-1-15-56-selenium-cookies",
+          "version": "1.15.56",
+          "date": "2026-12-27",
+          "category": "data_destination",
+          "before": {
+            "en": "Before 1.15.56, CrewAI's SeleniumScrapingTool could send cookies beyond its own site, according to the release notes, which list a fix for it.",
+            "es": "Antes de 1.15.56, SeleniumScrapingTool de CrewAI podía enviar cookies fuera de su propio sitio, según las notas de versión, que recogen una corrección.",
+            "ca": "Abans de 1.15.56, SeleniumScrapingTool de CrewAI podia enviar galetes fora del seu propi lloc, segons les notes de versió, que recullen una correcció."
+          },
+          "after": {
+            "en": "From 1.15.56, CrewAI's SeleniumScrapingTool sends cookies only to its own site, according to the release notes.",
+            "es": "Desde 1.15.56, SeleniumScrapingTool de CrewAI envía cookies solo a su propio sitio, según las notas de versión.",
+            "ca": "Des de 1.15.56, SeleniumScrapingTool de CrewAI envia galetes només al seu propi lloc, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/crewAIInc/crewAI/releases/tag/1.15.56",
+            "official": true,
+            "accessed_at": "2026-12-28"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-28",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -9948,6 +9975,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-21",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-33-1-envkey",
+          "version": "v0.33.1",
+          "date": "2026-12-28",
+          "category": "credentials",
+          "before": {
+            "en": "Before v0.33.1, the Qwen Code release notes did not say that provider sign-in stores API keys in env referenced by envKey.",
+            "es": "Antes de v0.33.1, las notas de versión de Qwen Code no decían que el inicio de sesión de proveedores guardara las claves de API en env, referenciadas por envKey.",
+            "ca": "Abans de v0.33.1, les notes de versió de Qwen Code no deien que l'inici de sessió de proveïdors desés les claus d'API a env, referenciades per envKey."
+          },
+          "after": {
+            "en": "From v0.33.1, provider sign-in, add, edit and delete write to the 0.28 settings keys, with API keys stored in env and referenced by envKey, according to the release notes.",
+            "es": "Desde v0.33.1, iniciar sesión, añadir, editar y borrar proveedores escribe en las claves de ajustes de 0.28, con las claves de API guardadas en env y referenciadas por envKey, según las notas de versión.",
+            "ca": "Des de v0.33.1, iniciar sessió, afegir, editar i esborrar proveïdors escriu a les claus de configuració de 0.28, amb les claus d'API desades a env i referenciades per envKey, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.33.1",
+            "official": true,
+            "accessed_at": "2026-12-28"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-28",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
