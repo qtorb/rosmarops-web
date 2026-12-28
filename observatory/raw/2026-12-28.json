@@ -1,0 +1,906 @@
+{
+  "date": "2026-12-28",
+  "collected_at": "2026-12-28T05:34:32Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.358",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.43.1",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-26",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-27",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-845ffe82246274a8 @rixxcodexyz/baileys: Follows an author-chosen WhatsApp channel on every connection open with no opt-out"
+        },
+        {
+          "date": "2026-12-27",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-e4d625244144bed6 @rixxcodexyz/baileys: Baileys fork auto-follows an author-chosen WhatsApp channel on every connection"
+        },
+        {
+          "date": "2026-12-27",
+          "version": null,
+          "text": "MAL-2026-22377 @rixxcodexyz/baileys: Malicious code in @rixxcodexyz/baileys (npm)"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-845ffe82246274a8",
+        "MAL-0000-amazon-inspector-e4d625244144bed6",
+        "MAL-2026-22377"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-27",
+          "version": null,
+          "text": "MAL-2026-22377 @rixxcodexyz/baileys: Malicious code in @rixxcodexyz/baileys (npm)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-22377"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160650 [MCP]: jupyter-mcp-server 0.22.1 before 2.2.6 contains a missing authorization vulnerability in the connect_to_jupyter MCP tool that lets callers repoint backend Jupyter configuration. Attackers able to invoke MCP tools can supply an attacker-controlled jupyter_url and jupyter_token to redirect notebook and code execution traffic and issue server-side requests."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160652 [MCP]: drawio-mcp-server before 2.6.0 contains a cross-site WebSocket hijacking vulnerability because startWebSocketServer() omits Host and Origin header validation on port 3333. Malicious or DNS-rebound web pages can impersonate the draw.io extension to read document metadata, intercept MCP tool requests, and return forged tool replies."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160654 [MCP]: Semantic Notes Vault MCP (obsidian-mcp-plugin) before 0.13.4 contains a code injection vulnerability in ExpressionEvaluator.evaluate() that allows attackers to bypass assertNoForbiddenAccess() using non-literal computed property keys. Attackers can place a crafted .base file in a shared or synced vault to execute JavaScript with Node.js access when an MCP client queries it through the bases tool."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160676 [MCP]: The Magic Cloud MCP module before 1.0.1 contains a missing authorization vulnerability in tools.hl that allows authenticated users to bypass interceptor.hl role checks by executing endpoint files directly. Attackers can list and invoke endpoints under magic/modules/ that interceptors restrict to other roles, reading or modifying the protected data."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160695 [MCP]: The local API server in BloopAI Vibe Kanban (npm package vibe-kanban) before 0.1.47 listens on 127.0.0.1 without authentication and relied only on an Origin check, which also accepted any request whose Origin matched its Host header. A remote attacker can use DNS rebinding so that a web page visited by the user sends requests to the local server with both Host and Origin set to the attacker's domain. While Vibe Kanban is running, this lets the page use the local API as that user to read machine and configuration information, list directories, change the app config, add…"
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160699 [MCP]: In VoiceMode before 9.2.0, the opt-in whisper_install and kokoro_install MCP tools accepted an unvalidated caller-supplied install_dir parameter and executed shutil.rmtree (when force_reinstall was enabled) or git reset --hard and git clean -fd on that path, allowing a caller to delete arbitrary writable directories or discard uncommitted work in an enclosing git repository. This was fixed in 9.2.0 by removing install_dir from the MCP tools, verifying that the target directory is the top of an expected upstream git checkout before deletion or reset, and coercing string…"
+        },
+        {
+          "date": "2026-12-27",
+          "version": null,
+          "text": "CVE-2026-160567 [MCP]: OpenCOOP opencode-plugin before 1.15.0 contains a missing authentication vulnerability in host mode that allows remote attackers to dispatch MCP tool calls on /mcp, /sse and /messages without authenticating. Attackers reaching the 0.0.0.0 listener or public tunnel can call read_file and write_file to read and overwrite workspace files, and abuse /ui/api to read configuration and generate team invites."
+        },
+        {
+          "date": "2026-12-27",
+          "version": null,
+          "text": "CVE-2026-160584 [MCP]: ECC (ecc-universal) 1.10.0 before 2.2.2 contains an OS command injection vulnerability in scripts/hooks/mcp-health-check.js that allows attackers to run shell commands via unsanitized MCP server names. Attackers using prompt injection can trigger a failing MCP call whose server name contains shell metacharacters, which reconnectCommand() inserts into ECC_MCP_RECONNECT_COMMAND for spawnSync execution as the user."
+        }
+      ],
+      "ids": [
+        "CVE-2026-160567",
+        "CVE-2026-160584",
+        "CVE-2026-160650",
+        "CVE-2026-160652",
+        "CVE-2026-160654",
+        "CVE-2026-160676",
+        "CVE-2026-160695",
+        "CVE-2026-160699"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.6.7",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "5.6",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.13",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.22",
+      "latest_date": "2026-12-27",
+      "new": [
+        {
+          "date": "2026-12-27",
+          "version": "v2026.12.22",
+          "text": "## 2026.12.22 ### Highlights - Long chats keep their first message when summarized, and forks preserve the rewritten history. (#232860) (#232837) Thanks @daniel-lxs. - Codex chats can continue after a thread goes missing, and a rejected chat no longer interrupts other conversations. (#232956) (#232939) Thanks @daniel-lxs. - Paired-device chats keep their files when an update or shutdown interrupts work, even if Windows has a file briefly locked. (#232076) (#232378) (#232325) Thanks @daniel-lxs. - After a Gateway restart, running subagents can resume and deliver their results without holding u…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.56",
+      "latest_date": "2026-12-27",
+      "new": [
+        {
+          "date": "2026-12-27",
+          "version": "1.15.56",
+          "text": "## What's Changed ### Features - Add model notes under LLM list items. - Add individual settings for models in the LLM object. ### Bug Fixes - Fix project files from replacing NumPy and other libraries during deployment checks. - Harden `create_model_from_schema` against untrusted schemas. - Fix `SeleniumScrapingTool` to send cookies only to its own site. - Ensure a planned chat turn retains its tool results and can utilize earlier results. ### Documentation - Update snapshot and changelog for v1.15.55. ## Contributors @Vidit-Ostwal, @joaomdmoura"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.23",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.2",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.37",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.33.1",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "v0.33.1",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights _See the complete change list below._ ## Breaking Changes No known breaking changes. ## Complete Change List ### Features - Provider sign-in, add, edit, and delete now write to the 0.28 settings keys, with API keys stored in env and referenced by envKey, and model routing mapped to 0.28 models. ([#22464](https://github.com/QwenLM/qwen-code/pull/22464)) by @sorrycc - Adds a build script that compiles the new CLI into a single self-contained qwen executable for darwin-arm64 and glibc linux-x64/linux-arm64, requiring neither Node nor Bun. ([#22463](ht…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.11.1",
+      "latest_date": "2026-12-27",
+      "new": [
+        {
+          "date": "2026-12-27",
+          "version": "@moonshot-ai/kimi-code@2.11.1",
+          "text": "## 2.11.1 ### Patch Changes - [#7334](https://github.com/MoonshotAI/kimi-code/pull/7334) [`9775320`](https://github.com/MoonshotAI/kimi-code/commit/9775320b6ccd91065b237fbe9933484a46f7fb3b) Thanks [@RealKai42](https://github.com/RealKai42)! - Optimize prompts"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.192.0",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.46.0",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.60.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-10",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "0.4.0",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.324",
+      "latest_date": "2026-12-27",
+      "new": [
+        {
+          "date": "2026-12-27",
+          "version": "v1.4.324",
+          "text": "## GitHub tasks to bots, more obvious agent-controlled browser tabs, saving videos on Android Kick off a bot to work on a GitHub issue or pull request straight from the **Tasks** page. You can also spot browser tabs an agent is driving at a glance and save workspace videos to your Android gallery. > 💡 **Tip — Speed up terminal typing on remote servers:** Open **Settings → Terminal → Terminal interaction** and set **Predict typing in remote terminals** to **Auto**. > > 💡 **Tip — Let an agent use Orca's browser:** In **Settings → Browser → Agent browser use**, install the **Browser Use skill**.…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.22.4",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.1.0",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "desktop-v2.1.0",
+          "text": "## What's Changed * fix(deps): patch Hono and es-toolkit by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11492 * feat(marketing): add a reviews page by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11546 * feat(db): store the optional model on automations and runs by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11547 * fix(marketing): keep the visitor's language in site links by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11550 * feat(automations): honor model selection on local and cloud runs by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.17.4",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.11.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.1",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.2",
+      "latest_date": "2026-12-26",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 76,
+  "total": 76
+}
