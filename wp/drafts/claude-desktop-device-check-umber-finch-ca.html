@@ -1,0 +1,118 @@
+<!-- wp:paragraph -->
+<p>El 25 de desembre, la gent que fa LiteLoaderCC, un complement no oficial per a Claude Desktop, va publicar l'anàlisi d'un fitxer que ve dins de l'app: <code>umber-finch.bin</code>. Dos dies després era per tot X, gairebé sempre al costat de les paraules «spyware» i «bans». Això és el que es pot dir a 28 de desembre, i el que no.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què va trobar l'anàlisi</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>El fitxer està tancat, i la clau no és a l'app. Quan Claude Desktop ho demana, el servidor d'Anthropic li torna la clau i la llista de comprovacions que ha de fer. L'app porta les preguntes; el servidor decideix quines es fan.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Després, els autors van executar el codi pel seu compte a Windows, lluny dels servidors d'Anthropic i amb valors inventats. En aquella execució va fer 153 preguntes al sistema i va omplir un informe de 136 camps. Entre ells: si hi ha un depurador o una màquina virtual, si un altre programa està enganxat a l'app, identificadors del maquinari, ajustos de Windows com Secure Boot i BitLocker, ports oberts i ajustos de proxy, i quants esdeveniments de teclat i ratolí hi ha en cinc segons. El recompte, no les tecles.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>No hi van trobar res que llegeixi les teves converses ni el que escrius. També diuen que una part del codi va quedar sense analitzar del tot.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què ha dit Anthropic</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>No he trobat cap comunicat de l'empresa. El 27 de desembre, un membre de l'equip de Claude Code va respondre a X: era una prova en alguns comptes de Claude Desktop, per detectar granges de comptes i qui revèn l'accés; no llegia els xats; i està apagada. Hi va afegir que Anthropic explicarà com funciona si decideix incorporar-la a la seva prevenció d'abusos. Per tant, pot tornar.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>La política de privadesa d'Anthropic diu, en termes generals, que rep informació sobre el teu dispositiu i que fa servir dades per prevenir el frau i l'abús. No descriu una comprovació com aquesta. Tampoc el registre de canvis de Claude: l'Observatori de RosmarOps l'obre cada dia, i no hi he trobat cap entrada que en parli.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què no se sap</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Què es va enviar de debò. Els 136 camps són el que el codi pot informar en un laboratori. En l'únic intercanvi real que van capturar els autors, el servidor va demanar 26 comprovacions. Ningú de fora d'Anthropic ha ensenyat què va arribar als seus servidors, quant de temps es guarda ni per a què es fa servir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Si té res a veure amb els bans. Les publicacions diuen que sí. L'anàlisi, no: els autors ho posen entre el que no van poder establir.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>En qui es va executar. L'únic que s'ha dit és que van ser alguns comptes. Segons l'anàlisi, en van quedar fora les organitzacions amb ajustos de dades més estrictes.</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>macOS i Linux. RosmarOps ha vist el fitxer dins dels instal·ladors oficials de la versió 20.3155.1, per a Windows i per a Mac; segons s'ha publicat, també ve a la de Linux. Només es va executar el codi de Windows.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què no instal·lar</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Algunes d'aquestes publicacions acaben enviant-te al mateix LiteLoaderCC. La seva pàgina diu el que és: un instal·lador sense signatura de codi que modifica els fitxers de Claude Desktop, i complements que s'executen amb els mateixos privilegis que l'app. També diu que canviar el que informa la comprovació pot incomplir les condicions d'Anthropic, i que no promet evitar que et tanquin el compte.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Això surt pitjor que la comprovació. Pel que s'ha demostrat fins avui, la comprovació comptava coses del teu ordinador. Un programa que modifica l'app, escrit per gent que no coneixes, s'executa dins d'una app que té la teva sessió oberta.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Algunes també et demanen que enganxis un prompt de «revisa la teva màquina» en un altre agent que pugui llegir els teus fitxers. Si l'agent només llegeix, no fa mal, i no et diu res: el fitxer ve amb l'app, o sigui que la resposta és «sí» gairebé a tot arreu, s'hagi executat o no la comprovació al teu compte.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què pots fer</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Molt poc, i aquest és el problema. Ningú no ha trobat un ajust per a això. Val la pena mirar els ajustos de privadesa del teu compte de Claude, però res públic diu que cap afecti aquesta comprovació. Si prefereixes no tenir-la al teu ordinador, l'únic interruptor avui és fer servir Claude al navegador en lloc de l'app d'escriptori: una pàgina web no pot fer a Windows la majoria d'aquestes preguntes.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què en penso</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Detectar qui revèn comptes és un objectiu raonable. El problema és l'ordre. Una comprovació que un servidor pot encendre, guardada en un fitxer tancat, sense anunciar enlloc i sense ajust, és de les que te n'assabentes perquè uns desconeguts desmunten l'app.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>El llistó que jo posaria a qualsevol agent és curt: dir-ho abans que s'executi, deixar llegir exactament què s'envia i donar un interruptor.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>És el que poso a RosmarOps. No envia res fins que dius que sí. El que porten les seves estadístiques d'ús és públic, camp per camp. El programa guarda al teu ordinador una còpia de l'últim resum que va enviar. Una ordre les apaga. Fa dues setmanes vaig voler que aquestes estadístiques vinguessin enceses de sèrie, perquè molt poca gent contesta la pregunta. Abans de publicar-ho ho vaig fer revisar amb les normes europees de privadesa; la lectura va ser que un avís no és un consentiment, i RosmarOps continua preguntant. Em costa dades. Això és el que costa el llistó.</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Què et diu RosmarOps</h2>
+<!-- /wp:heading -->
+<!-- wp:paragraph -->
+<p>Fins ara, res: RosmarOps no mirava dins dels programes que distribueixen els fabricants, o sigui que això no t'ho hauria dit. Ho hem canviat per aquest cas. La propera versió et dirà si la versió de Claude Desktop que tens instal·lada és una de les que porten aquest fitxer. Ho sap només pel número de versió, sense obrir res de l'app, i no pot saber si la comprovació es va arribar a executar al teu compte. També et dirà què envien Claude Code, Gemini CLI i Codex a l'empresa que els fa, i com s'apaga.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Una nota sobre conflictes d'interès: RosmarOps es construeix amb Claude Code, un producte d'Anthropic, i he escrit això amb l'ajuda d'un dels models d'Anthropic. Cap fabricant paga ni patrocina res aquí.</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph -->
+<p>Albert</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading -->
+<h2 class="wp-block-heading">Fonts</h2>
+<!-- /wp:heading -->
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>LiteLoaderCC, anàlisi de la comprovació: <a href="https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md">https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/device-check-umber-finch-conclusions.md</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>LiteLoaderCC, la descripció del mateix projecte: <a href="https://github.com/LiteLoaderCC/LiteloaderCC">https://github.com/LiteLoaderCC/LiteloaderCC</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>El que va dir l'empleat d'Anthropic a X, segons s'ha publicat: <a href="https://casrai.org/news/claude-desktop-device-check-umber-finch-turned-off-2026">https://casrai.org/news/claude-desktop-device-check-umber-finch-turned-off-2026</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Claude, registre de canvis: <a href="https://claude.com/changelog">https://claude.com/changelog</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>Anthropic, política de privadesa: <a href="https://www.anthropic.com/privacy">https://www.anthropic.com/privacy</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>RosmarOps, estadístiques d'ús: <a href="https://github.com/qtorb/rosmarops/blob/master/docs/usage-statistics.md">https://github.com/qtorb/rosmarops/blob/master/docs/usage-statistics.md</a></li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li>RosmarOps, decisió 0067 sobre les estadístiques d'ús: <a href="https://github.com/qtorb/rosmarops/blob/master/docs/decisions/0067-usage-statistics-a-clearer-question.md">https://github.com/qtorb/rosmarops/blob/master/docs/decisions/0067-usage-statistics-a-clearer-question.md</a></li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
