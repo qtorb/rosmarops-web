@@ -53,6 +53,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm297b-vite-en.php
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
+          php -l wp/mu-plugins/rosmarops-gtm316-desde-0-27.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
           php -l wp/mu-plugins/rosmarops-schedule-he-terminado.php
           php -l wp/mu-plugins/rosmarops-schedule-microsoft-store.php
@@ -694,6 +695,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm297b-vite-en.php wp-content/mu-plugins/rosmarops-gtm297b-vite-en.php
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
+          put wp/mu-plugins/rosmarops-gtm316-desde-0-27.php wp-content/mu-plugins/rosmarops-gtm316-desde-0-27.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
           put wp/mu-plugins/rosmarops-schedule-he-terminado.php wp-content/mu-plugins/rosmarops-schedule-he-terminado.php
           put wp/mu-plugins/rosmarops-schedule-microsoft-store.php wp-content/mu-plugins/rosmarops-schedule-microsoft-store.php
@@ -1600,6 +1602,25 @@ jobs:
           else
             echo "::warning::rosmarops-gtm247-mapa.php left on the server: a site has not logged its run yet"
           fi
+          # rosmarops-gtm316-desde-0-27.php (GTM-316) runs on the first request to each site after the upload; once done it never runs again.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm316=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/gtm316
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtm316-en.log /tmp/gtm316/\n-get gtm316-es.log /tmp/gtm316/\n-get gtm316-ca.log /tmp/gtm316/\n' "$SFTP_PATH" > /tmp/b316
+          sshpass -e sftp -o BatchMode=no -b /tmp/b316 \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtm316-en gtm316-es gtm316-ca; do
+            if [ -f "/tmp/gtm316/$f.log" ]; then echo "--- $f.log"; cat "/tmp/gtm316/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/gtm316/*.log 2>/dev/null; then echo "::warning::GTM-316 left something alone; see the logs"; fi
           # rosmarops-gtm164-sin-version.php runs on the first request to each site after the upload; once done it never runs again.
           for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
             curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm164=${GITHUB_SHA::7}"
