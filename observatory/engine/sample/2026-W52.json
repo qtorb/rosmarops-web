@@ -11,8 +11,8 @@
    "file": "codex.json",
    "ref": "/capabilities/1/source",
    "how": "opens",
-   "verdict": null,
-   "reason": null
+   "verdict": "ok",
+   "reason": "La página dice que con el preset Auto (workspace-write y on-request) Codex lee, edita y ejecuta órdenes en el directorio de trabajo sin preguntar, y que es lo que recomienda en carpetas con control de versiones."
   },
   {
    "day": "2026-12-21",
@@ -41,8 +41,8 @@
    "file": "claude-code.json",
    "ref": "/changes/2/source",
    "how": "version",
-   "verdict": null,
-   "reason": null
+   "verdict": "ok",
+   "reason": "El changelog da 2.1.318 con fecha 4 de noviembre de 2026 y dice que las entradas por URL de deniedMcpServers bloquean también los servidores aportados por Anthropic con URL coincidente y los conectores en sesiones en la nube."
   },
   {
    "day": "2026-12-23",
@@ -51,8 +51,8 @@
    "file": "codebuddy.json",
    "ref": "/changes/0/source",
    "how": "version",
-   "verdict": null,
-   "reason": null
+   "verdict": "ok",
+   "reason": "El índice de notas de versión da v2.184.0 con fecha 2026-11-13 y enlaza su página, que dice que los hosts que no son WorkBuddy pueden activar la ejecución de una sola orden osascript literal fuera del sandbox de macOS, con las aprobaciones de siempre, y que WorkBuddy Desktop no cambia."
   }
  ]
 }
