@@ -1,6 +1,19 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "items": [
+  {
+   "id": "npm:@agentgates/cli",
+   "name": "@agentgates/cli",
+   "url": "https://registry.npmjs.org/@agentgates%2Fcli",
+   "downloads": {
+    "package": "@agentgates/cli",
+    "weekly": 4888,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentgates/cli",
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
+   },
+   "queued_on": "2026-12-29"
+  },
   {
    "id": "npm:@agentistics/agentop",
    "name": "@agentistics/agentop",
@@ -41,6 +54,19 @@
    "queued_on": "2026-12-23"
   },
   {
+   "id": "npm:@andocorp/cli",
+   "name": "@andocorp/cli",
+   "url": "https://registry.npmjs.org/@andocorp%2Fcli",
+   "downloads": {
+    "package": "@andocorp/cli",
+    "weekly": 4390,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@andocorp/cli",
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
+   },
+   "queued_on": "2026-12-29"
+  },
+  {
    "id": "npm:@caddis/cli",
    "name": "@caddis/cli",
    "url": "https://registry.npmjs.org/@caddis%2Fcli",
@@ -74,10 +100,10 @@
     "package": "@apex-inc/mcp-server",
     "weekly": 3983,
     "url": "https://api.npmjs.org/downloads/point/last-week/@apex-inc/mcp-server",
-    "read_on": "2026-12-28",
+    "read_on": "2026-12-29",
     "period": "2026-12-21..2026-12-27"
    },
-   "queued_on": "2026-12-28"
+   "queued_on": "2026-12-29"
   },
   {
    "id": "npm:@averyyy/pi-coding-agent",
@@ -100,36 +126,10 @@
     "package": "atlaspad",
     "weekly": 2828,
     "url": "https://api.npmjs.org/downloads/point/last-week/atlaspad",
-    "read_on": "2026-12-28",
+    "read_on": "2026-12-29",
     "period": "2026-12-21..2026-12-27"
    },
-   "queued_on": "2026-12-28"
-  },
-  {
-   "id": "mcp:ai.getmarrow/marrow",
-   "name": "Marrow AI: Control Layer for AI Agents",
-   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.getmarrow%2Fmarrow/versions/latest",
-   "downloads": {
-    "package": "@getmarrow/mcp",
-    "weekly": 2804,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@getmarrow/mcp",
-    "read_on": "2026-12-23",
-    "period": "2026-12-15..2026-12-21"
-   },
-   "queued_on": "2026-12-23"
-  },
-  {
-   "id": "mcp:ai.bowmark/bowmark",
-   "name": "Bowmark web data: LinkedIn, Amazon, YouTube, Reddit, Airbnb, Instagram",
-   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.bowmark%2Fbowmark/versions/latest",
-   "downloads": {
-    "package": "@bowmark/mcp",
-    "weekly": 2724,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@bowmark/mcp",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
-   },
-   "queued_on": "2026-12-22"
+   "queued_on": "2026-12-29"
   }
  ],
  "relevant_blocked": [
@@ -139,13 +139,13 @@
    "url": "https://registry.npmjs.org/@ai-sdk%2Fharness-claude-code",
    "condition": "d",
    "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-27",
+   "queued_on": "2026-12-29",
    "downloads": {
     "package": "@ai-sdk/harness-claude-code",
-    "weekly": 554062,
+    "weekly": 563306,
     "url": "https://api.npmjs.org/downloads/point/last-week/@ai-sdk/harness-claude-code",
-    "read_on": "2026-12-27",
-    "period": "2026-12-20..2026-12-26"
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
    }
   },
   {
@@ -154,13 +154,13 @@
    "url": "https://registry.npmjs.org/@ai-sdk%2Fharness-codex",
    "condition": "d",
    "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-27",
+   "queued_on": "2026-12-29",
    "downloads": {
     "package": "@ai-sdk/harness-codex",
-    "weekly": 258213,
+    "weekly": 256984,
     "url": "https://api.npmjs.org/downloads/point/last-week/@ai-sdk/harness-codex",
-    "read_on": "2026-12-27",
-    "period": "2026-12-20..2026-12-26"
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
    }
   },
   {
@@ -329,6 +329,21 @@
    }
   },
   {
+   "id": "npm:@agentic-kit/pi",
+   "name": "@agentic-kit/pi",
+   "url": "https://registry.npmjs.org/@agentic-kit%2Fpi",
+   "condition": "d",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2026-12-29",
+   "downloads": {
+    "package": "@agentic-kit/pi",
+    "weekly": 8517,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
+   }
+  },
+  {
    "id": "npm:@agimon-ai/po-author",
    "name": "@agimon-ai/po-author",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-author",
@@ -439,12 +454,27 @@
    "url": "https://registry.npmjs.org/@aiiware%2Faii",
    "condition": "d",
    "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-28",
+   "queued_on": "2026-12-29",
    "downloads": {
     "package": "@aiiware/aii",
     "weekly": 7372,
     "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
-    "read_on": "2026-12-28",
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
+   }
+  },
+  {
+   "id": "npm:@agentic-kit/pi-host",
+   "name": "@agentic-kit/pi-host",
+   "url": "https://registry.npmjs.org/@agentic-kit%2Fpi-host",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-29",
+   "downloads": {
+    "package": "@agentic-kit/pi-host",
+    "weekly": 7153,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi-host",
+    "read_on": "2026-12-29",
     "period": "2026-12-21..2026-12-27"
    }
   },
@@ -479,21 +509,6 @@
    }
   },
   {
-   "id": "npm:@agentistics/agentop",
-   "name": "@agentistics/agentop",
-   "url": "https://registry.npmjs.org/@agentistics%2Fagentop",
-   "condition": "d",
-   "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-22",
-   "downloads": {
-    "package": "@agentistics/agentop",
-    "weekly": 6911,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agentistics/agentop",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
-   }
-  },
-  {
    "id": "npm:@askalf/dario",
    "name": "@askalf/dario",
    "url": "https://registry.npmjs.org/@askalf%2Fdario",
@@ -521,6 +536,21 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@agimon-ai/po-auth-server",
     "read_on": "2026-12-26",
     "period": "2026-12-18..2026-12-24"
+   }
+  },
+  {
+   "id": "npm:@agentic-kit/run-log",
+   "name": "@agentic-kit/run-log",
+   "url": "https://registry.npmjs.org/@agentic-kit%2Frun-log",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2026-12-29",
+   "downloads": {
+    "package": "@agentic-kit/run-log",
+    "weekly": 6786,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/run-log",
+    "read_on": "2026-12-29",
+    "period": "2026-12-21..2026-12-27"
    }
   },
   {
@@ -554,21 +584,6 @@
    }
   },
   {
-   "id": "npm:@agentic-kit/pi",
-   "name": "@agentic-kit/pi",
-   "url": "https://registry.npmjs.org/@agentic-kit%2Fpi",
-   "condition": "d",
-   "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-24",
-   "downloads": {
-    "package": "@agentic-kit/pi",
-    "weekly": 5321,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
-    "read_on": "2026-12-24",
-    "period": "2026-12-16..2026-12-22"
-   }
-  },
-  {
    "id": "npm:@codexhost/cli-linux-arm64",
    "name": "@codexhost/cli-linux-arm64",
    "url": "https://registry.npmjs.org/@codexhost%2Fcli-linux-arm64",
@@ -581,21 +596,6 @@
     "url": "https://api.npmjs.org/downloads/point/last-week/@codexhost/cli-linux-arm64",
     "read_on": "2026-12-28",
     "period": "2026-12-21..2026-12-27"
-   }
-  },
-  {
-   "id": "npm:@apso/cli",
-   "name": "@apso/cli",
-   "url": "https://registry.npmjs.org/@apso%2Fcli",
-   "condition": "d",
-   "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-22",
-   "downloads": {
-    "package": "@apso/cli",
-    "weekly": 5080,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@apso/cli",
-    "read_on": "2026-12-22",
-    "period": "2026-12-14..2026-12-20"
    }
   },
   {
