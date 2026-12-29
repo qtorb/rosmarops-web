@@ -181,6 +181,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-paseo-0-23-0-multiplayer-hosts",
+      "version": "v0.23.0",
+      "date": "2026-12-28",
+      "category": "permissions",
+      "before": {
+        "en": "Before Paseo v0.23.0, the release notes did not list sharing a daemon with a team.",
+        "es": "Antes de Paseo v0.23.0, las notas de versión no recogían compartir un daemon con un equipo.",
+        "ca": "Abans de Paseo v0.23.0, les notes de versió no recollien compartir un daemon amb un equip."
+      },
+      "after": {
+        "en": "From Paseo v0.23.0, experimental multiplayer hosts share a daemon with a team through invite links, with owner and collaborator roles, according to the release notes.",
+        "es": "Desde Paseo v0.23.0, los hosts multijugador experimentales comparten un daemon con un equipo mediante enlaces de invitación, con roles de propietario y colaborador, según las notas de versión.",
+        "ca": "Des de Paseo v0.23.0, els hosts multijugador experimentals comparteixen un daemon amb un equip mitjançant enllaços d'invitació, amb rols de propietari i col·laborador, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/getpaseo/paseo/releases/tag/v0.23.0",
+        "official": true,
+        "accessed_at": "2026-12-29"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-29",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

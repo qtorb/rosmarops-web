@@ -8107,6 +8107,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-multica-0-18-0-passkeys",
+          "version": "v0.18.0",
+          "date": "2026-12-28",
+          "category": "credentials",
+          "before": {
+            "en": "Before Multica v0.18.0, the changelog did not list two-step verification or sign-in with a passkey alone.",
+            "es": "Antes de Multica v0.18.0, el registro de cambios no recogía la verificación en dos pasos ni el inicio de sesión solo con passkey.",
+            "ca": "Abans de Multica v0.18.0, el registre de canvis no recollia la verificació en dos passos ni l'inici de sessió només amb passkey."
+          },
+          "after": {
+            "en": "From Multica v0.18.0, two-step verification can be turned on with a passkey or an authenticator app, and a passkey alone can sign in, according to the changelog.",
+            "es": "Desde Multica v0.18.0, la verificación en dos pasos se puede activar con una passkey o una app de autenticación, y una passkey sola permite iniciar sesión, según el registro de cambios.",
+            "ca": "Des de Multica v0.18.0, la verificació en dos passos es pot activar amb una passkey o una app d'autenticació, i una passkey sola permet iniciar sessió, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://multica.ai/changelog",
+            "official": true,
+            "accessed_at": "2026-12-29"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-29",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -9064,6 +9091,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paradev-desktop-2-2-0-suspend-accounts",
+          "version": "desktop-v2.2.0",
+          "date": "2026-12-28",
+          "category": "credentials",
+          "before": {
+            "en": "Before Paradev desktop-v2.2.0, the release notes did not list suspending accounts and revoking their personal credentials.",
+            "es": "Antes de Paradev desktop-v2.2.0, las notas de versión no recogían suspender cuentas y revocar sus credenciales personales.",
+            "ca": "Abans de Paradev desktop-v2.2.0, les notes de versió no recollien suspendre comptes i revocar les seves credencials personals."
+          },
+          "after": {
+            "en": "From Paradev desktop-v2.2.0, accounts can be suspended, with their personal credentials revoked, according to the release notes.",
+            "es": "Desde Paradev desktop-v2.2.0, las cuentas se pueden suspender, con sus credenciales personales revocadas, según las notas de versión.",
+            "ca": "Des de Paradev desktop-v2.2.0, els comptes es poden suspendre, amb les seves credencials personals revocades, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.2.0",
+            "official": true,
+            "accessed_at": "2026-12-29"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-29",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -9248,6 +9302,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-23",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-paseo-0-23-0-multiplayer-hosts",
+          "version": "v0.23.0",
+          "date": "2026-12-28",
+          "category": "permissions",
+          "before": {
+            "en": "Before Paseo v0.23.0, the release notes did not list sharing a daemon with a team.",
+            "es": "Antes de Paseo v0.23.0, las notas de versión no recogían compartir un daemon con un equipo.",
+            "ca": "Abans de Paseo v0.23.0, les notes de versió no recollien compartir un daemon amb un equip."
+          },
+          "after": {
+            "en": "From Paseo v0.23.0, experimental multiplayer hosts share a daemon with a team through invite links, with owner and collaborator roles, according to the release notes.",
+            "es": "Desde Paseo v0.23.0, los hosts multijugador experimentales comparten un daemon con un equipo mediante enlaces de invitación, con roles de propietario y colaborador, según las notas de versión.",
+            "ca": "Des de Paseo v0.23.0, els hosts multijugador experimentals comparteixen un daemon amb un equip mitjançant enllaços d'invitació, amb rols de propietari i col·laborador, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/getpaseo/paseo/releases/tag/v0.23.0",
+            "official": true,
+            "accessed_at": "2026-12-29"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-29",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

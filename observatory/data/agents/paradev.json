@@ -60,6 +60,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-paradev-desktop-2-2-0-suspend-accounts",
+      "version": "desktop-v2.2.0",
+      "date": "2026-12-28",
+      "category": "credentials",
+      "before": {
+        "en": "Before Paradev desktop-v2.2.0, the release notes did not list suspending accounts and revoking their personal credentials.",
+        "es": "Antes de Paradev desktop-v2.2.0, las notas de versión no recogían suspender cuentas y revocar sus credenciales personales.",
+        "ca": "Abans de Paradev desktop-v2.2.0, les notes de versió no recollien suspendre comptes i revocar les seves credencials personals."
+      },
+      "after": {
+        "en": "From Paradev desktop-v2.2.0, accounts can be suspended, with their personal credentials revoked, according to the release notes.",
+        "es": "Desde Paradev desktop-v2.2.0, las cuentas se pueden suspender, con sus credenciales personales revocadas, según las notas de versión.",
+        "ca": "Des de Paradev desktop-v2.2.0, els comptes es poden suspendre, amb les seves credencials personals revocades, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/ParadevAI/Paradev/releases/tag/desktop-v2.2.0",
+        "official": true,
+        "accessed_at": "2026-12-29"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-29",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
