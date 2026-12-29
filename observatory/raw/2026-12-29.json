@@ -1,0 +1,984 @@
+{
+  "date": "2026-12-29",
+  "collected_at": "2026-12-29T05:39:00Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.358",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.43.1",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-26",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-71c636f4baf9d321 bitget-wallet-skill: Malware in bitget-wallet-skill"
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-436afdd9c896a835 habibi-codex-baileys: Malware in habibi-codex-baileys"
+        }
+      ],
+      "ids": [
+        "MAL-0000-ghsa-malware-436afdd9c896a835",
+        "MAL-0000-ghsa-malware-71c636f4baf9d321"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "MAL-2026-22415 habibi-codex-baileys: Malicious code in habibi-codex-baileys (npm)"
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "MAL-2026-22391 bitget-wallet-skill: Malicious code in bitget-wallet-skill (npm)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-22391",
+        "MAL-2026-22415"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161333 [MCP]: MCPHub Desktop through 26.11.25 contains a hard-coded cryptographic key vulnerability because the Tauri updater private key src-tauri/updater/mcphub.key is committed publicly with an empty password. Attackers who can serve an update manifest or bundle can sign malicious updates that clients accept as authentic, achieving code execution as the desktop user upon installation."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161339 [Cursor]: SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension because fts5TripCursors() skips reseeking the FTS5_PLAN_SOURCE cursor used by ORDER BY rank queries. Attackers who can execute SQL can use auxiliary functions like highlight() to flush the table, causing stale segment pointer reads that disclose heap memory or crash the process."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160650 [MCP]: jupyter-mcp-server 0.22.1 before 2.2.6 contains a missing authorization vulnerability in the connect_to_jupyter MCP tool that lets callers repoint backend Jupyter configuration. Attackers able to invoke MCP tools can supply an attacker-controlled jupyter_url and jupyter_token to redirect notebook and code execution traffic and issue server-side requests."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160652 [MCP]: drawio-mcp-server before 2.6.0 contains a cross-site WebSocket hijacking vulnerability because startWebSocketServer() omits Host and Origin header validation on port 3333. Malicious or DNS-rebound web pages can impersonate the draw.io extension to read document metadata, intercept MCP tool requests, and return forged tool replies."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160654 [MCP]: Semantic Notes Vault MCP (obsidian-mcp-plugin) before 0.13.4 contains a code injection vulnerability in ExpressionEvaluator.evaluate() that allows attackers to bypass assertNoForbiddenAccess() using non-literal computed property keys. Attackers can place a crafted .base file in a shared or synced vault to execute JavaScript with Node.js access when an MCP client queries it through the bases tool."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160676 [MCP]: The Magic Cloud MCP module before 1.0.1 contains a missing authorization vulnerability in tools.hl that allows authenticated users to bypass interceptor.hl role checks by executing endpoint files directly. Attackers can list and invoke endpoints under magic/modules/ that interceptors restrict to other roles, reading or modifying the protected data."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160695 [MCP]: The local API server in BloopAI Vibe Kanban (npm package vibe-kanban) before 0.1.47 listens on 127.0.0.1 without authentication and relied only on an Origin check, which also accepted any request whose Origin matched its Host header. A remote attacker can use DNS rebinding so that a web page visited by the user sends requests to the local server with both Host and Origin set to the attacker's domain. While Vibe Kanban is running, this lets the page use the local API as that user to read machine and configuration information, list directories, change the app config, add…"
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160699 [MCP]: In VoiceMode before 9.2.0, the opt-in whisper_install and kokoro_install MCP tools accepted an unvalidated caller-supplied install_dir parameter and executed shutil.rmtree (when force_reinstall was enabled) or git reset --hard and git clean -fd on that path, allowing a caller to delete arbitrary writable directories or discard uncommitted work in an enclosing git repository. This was fixed in 9.2.0 by removing install_dir from the MCP tools, verifying that the target directory is the top of an expected upstream git checkout before deletion or reset, and coercing string…"
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160871 [MCP]: ccglass 0.2.0 before 1.1.3 contains a path traversal vulnerability in src/store.js that lets attackers read JSON files outside the log folder through unconfined session names and entry IDs. A malicious web page or MCP tool caller can reach the unauthenticated localhost dashboard to read files and, from 0.4.0, overwrite them via readRecordFile() rewriting."
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "CVE-2026-160880 [MCP]: MCP TypeScript SDK 1.10.0 before 1.30.1 and 2.0.0 before 2.1.0 contains a resource allocation without limits vulnerability in the Streamable HTTP server transport's handlePostRequest(). Unauthenticated remote attackers can send oversized POST bodies or very long JSON-RPC batch arrays to exhaust server memory and deny service to other clients."
+        }
+      ],
+      "ids": [
+        "CVE-2026-160650",
+        "CVE-2026-160652",
+        "CVE-2026-160654",
+        "CVE-2026-160676",
+        "CVE-2026-160695",
+        "CVE-2026-160699",
+        "CVE-2026-160871",
+        "CVE-2026-160880",
+        "CVE-2026-161333",
+        "CVE-2026-161339"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.6.7",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "5.6",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.13",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": false,
+      "reason": "new version without notes: v2026.12.23",
+      "latest": "v2026.12.23",
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-29",
+          "version": "v2026.12.23",
+          "text": "notes not available"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.56",
+      "latest_date": "2026-12-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.28",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2026-12-29",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.2",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.37",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.34.0",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "v0.34.0",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights _See the complete change list below._ ## Breaking Changes No known breaking changes. ## Complete Change List ### Features - feat(serve): let create_sub_session specify reasoning effort ([#22558](https://github.com/QwenLM/qwen-code/pull/22558)) by @callmeYe - feat(managed): Cache verified workspace pull request lists and revalidate stale results ([#22717](https://github.com/QwenLM/qwen-code/pull/22717)) by @wenshao - feat(web-shell): Run approved plans in a fresh sub-session ([#22386](https://github.com/QwenLM/qwen-code/pull/22386)) by @callmeYe - A…"
+        },
+        {
+          "date": "2026-12-28",
+          "version": "v0.33.1",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights _See the complete change list below._ ## Breaking Changes No known breaking changes. ## Complete Change List ### Features - Provider sign-in, add, edit, and delete now write to the 0.28 settings keys, with API keys stored in env and referenced by envKey, and model routing mapped to 0.28 models. ([#22464](https://github.com/QwenLM/qwen-code/pull/22464)) by @sorrycc - Adds a build script that compiles the new CLI into a single self-contained qwen executable for darwin-arm64 and glibc linux-x64/linux-arm64, requiring neither Node nor Bun. ([#22463](ht…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.11.1",
+      "latest_date": "2026-12-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.192.0",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.7",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "1.2.7",
+          "text": "CLI 1.2.7 ### 远程会话稳定性修复与性能优化 修复远程控制会话偶发断连或消失的问题 修复远程会话异常结束时可能丢失错误码和错误信息的问题 修复 ACP 将模型拒答误报为请求失败的问题，现返回 stopReason=refusal 提升新会话首次对话流式输出速度 修复其他进程更新登录凭据后，CLI 输入可能卡在 “Initializing” 的问题 升级 WebSocket 依赖，修复连接恶意对端时可能导致内存耗尽的安全漏洞 修复会话恢复后首次压缩仍保留旧 Hook 提醒的问题 降低 Node 版 CLI 启动时的 CPU 和内存开销 优化 Glob 搜索结果返回策略：搜索完成且匹配数不超过 500 条时，返回全部结果；否则最多返回前 100 条"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.60.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "### Ah, Files. A new way to review changes in Amp, for when you do want to read the code."
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.30",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "2.0.30",
+          "text": "Dec 28 ### Grok Build 2.0.30 Nested subagents show their messages and tool calls live in their own view, with approval prompts appearing in the right view and heading Effort and mode can be set together (such as /effort high cost) on models that support both, --effort accepts model modes without overwriting an earlier selection, and modes can be selected after Speed or by name Pull request links in chat show a status-colored icon for open, draft, merged, and closed pull requests /sessions opens the session picker modal like /resume Reactions to your messages appear as hints below each prompt…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": false,
+      "reason": "new version without notes: v1.4.325",
+      "latest": "v1.4.326",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "v1.4.326",
+          "text": "Orca 1.4.326 builds on 1.4.325 with one bug fix for a terminal crash and a guide to Bot settings below. ## Start a chat anywhere, a cleaner sidebar, and more control over your Bots Try the new **Unified sidebar** to see threads and workspaces in one list and start a chat without picking a project first. You also get per-bot controls to turn off delegation and task tracking for instant replies, native **Muse Code** and **ZCode** support, and a faster mobile experience. > 💡 **Tip — Speed up terminal typing on remote servers:** Open **Settings → Terminal → Terminal interaction** and set **Predic…"
+        },
+        {
+          "date": "2026-12-28",
+          "version": "v1.4.325",
+          "text": "notes not available"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.0",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "v0.23.0",
+          "text": "## 0.23.0 - 2026-12-28 > **Try the native desktop app (GPUI)** > > An experimental native Paseo desktop app running on GPUI instead of Electron is now available for macOS (Apple Silicon) and Linux. [Download the latest Nightly](https://paseo.sh/download#native) and send feedback on [Discord](https://discord.gg/jz8T2uahpH) or [GitHub](https://github.com/getpaseo/paseo/issues). > > The standard Electron desktop app continues to work as normal. - **Multiplayer hosts (Experimental):** Share a daemon with your team via invite links, owner and collaborator roles, avatars, and named prompts so every…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.2.0",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "desktop-v2.2.0",
+          "text": "## What's Changed * fix(trpc): reserve cloud usage only for the delivery creating the sandbox by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11612 * feat(db): store account ban and lift events by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11610 * fix(chat): copy complete assistant turns and long blocks by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11616 * feat(chat): send a voice prompt directly from the recorder by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11617 * feat(auth): suspend accounts, revoke personal credentials and require fresh sign-…"
+        },
+        {
+          "date": "2026-12-28",
+          "version": "desktop-v2.1.0",
+          "text": "## What's Changed * fix(deps): patch Hono and es-toolkit by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11492 * feat(marketing): add a reviews page by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11546 * feat(db): store the optional model on automations and runs by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11547 * fix(marketing): keep the visitor's language in site links by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11550 * feat(automations): honor model selection on local and cloud runs by @Kitenite in https://github.com/ParadevAI/Paradev/pull/11…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "﻿Microsoft Email and Xero action required, Buffer GraphQL migration, GPT-6.3 Astra, and other app updates and fixes﻿ Action required for Microsoft Email, Xero, and Buffer, plus GPT-6.3 Astra, Storyblok, Bitbucket changes, and fixes for monday.com, GitHub, Fireberry, and more"
+        },
+        {
+          "date": "2026-12-28",
+          "version": null,
+          "text": "PREVIOUS Release notes NEXT Microsoft Email and Xero action required, Buffer GraphQL migration, GPT-6.3 Astra, and other app updates and fixes Docs powered by Archbee Docs powered by Archbee ×"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.18.0",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "v0.18.0",
+          "text": "## Two-step verification and passkeys, agents that review delivered sub-Issues, links that open in the desktop app, and draggable Issues New Features Turn on two-step verification with a passkey or an authenticator app; the iOS app doesn't support it yet. Once you've added a passkey, sign in with it alone, no email code needed. A parent Issue's agent can start once every sub-Issue is delivered or stopped, without waiting for you to close them. If you use the desktop app, Issue, chat, project, and doc links from other apps open there automatically. In Safari, Firefox, and in-app browsers, a sm…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.11.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.1",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.3",
+      "latest_date": "2026-12-28",
+      "new": [
+        {
+          "date": "2026-12-28",
+          "version": "v1.4.3",
+          "text": "**Moving to OpenBot Cloud.** - **Changed: moving Bots between two of your organizations is off for now, while we make it safer.** - **Changed: moving from OpenBot on your computer to OpenBot Cloud needs a newer OpenBot Desktop, which isn't out yet.** Nothing is removed from your computer. - **Fixed: a very large move uses less memory on the server.**"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 74,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-28",
+    "items": [
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160567",
+        "text_en": "CVE-2026-160567, in NVD on 27 December 2026, covers missing authentication on the MCP endpoints of the OpenCOOP opencode-plugin host mode before 1.15.0, according to NVD.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      }
+    ]
+  }
+}
