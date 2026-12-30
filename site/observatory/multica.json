@@ -155,6 +155,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-multica-0-19-0-share-links",
+      "version": "v0.19.0",
+      "date": "2026-12-29",
+      "category": "permissions",
+      "before": {
+        "en": "Before Multica v0.19.0, the changelog did not list share links that expire or GitHub connections that an admin confirms.",
+        "es": "Antes de Multica v0.19.0, el registro de cambios no recogía enlaces para compartir que caducan ni conexiones con GitHub que confirma un administrador.",
+        "ca": "Abans de Multica v0.19.0, el registre de canvis no recollia enllaços per compartir que caduquen ni connexions amb GitHub que confirma un administrador."
+      },
+      "after": {
+        "en": "From Multica v0.19.0, share links can expire and GitHub connections are confirmed by an admin, according to the changelog.",
+        "es": "Desde Multica v0.19.0, los enlaces para compartir pueden caducar y las conexiones con GitHub las confirma un administrador, según el registro de cambios.",
+        "ca": "Des de Multica v0.19.0, els enllaços per compartir poden caducar i les connexions amb GitHub les confirma un administrador, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://multica.ai/changelog",
+        "official": true,
+        "accessed_at": "2026-12-30"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-30",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

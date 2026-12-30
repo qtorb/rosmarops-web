@@ -213,6 +213,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-opencode-2-7-0-opencode-api",
+      "version": "v2.7.0",
+      "date": "2026-12-29",
+      "category": "permissions",
+      "before": {
+        "en": "Before OpenCode v2.7.0, the release notes did not list an opencode_api permission for Code Mode scripts calling OpenCode API routes.",
+        "es": "Antes de OpenCode v2.7.0, las notas de versión no recogían un permiso opencode_api para que los scripts de Code Mode llamaran a rutas de la API de OpenCode.",
+        "ca": "Abans d'OpenCode v2.7.0, les notes de versió no recollien un permís opencode_api perquè els scripts de Code Mode cridessin rutes de l'API d'OpenCode."
+      },
+      "after": {
+        "en": "From OpenCode v2.7.0, Code Mode scripts can call allowlisted OpenCode API routes, controlled by the new opencode_api permission, according to the release notes.",
+        "es": "Desde OpenCode v2.7.0, los scripts de Code Mode pueden llamar a rutas permitidas de la API de OpenCode, controladas por el nuevo permiso opencode_api, según las notas de versión.",
+        "ca": "Des d'OpenCode v2.7.0, els scripts de Code Mode poden cridar rutes permeses de l'API d'OpenCode, controlades pel nou permís opencode_api, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/anomalyco/opencode/releases/tag/v2.7.0",
+        "official": true,
+        "accessed_at": "2026-12-30"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-30",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

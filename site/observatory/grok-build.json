@@ -101,6 +101,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-grok-build-2-0-31-skills",
+      "version": "2.0.31",
+      "date": "2026-12-29",
+      "category": "instructions",
+      "before": {
+        "en": "Before 2.0.31, the Grok Build changelog did not list skills in [skills] paths and ~/.agents/skills staying available when a disabled or filtered .claude/skills or .cursor/skills folder links to them.",
+        "es": "Antes de 2.0.31, el changelog de Grok Build no recogía que las skills de las rutas [skills] y de ~/.agents/skills siguieran disponibles cuando una carpeta .claude/skills o .cursor/skills desactivada o filtrada enlaza a ellas.",
+        "ca": "Abans de 2.0.31, el changelog de Grok Build no recollia que les skills de les rutes [skills] i de ~/.agents/skills continuessin disponibles quan una carpeta .claude/skills o .cursor/skills desactivada o filtrada hi enllaça."
+      },
+      "after": {
+        "en": "From 2.0.31, skills in [skills] paths and ~/.agents/skills stay available when a disabled or filtered .claude/skills or .cursor/skills folder also links to them, according to the changelog.",
+        "es": "Desde 2.0.31, las skills de las rutas [skills] y de ~/.agents/skills siguen disponibles cuando una carpeta .claude/skills o .cursor/skills desactivada o filtrada también enlaza a ellas, según el changelog.",
+        "ca": "Des de 2.0.31, les skills de les rutes [skills] i de ~/.agents/skills continuen disponibles quan una carpeta .claude/skills o .cursor/skills desactivada o filtrada també hi enllaça, segons el changelog."
+      },
+      "source": {
+        "url": "https://x.ai/changelog/build",
+        "official": true,
+        "accessed_at": "2026-12-30"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-30",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],
