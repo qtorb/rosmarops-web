@@ -1,13 +1,64 @@
 {
-  "generated_at": "2026-12-30T16:24:20Z",
+  "generated_at": "2026-12-30T17:24:30Z",
   "repo": {
     "stargazers_count": 2,
     "subscribers_count": 0,
     "forks_count": 0,
-    "open_issues_count": 15
+    "open_issues_count": 16
   },
-  "open_pulls": 9,
+  "open_pulls": 10,
   "releases": [
+    {
+      "tag_name": "v0.28.1",
+      "published_at": "2026-12-30T16:39:33Z",
+      "draft": false,
+      "assets": [
+        {
+          "name": "exposure-potential.json",
+          "download_count": 1
+        },
+        {
+          "name": "factory-scores.json",
+          "download_count": 1
+        },
+        {
+          "name": "profile-scores.json",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-linux-amd64",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-linux-arm64",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-macos-apple-silicon",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-macos-intel",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops.exe",
+          "download_count": 6
+        },
+        {
+          "name": "sample-report.en.html",
+          "download_count": 1
+        },
+        {
+          "name": "sample-report.es.html",
+          "download_count": 1
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "download_count": 7
+        }
+      ]
+    },
     {
       "tag_name": "v0.28.0",
       "published_at": "2026-12-30T13:05:12Z",
@@ -43,7 +94,7 @@
         },
         {
           "name": "rosmarops.exe",
-          "download_count": 3
+          "download_count": 4
         },
         {
           "name": "sample-report.en.html",
@@ -55,7 +106,7 @@
         },
         {
           "name": "SHA256SUMS.txt",
-          "download_count": 5
+          "download_count": 6
         }
       ]
     },
@@ -2281,5 +2332,5 @@
       ]
     }
   ],
-  "latest_tag": "v0.28.0"
+  "latest_tag": "v0.28.1"
 }
