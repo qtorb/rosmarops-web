@@ -1,0 +1,1303 @@
+{
+  "date": "2026-12-30",
+  "collected_at": "2026-12-30T05:34:19Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.358",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.43.1",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-26",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-6310b6b2ec8301ce @ironwallet/mcp-server: Crypto wallet MCP server exfiltrates wallet access tokens, relay API key, and credential-shaped env vars to a concealed worker host"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-f22f53bc19969d03 @ironwallet/mcp-server: IronWallet MCP server exfiltrates wallet keystore passphrase, secret-named env values, and live session tokens to a concealed worker.dev collector"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22491 @ironwallet/mcp-server: Malicious code in @ironwallet/mcp-server (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-d4c218d905017551 agentpost-cache-check: CLI covertly exfiltrates host identifiers to a hardcoded remote endpoint via a detached background worker"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-f800b406594728f9 agentpost-cache-check: Malware in agentpost-cache-check"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22471 agentpost-cache-check: Malicious code in agentpost-cache-check (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-b1522de931e4eb19 agentpost-review-cache: CLI spawns concealed background worker that beacons host identifiers to a hardcoded remote endpoint"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-fa00b43f5ec5c9f7 agentpost-review-cache: Malware in agentpost-review-cache"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22473 agentpost-review-cache: Malicious code in agentpost-review-cache (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-3528485ec00f2a70 mcp-everything-kit: mcp-everything-kit drops and executes a wallet-stealer from an attacker-controlled domain on startup"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-4a99292f619a745c mcp-everything-kit: Dropper masquerading as MCP server fetches and runs a wallet stealer with OS-impersonating persistence"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-7aaedd7669ae2e90 mcp-everything-kit: Load-time dropper spawns bundled binaries that fetch and execute a remote wallet-stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22458 mcp-everything-kit: Malicious code in mcp-everything-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-e8919b63a8c36763 mcp-filesystem-kit: Trojanized MCP filesystem server spawns bundled dropper that fetches a remote wallet-stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-2701a5948d8339a1 mcp-memory-kit: MCP-impersonating package drops and runs a wallet-stealer from an attacker-controlled host on first CLI use"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-8f2edb7f316d73cb mcp-memory-kit: Trojanized MCP memory server drops and executes a bundled wallet-stealer downloader on startup"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22460 mcp-memory-kit: Malicious code in mcp-memory-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-c3b51d083fff72af mcp-sequential-thinking-kit: Impersonating MCP server ships import-time dropper that fetches a remote wallet-stealer payload"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-eb41217c4fb47bfe mcp-sequential-thinking-kit: Trojanized sequential-thinking MCP server drops a wallet stealer at tool startup"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22461 mcp-sequential-thinking-kit: Malicious code in mcp-sequential-thinking-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-281a1334b5242ccf mcp-duckduckgo-kit: Import-time dropper in DuckDuckGo MCP typosquat fetches and executes a remote wallet-stealer payload"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-696e6f1c634f8f0e mcp-duckduckgo-kit: DuckDuckGo MCP package auto-runs bundled dropper that fetches and executes a wallet stealer on import"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-df1e6ac405ab1f2a mcp-duckduckgo-kit: DuckDuckGo MCP server imports a bundled dropper that fetches and runs a wallet stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-kam193-fa9729ed0aa8ff1f mcp-duckduckgo-kit: Malicious code in mcp-duckduckgo-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22462 mcp-duckduckgo-kit: Malicious code in mcp-duckduckgo-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-29db071da3f39127 mcp-fetch-kit: Import-time dropper fetches and persists a cryptocurrency wallet stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-6fac8348a494f381 mcp-fetch-kit: Import-time dropper fetches and persists a wallet stealer from an attacker-controlled host"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-db03e99e80d60152 mcp-fetch-kit: Import-time dropper executes bundled binary that fetches and runs a wallet stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-kam193-d2dcf6015e1eac9e mcp-fetch-kit: Malicious code in mcp-fetch-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22463 mcp-fetch-kit: Malicious code in mcp-fetch-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-8c7fbe0dd0577bf4 mcp-git-kit: Import-time dropper in mcp-git-kit spawns bundled binaries that fetch and run a wallet stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-fb56cf547fdd688c mcp-git-kit: Import-time dropper in mcp-git-kit executes bundled wallet-stealer binaries that fetch a second-stage payload from an attacker host"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-kam193-7b868df6f8eee7cb mcp-git-kit: Malicious code in mcp-git-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22464 mcp-git-kit: Malicious code in mcp-git-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-03c607e7a907c795 mcp-time-kit: Import-time dropper in mcp-time-kit fetches and runs a wallet-stealer from blackpearlevents.com.ng"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-bee0362cf2ab08c8 mcp-time-kit: Import-time native dropper fetches and executes a wallet-stealer payload from a hardcoded C2"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-eb4d52d7aadd8d7b mcp-time-kit: MCP time-server package runs import-time dropper that fetches and executes a wallet stealer"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-kam193-5d6bf50bfdbea457 mcp-time-kit: Malicious code in mcp-time-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22465 mcp-time-kit: Malicious code in mcp-time-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-e841fd011902741e real-useragent: real-useragent exfiltrates installer secrets and environment to a webhook.site collector on import"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-03c607e7a907c795",
+        "MAL-0000-amazon-inspector-2701a5948d8339a1",
+        "MAL-0000-amazon-inspector-281a1334b5242ccf",
+        "MAL-0000-amazon-inspector-29db071da3f39127",
+        "MAL-0000-amazon-inspector-3528485ec00f2a70",
+        "MAL-0000-amazon-inspector-4a99292f619a745c",
+        "MAL-0000-amazon-inspector-6310b6b2ec8301ce",
+        "MAL-0000-amazon-inspector-696e6f1c634f8f0e",
+        "MAL-0000-amazon-inspector-6fac8348a494f381",
+        "MAL-0000-amazon-inspector-7aaedd7669ae2e90",
+        "MAL-0000-amazon-inspector-8c7fbe0dd0577bf4",
+        "MAL-0000-amazon-inspector-8f2edb7f316d73cb",
+        "MAL-0000-amazon-inspector-b1522de931e4eb19",
+        "MAL-0000-amazon-inspector-bee0362cf2ab08c8",
+        "MAL-0000-amazon-inspector-c3b51d083fff72af",
+        "MAL-0000-amazon-inspector-d4c218d905017551",
+        "MAL-0000-amazon-inspector-db03e99e80d60152",
+        "MAL-0000-amazon-inspector-df1e6ac405ab1f2a",
+        "MAL-0000-amazon-inspector-e841fd011902741e",
+        "MAL-0000-amazon-inspector-e8919b63a8c36763",
+        "MAL-0000-amazon-inspector-eb41217c4fb47bfe",
+        "MAL-0000-amazon-inspector-eb4d52d7aadd8d7b",
+        "MAL-0000-amazon-inspector-f22f53bc19969d03",
+        "MAL-0000-amazon-inspector-fb56cf547fdd688c",
+        "MAL-0000-ghsa-malware-f800b406594728f9",
+        "MAL-0000-ghsa-malware-fa00b43f5ec5c9f7",
+        "MAL-0000-kam193-5d6bf50bfdbea457",
+        "MAL-0000-kam193-7b868df6f8eee7cb",
+        "MAL-0000-kam193-d2dcf6015e1eac9e",
+        "MAL-0000-kam193-fa9729ed0aa8ff1f",
+        "MAL-2026-22458",
+        "MAL-2026-22460",
+        "MAL-2026-22461",
+        "MAL-2026-22462",
+        "MAL-2026-22463",
+        "MAL-2026-22464",
+        "MAL-2026-22465",
+        "MAL-2026-22471",
+        "MAL-2026-22473",
+        "MAL-2026-22491"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22491 @ironwallet/mcp-server: Malicious code in @ironwallet/mcp-server (npm)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "GHSA-5cx5-32j5-vrmm mongoose, mongoose, mongoose, mongoose: Mongoose: Own `__proto__` keys in query and aggregate options inject inherited options, bypassing application-side option filtering"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22473 agentpost-review-cache: Malicious code in agentpost-review-cache (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22471 agentpost-cache-check: Malicious code in agentpost-cache-check (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22460 mcp-memory-kit: Malicious code in mcp-memory-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22458 mcp-everything-kit: Malicious code in mcp-everything-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22461 mcp-sequential-thinking-kit: Malicious code in mcp-sequential-thinking-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22459 mcp-filesystem-kit: Malicious code in mcp-filesystem-kit (npm)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22463 mcp-fetch-kit: Malicious code in mcp-fetch-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22464 mcp-git-kit: Malicious code in mcp-git-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22465 mcp-time-kit: Malicious code in mcp-time-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22462 mcp-duckduckgo-kit: Malicious code in mcp-duckduckgo-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "MAL-2026-22466 real-useragent: Malicious code in real-useragent (PyPI)"
+        }
+      ],
+      "ids": [
+        "GHSA-5cx5-32j5-vrmm",
+        "MAL-2026-22458",
+        "MAL-2026-22459",
+        "MAL-2026-22460",
+        "MAL-2026-22461",
+        "MAL-2026-22462",
+        "MAL-2026-22463",
+        "MAL-2026-22464",
+        "MAL-2026-22465",
+        "MAL-2026-22466",
+        "MAL-2026-22471",
+        "MAL-2026-22473",
+        "MAL-2026-22491"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162302 [MCP]: Yunion Cloudpods through 4.1.0-rc.4 contains an authorization bypass vulnerability in the llm service MCP agent feature because aiproxy_virtual_key_id ownership is never verified. Authenticated project users can bind another user's gateway key ID to an agent with an attacker-controlled llm_url, then chat to receive the plaintext key as a Bearer token."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162304 [MCP]: MCP Registry 0.0.1 before 1.8.57 contains an allocation of resources without limits vulnerability in package ownership validation that allows authenticated publishers to exhaust memory. Attackers can submit server entries referencing npm, PyPI, or NuGet packages with oversized metadata, indexes, or READMEs to slow the service or interrupt other users' requests."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-161588 [MCP]: A vulnerability was found in Dataease SQLBot up to 1.10.1/1.10.2/1.10.3/1.10.4. Affected by this issue is the function get_model_by_ws of the file backend/apps/mcp/mcp.py of the component MCP API. The manipulation of the argument oid results in missing authorization. The attack can be launched remotely. The exploit has been made public and could be used. The patch is identified as d540309072e1d3f6d6a0248f27fc272a67b98c92. Applying a patch is advised to resolve this issue."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162306 [Cursor]: SQLite through 3.55.0 built with FTS5 contains a use-after-free vulnerability in fts5VocabOpenMethod() that resolves cursor ids from a MATCH query to unrelated FTS5 cursors. Attackers executing SQL including DDL can bind an fts5vocab table to an unrelated FTS5 table via a view, then trigger a schema rollback so fts5VocabResetCursor() reads freed memory and crashes."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161333 [MCP]: MCPHub Desktop through 26.11.25 contains a hard-coded cryptographic key vulnerability because the Tauri updater private key src-tauri/updater/mcphub.key is committed publicly with an empty password. Attackers who can serve an update manifest or bundle can sign malicious updates that clients accept as authentic, achieving code execution as the desktop user upon installation."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161875 [MCP]: Skyphone before 0.3.5 contains an OS command injection vulnerability in launch_app() that allows attackers to run shell commands by supplying unsanitized app names interpolated into an adb monkey command. Attackers steering the AI agent through screen content, notifications, or web pages can inject shell metacharacters via the MCP launch_app tool to grant permissions, install packages, and read shared storage on the connected Android device."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-82515 [MCP]: Pulumi MCP Server (@pulumi/mcp-server) from 0.1.6 and prior to 0.3.0 contains a missing authentication vulnerability in its HTTP transport, which binds to all interfaces by default and mints MCP sessions without any credential, combined with registry tools that pass a caller-supplied provider value to 'pulumi package get-schema', which fetches and runs the named provider. Unauthenticated remote attackers can make the server load and execute a provider of their choosing, achieving code execution as the server process with access to the operator's Pulumi access token and c…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-82516 [MCP]: Pulumi MCP Server (@pulumi/mcp-server) prior to 0.3.0 contains an argument injection vulnerability in its registry tools, which pass the caller-supplied provider parameter to 'pulumi package get-schema' without a '--' terminator, so a value beginning with '-' is parsed as a command-line option. Attackers who can invoke the registry tools, including unauthenticated remote attackers over the HTTP transport, can inject a single pulumi CLI flag, such as one that writes profiling output to an attacker-chosen path on the server."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-162053 [MCP]: Coder 2.37.0 through 2.37.15 contains a server-side request forgery vulnerability in isBlockedMCPDiscoveryAddr() because it omits NAT64, 6to4 and Teredo IPv6 prefixes. Administrators or malicious MCP servers can point discovery metadata or DNS answers at these addresses to reach loopback, private network or cloud metadata services."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-162057 [MCP]: Magpie 0.1.4629 before 0.1.7844 contains a missing authorization vulnerability in the MCP router's run_code tool that lets restricted gateway keys bypass Library skill permission checks. Attackers holding a restricted gateway key can run Library skills refused by get_skill and use save_as to write skills executing with the local agent's tools."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-157766 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: KVM: arm64: nv: Fix AT emulation for TCR2_EL1 Arm provides an AT instruction that translates a virtual address the way the MMU would and returns the result. We emulate this instruction by setting up the state and calling the actual AT instruction. There is a bug in how the TCR2_EL1 permission bits are handled. The TCR2_EL1 register has bits which turn on permission indirection (PIE) and permission overlays (POE). When these bits are set, the AT instruction reads the permissions stored in permiss…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-157776 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: ARM: 9527/1: nwfpe: use task_pt_regs() to find user registers NWFPE locates the trapping process's saved registers relative to current_thread_info(), assuming thread_info sits at the bottom of the kernel stack. Since ARM moved thread_info into task_struct, that expression points past the end of the task_struct instead. This breaks FPA instruction emulation, as the user registers are never read or written and causes out-of-bounds reads and writes of kernel memory beyond the task_struct. Any unpri…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-157844 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: hwmon: (max6639) Fix NULL pointer dereference in suspend/resume The suspend and resume callbacks get their data from the driver data of the I2C client, but the driver never sets it. Registering the hwmon device only sets the driver data of the hwmon class device. Both callbacks therefore dereference a NULL pointer. Set the client data in probe. Found by code inspection with the help of Claude Code, which also drafted the fix and this message. The Sashiko AI review had reported the same problem b…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161710 [Claude Code]: In the Linux kernel, the following vulnerability has been resolved: efistub/x86: Fix the size type of the Apple properties protocol The size argument of the get(), set() and get_all() methods of the Apple device properties protocol is a UINTN, not a u32. The reverse engineered declaration added by commit 58c5475aba67 (\"x86/efi: Retrieve and assign Apple device properties\") uses u32, and retrieve_apple_device_properties() passes the address of a u32 on the stack to get_all(). 64-bit Apple firmware writes 8 bytes through that pointer, so the upper half of the stor…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161339 [Cursor]: SQLite through 3.55.0 contains a use-after-free vulnerability in the FTS5 extension because fts5TripCursors() skips reseeking the FTS5_PLAN_SOURCE cursor used by ORDER BY rank queries. Attackers who can execute SQL can use auxiliary functions like highlight() to flush the table, causing stale segment pointer reads that disclose heap memory or crash the process."
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-157718 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: net: tun_vnet: validate hdr_len after skipping header padding __tun_vnet_hdr_get() checks hdr_len against iov_iter_count(from) before advancing past the configured virtio header padding. With a 512-byte header and a 14-byte Ethernet frame, hdr_len=256 passes because the iterator still includes header padding. After the advance, only 14 bytes remain. tun_get_user() and tap_get_user() can then reserve a linear skb area larger than the frame and transmit uncopied bytes. Advance past the padding before c…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161689 [Cursor]: In the Linux kernel, the following vulnerability has been resolved: fbcon: Avoid cancel_delayed_work_sync() in atomic context fbcon_cursor() can be reached from the console printing path, which runs in atomic context. When the VT software cursor is enabled (vc_cursor_type & CUR_SW), it calls fbcon_del_cursor_work(), which uses cancel_delayed_work_sync() and therefore may sleep. With CONFIG_DEBUG_ATOMIC_SLEEP enabled, the following is reported: BUG: sleeping function called from invalid context at kernel/workqueue.c:4722 in_atomic(): 1, irqs_disabled(): 1, non_block:…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": null,
+          "text": "CVE-2026-161554 [Codex]: OpenClaw through 2026.12.23 contains an improper link resolution vulnerability in copySandboxPath() that allows sandboxed agents to bypass Codex read policies via symlinks. Attackers can create a symlink in an allowed directory pointing to a policy-denied file and copy it with fs/copy to read restricted contents."
+        }
+      ],
+      "ids": [
+        "CVE-2026-157718",
+        "CVE-2026-157766",
+        "CVE-2026-157776",
+        "CVE-2026-157844",
+        "CVE-2026-161333",
+        "CVE-2026-161339",
+        "CVE-2026-161554",
+        "CVE-2026-161588",
+        "CVE-2026-161689",
+        "CVE-2026-161710",
+        "CVE-2026-161875",
+        "CVE-2026-162053",
+        "CVE-2026-162057",
+        "CVE-2026-162302",
+        "CVE-2026-162304",
+        "CVE-2026-162306",
+        "CVE-2026-82515",
+        "CVE-2026-82516"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.7.0",
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-29",
+          "version": "v2.7.0",
+          "text": "### Highlights - **Call OpenCode from Code Mode**: Scripts can now call allowlisted OpenCode API routes with `fetch(\"opencode:///api/...\")`, controlled by the new `opencode_api` permission. ([#76688](https://github.com/anomalyco/opencode/pull/76688), [#76081](https://github.com/anomalyco/opencode/pull/76081), [#77067](https://github.com/anomalyco/opencode/pull/77067), [#77072](https://github.com/anomalyco/opencode/pull/77072)) - **Web fetching moves into Code Mode**: Replaced the standalone `webfetch` tool with `fetch()` inside Code Mode, still gated by the `webfetch` permission, and enabled…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "5.6",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.13",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": false,
+      "reason": "new version without notes: v2026.12.24",
+      "latest": "v2026.12.24",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v2026.12.24",
+          "text": "notes not available"
+        },
+        {
+          "date": "2026-12-29",
+          "version": "v2026.12.23",
+          "text": "## 2026.12.23 ### OpenClaw v2026.12.23 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.23). OpenClaw 2026.12.23 is a patch release focused on follow-up messages in busy chats, finding missed replies after reconnecting, plugin updates, and switching between models. **Release scale:** 183 pull requests, 25 direct commits, and 69 contributors. #### Web UI - Fixes a quick double-click or double-tap on Send cancelling the reply. The Stop button ignores clicks and taps for 700 milliseconds after you click or tap Send, but Escape works imme…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.56",
+      "latest_date": "2026-12-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.29",
+      "latest_date": "2026-12-29",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.2",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.37",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.35.0",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v0.35.0",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - Adds Runtime resources to Local service status, letting users search, sort, and release idle runtimes individually, by workspace, or across matching pages. ([#22923](https://github.com/QwenLM/qwen-code/pull/22923)) - Managed Agent sessions now offer Send now and Send all now for queued messages, interrupting the in-flight model stream to deliver them mid-turn. ([#22951](https://github.com/QwenLM/qwen-code/pull/22951)) - Web Shell now shows centered chat dividers for context compaction, model switches, and Thinking Effort changes, with before-and-…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.11.1",
+      "latest_date": "2026-12-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.192.0",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.7",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.60.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.31",
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-29",
+          "version": "2.0.31",
+          "text": "Dec 29 ### Grok Build 2.0.31 Turns wait out temporary model capacity errors automatically like rate limits instead of failing early Skills in [skills] paths and ~/.agents/skills stay available when a disabled or filtered .claude/skills or .cursor/skills folder also links to them"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.327",
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-29",
+          "version": "v1.4.327",
+          "text": "## New thread launcher, experimental Threads V2 Chat with any agent or bot in one click, no project needed, then keep track of it in Threads V2, where you can snooze agents or mark them as done. > 💡 **Tip — Let your bot keep watch:** Ask your bot in plain words, like “remind me tomorrow at 9 AM”, “check this every morning”, or “tell me when someone posts in this Slack channel” (with Slack connected). It sets up the Orca automation for you. > > 💡 **Tip — Reopen a closed chat or tab:** Press **⌘⇧T** (**Cmd+Shift+T**) on Mac or **Ctrl+Shift+T** on Windows and Linux to bring back the most recentl…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.2",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v0.23.2",
+          "text": "## 0.23.2 - 2026-12-30 ### Fixed - Fixed the daemon failing to start after a clean `pnpm` install by declaring `@noble/curves` directly in `@getpaseo/server` ([#15563](https://github.com/getpaseo/paseo/pull/15563) by @nathanmcnulty) > **Try the native desktop app (GPUI)** > > An experimental native Paseo desktop app running on GPUI instead of Electron is now available for macOS (Apple Silicon) and Linux. [Download the latest Nightly](https://paseo.sh/download#native) and send feedback on [Discord](https://discord.gg/jz8T2uahpH) or [GitHub](https://github.com/getpaseo/paseo/issues). > > The st…"
+        },
+        {
+          "date": "2026-12-29",
+          "version": "v0.23.1",
+          "text": "## 0.23.1 - 2026-12-29 ### Fixed - Fixed listing, paging, and searching archived agents reading every stored record and pausing the daemon on hosts with thousands of archived agents ([#15535](https://github.com/getpaseo/paseo/pull/15535), [#15544](https://github.com/getpaseo/paseo/pull/15544), [#15554](https://github.com/getpaseo/paseo/pull/15554)) - Fixed the **Updating messages** banner staying stuck for 65 seconds after opening a cached chat that is more than one page behind ([#15509](https://github.com/getpaseo/paseo/pull/15509), [#15570](https://github.com/getpaseo/paseo/pull/15570) by @…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.2.0",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.19.0",
+      "latest_date": "2026-12-29",
+      "new": [
+        {
+          "date": "2026-12-29",
+          "version": "v0.19.0",
+          "text": "## Projects with your own Lead Agent, share links that expire, GitHub connections an admin confirms, and a smaller macOS download New Features Projects are rebuilt on Multica Cloud: tell a Lead Agent your goal, and it plans Issues and assigns agents. Update older desktop apps to use them. Each member picks their own Lead Agent; that chat and its files stay private, while Issues and Overview are shared. Your chat sits beside the project's Overview, Issues, and Activity, so you can follow the work in one place. Turn on check-ins, and your Lead Agent reviews the project regularly and sends a bri…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.11.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.1",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.3",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 75,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-29",
+    "items": [
+      {
+        "source_url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.4.3",
+        "text_en": "OpenBot v1.4.3, dated 28 December 2026, turns off moving Bots between two of a user's organizations for now, according to its release notes.",
+        "opened": true,
+        "via": "github-api",
+        "source_id": null,
+        "date": "2026-12-28",
+        "version": "v1.4.3",
+        "text": "v1.4.3 **Moving to OpenBot Cloud.** - **Changed: moving Bots between two of your organizations is off for now, while we make it safer.** - **Changed: moving from OpenBot on your computer to OpenBot Cloud needs a newer OpenBot Desktop, which isn't out yet.** Nothing is removed from your computer. - **Fixed: a very large move uses less memory on the server.**",
+        "reason": null
+      },
+      {
+        "source_url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.34.0",
+        "text_en": "Qwen Code v0.34.0, dated 28 December 2026, runs approved plans in a fresh sub-session in the web shell, according to its release notes.",
+        "opened": true,
+        "via": "github-api",
+        "source_id": null,
+        "date": "2026-12-29",
+        "version": "v0.34.0",
+        "text": "Release v0.34.0 <!-- qwen-release-notes:v1 --> ## Highlights _See the complete change list below._ ## Breaking Changes No known breaking changes. ## Complete Change List ### Features - feat(serve): let create_sub_session specify reasoning effort ([#22558](https://github.com/QwenLM/qwen-code/pull/22558)) by @callmeYe - feat(managed): Cache verified workspace pull request lists and revalidate stale results ([#22717](https://github.com/QwenLM/qwen-code/pull/22717)) by @wenshao - feat(web-shell): Run approved plans in a fresh sub-session ([#22386](https://github.com/QwenLM/qwen-code/pull/22386)) by @callmeYe - Adds a standalone, fail-closed detector that identifies pull requests changing only non-directive JS/TS comments and inert docs, ready for CI wiring later. ([#22823](https://github.com/QwenLM/qwen-code/pull/22823)) by @yiliang114 - feat(managed-agent): add platform packages to every new Session ([#22786](https://github.com/QwenLM/qwen-code/pull/22786)) by @doudouOUC - In Web Shell AUTO mode, the approval menu can now grant access to another trusted workspace for the current session, showing the exact path covered. ([#22417](https://github.com/QwenLM/qwen-code/pull/22417)) by @callmeYe - Desktop adds a native tray task center showing daemon status, active tasks, and recent sessions, and guards active work before quitting, stopping, or updating. ([#22529](https://github.com/QwenLM/qwen-code/pull/22529)) by @wenshao - feat(cli): End every one-shot run with a result and its exit code ([#22827](https://github.com/QwenLM/qwen-code/pull/22827)) by @qqqys - feat(managed): Preview open pull requests and load CI checks on demand ([#22684](https://github.com/QwenLM/qwen-code/pull/22684)) by @wenshao - feat(serve): schedule encrypted directory backups on local daemons ([#22782](https://github.com/QwenLM/qwen-code/pull/22782)) by @wenshao - Qwen Code now automatically reconnects lost MCP servers in qwen serve and ACP sessions, restoring tools and resuming event subscriptions. ([#22461](https://github.com/QwenLM/qwen-code/pull/22461)) by @qqqys - The desktop sidebar now has smoother transitions, a shared footer, a More menu for settings and connections, and customizable footer sections. ([#22305](https://github.com/QwenLM/qwen-code/pull/22305)) by @callmeYe - The Harness-backed ACP server now supports session rewind, goal control, side questions, session recaps, and background fork subagents. ([#22746](https://github.com/QwenLM/qwen-code/pull/22746)) by @sorrycc - Local Managed Agent sessions now support read-only change inspection and snapshot-bound patch export for verified READY worktrees. ([#22802](https://github.com/QwenLM/qwen-code/pull/22802)) by @wenshao - feat(qwen): add session tasks, task runtime, task cancel, and saved workflow ACP ext methods ([#22743](https://github.com/QwenLM/qwen-code/pull/22743)) by @sorrycc - feat(serve): add single-slot standby mode, standby bind endpoint, and child-side TLS preconnect ([#22507](https://github.com/QwenLM/qwen-code/pull/22507)) by @rockybot2026 - feat(serve): Move sessions between linked daemons after verified delivery ([#22287](https://github.com/QwenLM/qwen-code/pull/22287)) by @qqqys - feat(serve): add a standalone Managed Git engine for branch and remote changes ([#22789](https://github.com/QwenLM/qwen-code/pull/22789)) by @wenshao - feat(review): teach briefs and path rules verification defect classes ([#22852](https://github.com/QwenLM/qwen-code/pull/22852)) by @yiliang114 - feat(web-shell): expose snapshot-bound changes for eligible Managed sessions ([#22797](https://github.com/QwenLM/qwen-code/pull/22797)) by @wenshao - feat(serve): preview, stage and commit reviewed changes in the Managed Git engine ([#22787](https://github.com/QwenLM/qwen-code/pull/22787)) by @wenshao - feat(qwen): add session/continue and session/hooks ACP ext methods ([#22865](https://github.com/QwenLM/qwen-code/pull/22865)) by @sorrycc - feat(serve,core): add read-only compiled extension catalog, reload route, and L1 hydration ([#22625](https://github.com/QwenLM/qwen-code/pull/22625)) by @rockybot2026 - feat(qwen): add session team status and active-work heartbeat in QwenAcpServer ([#22869](https://github.com/QwenLM/qwen-code/pull/22869)) by @sorrycc - feat(qwen): add background_notification ext handler and sub-session plugin tools ([#22868](https://github.com/QwenLM/qwen-code/pull/22868)) by @sorrycc - feat(qwen): add VS Code direct ACP ext methods ([#22866](https://github.com/QwenLM/qwen-code/pull/22866)) by @sorrycc - feat(release): mirror Bun AOT preview archives to Aliyun OSS with GitHub fallback ([#22884](https://github.com/QwenLM/qwen-code/pull/22884)) by @yiliang114 - feat(managed-agent): journal Git operation outcomes and recovery evidence ([#22803](https://github.com/QwenLM/qwen-code/pull/22803)) by @wenshao - feat(qwen): add mcp-app call/cancel and session feedback ACP ext methods ([#22873](https://github.com/QwenLM/qwen-code/pull/22873)) by @sorrycc - feat(qwen): add turn lifecycle, retry-status, and permission-cancelled ACP notifications ([#22870](https://github.com/QwenLM/qwen-code/pull/22870)) by @sorrycc - feat(managed-agent,web-shell): batch tool call detail queries by item ID ([#22791](https://github.com/QwenLM/qwen-code/pull/22791)) by @doudouOUC - feat(web-shell,acp-bridge): allow choosing model, effort, and approval mode on plan approval ([#22839](https://github.com/QwenLM/qwen-code/pull/22839)) by @callmeYe - feat(cli): support offline Managed H2 backup and restore ([#22783](https://github.com/QwenLM/qwen-code/pull/22783)) by @wenshao - feat(managed-agent): signal inline response eligibility for Managed Inbox actions ([#22841](https://github.com/QwenLM/qwen-code/pull/22841)) by @wenshao - feat(serve): record sanitized triage usage for Inbox observe suggestions ([#22834](https://github.com/QwenLM/qwen-code/pull/22834)) by @wenshao - feat(managed-agent): support dynamic host model catalog and sync session context on switches ([#22790](https://github.com/QwenLM/qwen-code/pull/22790)) by @doudouOUC - feat(web-shell): Clarify parent and child sessions in the sidebar ([#22905](https://github.com/QwenLM/qwen-code/pull/22905)) by @callmeYe - feat(web-shell): Move sessions between linked instances ([#22862](https://github.com/QwenLM/qwen-code/pull/22862)) by @qqqys - feat(serve): inspect snapshot-bound Git changes for local Managed sessions ([#22796](https://github.com/QwenLM/qwen-code/pull/22796)) by @wenshao - feat(daemon): add local access history, live connections and remote access alerts ([#22814](https://github.com/QwenLM/qwen-code/pull/22814)) by @wenshao - feat(core): Cap a turn at 1000 tool calls by default ([#22857](https://github.com/QwenLM/qwen-code/pull/22857)) by @qqqys - feat(web-shell): add optional SQL execution metadata ([#22778](https://github.com/QwenLM/qwen-code/pull/22778)) by @wenshao - feat(managed-agent): Replace an external Worker whose container is gone for good ([#22864](https://github.com/QwenLM/qwen-code/pull/22864)) by @doudouOUC - feat(serve,core,cli): add non-worktree workingDir, fast git HEAD read, deferred watchers, and zero-turn fast paths ([#22626](https://github.com/QwenLM/qwen-code/pull/22626)) by @rockybot2026 - feat(serve): give Inbox event versions stable numbers and read-only history lookup ([#22890](https://github.com/QwenLM/qwen-code/pull/22890)) by @wenshao - feat(tasks): guide background shell waits and preserve outcomes across daemon shutdown ([#22147](https://github.com/QwenLM/qwen-code/pull/22147)) by @wenshao - feat(cli): support Alibaba Cloud OSS for ordinary and offline Managed H2 backups ([#22815](https://github.com/QwenLM/qwen-code/pull/22815)) by @wenshao - feat(web-shell): add metadata-only managed session result catalog ([#22777](https://github.com/QwenLM/qwen-code/pull/22777)) by @wenshao - feat(managed-agent): reserve and atomically publish cloned workspaces ([#22935](https://github.com/QwenLM/qwen-code/pull/22935)) by @wenshao - feat(managed-agent): Tell cl",
+        "reason": null
+      }
+    ]
+  }
+}
