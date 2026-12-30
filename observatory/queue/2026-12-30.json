@@ -1,0 +1,884 @@
+{
+ "date": "2026-12-30",
+ "items": [
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-161588",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-161588",
+    "name": "CVE-2026-161588",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161588",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-162302",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-162302",
+    "name": "CVE-2026-162302",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162302",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-162304",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-162304",
+    "name": "CVE-2026-162304",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162304",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-162306",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-162306",
+    "name": "CVE-2026-162306",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162306",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:GHSA-5cx5-32j5-vrmm",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:GHSA-5cx5-32j5-vrmm",
+    "name": "GHSA-5cx5-32j5-vrmm",
+    "url": "https://github.com/advisories/GHSA-5cx5-32j5-vrmm",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F14"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-6310b6b2ec8301ce",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-6310b6b2ec8301ce",
+    "name": "MAL-0000-amazon-inspector-6310b6b2ec8301ce",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-0000-amazon-inspector-f22f53bc19969d03",
+   "reason": "C2: not an official source or a registry of E1; C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-0000-amazon-inspector-f22f53bc19969d03",
+    "name": "MAL-0000-amazon-inspector-f22f53bc19969d03",
+    "url": "https://github.com/ossf/malicious-packages",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:MAL-2026-22491",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:MAL-2026-22491",
+    "name": "MAL-2026-22491",
+    "url": "https://osv.dev/vulnerability/MAL-2026-22491",
+    "date": "2026-12-30",
+    "kind": "advisory",
+    "note": "F10"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-157718",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-157718",
+    "name": "CVE-2026-157718",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157718",
+    "date": "2026-12-29",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "advisory:CVE-2026-157766",
+   "reason": "C4: kind 'advisory' is not one of observatory.v1 kinds; C7: 'advisory' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D4",
+    "id": "advisory:CVE-2026-157766",
+    "name": "CVE-2026-157766",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157766",
+    "date": "2026-12-29",
+    "kind": "advisory",
+    "note": "F15"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/api/extension-guides/ai/mcp",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/api/extension-guides/ai/mcp",
+    "name": "https://code.visualstudio.com/api/extension-guides/ai/mcp",
+    "url": "https://code.visualstudio.com/api/extension-guides/ai/mcp",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agent-customization/hooks.md",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agent-customization/hooks.md' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agent-customization/hooks.md",
+    "name": "https://code.visualstudio.com/docs/agent-customization/hooks.md",
+    "url": "https://code.visualstudio.com/docs/agent-customization/hooks.md",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agent-customization/mcp-servers' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+    "name": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+    "url": "https://code.visualstudio.com/docs/agent-customization/mcp-servers",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/reference/ai-settings",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agents/reference/ai-settings' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/reference/ai-settings",
+    "name": "https://code.visualstudio.com/docs/agents/reference/ai-settings",
+    "url": "https://code.visualstudio.com/docs/agents/reference/ai-settings",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/reference/hooks-reference",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agents/reference/hooks-reference' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/reference/hooks-reference",
+    "name": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
+    "url": "https://code.visualstudio.com/docs/agents/reference/hooks-reference",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/reference/mcp-configuration.md",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agents/reference/mcp-configuration.md' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/reference/mcp-configuration.md",
+    "name": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration.md",
+    "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration.md",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/run/agent-sandboxing",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agents/run/agent-sandboxing' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/run/agent-sandboxing",
+    "name": "https://code.visualstudio.com/docs/agents/run/agent-sandboxing",
+    "url": "https://code.visualstudio.com/docs/agents/run/agent-sandboxing",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/run/agents-window-configuration",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agents/run/agents-window-configuration' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/run/agents-window-configuration",
+    "name": "https://code.visualstudio.com/docs/agents/run/agents-window-configuration",
+    "url": "https://code.visualstudio.com/docs/agents/run/agents-window-configuration",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/run/approvals",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/run/approvals",
+    "name": "https://code.visualstudio.com/docs/agents/run/approvals",
+    "url": "https://code.visualstudio.com/docs/agents/run/approvals",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "source:https://code.visualstudio.com/docs/agents/run/cloud-sandbox-sessions",
+   "reason": "C3: no date in the source; C4: kind 'source' is not one of observatory.v1 kinds; C7: 'https://code.visualstudio.com/docs/agents/run/cloud-sandbox-sessions' is too long; 'source' is not one of ['cli', 'ide', 'ide_extension', 'desktop_app', 'cloud', 'agent_tooling', 'framework', 'personal_agent', 'orchestrator', 'workflow_automation', 'agent_builder', 'mcp_server', 'package']",
+   "candidate": {
+    "source": "D5",
+    "id": "source:https://code.visualstudio.com/docs/agents/run/cloud-sandbox-sessions",
+    "name": "https://code.visualstudio.com/docs/agents/run/cloud-sandbox-sessions",
+    "url": "https://code.visualstudio.com/docs/agents/run/cloud-sandbox-sessions",
+    "date": null,
+    "kind": "source",
+    "scope": "github-copilot"
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:africa.divisi/divisi",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:africa.divisi/divisi",
+    "name": "Divisi",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/africa.divisi%2Fdivisi/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "africa.divisi/divisi"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:agency.ds/ai-market",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:agency.ds/ai-market",
+    "name": "Deep Stack AI Market",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/agency.ds%2Fai-market/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "agency.ds/ai-market"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.agentsrank/agentsrank",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.agentsrank/agentsrank",
+    "name": "AgentsRank",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.agentsrank%2Fagentsrank/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.agentsrank/agentsrank"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.atlaspad/atlaspad",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.atlaspad/atlaspad",
+    "name": "AtlasPad",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.atlaspad%2Fatlaspad/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.atlaspad/atlaspad",
+     "atlaspad"
+    ],
+    "npm_packages": [
+     "atlaspad"
+    ],
+    "downloads": [
+     {
+      "package": "atlaspad",
+      "weekly": 3291,
+      "url": "https://api.npmjs.org/downloads/point/last-week/atlaspad",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.bindx/mcp",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.bindx/mcp",
+    "name": "BINDX — Russian B2B Companies, People & Founders",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.bindx%2Fmcp/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.bindx/mcp"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.blackall.mcp/allmcp",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.blackall.mcp/allmcp",
+    "name": "ALL MCP",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.blackall.mcp%2Fallmcp/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.blackall.mcp/allmcp"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.bourdon/bourdon",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.bourdon/bourdon",
+    "name": "Bourdon",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.bourdon%2Fbourdon/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "@getbourdon/mcp-server",
+     "ai.bourdon/bourdon",
+     "bourdon"
+    ],
+    "npm_packages": [
+     "@getbourdon/mcp-server"
+    ],
+    "downloads": [
+     {
+      "package": "@getbourdon/mcp-server",
+      "weekly": 1677,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@getbourdon/mcp-server",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.bowmark/bowmark",
+   "reason": "C4: sin relevancia demostrada; C7: 'Bowmark web data: LinkedIn, Amazon, YouTube, Reddit, Airbnb, Instagram' is too long",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.bowmark/bowmark",
+    "name": "Bowmark web data: LinkedIn, Amazon, YouTube, Reddit, Airbnb, Instagram",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.bowmark%2Fbowmark/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "@bowmark/mcp",
+     "ai.bowmark/bowmark",
+     "bowmark-mcp"
+    ],
+    "npm_packages": [
+     "@bowmark/mcp"
+    ],
+    "downloads": [
+     {
+      "package": "@bowmark/mcp",
+      "weekly": 567,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@bowmark/mcp",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.certscore/mcp",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.certscore/mcp",
+    "name": "CertScore.ai",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.certscore%2Fmcp/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "@certscore/mcp",
+     "ai.certscore/mcp"
+    ],
+    "npm_packages": [
+     "@certscore/mcp"
+    ],
+    "downloads": [
+     {
+      "package": "@certscore/mcp",
+      "weekly": 644,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@certscore/mcp",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "mcp:ai.certscore/mcp-light",
+   "reason": "C4: sin relevancia demostrada",
+   "candidate": {
+    "source": "D1",
+    "id": "mcp:ai.certscore/mcp-light",
+    "name": "CertScore.ai MCP Light",
+    "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.certscore%2Fmcp-light/versions/latest",
+    "date": "2026-12-30",
+    "kind": "mcp_server",
+    "packages": [
+     "ai.certscore/mcp-light"
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@21st-dev/cli",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@21st-dev/cli",
+    "name": "@21st-dev/cli",
+    "url": "https://registry.npmjs.org/@21st-dev%2Fcli",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword model-context-protocol",
+    "packages": [
+     "@21st-dev/cli"
+    ],
+    "npm_packages": [
+     "@21st-dev/cli"
+    ],
+    "downloads": [
+     {
+      "package": "@21st-dev/cli",
+      "weekly": 24093,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@21st-dev/cli",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@21st-dev/cli",
+      "weekly": 24093,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@21st-dev/cli",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agentic-kit/pi",
+   "reason": "C5: duplicate of a file or a candidate",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agentic-kit/pi",
+    "name": "@agentic-kit/pi",
+    "url": "https://registry.npmjs.org/@agentic-kit%2Fpi",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agentic-kit/pi"
+    ],
+    "npm_packages": [
+     "@agentic-kit/pi"
+    ],
+    "downloads": [
+     {
+      "package": "@agentic-kit/pi",
+      "weekly": 8614,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agentic-kit/pi",
+      "weekly": 8614,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@agentic-kit/pi-host",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@agentic-kit/pi-host",
+    "name": "@agentic-kit/pi-host",
+    "url": "https://registry.npmjs.org/@agentic-kit%2Fpi-host",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword coding-agent",
+    "packages": [
+     "@agentic-kit/pi-host"
+    ],
+    "npm_packages": [
+     "@agentic-kit/pi-host"
+    ],
+    "downloads": [
+     {
+      "package": "@agentic-kit/pi-host",
+      "weekly": 7321,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi-host",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@agentic-kit/pi-host",
+      "weekly": 7321,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@agentic-kit/pi-host",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@aiiware/aii",
+   "reason": "C5: duplicate of a file or a candidate",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@aiiware/aii",
+    "name": "@aiiware/aii",
+    "url": "https://registry.npmjs.org/@aiiware%2Faii",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword ai-agent",
+    "packages": [
+     "@aiiware/aii"
+    ],
+    "npm_packages": [
+     "@aiiware/aii"
+    ],
+    "downloads": [
+     {
+      "package": "@aiiware/aii",
+      "weekly": 7654,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@aiiware/aii",
+      "weekly": 7654,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@aikdna/kdna-core",
+   "reason": "C4: sin relevancia demostrada; C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@aikdna/kdna-core",
+    "name": "@aikdna/kdna-core",
+    "url": "https://registry.npmjs.org/@aikdna%2Fkdna-core",
+    "date": "2026-12-30",
+    "kind": null,
+    "note": "keyword ai-agent",
+    "packages": [
+     "@aikdna/kdna-core"
+    ],
+    "npm_packages": [
+     "@aikdna/kdna-core"
+    ],
+    "downloads": [
+     {
+      "package": "@aikdna/kdna-core",
+      "weekly": 2475,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@aikdna/kdna-core",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@beads/bd",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@beads/bd",
+    "name": "@beads/bd",
+    "url": "https://registry.npmjs.org/@beads%2Fbd",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword ai-agent",
+    "packages": [
+     "@beads/bd"
+    ],
+    "npm_packages": [
+     "@beads/bd"
+    ],
+    "downloads": [
+     {
+      "package": "@beads/bd",
+      "weekly": 24713,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@beads/bd",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@beads/bd",
+      "weekly": 24713,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@beads/bd",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@bitkyc08/opencodex",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@bitkyc08/opencodex",
+    "name": "@bitkyc08/opencodex",
+    "url": "https://registry.npmjs.org/@bitkyc08%2Fopencodex",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword claude-code",
+    "packages": [
+     "@bitkyc08/opencodex"
+    ],
+    "npm_packages": [
+     "@bitkyc08/opencodex"
+    ],
+    "downloads": [
+     {
+      "package": "@bitkyc08/opencodex",
+      "weekly": 33863,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@bitkyc08/opencodex",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@bitkyc08/opencodex",
+      "weekly": 33863,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@bitkyc08/opencodex",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@boyingliu01/xp-gate",
+   "reason": "C4: sin relevancia demostrada; C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@boyingliu01/xp-gate",
+    "name": "@boyingliu01/xp-gate",
+    "url": "https://registry.npmjs.org/@boyingliu01%2Fxp-gate",
+    "date": "2026-12-30",
+    "kind": null,
+    "note": "keyword claude-code",
+    "packages": [
+     "@boyingliu01/xp-gate"
+    ],
+    "npm_packages": [
+     "@boyingliu01/xp-gate"
+    ],
+    "downloads": [
+     {
+      "package": "@boyingliu01/xp-gate",
+      "weekly": 4474,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@boyingliu01/xp-gate",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@burdenoff/mcp-libs",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@burdenoff/mcp-libs",
+    "name": "@burdenoff/mcp-libs",
+    "url": "https://registry.npmjs.org/@burdenoff%2Fmcp-libs",
+    "date": "2026-12-30",
+    "kind": "package",
+    "note": "keyword model-context-protocol",
+    "packages": [
+     "@burdenoff/mcp-libs"
+    ],
+    "npm_packages": [
+     "@burdenoff/mcp-libs"
+    ],
+    "downloads": [
+     {
+      "package": "@burdenoff/mcp-libs",
+      "weekly": 13940,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@burdenoff/mcp-libs",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": {
+     "condition": "d",
+     "evidence": {
+      "package": "@burdenoff/mcp-libs",
+      "weekly": 13940,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@burdenoff/mcp-libs",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    }
+   }
+  },
+  {
+   "origin": "E2",
+   "ref": "npm:@candledottv/mcp",
+   "reason": "C4: sin relevancia demostrada; C4: kind None is not one of observatory.v1 kinds; C7: 'kinds' is a required property",
+   "candidate": {
+    "source": "D2",
+    "id": "npm:@candledottv/mcp",
+    "name": "@candledottv/mcp",
+    "url": "https://registry.npmjs.org/@candledottv%2Fmcp",
+    "date": "2026-12-30",
+    "kind": null,
+    "note": "keyword ai-agent",
+    "packages": [
+     "@candledottv/mcp"
+    ],
+    "npm_packages": [
+     "@candledottv/mcp"
+    ],
+    "downloads": [
+     {
+      "package": "@candledottv/mcp",
+      "weekly": 2681,
+      "url": "https://api.npmjs.org/downloads/point/last-week/@candledottv/mcp",
+      "read_on": "2026-12-30",
+      "period": "2026-12-22..2026-12-28"
+     }
+    ],
+    "relevance": null
+   }
+  },
+  {
+   "origin": "E4",
+   "ref": "devin-desktop:/changes/0/source",
+   "reason": "the version 3.12.17 is no longer in the source",
+   "url": "https://docs.devin.ai/desktop/changelog"
+  },
+  {
+   "origin": "E4",
+   "ref": "qoder-cn:/changes/0/source",
+   "reason": "the version 1.39.1 is no longer in the source",
+   "url": "https://changelog.qoder.cn/"
+  }
+ ]
+}
