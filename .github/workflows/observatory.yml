@@ -134,6 +134,8 @@ jobs:
           python -m unittest wp/tests/test_gtm164_sin_version.py
           php -l wp/mu-plugins/rosmarops-gtm316-desde-0-27.php
           python -m unittest wp/tests/test_gtm316_desde_0_27.py
+          php -l wp/mu-plugins/rosmarops-gtm-auto-mode.php
+          python -m unittest wp/tests/test_gtm_auto_mode.py
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
           python -m unittest wp/tests/test_gtm181_promesa.py
           php -l wp/mu-plugins/rosmarops-schedule-he-terminado.php

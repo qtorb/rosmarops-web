@@ -54,6 +54,7 @@ jobs:
           php -l wp/mu-plugins/rosmarops-gtm247-mapa.php
           php -l wp/mu-plugins/rosmarops-gtm164-sin-version.php
           php -l wp/mu-plugins/rosmarops-gtm316-desde-0-27.php
+          php -l wp/mu-plugins/rosmarops-gtm-auto-mode.php
           php -l wp/mu-plugins/rosmarops-gtm181-promesa.php
           php -l wp/mu-plugins/rosmarops-schedule-he-terminado.php
           php -l wp/mu-plugins/rosmarops-schedule-microsoft-store.php
@@ -696,6 +697,7 @@ jobs:
           put wp/mu-plugins/rosmarops-gtm247-mapa.php wp-content/mu-plugins/rosmarops-gtm247-mapa.php
           put wp/mu-plugins/rosmarops-gtm164-sin-version.php wp-content/mu-plugins/rosmarops-gtm164-sin-version.php
           put wp/mu-plugins/rosmarops-gtm316-desde-0-27.php wp-content/mu-plugins/rosmarops-gtm316-desde-0-27.php
+          put wp/mu-plugins/rosmarops-gtm-auto-mode.php wp-content/mu-plugins/rosmarops-gtm-auto-mode.php
           put wp/mu-plugins/rosmarops-gtm181-promesa.php wp-content/mu-plugins/rosmarops-gtm181-promesa.php
           put wp/mu-plugins/rosmarops-schedule-he-terminado.php wp-content/mu-plugins/rosmarops-schedule-he-terminado.php
           put wp/mu-plugins/rosmarops-schedule-microsoft-store.php wp-content/mu-plugins/rosmarops-schedule-microsoft-store.php
@@ -1621,6 +1623,25 @@ jobs:
             [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
           done
           if grep -h '^\(skipped\|failed\):' /tmp/gtm316/*.log 2>/dev/null; then echo "::warning::GTM-316 left something alone; see the logs"; fi
+          # rosmarops-gtm-auto-mode.php (auto mode post, signed by Albert 30-12) runs on the first request to each site after the upload; once done it never runs again.
+          for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
+            curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtmauto=${GITHUB_SHA::7}"
+          done
+          sleep 5
+          mkdir -p /tmp/gtmauto
+          printf 'cd %s/wp-content/rosmarops-private\n-get gtmauto-en.log /tmp/gtmauto/\n-get gtmauto-es.log /tmp/gtmauto/\n-get gtmauto-ca.log /tmp/gtmauto/\n' "$SFTP_PATH" > /tmp/bauto
+          sshpass -e sftp -o BatchMode=no -b /tmp/bauto \
+            -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$HOME/.ssh/known_hosts" \
+            -o PreferredAuthentications=password,keyboard-interactive \
+            -o PubkeyAuthentication=no \
+            "$SFTP_USER@$SFTP_HOST" || true
+          for f in gtmauto-en gtmauto-es gtmauto-ca; do
+            if [ -f "/tmp/gtmauto/$f.log" ]; then echo "--- $f.log"; cat "/tmp/gtmauto/$f.log"; else echo "::warning::$f.log not found"; fi
+            code=$(curl -s -o /dev/null -w '%{http_code}' "https://rosmarops.com/wp-content/rosmarops-private/$f.log")
+            [ "$code" != "200" ] && echo "$f.log closed to the web ($code)" || (echo "::error::$f.log is reachable from the web"; exit 1)
+          done
+          if grep -h '^\(skipped\|failed\):' /tmp/gtmauto/*.log 2>/dev/null; then echo "::warning::auto mode post left alone somewhere; see the logs"; fi
           # rosmarops-gtm164-sin-version.php runs on the first request to each site after the upload; once done it never runs again.
           for u in https://rosmarops.com/blog/ https://rosmarops.com/es/blog/ https://rosmarops.com/ca/blog/; do
             curl -s -o /dev/null -w "%{http_code} $u\n" "$u?gtm164=${GITHUB_SHA::7}"
