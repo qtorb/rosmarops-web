@@ -1,13 +1,64 @@
 {
-  "generated_at": "2026-12-31T07:25:15Z",
+  "generated_at": "2026-12-31T08:27:17Z",
   "repo": {
     "stargazers_count": 2,
     "subscribers_count": 0,
     "forks_count": 0,
-    "open_issues_count": 15
+    "open_issues_count": 16
   },
-  "open_pulls": 9,
+  "open_pulls": 10,
   "releases": [
+    {
+      "tag_name": "v0.29.0",
+      "published_at": "2026-12-31T07:56:42Z",
+      "draft": false,
+      "assets": [
+        {
+          "name": "exposure-potential.json",
+          "download_count": 2
+        },
+        {
+          "name": "factory-scores.json",
+          "download_count": 2
+        },
+        {
+          "name": "profile-scores.json",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-linux-amd64",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-linux-arm64",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-macos-apple-silicon",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops-macos-intel",
+          "download_count": 1
+        },
+        {
+          "name": "rosmarops.exe",
+          "download_count": 3
+        },
+        {
+          "name": "sample-report.en.html",
+          "download_count": 2
+        },
+        {
+          "name": "sample-report.es.html",
+          "download_count": 2
+        },
+        {
+          "name": "SHA256SUMS.txt",
+          "download_count": 7
+        }
+      ]
+    },
     {
       "tag_name": "v0.28.1",
       "published_at": "2026-12-30T16:39:33Z",
@@ -35,7 +86,7 @@
         },
         {
           "name": "rosmarops-macos-apple-silicon",
-          "download_count": 2
+          "download_count": 4
         },
         {
           "name": "rosmarops-macos-intel",
@@ -43,7 +94,7 @@
         },
         {
           "name": "rosmarops.exe",
-          "download_count": 16
+          "download_count": 17
         },
         {
           "name": "sample-report.en.html",
@@ -55,7 +106,7 @@
         },
         {
           "name": "SHA256SUMS.txt",
-          "download_count": 11
+          "download_count": 12
         }
       ]
     },
@@ -2332,5 +2383,5 @@
       ]
     }
   ],
-  "latest_tag": "v0.28.1"
+  "latest_tag": "v0.29.0"
 }
