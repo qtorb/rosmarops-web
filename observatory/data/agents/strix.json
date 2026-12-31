@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "strix",
+    "name": "Strix",
+    "vendor": "Strix",
+    "kinds": [
+      "cli"
+    ],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "evaluated",
+      "since_version": "0.28.0"
+    },
+    "reviewed_at": "2026-12-31",
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://github.com/usestrix/strix/blob/0477eb6ddb73f99919953f5784063da18a910fef/README.md#L9",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://github.com/usestrix/strix/blob/0477eb6ddb73f99919953f5784063da18a910fef/pyproject.toml#L9",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/usestrix/strix/blob/0477eb6ddb73f99919953f5784063da18a910fef/README.md#L217-L218",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/usestrix/strix/blob/0477eb6ddb73f99919953f5784063da18a910fef/scripts/install.sh#L22-L24",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "local_footprint",
+        "source": {
+          "url": "https://github.com/usestrix/strix/blob/0477eb6ddb73f99919953f5784063da18a910fef/README.md#L309",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": [],
+  "surfaces": [
+    {
+      "surface": "mcp",
+      "since": null,
+      "since_basis": null,
+      "source": {
+        "url": "https://github.com/usestrix/strix/blob/0477eb6ddb73f99919953f5784063da18a910fef/README.md#L339",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_code"
+      }
+    }
+  ]
+}

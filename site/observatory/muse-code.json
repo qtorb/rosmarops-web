@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "muse-code",
+    "name": "Muse Code",
+    "vendor": "Meta",
+    "kinds": [
+      "cli"
+    ],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "evaluated",
+      "since_version": "0.28.0"
+    },
+    "reviewed_at": "2026-12-31"
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": []
+}

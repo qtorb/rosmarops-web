@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "muse-code",
+    "name": "Muse Code",
+    "vendor": "Meta",
+    "kinds": [
+      "cli"
+    ],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "evaluated",
+      "since_version": "0.28.0"
+    },
+    "reviewed_at": "2026-12-31",
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://dev.meta.ai/docs/muse-code",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://dev.meta.ai/docs/muse-code",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://dev.meta.ai/docs/muse-code",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://dev.meta.ai/docs/muse-code",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_doc"
+        }
+      },
+      {
+        "field": "local_footprint",
+        "source": {
+          "url": "https://dev.meta.ai/docs/muse-code/configuration",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_doc"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": [],
+  "surfaces": [
+    {
+      "surface": "mcp",
+      "since": null,
+      "since_basis": null,
+      "source": {
+        "url": "https://dev.meta.ai/docs/muse-code/extending",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_doc"
+      }
+    },
+    {
+      "surface": "hooks",
+      "since": null,
+      "since_basis": null,
+      "source": {
+        "url": "https://dev.meta.ai/docs/muse-code/extending",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_doc"
+      }
+    },
+    {
+      "surface": "skills",
+      "since": null,
+      "since_basis": null,
+      "source": {
+        "url": "https://dev.meta.ai/docs/muse-code/extending",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_doc"
+      }
+    }
+  ]
+}

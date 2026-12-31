@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "shannon",
+    "name": "Shannon",
+    "vendor": "Keygraph",
+    "kinds": [
+      "cli"
+    ],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "evaluated",
+      "since_version": "0.28.0"
+    },
+    "reviewed_at": "2026-12-31",
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/README.md#L14",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/README.md#L75",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/apps/cli/package.json#L38",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/README.md#L23",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/docs/platforms.md#L7",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/docs/platforms.md#L50",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/docs/platforms.md#L54",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "local_footprint",
+        "source": {
+          "url": "https://github.com/KeygraphHQ/shannon/blob/79b79a9a003682293ec589b60adcb48bcec283e4/docs/configuration.md#L15",
+          "official": true,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "writer",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": []
+}

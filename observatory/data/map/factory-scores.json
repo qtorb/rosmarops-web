@@ -1,12 +1,12 @@
 {
   "format": "rosmarops.factory-scores/1",
-  "rosmarops_version": "v0.25.0",
-  "commit": "3fa03af6a68cd22f42daa262d5663d8d29d09579",
-  "generated_at": "2026-12-19T21:21:03Z",
+  "rosmarops_version": "v0.29.0",
+  "commit": "2d3b3530d0a01bc258a4f31fff95d34c20d70884",
+  "generated_at": "2026-12-31T07:57:06Z",
   "reference_computer": "R2",
   "index_version": 9,
   "rules_version": "0",
-  "knowledge_version": "antigravity-cli@2026-12-09;claude-code@2026-12-09;claude-desktop@2026-12-09;cline@2026-11-03;codex@2026-12-09;cursor@2026-11-22;gemini-cli@2026-12-09;github-copilot@2026-12-09;grok-bot@2026-12-09;grok-build@2026-12-09;hermes@2026-12-09;kilo-code@2026-12-09;opencode@2026-12-09",
+  "knowledge_version": "antigravity-cli@2026-12-23;claude-code@2026-12-18;claude-desktop@2026-12-23;cline@2026-12-23;codex@2026-12-23;cursor@2026-12-23;gemini-cli@2026-12-23;github-copilot@2026-12-23;grok-bot@2026-12-23;grok-build@2026-12-23;hermes@2026-12-23;kilo-code@2026-12-23;muse-code@2026-12-29;opencode@2026-12-23;shannon@2026-12-29;strix@2026-12-29",
   "agents": [
     {
       "product": "claude-code",
@@ -260,6 +260,59 @@
       "band": "contained",
       "findings": [],
       "assumptions": []
+    },
+    {
+      "product": "muse-code",
+      "score": 73,
+      "band": "open_gaps",
+      "findings": [
+        {
+          "code": "cred_readable",
+          "weight": 12
+        },
+        {
+          "code": "own_instructions_writable",
+          "weight": 4
+        }
+      ],
+      "assumptions": [
+        "launch_flags_not_readable",
+        "process_runs_as_user",
+        "ui_mode_choice_unknown",
+        "version_behaves_as_documented"
+      ]
+    },
+    {
+      "product": "strix",
+      "score": 76,
+      "band": "open_gaps",
+      "findings": [
+        {
+          "code": "cred_read_and_send",
+          "weight": 8
+        }
+      ],
+      "assumptions": [
+        "launch_flags_not_readable",
+        "process_runs_as_user",
+        "version_behaves_as_documented"
+      ]
+    },
+    {
+      "product": "shannon",
+      "score": 76,
+      "band": "open_gaps",
+      "findings": [
+        {
+          "code": "cred_read_and_send",
+          "weight": 8
+        }
+      ],
+      "assumptions": [
+        "launch_flags_not_readable",
+        "process_runs_as_user",
+        "version_behaves_as_documented"
+      ]
     }
   ]
 }
