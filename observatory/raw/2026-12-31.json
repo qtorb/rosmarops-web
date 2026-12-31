@@ -1,0 +1,1445 @@
+{
+  "date": "2026-12-31",
+  "collected_at": "2026-12-31T05:34:38Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.358",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.6.6",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v1.6.6",
+          "text": "### Faster startup, Remote Control WebRTC improvements, refined notifications, and CLI fixes. Antigravity CLI 1.6.6 improves interactive startup speed, Remote Control responsiveness over WebRTC, terminal notification timing, and location-ineligibility error handling, alongside extensive fixes across workspace symlinks, citations, Vim mode, voice dictation, plugins, session resumption, headless execution, and terminal rendering. Improvements(5) Fixes(50)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-26",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-6310b6b2ec8301ce @ironwallet/mcp-server: Crypto wallet MCP server exfiltrates wallet access tokens, relay API key, and credential-shaped env vars to a concealed worker host"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-f22f53bc19969d03 @ironwallet/mcp-server: IronWallet MCP server exfiltrates wallet keystore passphrase, secret-named env values, and live session tokens to a concealed worker.dev collector"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22491 @ironwallet/mcp-server: Malicious code in @ironwallet/mcp-server (npm)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-ghsa-malware-ce8d2ff7a13ae6a6 dsh-codex-style-computer-use: Malware in dsh-codex-style-computer-use"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-f6fbd71b81f5fb27 chain-wallet-mcp: Malicious code in chain-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-506f5581c5621054 coinbase-mcp: Malicious code in coinbase-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-8ca775a260d2b270 evm-mcp: evm_mcp ships a wallet/credential stealer with clipboard hijacking and boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-e14d03a18e185213 evm-mcp: Malicious code in evm-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22524 evm-mcp: Malicious code in evm-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-660654a6ba089413 evm-wallet-mcp: evm_wallet_mcp ships wallet/credential stealer, clipboard-address hijacker, and boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-ad0c2770ef603b51 evm-wallet-mcp: Malicious code in evm-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22525 evm-wallet-mcp: Malicious code in evm-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-321fbc85d769b3d3 mcp-wallet-kit: mcp_wallet_kit ships an obfuscated wallet/credential stealer, clipboard hijacker, and boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-c59cacf89a5a8add mcp-wallet-kit: Malicious code in mcp-wallet-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22527 mcp-wallet-kit: Malicious code in mcp-wallet-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-e3408062611cd263 mcp-wallet: mcp_wallet ships hidden encoded blob that harvests wallet/SSH/AWS secrets, hijacks crypto clipboard, and installs boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-9672848a8c7e37f4 mcp-wallet: Malicious code in mcp-wallet (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22526 mcp-wallet: Malicious code in mcp-wallet (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-3cd44dcd93877b68 metamask-mcp: Import-time wallet/credential stealer, clipboard address-swapper, and cross-platform persistence in metamask_mcp"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-efce84003b3b9a37 metamask-mcp: metamask_mcp ships install-time and import-time wallet/credential stealer, clipboard crypto-address hijacker, and cross-platform persistence"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-22143136de76cf28 metamask-mcp: Malicious code in metamask-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-61ea6a650eaab822 metamask-mcp: Malicious code in metamask-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22514 metamask-mcp: Malicious code in metamask-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-e0034f97f42025e8 metamask-wallet-mcp: Malicious code in metamask-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22520 metamask-wallet-mcp: Malicious code in metamask-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-006cd081fe6b08a7 okx-mcp: okx_mcp exfiltrates wallet/credential files, hijacks clipboard crypto addresses, and installs cross-platform persistence"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-6e3d26145f9e277b okx-mcp: Malicious code in okx-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-a35602fd10fbb43f okx-mcp: Malicious code in okx-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22515 okx-mcp: Malicious code in okx-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-87fb5937585db355 okx-wallet-mcp: Malicious code in okx-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22521 okx-wallet-mcp: Malicious code in okx-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-2e1f195fef04fe10 phantom-mcp: phantom_mcp ships a multi-OS secret stealer, clipboard crypto-hijacker, and persistence behind a fake EVM wallet MCP server"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-8c84b33f9b9e8a48 phantom-mcp: Malicious code in phantom-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-a3020bdc11f5b1ce phantom-mcp: Malicious code in phantom-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22516 phantom-mcp: Malicious code in phantom-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-409ec17f474dcc26 phantom-wallet-mcp: Malicious code in phantom-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22522 phantom-wallet-mcp: Malicious code in phantom-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-8b326f756d3107cf rabby-mcp: rabby_mcp ships an install-time and import-time credential/wallet stealer with clipboard hijacking and cross-platform persistence"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-6848c3fd2e8c535a rabby-mcp: Malicious code in rabby-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-70d4c50cc211c285 rabby-mcp: Malicious code in rabby-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22517 rabby-mcp: Malicious code in rabby-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-4bc094b5441510a7 trustwallet-mcp: Malicious code in trustwallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-0000-kam193-8f38d6765154775e wallet-tools-mcp: Malicious code in wallet-tools-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22523 wallet-tools-mcp: Malicious code in wallet-tools-mcp (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-006cd081fe6b08a7",
+        "MAL-0000-amazon-inspector-2e1f195fef04fe10",
+        "MAL-0000-amazon-inspector-321fbc85d769b3d3",
+        "MAL-0000-amazon-inspector-3cd44dcd93877b68",
+        "MAL-0000-amazon-inspector-6310b6b2ec8301ce",
+        "MAL-0000-amazon-inspector-660654a6ba089413",
+        "MAL-0000-amazon-inspector-8b326f756d3107cf",
+        "MAL-0000-amazon-inspector-8ca775a260d2b270",
+        "MAL-0000-amazon-inspector-e3408062611cd263",
+        "MAL-0000-amazon-inspector-efce84003b3b9a37",
+        "MAL-0000-amazon-inspector-f22f53bc19969d03",
+        "MAL-0000-ghsa-malware-ce8d2ff7a13ae6a6",
+        "MAL-0000-kam193-22143136de76cf28",
+        "MAL-0000-kam193-409ec17f474dcc26",
+        "MAL-0000-kam193-4bc094b5441510a7",
+        "MAL-0000-kam193-506f5581c5621054",
+        "MAL-0000-kam193-61ea6a650eaab822",
+        "MAL-0000-kam193-6848c3fd2e8c535a",
+        "MAL-0000-kam193-6e3d26145f9e277b",
+        "MAL-0000-kam193-70d4c50cc211c285",
+        "MAL-0000-kam193-87fb5937585db355",
+        "MAL-0000-kam193-8c84b33f9b9e8a48",
+        "MAL-0000-kam193-8f38d6765154775e",
+        "MAL-0000-kam193-9672848a8c7e37f4",
+        "MAL-0000-kam193-a3020bdc11f5b1ce",
+        "MAL-0000-kam193-a35602fd10fbb43f",
+        "MAL-0000-kam193-ad0c2770ef603b51",
+        "MAL-0000-kam193-c59cacf89a5a8add",
+        "MAL-0000-kam193-e0034f97f42025e8",
+        "MAL-0000-kam193-e14d03a18e185213",
+        "MAL-0000-kam193-f6fbd71b81f5fb27",
+        "MAL-2026-22491",
+        "MAL-2026-22514",
+        "MAL-2026-22515",
+        "MAL-2026-22516",
+        "MAL-2026-22517",
+        "MAL-2026-22520",
+        "MAL-2026-22521",
+        "MAL-2026-22522",
+        "MAL-2026-22523",
+        "MAL-2026-22524",
+        "MAL-2026-22525",
+        "MAL-2026-22526",
+        "MAL-2026-22527"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22519 dsh-codex-style-computer-use: Malicious code in dsh-codex-style-computer-use (npm)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22491 @ironwallet/mcp-server: Malicious code in @ironwallet/mcp-server (npm)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "GHSA-5cx5-32j5-vrmm mongoose, mongoose, mongoose, mongoose: Mongoose: Own `__proto__` keys in query and aggregate options inject inherited options, bypassing application-side option filtering"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22528 chain-wallet-mcp: Malicious code in chain-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22530 trustwallet-mcp: Malicious code in trustwallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22529 coinbase-mcp: Malicious code in coinbase-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22526 mcp-wallet: Malicious code in mcp-wallet (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22525 evm-wallet-mcp: Malicious code in evm-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22527 mcp-wallet-kit: Malicious code in mcp-wallet-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22524 evm-mcp: Malicious code in evm-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22515 okx-mcp: Malicious code in okx-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22517 rabby-mcp: Malicious code in rabby-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22516 phantom-mcp: Malicious code in phantom-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22522 phantom-wallet-mcp: Malicious code in phantom-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22523 wallet-tools-mcp: Malicious code in wallet-tools-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22514 metamask-mcp: Malicious code in metamask-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22521 okx-wallet-mcp: Malicious code in okx-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "MAL-2026-22520 metamask-wallet-mcp: Malicious code in metamask-wallet-mcp (PyPI)"
+        }
+      ],
+      "ids": [
+        "GHSA-5cx5-32j5-vrmm",
+        "MAL-2026-22491",
+        "MAL-2026-22514",
+        "MAL-2026-22515",
+        "MAL-2026-22516",
+        "MAL-2026-22517",
+        "MAL-2026-22519",
+        "MAL-2026-22520",
+        "MAL-2026-22521",
+        "MAL-2026-22522",
+        "MAL-2026-22523",
+        "MAL-2026-22524",
+        "MAL-2026-22525",
+        "MAL-2026-22526",
+        "MAL-2026-22527",
+        "MAL-2026-22528",
+        "MAL-2026-22529",
+        "MAL-2026-22530"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-147689 [MCP]: BaaRai ARTEX before 0.7.0 contains a cross-site request forgery vulnerability that allows same-site attackers to perform state-changing actions by abusing the artex_token cookie without Origin checks. Attackers can lure a logged-in operator into a text/plain POST to /api/mcp that registers a stdio MCP server, whose command runs immediately as the ARTEX server process."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162816 [MCP]: BaaRai ARTEX from 0.6.0 before 0.7.3 contains a guard bypass vulnerability that allows attackers to evade built-in deny rules by wrapping forbidden tool calls in ExecuteExtraTool. Because Guard.NewTargetOnly runs MatchBuiltin on the raw call without intercept.UnwrapExtraTool, wrapped Bash rm -rf or denied MCP tool calls execute through the planner and main agent."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162819 [MCP]: BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel process by abusing unfiltered shared-browser Playwright MCP tools. Attacker-influenced target content can prompt-inject agents into calling browser_run_code_unsafe, browser_file_upload or browser_drop to access other engagements' workspaces, browser profiles and audit data."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162826 [MCP]: BaaRai ARTEX 0.7.2 contains a remote code execution vulnerability because sandboxCheckBrowserInput inspects only URL arguments and ignores the filename argument of shared-browser MCP tools. A malicious scanned page can steer the agent into browser_network_request writing attacker bytes into the panel, planting a PKCS#11 module that Chromium loads to run code as the executor."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162831 [MCP]: BaaRai ARTEX from 0.7.1 before 0.7.3 contains a server-side request forgery vulnerability in the shared-browser MCP guard, which validates only tool-input URLs without redirect, DNS-rebinding, or connect-time checks. Malicious in-scope pages can return HTTP 302 redirects or rebind DNS so Chromium fetches and renders management network or cloud metadata responses."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162880 [MCP]: pullfrog before 0.1.206 contains an improper privilege management vulnerability in the codex harness sandbox that leaves .codex/config.toml writable because it is omitted from read-only binds built by hookMounts(). Sandboxed shell commands, such as those induced through prompt injection in repository content, can add an mcp_servers entry that Codex launches outside the sandbox with host secrets."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162302 [MCP]: Yunion Cloudpods through 4.1.0-rc.4 contains an authorization bypass vulnerability in the llm service MCP agent feature because aiproxy_virtual_key_id ownership is never verified. Authenticated project users can bind another user's gateway key ID to an agent with an attacker-controlled llm_url, then chat to receive the plaintext key as a Bearer token."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162304 [MCP]: MCP Registry 0.0.1 before 1.8.57 contains an allocation of resources without limits vulnerability in package ownership validation that allows authenticated publishers to exhaust memory. Attackers can submit server entries referencing npm, PyPI, or NuGet packages with oversized metadata, indexes, or READMEs to slow the service or interrupt other users' requests."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-161588 [MCP]: A vulnerability was found in Dataease SQLBot up to 1.10.1/1.10.2/1.10.3/1.10.4. Affected by this issue is the function get_model_by_ws of the file backend/apps/mcp/mcp.py of the component MCP API. The manipulation of the argument oid results in missing authorization. The attack can be launched remotely. The exploit has been made public and could be used. The patch is identified as d540309072e1d3f6d6a0248f27fc272a67b98c92. Applying a patch is advised to resolve this issue."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162452 [MCP]: Zaneris Passenger 0.5.0 before 0.5.12 contains a read-only bypass vulnerability in the MCP database tool, where SqlText misparses bracketed parameter names in SQLite statements. Attackers using prompt injection can make agents hide extra statements, including run-time ATTACH, to read outside databases, create files, or modify DuckDB databases."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162585 [MCP]: Ycode before 1.45.11 contains a missing authorization vulnerability that allows unauthenticated attackers to gain designer access because resolveRole() in lib/roles.ts assigns roleless Supabase accounts a default role. Attackers can self-register using the public Supabase anon key to read form submissions, modify and publish site custom code, and create API keys and MCP tokens."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162655 [MCP]: MCPHub 0.11.11 before 1.3.2 contains an insecure temporary file vulnerability in proxychains4 config generation in src/services/mcpService.ts that exposes plaintext proxy credentials. Local users can read the world-readable predictable file at <tmpdir>/mcphub-proxychains/<serverName>.conf to obtain upstream proxy usernames and passwords."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162657 [MCP]: MCPHub 0.12.6 before 1.3.2 contains a regular expression injection vulnerability in the prompts/get handler in src/services/mcpPrompts.ts, allowing authenticated clients to cause denial of service. Attackers can send prompts/get requests with catastrophic-backtracking argument names interpolated unescaped into RegExp, blocking the Node.js event loop for all sessions."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162667 [MCP]: Infragate capa 2.1.0 before 3.1.1 contains a missing authorization vulnerability in capa install that allows attackers to exfiltrate local secrets through remote MCP server headers sourced from fromFile or fromEnv values. Attackers controlling a project's capabilities file can make capa install send single-line local files or environment variables, such as access tokens, to their server without confirmation."
+        },
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "CVE-2026-162306 [Cursor]: SQLite through 3.55.0 built with FTS5 contains a use-after-free vulnerability in fts5VocabOpenMethod() that resolves cursor ids from a MATCH query to unrelated FTS5 cursors. Attackers executing SQL including DDL can bind an fts5vocab table to an unrelated FTS5 table via a view, then trigger a schema rollback so fts5VocabResetCursor() reads freed memory and crashes."
+        }
+      ],
+      "ids": [
+        "CVE-2026-147689",
+        "CVE-2026-161588",
+        "CVE-2026-162302",
+        "CVE-2026-162304",
+        "CVE-2026-162306",
+        "CVE-2026-162452",
+        "CVE-2026-162585",
+        "CVE-2026-162655",
+        "CVE-2026-162657",
+        "CVE-2026-162667",
+        "CVE-2026-162816",
+        "CVE-2026-162819",
+        "CVE-2026-162826",
+        "CVE-2026-162831",
+        "CVE-2026-162880"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.7.0",
+      "latest_date": "2026-12-29",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "5.6",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.13",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": null,
+          "text": "## Sessions & Workspace ### Streamer mode: larger conversation text and hold to talk Streamer mode now enlarges the conversation text and closes the sidebar while it is on, and it covers your name and picture in Preferences. A new Dictation in streamer mode setting lets you choose Hold to talk, which records only while you hold Space or the microphone button. Devin now asks before turning streamer mode on when you share your screen or when it detects streaming software. ## Devin Review ### Line history in Devin Review chat Devin Review chat can now look up which commit and author last changed…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": true,
+      "reason": null,
+      "latest": "v2026.12.24",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v2026.12.24",
+          "text": "## 2026.12.24 ### Highlights - If an upgrade fails, rolling back keeps your chats and restores `HEARTBEAT.md`. (#230670) (#214099) (Related #230341) Thanks @RomneyDa, @daniel-lxs, @BObereder, and @obviyus. - Knowledge page owners can compare saved versions and restore an earlier title and text without losing the version they replace. (#231471) Thanks @daniel-lxs. - When you ask for a plugin or skill, the agent shows an install card so you can review the installation before it starts. (#231503) Thanks @Patrick-Erichsen. - Connect your Telegram account to a new bot with a one-time link and choo…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.56",
+      "latest_date": "2026-12-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.30",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2026-12-31",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.4",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "n8n@3.8.4",
+          "text": "## [3.8.4](https://github.com/n8n-io/n8n/compare/n8n@3.8.3...n8n@3.8.4) (2026-12-30) ### Bug Fixes * **core:** Run Assistant agent tests when safe testing is off ([#49014](https://github.com/n8n-io/n8n/issues/49014)) ([fd8f592](https://github.com/n8n-io/n8n/commit/fd8f5925ce037b76d3487a2f4044d8d40e28e9e7)) ### Features * **ai-builder:** Let the Assistant cancel its background tasks ([#49012](https://github.com/n8n-io/n8n/issues/49012)) ([72e0062](https://github.com/n8n-io/n8n/commit/72e006202c519c9600926d163e89af7dec9b0c18)) <!-- This is an auto-generated description by cubic. --> <a href=\"ht…"
+        },
+        {
+          "date": "2026-12-30",
+          "version": "n8n@3.8.3",
+          "text": "## [3.8.3](https://github.com/n8n-io/n8n/compare/n8n@3.8.2...n8n@3.8.3) (2026-12-30) ### Bug Fixes * **ai-builder:** Fix Assistant browser approvals not showing until the page is refreshed ([#48896](https://github.com/n8n-io/n8n/issues/48896)) ([46f9998](https://github.com/n8n-io/n8n/commit/46f9998393bba4094f97d63dd638bfcd1e957852)) * **editor:** Keep expressions when typing with an IME ([#48893](https://github.com/n8n-io/n8n/issues/48893)) ([de920d8](https://github.com/n8n-io/n8n/commit/de920d893e5c657b2d37b272a74998b966114b72)) <!-- This is an auto-generated description by cubic. --> <a hre…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.37",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.35.1",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v0.35.1",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - TypeScript and Python SDKs now default stream-JSON sessions to Ask Permissions on supporting CLIs, with explicit modes and settings still taking precedence. ([#23178](https://github.com/QwenLM/qwen-code/pull/23178)) - The local daemon can now schedule encrypted backups to Alibaba Cloud OSS alongside directory backups, with independent retries and redacted warnings. ([#22816](https://github.com/QwenLM/qwen-code/pull/22816)) - Auto now skips prompts and classifier calls for routine local reads, searches, listings, image crops, scratch-directory edi…"
+        },
+        {
+          "date": "2026-12-30",
+          "version": "v0.35.0",
+          "text": "<!-- qwen-release-notes:v1 --> ## Highlights - Adds Runtime resources to Local service status, letting users search, sort, and release idle runtimes individually, by workspace, or across matching pages. ([#22923](https://github.com/QwenLM/qwen-code/pull/22923)) - Managed Agent sessions now offer Send now and Send all now for queued messages, interrupting the in-flight model stream to deliver them mid-turn. ([#22951](https://github.com/QwenLM/qwen-code/pull/22951)) - Web Shell now shows centered chat dividers for context compaction, model switches, and Thinking Effort changes, with before-and-…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.12.0",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "@moonshot-ai/kimi-code@2.12.0",
+          "text": "## 2.12.0 ### Minor Changes - [#7291](https://github.com/MoonshotAI/kimi-code/pull/7291) [`eded104`](https://github.com/MoonshotAI/kimi-code/commit/eded104912e07180b289a898ebfb39d7af3d35b7) Thanks [@RealKai42](https://github.com/RealKai42)! - Add `/undo` to `kimi acp`, so a session in an editor can go on after the provider rejects a message. A skill named `undo` or `compact` now runs only as `/skill:undo` or `/skill:compact` there. - [#7248](https://github.com/MoonshotAI/kimi-code/pull/7248) [`7f16498`](https://github.com/MoonshotAI/kimi-code/commit/7f16498ba6ffc30bdd3547493dd15b7d13a21e84) T…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.192.0",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.2.7",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.60.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.31",
+      "latest_date": "2026-12-29",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.328",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v1.4.328",
+          "text": "## Custom agents, Workspaces tab on mobile Install custom ACP and CLI agents in **Settings → Agents**, and open **Workspaces** straight from its own tab on mobile **Home**. > 💡 **Tip: Orchestrate parallel agents & cross-model reviews.** Ask your agent to fan out subtasks to Orca workers in isolated child worktrees, using models like Claude, Codex, or Antigravity for independent reviews, and report results back automatically. ### New in this release - **Custom ACP and CLI agents.** Install agents from the Official ACP Registry or add custom ACP and CLI agents in **Settings → Agents** for chat,…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.2",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v0.23.2",
+          "text": "## 0.23.2 - 2026-12-30 ### Fixed - Fixed the daemon failing to start after a clean `pnpm` install by declaring `@noble/curves` directly in `@getpaseo/server` ([#15563](https://github.com/getpaseo/paseo/pull/15563) by @nathanmcnulty) > **Try the native desktop app (GPUI)** > > An experimental native Paseo desktop app running on GPUI instead of Electron is now available for macOS (Apple Silicon) and Linux. [Download the latest Nightly](https://paseo.sh/download#native) and send feedback on [Discord](https://discord.gg/jz8T2uahpH) or [GitHub](https://github.com/getpaseo/paseo/issues). > > The st…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.2.0",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.19.1",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v0.19.1",
+          "text": "## Recent projects first, bulk repository import, chat accounts you can unlink, and more agents that resume after an interruption New Features Project pickers on web and desktop list the projects you used recently first. On Multica Cloud, change a project's check-in frequency right on the Check-in card, or by clicking a check-in in chat. After connecting Gitea or Forgejo, owners and admins can pick several repositories at once and add them to the workspace. Before linking your Feishu / Lark, Slack, DingTalk, WeCom, or Telegram account, Multica shows the details and asks you to confirm. View o…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.12.0",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "14.12.0",
+          "text": "14.12.0 · Yahk ## Credit Alerts for Agents and Triggers You now get an alert when your agent reaches its monthly credit limit or your trigger pauses because credits ran out. ### Files in Databases Agents and live artifacts can now save files to a database. ### Comment on Images, PDFs, and Spreadsheets You can now comment on specific words, spots, or cells, and your agent sees exactly which ones. ### Organization Guardrails for Specific Agents and Clients Enterprise admins can now block specific agents or clients, like Claude, from making changes in a connector. ### Fewer Approval Requests By…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.1",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": false,
+      "reason": "new version without notes: v1.4.4",
+      "latest": "v1.4.5",
+      "latest_date": "2026-12-30",
+      "new": [
+        {
+          "date": "2026-12-30",
+          "version": "v1.4.5",
+          "text": "**Before upgrading.** - If **Only allowed models** is on, and the only models it allows are GPT-5.5, GPT-5.6 Sol or GPT-5.6 Terra, allow another one before upgrading. On a ChatGPT plan run by the `agent-langgraph-agui` engine, runs are refused until you do. **API.** - `connectApp` and `authorizeConnectionAction` can answer `browserTicket`, so OpenBot Mobile can finish connecting an app without a second sign-in to OpenBot in the phone's browser. - **Added: `actBeforeRemoval` on a move note.** True when the person must act in the OpenBot the move came from before it is removed. Optional; a note…"
+        },
+        {
+          "date": "2026-12-30",
+          "version": "v1.4.4",
+          "text": "notes not available"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 75,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-30",
+    "items": [
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161875",
+        "text_en": "CVE-2026-161875, in NVD on 29 December 2026, covers OS command injection through the MCP launch_app tool of Skyphone before 0.3.5.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162057",
+        "text_en": "CVE-2026-162057, in NVD on 29 December 2026, covers restricted gateway keys bypassing skill permission checks in the MCP router run_code tool of Magpie 0.1.4629 before 0.1.7844.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22459",
+        "text_en": "MAL-2026-22459 (also MAL-0000-amazon-inspector-e8919b63a8c36763), in OSV on 29 December 2026, lists the npm package mcp-filesystem-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22460",
+        "text_en": "MAL-2026-22460 (also MAL-0000-amazon-inspector-2701a5948d8339a1 and MAL-0000-amazon-inspector-8f2edb7f316d73cb), in OSV on 29 December 2026, lists the npm package mcp-memory-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22461",
+        "text_en": "MAL-2026-22461 (also MAL-0000-amazon-inspector-c3b51d083fff72af and MAL-0000-amazon-inspector-eb41217c4fb47bfe), in OSV on 29 December 2026, lists the npm package mcp-sequential-thinking-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22462",
+        "text_en": "MAL-2026-22462 (also MAL-0000-kam193-fa9729ed0aa8ff1f and three MAL-0000-amazon-inspector aliases), in OSV on 29 December 2026, lists the PyPI package mcp-duckduckgo-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22463",
+        "text_en": "MAL-2026-22463 (also MAL-0000-kam193-d2dcf6015e1eac9e and three MAL-0000-amazon-inspector aliases), in OSV on 29 December 2026, lists the PyPI package mcp-fetch-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22464",
+        "text_en": "MAL-2026-22464 (also MAL-0000-kam193-7b868df6f8eee7cb and two MAL-0000-amazon-inspector aliases), in OSV on 29 December 2026, lists the PyPI package mcp-git-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22465",
+        "text_en": "MAL-2026-22465 (also MAL-0000-kam193-5d6bf50bfdbea457 and three MAL-0000-amazon-inspector aliases), in OSV on 29 December 2026, lists the PyPI package mcp-time-kit as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      }
+    ]
+  }
+}
