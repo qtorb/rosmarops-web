@@ -36,7 +36,7 @@ Goes online
 #### They search the internet without asking your permission
 Web search comes turned on by default. A search can send out part of what the agent has read.
 Gemini CLI · Grok Build CLI
-RosmarOps checks these twelve: Claude Code · Grok Build (ex Cursor) · Hermes Agent · Codex · Grok Build CLI · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your space
+RosmarOps checks these fifteen: Claude Code · Grok Build (ex Cursor) · Hermes Agent · Codex · Grok Build CLI · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode · Muse Code · Shannon · Strix. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your space
 See each agent in the Observatory
 And on my computer?
 ### What you see above is how they come. Yours may be different.
@@ -82,7 +82,7 @@ RosmarOps reads the configuration of your AI coding agents and draws an exposure
 ### One score per agent
 RosmarOps gives each agent it evaluates its own Agent Posture Score, out of 100. Higher is better.
 ### Which agents are scored
-It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet: the report lists them as detected, not evaluated yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. The report says so. By default, Grok Build also loads the MCP servers, hooks, rules and instructions of Claude Code and Cursor, so its score counts them too.
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code, OpenCode, Muse Code, Shannon and Strix. It detects Antigravity and n8n, but doesn't score them yet: the report lists them as detected, not evaluated yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained. The report says so. By default, Grok Build also loads the MCP servers, hooks, rules and instructions of Claude Code and Cursor, so its score counts them too.
 ### The band comes from the traffic light
 The score never contradicts the agent's own traffic light, because that agent's worst finding sets the band and the score moves inside it:
 - 0–49, red: Exposed.
@@ -176,7 +176,7 @@ Only with your permission, and never your keys. It can send three things, always
 ### Does it change anything on my machine?
 Only what you approve. It reads your settings and tells you what to change. If you ask, it makes the change for you: it shows you what it is first, and you can undo it. Besides that, it only writes its own reports and records to its own folder.
 ### Which agents does it evaluate?
-It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code and OpenCode. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
+It runs on Windows and Linux, and on macOS in preview. Today it evaluates Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot in VS Code, Cline in VS Code, Gemini CLI, Claude Desktop, Kilo Code, OpenCode, Muse Code, Shannon and Strix. It detects Antigravity and n8n, but doesn't score them yet. It also finds Continue and reads its MCP servers, but gives it no score, because Continue is no longer maintained.
 ### Can I use it on a work computer?
 Yes, but tell your security team first. To look for keys, RosmarOps reads the files in your code projects, and some security systems flag many file reads in a short time. It does not open images, documents or other binary files, and it never changes or sends anything without your permission.
 ### What does it actually look at?
@@ -210,7 +210,7 @@ Only if you accept analytics cookies. Then it uses Google Analytics to count vis
 
 ## How much can each AI agent do without asking you?
 Source: https://rosmarops.com/observatory/ai-agent-map/
-Updated: 2026-12-19
+Updated: 2026-12-31
 
 Observatory · Agent map
 We install each agent as it comes, on the same test computer, and measure what it can do on its own: read your files, run programs, send data out or change what other agents do.
@@ -220,7 +220,7 @@ What it's for
 - To know what to watch. If you already use one, see what it does without asking you: read your whole disk, run programs or send data out.
 - To know who decides. For each action, whether it asks you, another AI decides or it asks nobody. You see it when you open each agent.
 It doesn't say whether an agent is good or bad. It says how much it can do without you. What suits you depends on what you use it for.
-Calculated by RosmarOps 0.25.0 on the reference computer, on 19 December 2026. Updated with every version.
+Calculated by RosmarOps 0.29.0 on the reference computer, on 31 December 2026. Updated with every version.
 Does little without asking you
 Does some things without asking you
 Does quite a lot without asking you
@@ -233,7 +233,7 @@ IA
 To understand it, it reads files in your project and also in other folders on the disk. It doesn't ask you.
 IA
 If it needs to run a program or send something to the internet, it doesn't ask you either: another AI, a classifier model, approves or blocks it.
-Claude Code, in its default mode. Source: its official documentation, read on 9 December 2026.
+Claude Code, in its default mode. Source: its official documentation, read on 18 December 2026.
 It isn't a bug or an abuse: it's how it comes. That's why it's worth knowing.
 The six axes, without jargon
 ### What each bar looks at

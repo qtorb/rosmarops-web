@@ -63,8 +63,8 @@ class Pages(unittest.TestCase):
     def test_ten_companies_in_order_and_the_rest_apart(self):
         page = read(INDEX["es"])
         names = re.findall(r'<article class="co"><header><h3>(.*?)</h3>', page)
-        self.assertEqual([html.unescape(n) for n in names], ["Anomaly", "Anthropic", "Cline", "Continue", "Google",
-                         "Kilo Code", "Microsoft (GitHub)", "n8n", "Nous Research", "OpenAI", "SpaceX"])  # + Anomaly, Kilo Code: 0.19.0; GTM-267: Anysphere and xAI are SpaceX
+        self.assertEqual([html.unescape(n) for n in names], ["Anomaly", "Anthropic", "Cline", "Continue", "Google", "Keygraph",
+                         "Kilo Code", "Meta", "Microsoft (GitHub)", "n8n", "Nous Research", "OpenAI", "SpaceX", "Strix"])  # + Anomaly, Kilo Code: 0.19.0; GTM-267: Anysphere and xAI are SpaceX; + Keygraph, Meta, Strix: 0.28.0
         rest = text(page[page.index('class="co-rest"'):])
         for n in names:
             self.assertNotIn(html.unescape(n) + " (", rest)
