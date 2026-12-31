@@ -7292,6 +7292,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-gumloop-14-12-0-agent-guardrails",
+          "version": "14.12.0",
+          "date": "2026-12-30",
+          "category": "permissions",
+          "before": {
+            "en": "Before Gumloop 14.12.0, the changelog did not list organization guardrails that stop specific agents or clients from making changes in a connector.",
+            "es": "Antes de Gumloop 14.12.0, el registro de cambios no recogía barreras de organización que impidan a agentes o clientes concretos hacer cambios en un conector.",
+            "ca": "Abans de Gumloop 14.12.0, el registre de canvis no recollia barreres d'organització que impedeixin a agents o clients concrets fer canvis en un connector."
+          },
+          "after": {
+            "en": "From Gumloop 14.12.0, enterprise admins can block specific agents or clients from making changes in a connector, according to the changelog.",
+            "es": "Desde Gumloop 14.12.0, los administradores de empresa pueden impedir que agentes o clientes concretos hagan cambios en un conector, según el registro de cambios.",
+            "ca": "Des de Gumloop 14.12.0, els administradors d'empresa poden impedir que agents o clients concrets facin canvis en un connector, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://gumloop.com/changelog",
+            "official": true,
+            "accessed_at": "2026-12-31"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-31",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -8215,6 +8242,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-multica-0-19-1-chat-link-confirm",
+          "version": "v0.19.1",
+          "date": "2026-12-30",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before Multica v0.19.1, the changelog did not say that Multica asks for confirmation before linking a chat account.",
+            "es": "Antes de Multica v0.19.1, el registro de cambios no decía que Multica pidiera confirmación antes de vincular una cuenta de chat.",
+            "ca": "Abans de Multica v0.19.1, el registre de canvis no deia que Multica demanés confirmació abans de vincular un compte de xat."
+          },
+          "after": {
+            "en": "From Multica v0.19.1, before linking a Feishu / Lark, Slack, DingTalk, WeCom or Telegram account, Multica shows the details and asks the person to confirm, according to the changelog.",
+            "es": "Desde Multica v0.19.1, antes de vincular una cuenta de Feishu / Lark, Slack, DingTalk, WeCom o Telegram, Multica muestra los detalles y pide a la persona que confirme, según el registro de cambios.",
+            "ca": "Des de Multica v0.19.1, abans de vincular un compte de Feishu / Lark, Slack, DingTalk, WeCom o Telegram, Multica mostra els detalls i demana a la persona que confirmi, segons el registre de canvis."
+          },
+          "source": {
+            "url": "https://multica.ai/changelog",
+            "official": true,
+            "accessed_at": "2026-12-31"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-31",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -8693,6 +8747,33 @@
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-openclaw-2026-12-24-install-card",
+          "version": "v2026.12.24",
+          "date": "2026-12-30",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before OpenClaw v2026.12.24, the release notes did not list an install card to review before a requested plugin or skill is installed.",
+            "es": "Antes de OpenClaw v2026.12.24, las notas de versión no recogían una tarjeta de instalación para revisar antes de instalar un plugin o una skill pedidos.",
+            "ca": "Abans d'OpenClaw v2026.12.24, les notes de versió no recollien una targeta d'instal·lació per revisar abans d'instal·lar un plugin o una skill demanats."
+          },
+          "after": {
+            "en": "From OpenClaw v2026.12.24, when the person asks for a plugin or skill, the agent shows an install card to review before the installation starts, according to the release notes.",
+            "es": "Desde OpenClaw v2026.12.24, cuando la persona pide un plugin o una skill, el agente muestra una tarjeta de instalación para revisarla antes de que empiece, según las notas de versión.",
+            "ca": "Des d'OpenClaw v2026.12.24, quan la persona demana un plugin o una skill, l'agent mostra una targeta d'instal·lació per revisar-la abans que comenci, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
+            "official": true,
+            "accessed_at": "2026-12-31"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-31",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
         }
       ],
       "ratings": []
@@ -9094,6 +9175,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-22",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-orca-1-4-328-custom-agents",
+          "version": "v1.4.328",
+          "date": "2026-12-30",
+          "category": "agent_scope",
+          "before": {
+            "en": "Before Orca v1.4.328, the release notes did not list installing custom ACP and CLI agents.",
+            "es": "Antes de Orca v1.4.328, las notas de versión no recogían la instalación de agentes ACP y CLI personalizados.",
+            "ca": "Abans d'Orca v1.4.328, les notes de versió no recollien la instal·lació d'agents ACP i CLI personalitzats."
+          },
+          "after": {
+            "en": "From Orca v1.4.328, the person can install agents from the Official ACP Registry or add custom ACP and CLI agents in Settings, Agents, according to the release notes.",
+            "es": "Desde Orca v1.4.328, la persona puede instalar agentes del Official ACP Registry o añadir agentes ACP y CLI personalizados en Settings, Agents, según las notas de versión.",
+            "ca": "Des d'Orca v1.4.328, la persona pot instal·lar agents de l'Official ACP Registry o afegir agents ACP i CLI personalitzats a Settings, Agents, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/stablyai/orca/releases/tag/v1.4.328",
+            "official": true,
+            "accessed_at": "2026-12-31"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-31",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"
@@ -10164,6 +10272,33 @@
           "verified": {
             "by": "writer",
             "at": "2026-12-28",
+            "how": "official_changelog"
+          },
+          "rosmarops_impact": "none"
+        },
+        {
+          "id": "chg-qwen-code-0-35-1-sdk-ask-permissions",
+          "version": "v0.35.1",
+          "date": "2026-12-30",
+          "category": "approval_mode",
+          "before": {
+            "en": "Before v0.35.1, the Qwen Code release notes did not say that the TypeScript and Python SDKs start stream-JSON sessions in Ask Permissions by default.",
+            "es": "Antes de v0.35.1, las notas de versión de Qwen Code no decían que los SDK de TypeScript y Python iniciaran por defecto las sesiones stream-JSON en Ask Permissions.",
+            "ca": "Abans de v0.35.1, les notes de versió de Qwen Code no deien que els SDK de TypeScript i Python iniciessin per defecte les sessions stream-JSON en Ask Permissions."
+          },
+          "after": {
+            "en": "From v0.35.1, the TypeScript and Python SDKs start stream-JSON sessions in Ask Permissions by default on CLIs that support it, and explicit modes and settings still come first, according to the release notes.",
+            "es": "Desde v0.35.1, los SDK de TypeScript y Python inician por defecto las sesiones stream-JSON en Ask Permissions en las CLI que lo admiten, y los modos y ajustes explícitos siguen teniendo prioridad, según las notas de versión.",
+            "ca": "Des de v0.35.1, els SDK de TypeScript i Python inicien per defecte les sessions stream-JSON en Ask Permissions a les CLI que ho admeten, i els modes i ajustos explícits continuen tenint prioritat, segons les notes de versió."
+          },
+          "source": {
+            "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+            "official": true,
+            "accessed_at": "2026-12-31"
+          },
+          "verified": {
+            "by": "writer",
+            "at": "2026-12-31",
             "how": "official_changelog"
           },
           "rosmarops_impact": "none"

@@ -262,6 +262,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-openclaw-2026-12-24-install-card",
+      "version": "v2026.12.24",
+      "date": "2026-12-30",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before OpenClaw v2026.12.24, the release notes did not list an install card to review before a requested plugin or skill is installed.",
+        "es": "Antes de OpenClaw v2026.12.24, las notas de versión no recogían una tarjeta de instalación para revisar antes de instalar un plugin o una skill pedidos.",
+        "ca": "Abans d'OpenClaw v2026.12.24, les notes de versió no recollien una targeta d'instal·lació per revisar abans d'instal·lar un plugin o una skill demanats."
+      },
+      "after": {
+        "en": "From OpenClaw v2026.12.24, when the person asks for a plugin or skill, the agent shows an install card to review before the installation starts, according to the release notes.",
+        "es": "Desde OpenClaw v2026.12.24, cuando la persona pide un plugin o una skill, el agente muestra una tarjeta de instalación para revisarla antes de que empiece, según las notas de versión.",
+        "ca": "Des d'OpenClaw v2026.12.24, quan la persona demana un plugin o una skill, l'agent mostra una targeta d'instal·lació per revisar-la abans que comenci, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/openclaw/openclaw/releases/tag/v2026.12.24",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

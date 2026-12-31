@@ -370,6 +370,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-35-1-sdk-ask-permissions",
+      "version": "v0.35.1",
+      "date": "2026-12-30",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before v0.35.1, the Qwen Code release notes did not say that the TypeScript and Python SDKs start stream-JSON sessions in Ask Permissions by default.",
+        "es": "Antes de v0.35.1, las notas de versión de Qwen Code no decían que los SDK de TypeScript y Python iniciaran por defecto las sesiones stream-JSON en Ask Permissions.",
+        "ca": "Abans de v0.35.1, les notes de versió de Qwen Code no deien que els SDK de TypeScript i Python iniciessin per defecte les sessions stream-JSON en Ask Permissions."
+      },
+      "after": {
+        "en": "From v0.35.1, the TypeScript and Python SDKs start stream-JSON sessions in Ask Permissions by default on CLIs that support it, and explicit modes and settings still come first, according to the release notes.",
+        "es": "Desde v0.35.1, los SDK de TypeScript y Python inician por defecto las sesiones stream-JSON en Ask Permissions en las CLI que lo admiten, y los modos y ajustes explícitos siguen teniendo prioridad, según las notas de versión.",
+        "ca": "Des de v0.35.1, els SDK de TypeScript i Python inicien per defecte les sessions stream-JSON en Ask Permissions a les CLI que ho admeten, i els modes i ajustos explícits continuen tenint prioritat, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.35.1",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []

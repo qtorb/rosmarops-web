@@ -223,6 +223,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-multica-0-19-1-chat-link-confirm",
+      "version": "v0.19.1",
+      "date": "2026-12-30",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Multica v0.19.1, the changelog did not say that Multica asks for confirmation before linking a chat account.",
+        "es": "Antes de Multica v0.19.1, el registro de cambios no decía que Multica pidiera confirmación antes de vincular una cuenta de chat.",
+        "ca": "Abans de Multica v0.19.1, el registre de canvis no deia que Multica demanés confirmació abans de vincular un compte de xat."
+      },
+      "after": {
+        "en": "From Multica v0.19.1, before linking a Feishu / Lark, Slack, DingTalk, WeCom or Telegram account, Multica shows the details and asks the person to confirm, according to the changelog.",
+        "es": "Desde Multica v0.19.1, antes de vincular una cuenta de Feishu / Lark, Slack, DingTalk, WeCom o Telegram, Multica muestra los detalles y pide a la persona que confirme, según el registro de cambios.",
+        "ca": "Des de Multica v0.19.1, abans de vincular un compte de Feishu / Lark, Slack, DingTalk, WeCom o Telegram, Multica mostra els detalls i demana a la persona que confirmi, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://multica.ai/changelog",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

@@ -71,6 +71,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-gumloop-14-12-0-agent-guardrails",
+      "version": "14.12.0",
+      "date": "2026-12-30",
+      "category": "permissions",
+      "before": {
+        "en": "Before Gumloop 14.12.0, the changelog did not list organization guardrails that stop specific agents or clients from making changes in a connector.",
+        "es": "Antes de Gumloop 14.12.0, el registro de cambios no recogía barreras de organización que impidan a agentes o clientes concretos hacer cambios en un conector.",
+        "ca": "Abans de Gumloop 14.12.0, el registre de canvis no recollia barreres d'organització que impedeixin a agents o clients concrets fer canvis en un connector."
+      },
+      "after": {
+        "en": "From Gumloop 14.12.0, enterprise admins can block specific agents or clients from making changes in a connector, according to the changelog.",
+        "es": "Desde Gumloop 14.12.0, los administradores de empresa pueden impedir que agentes o clientes concretos hagan cambios en un conector, según el registro de cambios.",
+        "ca": "Des de Gumloop 14.12.0, els administradors d'empresa poden impedir que agents o clients concrets facin canvis en un connector, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://gumloop.com/changelog",
+        "official": true,
+        "accessed_at": "2026-12-31"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2026-12-31",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
