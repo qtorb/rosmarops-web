@@ -182,6 +182,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "knowledge"
+    },
+    {
+      "id": "chg-antigravity-cli-1-6-7-escaped-approvals",
+      "version": "1.6.7",
+      "date": "2026-12-31",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Antigravity CLI 1.6.7, the changelog did not list showing control characters in escaped form in tool approval prompts.",
+        "es": "Antes de Antigravity CLI 1.6.7, el changelog no recogía mostrar escapados los caracteres de control en las solicitudes de aprobación de herramientas.",
+        "ca": "Abans d'Antigravity CLI 1.6.7, el changelog no recollia mostrar escapats els caràcters de control a les sol·licituds d'aprovació d'eines."
+      },
+      "after": {
+        "en": "From Antigravity CLI 1.6.7, tool approval prompts show control characters in escaped form, according to the changelog.",
+        "es": "Desde Antigravity CLI 1.6.7, las solicitudes de aprobación de herramientas muestran escapados los caracteres de control, según el changelog.",
+        "ca": "Des d'Antigravity CLI 1.6.7, les sol·licituds d'aprovació d'eines mostren escapats els caràcters de control, segons el changelog."
+      },
+      "source": {
+        "url": "https://antigravity.google/docs/changelog",
+        "official": true,
+        "accessed_at": "2027-01-01"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2027-01-01",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

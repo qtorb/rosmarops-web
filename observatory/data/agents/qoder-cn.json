@@ -372,6 +372,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qoder-cn-1-2-9-git-config-env",
+      "version": "1.2.9",
+      "date": "2026-12-31",
+      "category": "config_path_or_format",
+      "before": {
+        "en": "Before Qoder CLI 1.2.9, the CLI read GIT_CONFIG_* environment variables from a project's .qoder/.env file, according to the changelog.",
+        "es": "Antes de Qoder CLI 1.2.9, la CLI leía las variables de entorno GIT_CONFIG_* del archivo .qoder/.env del proyecto, según el registro de cambios.",
+        "ca": "Abans de Qoder CLI 1.2.9, la CLI llegia les variables d'entorn GIT_CONFIG_* del fitxer .qoder/.env del projecte, segons el registre de canvis."
+      },
+      "after": {
+        "en": "From Qoder CLI 1.2.9, the CLI no longer reads GIT_CONFIG_* environment variables from a project's .qoder/.env file, according to the changelog.",
+        "es": "Desde Qoder CLI 1.2.9, la CLI ya no lee las variables de entorno GIT_CONFIG_* del archivo .qoder/.env del proyecto, según el registro de cambios.",
+        "ca": "Des de Qoder CLI 1.2.9, la CLI ja no llegeix les variables d'entorn GIT_CONFIG_* del fitxer .qoder/.env del projecte, segons el registre de canvis."
+      },
+      "source": {
+        "url": "https://changelog.qoder.cn/",
+        "official": true,
+        "accessed_at": "2027-01-01"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2027-01-01",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": [],

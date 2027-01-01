@@ -370,6 +370,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-orca-1-4-329-chat-diff",
+      "version": "v1.4.329",
+      "date": "2026-12-31",
+      "category": "approval_mode",
+      "before": {
+        "en": "Before Orca v1.4.329, the release notes did not list seeing in chat, as an editable diff, the changes an agent wants to make before approving them.",
+        "es": "Antes de Orca v1.4.329, las notas de versión no recogían ver en el chat, como un diff editable, los cambios que un agente quiere hacer antes de aprobarlos.",
+        "ca": "Abans d'Orca v1.4.329, les notes de versió no recollien veure al xat, com un diff editable, els canvis que un agent vol fer abans d'aprovar-los."
+      },
+      "after": {
+        "en": "From Orca v1.4.329, the person sees in chat, as an editable diff, the changes an agent wants to make before approving them, according to the release notes.",
+        "es": "Desde Orca v1.4.329, la persona ve en el chat, como un diff editable, los cambios que un agente quiere hacer antes de aprobarlos, según las notas de versión.",
+        "ca": "Des d'Orca v1.4.329, la persona veu al xat, com un diff editable, els canvis que un agent vol fer abans d'aprovar-los, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/stablyai/orca/releases/tag/v1.4.329",
+        "official": true,
+        "accessed_at": "2027-01-01"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2027-01-01",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
