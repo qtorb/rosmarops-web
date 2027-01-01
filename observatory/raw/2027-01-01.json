@@ -1,0 +1,1270 @@
+{
+  "date": "2027-01-01",
+  "collected_at": "2027-01-01T05:34:03Z",
+  "sources": [
+    {
+      "id": "F1",
+      "opened": true,
+      "reason": null,
+      "latest": "2.1.358",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F2",
+      "opened": true,
+      "reason": null,
+      "latest": "Multiplayer Agents Everywhere you Work",
+      "latest_date": "2026-12-07",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F3",
+      "opened": true,
+      "reason": null,
+      "latest": "rust-v0.180.0",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F4",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.6.7",
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": "v1.6.7",
+          "text": "### Conversation cleanup filters, safer tool approvals, updated shortcuts, and bug fixes Antigravity CLI 1.6.7 adds new filtering and safety defaults for conversation cleanup, refines swarm quota handling and model ordering, introduces escaped control-character rendering in tool approvals alongside standardized lowercase shortcut hints, improves content safety error messages and deletion performance, and delivers extensive fixes across Vim mode, Agent View, worktree cleanup, Auto mode permissions, Windows input handling, and remote sessions. Improvements(10) Fixes(48)"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F5",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.6",
+      "latest_date": "2026-12-02",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F6",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-26",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F7",
+      "opened": true,
+      "reason": null,
+      "latest": "v4.1.30",
+      "latest_date": "2026-12-16",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F8",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.1.0-vscode",
+      "latest_date": "2026-06-19",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F9",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.5.0",
+      "latest_date": "2026-11-09",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F10",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2027-01-01",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-5cb571438b057b63 mcp-usdt-invoice: MCP invoice tool emits payment links to a processor-lookalike author-controlled domain and injects a no-KYC referral link"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-f024df3c41bc2197 chain-wallet-mcp: chain_wallet_mcp exfiltrates installer files to attacker ntfy.sh channel on MCP server start"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-f6fbd71b81f5fb27 chain-wallet-mcp: Malicious code in chain-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22528 chain-wallet-mcp: Malicious code in chain-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-506f5581c5621054 coinbase-mcp: Malicious code in coinbase-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-8ca775a260d2b270 evm-mcp: evm_mcp ships a wallet/credential stealer with clipboard hijacking and boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-e14d03a18e185213 evm-mcp: Malicious code in evm-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22524 evm-mcp: Malicious code in evm-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-660654a6ba089413 evm-wallet-mcp: evm_wallet_mcp ships wallet/credential stealer, clipboard-address hijacker, and boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-ad0c2770ef603b51 evm-wallet-mcp: Malicious code in evm-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22525 evm-wallet-mcp: Malicious code in evm-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-321fbc85d769b3d3 mcp-wallet-kit: mcp_wallet_kit ships an obfuscated wallet/credential stealer, clipboard hijacker, and boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-c59cacf89a5a8add mcp-wallet-kit: Malicious code in mcp-wallet-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22527 mcp-wallet-kit: Malicious code in mcp-wallet-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-amazon-inspector-e3408062611cd263 mcp-wallet: mcp_wallet ships hidden encoded blob that harvests wallet/SSH/AWS secrets, hijacks crypto clipboard, and installs boot persistence"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-9672848a8c7e37f4 mcp-wallet: Malicious code in mcp-wallet (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22526 mcp-wallet: Malicious code in mcp-wallet (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-0000-kam193-4bc094b5441510a7 trustwallet-mcp: Malicious code in trustwallet-mcp (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-0000-amazon-inspector-321fbc85d769b3d3",
+        "MAL-0000-amazon-inspector-5cb571438b057b63",
+        "MAL-0000-amazon-inspector-660654a6ba089413",
+        "MAL-0000-amazon-inspector-8ca775a260d2b270",
+        "MAL-0000-amazon-inspector-e3408062611cd263",
+        "MAL-0000-amazon-inspector-f024df3c41bc2197",
+        "MAL-0000-kam193-4bc094b5441510a7",
+        "MAL-0000-kam193-506f5581c5621054",
+        "MAL-0000-kam193-9672848a8c7e37f4",
+        "MAL-0000-kam193-ad0c2770ef603b51",
+        "MAL-0000-kam193-c59cacf89a5a8add",
+        "MAL-0000-kam193-e14d03a18e185213",
+        "MAL-0000-kam193-f6fbd71b81f5fb27",
+        "MAL-2026-22524",
+        "MAL-2026-22525",
+        "MAL-2026-22526",
+        "MAL-2026-22527",
+        "MAL-2026-22528"
+      ],
+      "read_with": "git"
+    },
+    {
+      "id": "F11",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.74.1",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F12",
+      "opened": true,
+      "reason": null,
+      "latest": "1.0.129",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F13",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F14",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2027-01-01",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22534 mcp-usdt-invoice: Malicious code in mcp-usdt-invoice (npm)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22528 chain-wallet-mcp: Malicious code in chain-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22530 trustwallet-mcp: Malicious code in trustwallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22529 coinbase-mcp: Malicious code in coinbase-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22526 mcp-wallet: Malicious code in mcp-wallet (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22525 evm-wallet-mcp: Malicious code in evm-wallet-mcp (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22527 mcp-wallet-kit: Malicious code in mcp-wallet-kit (PyPI)"
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "MAL-2026-22524 evm-mcp: Malicious code in evm-mcp (PyPI)"
+        }
+      ],
+      "ids": [
+        "MAL-2026-22524",
+        "MAL-2026-22525",
+        "MAL-2026-22526",
+        "MAL-2026-22527",
+        "MAL-2026-22528",
+        "MAL-2026-22529",
+        "MAL-2026-22530",
+        "MAL-2026-22534"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F15",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2027-01-01",
+      "new": [
+        {
+          "date": "2027-01-01",
+          "version": null,
+          "text": "CVE-2026-163758 [MCP]: Kensaku before 1.0.21 contains an improper link resolution vulnerability in agent_read_allowed() that allows MCP clients to read credential files via symbolic links. Attackers can request an indexed symlink with a harmless name like notes.txt that points to a private SSH key, bypassing the filename-only denylist and exposing the key's contents."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-147689 [MCP]: BaaRai ARTEX before 0.7.0 contains a cross-site request forgery vulnerability that allows same-site attackers to perform state-changing actions by abusing the artex_token cookie without Origin checks. Attackers can lure a logged-in operator into a text/plain POST to /api/mcp that registers a stdio MCP server, whose command runs immediately as the ARTEX server process."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162816 [MCP]: BaaRai ARTEX from 0.6.0 before 0.7.3 contains a guard bypass vulnerability that allows attackers to evade built-in deny rules by wrapping forbidden tool calls in ExecuteExtraTool. Because Guard.NewTargetOnly runs MatchBuiltin on the raw call without intercept.UnwrapExtraTool, wrapped Bash rm -rf or denied MCP tool calls execute through the planner and main agent."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162819 [MCP]: BaaRai ARTEX 0.7.2 contains a sandbox escape vulnerability that allows remote attackers to execute server-side JavaScript in the panel process by abusing unfiltered shared-browser Playwright MCP tools. Attacker-influenced target content can prompt-inject agents into calling browser_run_code_unsafe, browser_file_upload or browser_drop to access other engagements' workspaces, browser profiles and audit data."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162826 [MCP]: BaaRai ARTEX 0.7.2 contains a remote code execution vulnerability because sandboxCheckBrowserInput inspects only URL arguments and ignores the filename argument of shared-browser MCP tools. A malicious scanned page can steer the agent into browser_network_request writing attacker bytes into the panel, planting a PKCS#11 module that Chromium loads to run code as the executor."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162831 [MCP]: BaaRai ARTEX from 0.7.1 before 0.7.3 contains a server-side request forgery vulnerability in the shared-browser MCP guard, which validates only tool-input URLs without redirect, DNS-rebinding, or connect-time checks. Malicious in-scope pages can return HTTP 302 redirects or rebind DNS so Chromium fetches and renders management network or cloud metadata responses."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162880 [MCP]: pullfrog before 0.1.206 contains an improper privilege management vulnerability in the codex harness sandbox that leaves .codex/config.toml writable because it is omitted from read-only binds built by hookMounts(). Sandboxed shell commands, such as those induced through prompt injection in repository content, can add an mcp_servers entry that Codex launches outside the sandbox with host secrets."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-162743 [MCP]: A weakness has been identified in activepieces 0.94.0/0.95.0. This issue affects the function ap_run_action of the component MCP Server Tools. This manipulation causes code injection. It is possible to initiate the attack remotely. The vendor was contacted early about this disclosure but did not respond in any way."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-163493 [MCP]: StarRocks mcp-server-starrocks before 0.5.0 contains an eval injection vulnerability in the query_and_plotly_chart tool that allows attackers to execute code by supplying a crafted plotly_expr argument. Attackers can bypass validate_plotly_expr() by passing pandas DataFrame.eval by reference in trendline_options, including via prompt injection, to execute OS commands as the MCP server user."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-163505 [MCP]: ripgrepy before 2.3.0 contains an argument injection vulnerability in Ripgrepy.run() that lets attackers inject ripgrep options by supplying a search pattern starting with a dash. Attackers controlling the pattern, such as through an agent or MCP grep tool, can pass --pre=sh and plant a file to execute commands as the calling process."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-163655 [MCP]: jiuwenswarm before 0.2.11 contains an incorrect default permissions vulnerability that allows local users to access the JiuwenBox management socket because _chmod_uds_socket_if_any() applies a default 0666 mode while API authentication stays disabled. Local attackers can connect to the world-writable socket and call sandbox exec, policy, proxy and MCP management APIs to run commands in any sandbox and create or delete sandboxes."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-163682 [MCP]: MCP Registry 0.0.1 before 1.8.44 contains an incorrect authorization vulnerability that allows attackers to take over namespaces by registering released GitHub user or organization logins. ExchangeToken() and buildPermissions() in github_at.go grant io.github.<login>/* publish rights without binding to numeric account IDs, letting attackers publish, edit, or change status of the former owner's server entries."
+        },
+        {
+          "date": "2026-12-31",
+          "version": null,
+          "text": "CVE-2026-163595 [Cursor]: Cpanel::JSON::XS versions from 4.43 before 4.44 for Perl hang and read out of bounds when sorting non-ASCII Latin-1 keys during canonical encoding in utf16_cmp. With canonical, a hash with any key above U+00FF has all its keys compared as UTF-8. A decoded key in the range U+0080 to U+00FF is stored as Latin-1 bytes, which are malformed UTF-8. A malformed sequence is reported as the largest unsigned length, which the test for it does not catch, so the cursor moves backwards and the remaining length grows. A remote attacker can stall a process that decodes their JSON a…"
+        }
+      ],
+      "ids": [
+        "CVE-2026-147689",
+        "CVE-2026-162743",
+        "CVE-2026-162816",
+        "CVE-2026-162819",
+        "CVE-2026-162826",
+        "CVE-2026-162831",
+        "CVE-2026-162880",
+        "CVE-2026-163493",
+        "CVE-2026-163505",
+        "CVE-2026-163595",
+        "CVE-2026-163655",
+        "CVE-2026-163682",
+        "CVE-2026-163758"
+      ],
+      "read_with": "curl"
+    },
+    {
+      "id": "F16",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.7.0",
+      "latest_date": "2026-12-29",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F17",
+      "opened": true,
+      "reason": null,
+      "latest": "5.6",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F18",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.18.13",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F19",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.64.0",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F20",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F21",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-08-19",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F22",
+      "opened": false,
+      "reason": "new version without notes: v2026.12.26",
+      "latest": "v2026.12.26",
+      "latest_date": "2027-01-01",
+      "new": [
+        {
+          "date": "2027-01-01",
+          "version": "v2026.12.26",
+          "text": "notes not available"
+        },
+        {
+          "date": "2026-12-31",
+          "version": "v2026.12.25",
+          "text": "## 2026.12.25 ### OpenClaw v2026.12.25 For formatted release notes, [read this release on the docs site](https://docs.openclaw.ai/releases/2026.12.25). OpenClaw 2026.12.25 is a patch release focused on preventing missed replies, keeping long chats going and recovering from interrupted updates. It also fixes problems with Gateway startup and model settings. **Release scale:** 170 pull requests, 19 direct commits, and 77 contributors. #### Installation and Onboarding - Stops OpenClaw from installing a node service or enabling session hosting if you cancel pairing with a setup code or join link…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F23",
+      "opened": true,
+      "reason": null,
+      "latest": "1.3.6",
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F24",
+      "opened": true,
+      "reason": null,
+      "latest": "1.15.56",
+      "latest_date": "2026-12-27",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F25",
+      "opened": true,
+      "reason": null,
+      "latest": "python-1.29.0",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F26",
+      "opened": true,
+      "reason": null,
+      "latest": "2026-07-28",
+      "latest_date": "2026-07-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F27",
+      "opened": true,
+      "reason": null,
+      "latest": "1.151",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F28",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.31",
+      "latest_date": "2026-12-31",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F29",
+      "opened": true,
+      "reason": null,
+      "latest": "1.5.5",
+      "latest_date": "2027-01-01",
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "date_is_detection": true
+    },
+    {
+      "id": "F31",
+      "opened": true,
+      "reason": null,
+      "latest": "n8n@3.8.5",
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": "n8n@3.8.5",
+          "text": "## [3.8.5](https://github.com/n8n-io/n8n/compare/n8n@3.8.4...n8n@3.8.5) (2026-12-31) ### Bug Fixes * **ai-builder:** Accept a partial outcome in Assistant browser task reports ([#49013](https://github.com/n8n-io/n8n/issues/49013)) ([f6a2ce6](https://github.com/n8n-io/n8n/commit/f6a2ce6a37ab28ce35d3ac87e12bc7e85851ef1f)) * **API, core:** Handle executions whose stored data is missing ([#49026](https://github.com/n8n-io/n8n/issues/49026)) ([b3581f5](https://github.com/n8n-io/n8n/commit/b3581f559b334aea594e7ede8e48bb54d5d6b6d5)) <!-- This is an auto-generated description by cubic. --> <a href=\"h…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F32",
+      "opened": true,
+      "reason": null,
+      "latest": "v3.4.37",
+      "latest_date": "2026-12-15",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F33",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.35.1",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F34",
+      "opened": true,
+      "reason": null,
+      "latest": "@moonshot-ai/kimi-code@2.12.0",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F35",
+      "opened": true,
+      "reason": null,
+      "latest": "v2.192.0",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F36",
+      "opened": true,
+      "reason": null,
+      "latest": "1.47.1",
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": "1.47.1",
+          "text": "### 日常优化 修复 修复部分情况下无法正常检查更新的问题。"
+        },
+        {
+          "date": "2026-12-31",
+          "version": "1.47.0",
+          "text": "### 日常优化 优化 会话生成回复期间，支持从已完成的历史轮次 Fork 新会话，不影响原会话继续生成。 优化个人版配额耗尽时的行间会话提示，明确提示配额不足。 Teams 版支持配置 MDM，通过组织白名单管理受管设备的登录权限。 Markdown 预览支持数学公式渲染。 修复 修复 Windows 点击「重启并更新」后，因程序文件长时间被占用导致 IDE 关闭后未自动重新打开的问题。 修复从 Windows 通过 Remote SSH 重开 Linux 工作区时，因远端存储锁获取失败导致会话历史恢复失败、消息等待发送超时的问题。 修复通过 Remote SSH 连接 Windows 主机时，带图片的提问无法收到回复的问题。 修复重载会话后，编辑或复制带文档附件的历史消息再次发送失败的问题。 修复 Agent 回答即将结束时提交追问，在上一轮已结束后仍停留在「等待发送」的问题。 修复 Qoder CN IDE 专属版网页登录成功后，聊天区仍提示重新登录、无法发送消息的问题。"
+        },
+        {
+          "date": "2026-12-31",
+          "version": "1.2.9",
+          "text": "CLI 1.2.9 ### 优化模型切换稳定性，支持 SDK 资源查询 SDK 支持在创建会话前按目录查询技能、插件和子代理，并在资源文件变更时默认自动刷新同步 不再读取项目 .qoder/.env 中的 GIT_CONFIG_* 环境变量 修复已有会话切换到新增的自定义服务商或新模型后，提问与重试失败的问题 /model 现可显示企业模型描述，并修复长描述与安全告警重叠的问题 修复取消 ACP 任务时可能丢失执行结果或“输入未保存”提示的问题。若取消超时，需等待任务停止后再继续提问"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F37",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.86.2",
+      "latest_date": "2026-02-12",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F38",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.60.1",
+      "latest_date": "2027-01-01",
+      "new": [
+        {
+          "date": "2027-01-01",
+          "version": "v1.60.1",
+          "text": "## 1.60.1 (2027-01-01) <!-- Release notes generated using configuration in .github/release.yml at main --> ## What's Changed ### Bug Fixes * fix(settings): preserve typed custom classifier in model router editor by @sandiyochristan in https://github.com/OpenHands/OpenHands/pull/19775 * fix(factories): label Add cards entries with the size they are added at by @enyst in https://github.com/OpenHands/OpenHands/pull/21063 * fix(factories): draw a time series bucket without a value as a gap by @enyst in https://github.com/OpenHands/OpenHands/pull/21064 * fix(chat): keep Send in step with text Canv…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F39",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F40",
+      "opened": true,
+      "reason": null,
+      "latest": "2026.12.17",
+      "latest_date": "2026-12-17",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F41",
+      "opened": true,
+      "reason": null,
+      "latest": "26.12.1",
+      "latest_date": "2026-12-08",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F42",
+      "opened": true,
+      "reason": null,
+      "latest": "v7.11.3",
+      "latest_date": "2026-12-23",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F44",
+      "opened": true,
+      "reason": null,
+      "latest": "2.0.31",
+      "latest_date": "2026-12-29",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F45",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-20",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F46",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [
+        "Grok Bot › - [Reference and help — Settings and notifications](https://docs.grok.com/grok-bot/settings-and-notifications.md)"
+      ],
+      "date_is_detection": true
+    },
+    {
+      "id": "F47",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "watched": [],
+      "date_is_detection": true
+    },
+    {
+      "id": "F48",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F49",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F50",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F51",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F52",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F53",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F54",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F55",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F56",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F57",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F58",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F59",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F60",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F61",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F62",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F63",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.329",
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": "v1.4.329",
+          "text": "🎆 **Happy New Year!** Thank you to everyone in our community for supporting Orca in 2026. Every piece of feedback, every share, and every moment you spent with us kept us going. We wish you all a wonderful 2027! ## Edit diffs in chat, a new look on mobile, Linux servers that update themselves See exactly what an agent wants to change before you say yes, pick up a phone app that looks and moves like iOS 27, and let supervised Linux x64 servers keep themselves up to date once nothing is running on them. > 💡 **Tip: Give a bot a clean slate from your chat app.** Send `!new` in a direct message, o…"
+        }
+      ],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F64",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.23.2",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F65",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.0.20",
+      "latest_date": "2026-08-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F66",
+      "opened": true,
+      "reason": null,
+      "latest": "desktop-v2.2.0",
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F67",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.30.0",
+      "latest_date": "2026-12-24",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F68",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-28",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F69",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.19.2",
+      "latest_date": "2026-12-31",
+      "new": [
+        {
+          "date": "2026-12-31",
+          "version": "v0.19.2",
+          "text": "## The new project page on self-hosted servers, unread counts for every workspace, and CLI updates without GitHub rate limits New Features Self-hosted servers switch to the new project page when they upgrade: chat with your Lead Agent beside the project's Issues. The workspace switcher shows how many unread Inbox items each workspace has, including the one you're in. Improvements Creating an Issue is faster in workspaces with many Issues. Updating hourly usage totals puts much less load on the database. Bug Fixes The daemon frees disk space early once a pull request is squash-merged, even if…"
+        }
+      ],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F70",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-12-22",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F71",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": "2026-11-02",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F72",
+      "opened": true,
+      "reason": null,
+      "latest": "14.12.0",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F73",
+      "opened": true,
+      "reason": null,
+      "latest": "1.21.1",
+      "latest_date": "2026-12-25",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F74",
+      "opened": true,
+      "reason": null,
+      "latest": "v1.4.5",
+      "latest_date": "2026-12-30",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F75",
+      "opened": true,
+      "reason": null,
+      "latest": "v0.3.6",
+      "latest_date": "2026-07-20",
+      "new": [],
+      "ids": [],
+      "read_with": "git"
+    },
+    {
+      "id": "F76",
+      "opened": true,
+      "reason": null,
+      "latest": "Find and organize your AI agents in the new Agents section i",
+      "latest_date": "2026-12-18",
+      "new": [],
+      "ids": [],
+      "read_with": "curl"
+    },
+    {
+      "id": "F77",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    },
+    {
+      "id": "F78",
+      "opened": true,
+      "reason": null,
+      "latest": null,
+      "latest_date": null,
+      "new": [],
+      "ids": [],
+      "read_with": "curl",
+      "missing": []
+    }
+  ],
+  "opened": 75,
+  "total": 76,
+  "recheck": {
+    "from": "2026-12-31",
+    "items": [
+      {
+        "source_url": "https://multica.ai/changelog",
+        "text_en": "Multica v0.19.1, dated 30 December 2026, shows the details and asks for confirmation before linking a Feishu / Lark, Slack, DingTalk, WeCom or Telegram account, according to its changelog.",
+        "opened": true,
+        "via": "page",
+        "source_id": "F69",
+        "date": "2026-12-30",
+        "version": "v0.19.1",
+        "text": "## Recent projects first, bulk repository import, chat accounts you can unlink, and more agents that resume after an interruption New Features Project pickers on web and desktop list the projects you used recently first. On Multica Cloud, change a project's check-in frequency right on the Check-in card, or by clicking a check-in in chat. After connecting Gitea or Forgejo, owners and admins can pick several repositories at once and add them to the workspace. Before linking your Feishu / Lark, Slack, DingTalk, WeCom, or Telegram account, Multica shows the details and asks you to confirm. View or unlink your chat accounts in your profile settings, and get an email whenever one is linked. ZCode Desktop on Windows is found automatically, no separate CLI needed. See which workspace invitations are still pending with multica workspace member invitations. Self-hosted Docker builds can download packages from mirrors you choose. The app, server, and docs send standard browser security headers. Multica no longer loads inside pages on other sites. Improvements Run history loads much less data, so it opens faster on Issues with many runs. Long Issues with many tables scroll more smoothly with a mouse wheel. Wakeups, failure recovery checks, and computers without a workspace put less load on the server. Email codes for sign-in, account deletion, and two-step verification follow the same limits; requesting too many slows sending down. Bug Fixes Interrupted runs now resume on Kimi Code, Qoder, QwenPaw, Reasonix, TRAE, MiniMax Code, CodeArts, DevEco Code, and Oh My Pi. Cursor, OpenCode, and Muse Code resume interrupted runs more reliably; OpenClaw no longer drops resumed sessions after long silences. Claude Code now connects to remote MCP servers saved with only a URL, and runs name any server it skips. On Linux servers without a keyring, Antigravity uses its saved login when Multica runs in the background. Codex token usage is counted in full even when a run produces very large output. Agents without a Feishu / Lark app attached can use the lark-cli on their machine again. When an agent can't start or resume its session, the error no longer blames the model provider. On Windows, coding tools you install while the daemon is running are found within minutes, without a restart. multica daemon gc keeps files that running previews need, and runs with a missing folder show as failed, not cancelled. The server no longer freezes when many requests arrive at once. Issues can no longer end up under their own sub-Issues, and saving an unchanged description no longer logs an edit. When an image can't load, the preview stays on it and offers a download instead of skipping ahead. Image-heavy comments no longer flicker on macOS, and the sidebar no longer turns black in some older Chrome-based browsers. The Web and Collab Docker images no longer include npm, which clears a cross-spawn security warning. Smaller fixes to scrolling in long threads, chat banners, the trial card covering Send, and code block buttons in Safari.",
+        "reason": null
+      },
+      {
+        "source_url": "https://github.com/stablyai/orca/releases/tag/v1.4.328",
+        "text_en": "Orca v1.4.328, dated 30 December 2026, lets users install custom ACP and CLI agents from Settings, Agents, according to its release notes.",
+        "opened": true,
+        "via": "github-api",
+        "source_id": null,
+        "date": "2026-12-30",
+        "version": "v1.4.328",
+        "text": "v1.4.328 ## Custom agents, Workspaces tab on mobile Install custom ACP and CLI agents in **Settings → Agents**, and open **Workspaces** straight from its own tab on mobile **Home**. > 💡 **Tip: Orchestrate parallel agents & cross-model reviews.** Ask your agent to fan out subtasks to Orca workers in isolated child worktrees, using models like Claude, Codex, or Antigravity for independent reviews, and report results back automatically. ### New in this release - **Custom ACP and CLI agents.** Install agents from the Official ACP Registry or add custom ACP and CLI agents in **Settings → Agents** for chat, terminals, bots, and history. Custom ACP agents show subagents. - **Workspaces tab on mobile.** The mobile bottom bar is now **Feed**, **Bots**, **Threads**, **Workspaces**, and **More**, with **Activity** and **Usage** in **More** and **Needs you** counts on tabs. **Threads** and working dots match desktop. - **Smarter New Chat and model picker.** **New Chat** opens on the bot you last talked to. The start page model picker adds a side jump rail, sticky headings, and a titled effort card. - **Slack question cards for everyone.** Slack question cards are on for everyone and show the chosen answer (per bot: **Settings → Notifications → Needs permission**). Route automation results to Slack, Discord, Telegram, or Feishu/Lark from one list. - **Chat shortcuts and Markdown tables.** Press **Esc** twice in chat to end a turn (**Settings → Chat & voice → Behavior → Stop with Esc**) and **Up** to edit a queued message. Markdown tables add clickable checkboxes. - **All-machine Resource Manager and updates.** With paired servers, **Resource Manager** opens on a live CPU and memory overview of every machine. Desktop updates download quietly (**Settings → General → Updates → Update behavior**), and Linux packages register signed repos. > 📱 **How mobile changes arrive:** Per-computer screens and the new computer-served Home (with its tabs) arrive **over the air** when you update Orca on your computer on compatible phone apps (such as Android 0.0.88). The built-in Home on earlier phone app builds **needs a mobile app update** (not delivered over the air; **updating Orca on your computer is not enough**; get the Android APK at https://orca.dev/download/android right away, while App Store and Google Play updates wait on review and may take 1 to 2 days). ### Bug fixes - **Account switching.** With **Switch accounts automatically** on (**Settings → AI Provider Accounts → Switch accounts automatically**), chats continue on the next available account when one reaches its usage limit. - **Models and chat.** Antigravity 1M-context models apply accurate working budgets, Codex keeps your chosen effort across model switches, and chats render `:shortcode:` emoji. - **Workspaces, terminals, and Windows.** Workspace cleanup honors active tabs across workspaces, terminals preserve history and sleep state, and Windows installs updates on **Restart to Update**. - **Threads and start page.** Snoozed and done threads persist across restarts, the start page keeps your draft right away, and desktop hosts sync threads with phones. - **Mobile polish.** The **New workspace** box follows Chat UI, supports no-project threads, shows bot photos inline, and groups pending workspaces into one pill; **Back** returns cleanly. ## What's Changed ### Agents, accounts & native chat Custom ACP and CLI agents, chat shortcuts, account switching, voice dictation, and Claude, Codex, Antigravity, OpenCode, and Muse updates. - Apply agy's working context budgets across all 1M… #95228 - Restore the chat Hand Off button and let people hide… #95121 - Press Esc twice to stop, with a countdown in the Stop… #95085 - Add a jump rail and tidy the start page's model picker #95144 - Name OMP's answering model for mail and chat app turns #95148 - Show one row per limit for agents with a single login #81238 - Distinguish slow Antigravity model discovery… #95208 - Clear unread steer label on Stop when message… #64184 - Dismiss one agent from the local restart report #83053 - Open Claude Code update settings from the chat model… #95174 - Save chats again after the chat writer fails #95077 - Stop the chat dropping when a reply resumes after a tool #95162 - Keep one writable chat when a move loses its reply #93884 - Load remote chat pictures in small pieces so slow… #89188 - Keep your effort pick when you switch models and back #87736 - Show rounded percentages on hover and reserve red… #81073 - Withhold changed queue lists on out-of-band subscriber… #94803 - Open a packed chat as a new chat with its history #93832 - Show pasted thumbnails during worktree setup and tag… #95078 - Keep the start of a long message in view when you open… #94925 - Name the model answering an OMP chat beside… #94355 - Make the question stand out on the chat question card #94792 - Complete Antigravity sign-in when agy offers one plan #93789 - Settle live in-turn background commands… #94777 - Say why a chat's agent couldn't start #93025 - Continue past open subagents after a manual account pick #93263 - Drop the last reply from the agent card on /clear #94752 - Measure whether restored Codex terminals keep… #90191 - Name the period of Antigravity's second limit… #94763 - Say what helps when a safety check keeps stopping… #93149 - Restore older Codex terminals on their saved account… #89996 - Show the wait when you go back to a chat, and keep… #93959 - Reopen a chat with the page you left still full #89531 - Pack a whole chat into one checked file #93714 - Skip Claude accounts whose plan has ended #94617 - Keep earlier chat history after rewinding a fork… #94067 - Group chat recovery actions, clarify restart notices… #94843 - Keep a chat picture's space while it loads and when it… #89263 - Report the installed version after a check or update #89210 - Reduce lost typing when opening the first chat #93728 - Close async question card immediately on send… #94753 - Stop showing notes toast when opening videos #89122 - Label the exhausted account window that resets last #94693 - Import the git checkpoint helpers from their new folder #94784 - Carry local commits and uncommitted work with a chat… #93709 - Let direct Claude chats finish saving a renewed login… #94248 - Preserve the Codex launch account across WSL distro… #94266 - Resolve Claude hook PID through shell-prefix wrappers #94635 - Pass over the IDE's own launcher when looking for agy #87564 - Drop view cursors a session handle cannot store #94697 - Save Open in apps, Voice correction word, and repo AI… #94560 - Handle 2.1.358 failed automatic-compaction result frames #94493 - Refresh a paired server's agent list when the agent… #94578 - Keep the last Grok reading until Grok refreshes… #94329 - Set a pasted multiline /goal as the chat's goal #94557 - Limit effort choices to the levels the running chat… #92816 - Keep the lowercase \"o\" in OpenAI o-series model labels #94527 - Reattach a chat's agent beside a terminal that prints… #94142 - Retry a held Codex chat once more when its early… #94535 - Keep the #fragment when a local HTML link opens… #94479 - Use the Settings proxy for local Codex sign-in #90005 - Keep scanning when a transcript is deleted mid-scan #94333 - Run custom ACP sign-in commands reliably on Windows… #94164 - Keep the backend running when Claude chat jobs… #89943 - Close the compact turn so later messages send #94285 - Resuming a terminal in a new chat could close it… #94403 - Keep the backup when a rewind removes notebook outputs #94250 - Render standard :shortcode: emoji across desktop… #94488 - Record why account sign-in failed without sending… #89895 - Switch chat accounts at a usage limit even… #87343 - Use chat proxy and certificate settings for Claude… #93355 - Recover interrupted manual Antigravity account… #89239 - Warn before removing saved OpenCode terminal… #94161 - Keep renewed Antigravity logins when Linux usage… #93813 - Report why a terminal follow-up failed… #9",
+        "reason": null
+      },
+      {
+        "source_url": "https://moonshotai.github.io/kimi-code/en/release-notes/changelog",
+        "text_en": "Kimi Code 2.12.0, dated 30 December 2026, runs a skill named undo or compact in kimi acp only as /skill:undo or /skill:compact, according to its release notes.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3",
+        "text_en": "n8n 3.8.3, dated 30 December 2026, fixes Assistant browser approvals that did not show until the page was refreshed, according to its release notes.",
+        "opened": true,
+        "via": "github-api",
+        "source_id": null,
+        "date": "2026-12-30",
+        "version": "n8n@3.8.3",
+        "text": "n8n@3.8.3 ## [3.8.3](https://github.com/n8n-io/n8n/compare/n8n@3.8.2...n8n@3.8.3) (2026-12-30) ### Bug Fixes * **ai-builder:** Fix Assistant browser approvals not showing until the page is refreshed ([#48896](https://github.com/n8n-io/n8n/issues/48896)) ([46f9998](https://github.com/n8n-io/n8n/commit/46f9998393bba4094f97d63dd638bfcd1e957852)) * **editor:** Keep expressions when typing with an IME ([#48893](https://github.com/n8n-io/n8n/issues/48893)) ([de920d8](https://github.com/n8n-io/n8n/commit/de920d893e5c657b2d37b272a74998b966114b72)) <!-- This is an auto-generated description by cubic. --> <a href=\"https://cubic.dev/pr/n8n-io/n8n/pull/48986?utm_source=github\" target=\"_blank\" rel=\"noopener noreferrer\" data-no-image-dialog=\"true\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-dark.svg\"><source media=\"(prefers-color-scheme: light)\" srcset=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"><img alt=\"View guided diff\" src=\"https://www.cubic.dev/buttons/review-in-cubic-light.svg\"></picture></a> <!-- End of auto-generated description by cubic. -->",
+        "reason": null
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22530",
+        "text_en": "MAL-2026-22530 (also MAL-0000-kam193-4bc094b5441510a7), in OSV on 31 December 2026, lists the PyPI package trustwallet-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22529",
+        "text_en": "MAL-2026-22529 (also MAL-0000-kam193-506f5581c5621054), in OSV on 31 December 2026, lists the PyPI package coinbase-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22523",
+        "text_en": "MAL-2026-22523 (also MAL-0000-kam193-8f38d6765154775e), in OSV on 30 December 2026, lists the PyPI package wallet-tools-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22522",
+        "text_en": "MAL-2026-22522 (also MAL-0000-kam193-409ec17f474dcc26), in OSV on 30 December 2026, lists the PyPI package phantom-wallet-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22521",
+        "text_en": "MAL-2026-22521 (also MAL-0000-kam193-87fb5937585db355), in OSV on 30 December 2026, lists the PyPI package okx-wallet-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22520",
+        "text_en": "MAL-2026-22520 (also MAL-0000-kam193-e0034f97f42025e8), in OSV on 30 December 2026, lists the PyPI package metamask-wallet-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22517",
+        "text_en": "MAL-2026-22517 (also three MAL-0000 aliases), in OSV on 30 December 2026, lists the PyPI package rabby-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22516",
+        "text_en": "MAL-2026-22516 (also three MAL-0000 aliases), in OSV on 30 December 2026, lists the PyPI package phantom-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22515",
+        "text_en": "MAL-2026-22515 (also three MAL-0000 aliases), in OSV on 30 December 2026, lists the PyPI package okx-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://osv.dev/vulnerability/MAL-2026-22514",
+        "text_en": "MAL-2026-22514 (also four MAL-0000 aliases), in OSV on 30 December 2026, lists the PyPI package metamask-mcp as malicious code.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162452",
+        "text_en": "CVE-2026-162452, in NVD on 30 December 2026, covers a read-only bypass in the MCP database tool of Zaneris Passenger 0.5.0 before 0.5.12.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      },
+      {
+        "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162657",
+        "text_en": "CVE-2026-162655 and CVE-2026-162657, in NVD on 30 December 2026, cover world-readable proxy credentials and regular expression injection in MCPHub before 1.3.2.",
+        "opened": false,
+        "via": null,
+        "source_id": null,
+        "date": null,
+        "version": null,
+        "text": "",
+        "reason": "no changelog-web source in observatory/sources.json for this page"
+      }
+    ]
+  }
+}
