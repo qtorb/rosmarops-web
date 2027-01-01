@@ -43,6 +43,42 @@ class StaticAbout(unittest.TestCase):
             scored = agent_lists.join(agent_lists.names(agents, "scored", lang), lang)
             self.assertIn(scored, t.replace("&amp;", "&"), lang)  # the lists are the current generated ones
 
+    def test_layers(self):
+        # GTM-322 (UXR-14, signed by Albert on 01-01-2027): the h1 is the definition, the <title> stays; the ten
+        # sections are folded <details> in three groups with the same ids in every language; all text is in the HTML,
+        # with no new script and nothing from outside.
+        H1 = {"en": "RosmarOps shows you what the AI agents on your computer can do",
+              "es": "RosmarOps te muestra qué pueden hacer los agentes de IA de tu ordenador",
+              "ca": "RosmarOps et mostra què poden fer els agents d’IA del teu ordinador"}
+        TITLE = {"en": "About RosmarOps", "es": "Qué es RosmarOps", "ca": "Què és RosmarOps"}
+        groups = ["el-programa", "confianza", "quienes-somos"]
+        sections = ["que-revisa", "como-arregla", "workspace", "mi-casa", "nunca", "todavia", "publicamos", "origen",
+                    "quien", "contacto"]
+        import build
+        for lang, (name, path) in PAGES.items():
+            t = (ROOT / "site" / "_static" / name).read_text(encoding="utf-8")
+            self.assertIn(f"<title>{TITLE[lang]} — RosmarOps</title>", t)
+            self.assertEqual(re.findall(r"<h1>(.*?)</h1>", t), [H1[lang]], lang)
+            self.assertEqual(re.findall(r'<h2 class="gt" id="([^"]+)"', t), groups, lang)
+            self.assertEqual(re.findall(r'<div class="b doc" id="([^"]+)"', t), sections, lang)
+            self.assertEqual(t.count('<details class="sx">'), 10, lang)
+            self.assertNotIn("<details open", t)
+            self.assertNotIn(' name="', t.split("<main>")[1].split("</main>")[0])  # several can be open at once
+            for i in groups + sections:
+                self.assertEqual(t.count(f'href="#{i}"'), 2, (lang, i))  # desktop and mobile index
+            self.assertEqual(t.count('class="btn"'), 1)
+            self.assertIn(f'<a class="btn" href="{build.ABOUT_NAV[lang][2]}">', t)
+            for svg in build.ABOUT_DRAWINGS:
+                self.assertEqual(t.count(svg), 1, lang)
+            self.assertNotIn("about:drawing", t)
+            self.assertEqual(re.findall(r"<script[^>]*>", t.split("</head>")[1]), [
+                '<script src="/assets/consent/cookieconsent.umd.js?v=3.1.0" defer>',
+                '<script src="/assets/consent/consent.js?v=5" defer>', '<script src="/assets/visits/visits.js?v=5" defer>'])
+            src = (ROOT / "wp" / "pages" / build.ABOUT_PAGES[lang][0]).read_text(encoding="utf-8")
+            que = src.split('id="que-revisa">')[1].split("</div>")[0]
+            self.assertIn("<!-- agents:scored -->", que)
+            self.assertIn("<!-- agents:detected -->", que)
+
     def test_htaccess_block(self):
         t = (ROOT / "wp" / "htaccess-static.txt").read_text(encoding="utf-8")
         self.assertTrue(t.startswith("# BEGIN RosmarOps STATIC"))

@@ -1,195 +1,95 @@
-<!-- wp:paragraph -->
+<section class="min">
+<h1>RosmarOps et mostra què poden fer els agents d'IA del teu ordinador</h1>
+<p class="lead">Per a qui treballa amb agents d'IA com Claude Code o Codex al seu ordinador.</p>
+<ul class="bls">
+<li class="bl"><!-- about:drawing-1 --><b>Veure què poden fer els teus agents</b><span class="d">Què pot llegir i canviar cadascun, i quines claus té a l'abast.</span></li>
+<li class="bl"><!-- about:drawing-2 --><b>Arreglar-ho des del teu Workspace</b><span class="d">Tries què arreglar i t'ensenya el canvi abans de fer-lo.</span></li>
+<li class="bl"><!-- about:drawing-3 --><b>Res no surt sense el teu permís</b><span class="d">Tot es calcula al teu ordinador i només envia el que aproves.</span></li>
+</ul>
+<div><a class="btn" href="/ca/">Descarrega</a></div>
+<p class="sep">En públic, mesurem quant control et donen els productes que posen agents a treballar: <a href="https://rosmarops.com/ca/observatori/minim-de-control/">el mínim de control</a>.</p>
+</section>
+<div class="layout">
+<nav class="toc" aria-label="En aquesta pàgina"><p>En aquesta pàgina</p><div class="tg"><a class="g" href="#el-programa">El programa</a><ul><li><a href="#que-revisa">Què revisa</a></li><li><a href="#como-arregla">Com arregla</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#mi-casa">«La meva casa»</a></li></ul></div><div class="tg"><a class="g" href="#confianza">Confiança</a><ul><li><a href="#nunca">El que no fa mai</a></li><li><a href="#todavia">El que encara no fa</a></li></ul></div><div class="tg"><a class="g" href="#quienes-somos">Qui som</a><ul><li><a href="#publicamos">Què publiquem</a></li><li><a href="#origen">D'on venim</a></li><li><a href="#quien">Qui hi ha darrere</a></li><li><a href="#contacto">Contacte</a></li></ul></div></nav>
+<details class="sx tocm"><summary><span class="h">En aquesta pàgina</span></summary><nav aria-label="En aquesta pàgina"><div class="tg"><a class="g" href="#el-programa">El programa</a><ul><li><a href="#que-revisa">Què revisa</a></li><li><a href="#como-arregla">Com arregla</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#mi-casa">«La meva casa»</a></li></ul></div><div class="tg"><a class="g" href="#confianza">Confiança</a><ul><li><a href="#nunca">El que no fa mai</a></li><li><a href="#todavia">El que encara no fa</a></li></ul></div><div class="tg"><a class="g" href="#quienes-somos">Qui som</a><ul><li><a href="#publicamos">Què publiquem</a></li><li><a href="#origen">D'on venim</a></li><li><a href="#quien">Qui hi ha darrere</a></li><li><a href="#contacto">Contacte</a></li></ul></div></nav></details>
+<div class="secs">
+<section class="gr" aria-labelledby="el-programa"><h2 class="gt" id="el-programa">El programa</h2>
+<details class="sx"><summary><h3>Què revisa</h3><span class="r">Quins agents avalua, què en mira i què ensenya l'informe.</span></summary><div class="b doc" id="que-revisa">
 <p>RosmarOps fa dues coses. Al teu ordinador, et mostra què poden fer els teus agents d'IA: què pot llegir i canviar cadascun, quines claus té a l'abast, on envien dades els seus servidors MCP i si un agent pot canviar la configuració o les instruccions d'un altre. Quan l'hi demanes, arregla algunes d'aquestes coses per tu, després d'ensenyar-te el canvi. Tot es calcula al teu ordinador. En públic, mesura quant control et donen els productes que posen agents a treballar, també els que funcionen al núvol, amb set criteris de sí o no i una font per a cada resposta. El fa Albert Garcia Pujadas.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Què és avui</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
 <p>Un programa gratuït de codi obert (AGPL-3.0) per a Windows i Linux, i per a macOS en vista prèvia. S'instal·la des de la Microsoft Store, amb Homebrew a macOS i Linux, o descarregant-lo de GitHub (<a href="/ca/">descarregar</a>). Llegeix la configuració que els teus agents deixen al disc i et dona un informe que s'obre amb un mapa del teu ordinador: les claus i els fitxers dels teus projectes, els teus agents i els serveis de fora que fan servir, units per línies amb el color del que és urgent. Cada agent té una nota de 0 a 100 i una classe de l'A a la D. L'informe agrupa els avisos per problema i et diu el primer que convé canviar, amb l'ajust exacte, i qui decideix què fa cada agent: tu, un altre model d'IA o ningú. A la revisió següent et diu què has resolt.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Alguns avisos els pot arreglar RosmarOps. A Windows prems «Arreglar-ho»; a macOS i Linux escrius l'ordre que et dona l'informe. Abans t'ensenya quin fitxer canvia i què hi afegeix o hi canvia, després canvia aquest únic ajust, i el pots desfer. Avui ho fa amb ajustos de Claude Code, Grok Build (ex Cursor) i Codex; la resta te l'explica perquè la canviïs tu.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Si no vols ajustar els permisos un per un, li dius per a què fas servir els teus agents i et proposa una <a href="/ca/sandbox/">plantilla</a>, amb un text per enganxar al mateix agent. L'agent t'ensenya el canvi abans de desar-lo. Si vols, connectes el programa al teu espai a app.rosmarops.com i hi veus els resultats de tots els teus ordinadors.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
 <p>Avui avalua <!-- agents:scored -->Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot a VS Code, Cline a VS Code, Gemini CLI, Claude Desktop, Kilo Code, OpenCode, Muse Code, Shannon i Strix<!-- /agents:scored -->. A més, llegeix els <a href="https://rosmarops.com/ca/orquestradors-dagents/">orquestradors</a> Paperclip, Paseo, Claude Squad i Orca, i els subagents de Claude Code. Detecta <!-- agents:detected -->Antigravity i n8n<!-- /agents:detected -->, però encara no els posa nota. També troba Continue i en llegeix els servidors MCP, però no li posa nota, perquè Continue ja no es manté. Més a la <a href="https://rosmarops.com/ca/">portada</a>.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
+</div></details>
+<details class="sx"><summary><h3>Com arregla</h3><span class="r">Què arregla per tu, què et deixa a tu i com es desfà.</span></summary><div class="b doc" id="como-arregla">
+<p>Alguns avisos els pot arreglar RosmarOps. A Windows prems «Arreglar-ho»; a macOS i Linux escrius l'ordre que et dona l'informe. Abans t'ensenya quin fitxer canvia i què hi afegeix o hi canvia, després canvia aquest únic ajust, i el pots desfer. Avui ho fa amb ajustos de Claude Code, Grok Build (ex Cursor) i Codex; la resta te l'explica perquè la canviïs tu.</p>
+<p>Si no vols ajustar els permisos un per un, li dius per a què fas servir els teus agents i et proposa una <a href="/ca/sandbox/">plantilla</a>, amb un text per enganxar al mateix agent. L'agent t'ensenya el canvi abans de desar-lo.</p>
+</div></details>
+<details class="sx"><summary><h3>Workspace</h3><span class="r">Els resultats dels teus ordinadors, i què arreglar, en un sol lloc.</span></summary><div class="b doc" id="workspace">
+<p>Si vols, connectes el programa al teu Workspace a app.rosmarops.com. Allà veus els resultats de tots els teus ordinadors i decideixes què arreglar. «Arreglar» obre RosmarOps en aquell ordinador, que t'ensenya el canvi abans de fer-lo. «Arreglar con tu IA» copia un pla per al teu agent, que et proposa cada canvi i espera la teva confirmació. «A mano» t'ensenya els passos. Els teus resultats arriben xifrats d'extrem a extrem.</p>
+</div></details>
+<details class="sx"><summary><h3>«La meva casa»</h3><span class="r">Un mapa dels aparells de la teva xarxa, només quan tu el llances.</span></summary><div class="b doc" id="mi-casa">
 <p>Si l'hi demanes, també llista els aparells de la xarxa de casa teva i els dibuixa en un segon mapa, el de casa teva. Només ho fa quan tu ho poses en marxa, en una xarxa que confirmes que és teva, i el que hi troba es queda al teu ordinador. A macOS encara no està disponible.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">El que no fa mai</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
+</div></details>
+</section>
+<section class="gr" aria-labelledby="confianza"><h2 class="gt" id="confianza">Confiança</h2>
+<details class="sx"><summary><h3>El que no fa mai</h3><span class="r">El que no fa mai, i com ho pots comprovar tu.</span></summary><div class="b doc" id="nunca">
+<ul>
 <li>No envia res sense que tu ho aprovis abans. Sense el teu permís no es connecta a res, ni tan sols per buscar actualitzacions. Amb el teu permís, i sempre només a app.rosmarops.com, pot enviar tres coses: els teus resultats xifrats al teu espai; la llista d'errors quan alguna cosa falla (codis, versió, sistema i dia, mai fitxers, camins, noms ni claus); i estadístiques d'ús, si les actives. Mai les teves claus.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Mai no canvia els teus fitxers, ajustos, claus ni agents, tret que premis «Arreglar-ho». L'informe et diu què canviar; el canvi el fas tu, o el fa RosmarOps quan prems «Arreglar-ho», després d'ensenyar-te'l.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>No mostra mai una clau sencera: només els seus quatre primers i quatre últims caràcters.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Només escriu a la seva pròpia carpeta (~/.rosmarops/) i a la carpeta d'informes que triïs; i, només quan prems «Arreglar-ho», a l'únic fitxer d'ajustos de l'agent que t'acaba d'ensenyar.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
+</ul>
 <p>No cal que te'n fiïs de la nostra paraula. El <a href="https://github.com/qtorb/rosmarops/blob/master/docs/trust-model.md">model de confiança</a> llista cada afirmació i com comprovar-la. Cada versió porta una atestació de GitHub del commit i el procés que la van compilar, i compilar aquesta mateixa versió des del seu codi, amb la versió de Go i l'ordre que documentem, dona el mateix programa.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">El que encara no fa</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>Descarregat de GitHub, el programa encara no està signat amb un certificat de signatura de codi: Windows et pot avisar la primera vegada que l'obris. Des de la Microsoft Store no passa. A macOS no està notaritzat per Apple: amb Homebrew no cal res més; si el descarregues de GitHub, la primera vegada calen dues ordres al Terminal.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
+</div></details>
+<details class="sx"><summary><h3>El que encara no fa</h3><span class="r">Els seus límits d'avui, dits sense embuts.</span></summary><div class="b doc" id="todavia">
+<ul>
+<li>Descarregat de GitHub, el programa encara no està signat amb un certificat de signatura de codi: Windows et pot avisar la primera vegada que l'obris. Des de la Microsoft Store no passa.</li>
 <li>No s'ha publicat cap revisió de seguretat independent.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Llegeix la configuració en repòs. No veu el que fa un agent mentre treballa, els ajustos que només viuen dins d'una aplicació o als servidors del fabricant, ni el que es configura només en una sessió de terminal. El que no va poder llegir apareix a l'informe i mai no compta com a net.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>A macOS és una vista prèvia: l'informe llista el que encara no revisa a macOS, i res d'això compta com a net.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Què publiquem</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
+</ul>
+</div></details>
+</section>
+<section class="gr" aria-labelledby="quienes-somos"><h2 class="gt" id="quienes-somos">Qui som</h2>
+<details class="sx"><summary><h3>Què publiquem</h3><span class="r">L'Observatori, el mínim de control, les guies i aquest blog.</span></summary><div class="b doc" id="publicamos">
+<ul>
 <li><a href="https://rosmarops.com/ca/observatori/">L'Observatori</a>: què pot fer de sèrie cada agent d'IA, empresa per empresa, quines proteccions porta (sandbox, mode només lectura, si et pregunta abans i tall de xarxa) i els seus canvis de seguretat, cada dada amb la seva data i la seva font. Amb un criteri publicat, diu per quins agents començar.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="https://rosmarops.com/ca/observatori/minim-de-control/">El mínim de control</a>: set criteris públics de sí o no, amb font per a cada resposta, que mesurem a productes que posen agents a treballar. Avisem cada fabricant 14 dies abans de publicar, i un resultat només canvia amb una font pública. Cada resultat es publica amb la seva data, la data de l'avís al fabricant i la seva resposta, si n'hi ha. Un producte que passa tots els criteris que li apliquen, comprovats un per un per nosaltres, pot mostrar el segell <a href="https://rosmarops.com/ca/observatori/minim-de-control/verificat/">«Verificat»</a>. És gratuït, el revisem cada dia i no és una certificació.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Guies: <a href="/ca/provar-un-agent-dia/">com provar un agent d'IA en un entorn de proves</a>, <a href="https://rosmarops.com/ca/blog/quan-un-altre-programa-llanca-els-teus-agents/">què passa quan un altre programa llança els teus agents</a> i <a href="https://rosmarops.com/ca/blog/abans-dinstallar-openbot/">què fa OpenBot sense preguntar-te</a>, entre d'altres.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="/ca/sandbox/">Sandbox</a>: què és el sandbox del teu agent d'IA, què canvia en el teu dia a dia i com encendre'l, amb una plantilla per a cada agent i sistema que en té.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="/ca/acces-al-nuvol/">Quines apps i agents d'IA tenen accés als teus comptes</a>: els agents que funcionen al núvol, i les apps que vas connectar amb «Inicia la sessió amb Google» o semblants, desen el seu accés al compte de cada proveïdor, on RosmarOps no el veu. Aquesta guia et porta a la pàgina de cada proveïdor i et diu què cal mirar.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="/ca/videos/">Vídeos</a>: vídeos curts sobre agents d'IA, una pregunta real cadascun, i què fer.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="https://rosmarops.com/ca/metodologia/">La metodologia</a>: com es calculen la nota i la classe, què no mesuren i com recomanem un agent.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Aquest bloc, en català, <a href="https://rosmarops.com/blog/">anglès</a> i <a href="https://rosmarops.com/es/blog/">castellà</a>: les novetats del producte i, cada setmana, una crònica de què ha canviat i d'on ha sortit cada canvi.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
+</ul>
 <p>Ningú no paga per aparèixer, i als fabricants no els venem res.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">D'on venim</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>RosmarOps va començar el març de 2025 com un bloc de recerca, en castellà, al voltant d'una pregunta: què pot fer un sistema d'IA que no t'esperes, i qui decideix què llegeix. Va publicar més de cent articles en quatre línies:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>SEO adversarial i AI SEO: com es manipula el que cercadors i xatbots d'IA llegeixen, citen i recomanen.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Guerra de la informació: com la IA abarateix la desinformació i les operacions d'influència.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Ciberseguretat en IA: atacs a models, enverinament de dades i prompt injection.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Agents i autonomia: què canvia quan la IA deixa de respondre i comença a actuar.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
-<p>Des del març de 2026 el bloc es va anar centrant en els agents, perquè amb els agents d'IA per programar aquesta pregunta va arribar a l'ordinador de qui construeix: un agent llegeix fitxers, executa ordres i edita codi amb els teus permisos. D'aquí va sortir el producte. Per veure com hi vam arribar (en castellà):</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li><a href="https://rosmarops.com/es/blog/el-agente-que-no-sabe-con-quien-habla/">El agente que no sabe con quién habla</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="https://rosmarops.com/es/blog/la-capa-de-inferencia-cuando-aprobar-ya-no-es-lo-mismo-que-decidir/">La capa de inferencia: cuando aprobar ya no es lo mismo que decidir</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="https://rosmarops.com/es/blog/mcp-seguridad-agentes-cadena-suministro-confianza/">MCP no es un plugin: la nueva cadena de suministro de confianza de los agentes</a></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Qui hi ha darrere</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>RosmarOps el fa Albert Garcia Pujadas, que fa més de 30 anys que treballa en digital, tecnologia i màrqueting i construeix amb agents d'IA cada dia. Escriu a <a href="https://www.qtorb.com/">qtorb.com</a> i és a <a href="https://www.linkedin.com/in/albertgpujadas/">LinkedIn</a>.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>Contacte general: <a href="mailto:info@rosmarops.com">info@rosmarops.com</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Per corregir una dada de l'Observatori: <a href="mailto:legal@rosmarops.com">legal@rosmarops.com</a>, amb la font.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Per corregir un resultat del mínim de control: una issue a <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, amb la font pública que el canvia.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Per avisar d'un problema de seguretat, o d'alguna cosa que contradigui el model de confiança: en privat per GitHub, com explica la <a href="https://github.com/qtorb/rosmarops/blob/master/SECURITY.md">política de seguretat</a>.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Com llegir aquest bloc</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
 <p>Aquest bloc publica les novetats de RosmarOps, què pot fer el teu agent i la metodologia, en català, <a href="/es/blog/">castellà</a> i <a href="/blog/">anglès</a>. L'arxiu anterior a l'octubre de 2026 es va retirar al novembre; els articles sobre agents que encara són vigents es reescriuen aquí.</p>
-<!-- /wp:paragraph -->
+</div></details>
+<details class="sx"><summary><h3>D'on venim</h3><span class="r">De blog de recerca sobre IA a producte, des del març de 2025.</span></summary><div class="b doc" id="origen">
+<p>RosmarOps va començar el març de 2025 com un bloc de recerca, en castellà, al voltant d'una pregunta: què pot fer un sistema d'IA que no t'esperes, i qui decideix què llegeix. Va publicar més de cent articles en quatre línies:</p>
+<ul>
+<li>SEO adversarial i AI SEO: com es manipula el que cercadors i xatbots d'IA llegeixen, citen i recomanen.</li>
+<li>Guerra de la informació: com la IA abarateix la desinformació i les operacions d'influència.</li>
+<li>Ciberseguretat en IA: atacs a models, enverinament de dades i prompt injection.</li>
+<li>Agents i autonomia: què canvia quan la IA deixa de respondre i comença a actuar.</li>
+</ul>
+<p>Des del març de 2026 el bloc es va anar centrant en els agents, perquè amb els agents d'IA per programar aquesta pregunta va arribar a l'ordinador de qui construeix: un agent llegeix fitxers, executa ordres i edita codi amb els teus permisos. D'aquí va sortir el producte. Per veure com hi vam arribar (en castellà):</p>
+<ul>
+<li><a href="https://rosmarops.com/es/blog/el-agente-que-no-sabe-con-quien-habla/">El agente que no sabe con quién habla</a></li>
+<li><a href="https://rosmarops.com/es/blog/la-capa-de-inferencia-cuando-aprobar-ya-no-es-lo-mismo-que-decidir/">La capa de inferencia: cuando aprobar ya no es lo mismo que decidir</a></li>
+<li><a href="https://rosmarops.com/es/blog/mcp-seguridad-agentes-cadena-suministro-confianza/">MCP no es un plugin: la nueva cadena de suministro de confianza de los agentes</a></li>
+</ul>
+</div></details>
+<details class="sx"><summary><h3>Qui hi ha darrere</h3><span class="r">Qui el fa i on trobar-lo.</span></summary><div class="b doc" id="quien">
+<p>RosmarOps el fa Albert Garcia Pujadas, que fa més de 30 anys que treballa en digital, tecnologia i màrqueting i construeix amb agents d'IA cada dia. Escriu a <a href="https://www.qtorb.com/">qtorb.com</a> i és a <a href="https://www.linkedin.com/in/albertgpujadas/">LinkedIn</a>.</p>
+</div></details>
+<details class="sx"><summary><h3>Contacte</h3><span class="r">A qui escriure per a cada cosa.</span></summary><div class="b doc" id="contacto">
+<ul>
+<li>Contacte general: <a href="mailto:info@rosmarops.com">info@rosmarops.com</a></li>
+<li>Per corregir una dada de l'Observatori: <a href="mailto:legal@rosmarops.com">legal@rosmarops.com</a>, amb la font.</li>
+<li>Per corregir un resultat del mínim de control: una issue a <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, amb la font pública que el canvia.</li>
+<li>Per avisar d'un problema de seguretat, o d'alguna cosa que contradigui el model de confiança: en privat per GitHub, com explica la <a href="https://github.com/qtorb/rosmarops/blob/master/SECURITY.md">política de seguretat</a>.</li>
+</ul>
+</div></details>
+</section>
+</div>
+</div>

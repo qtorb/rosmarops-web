@@ -1273,13 +1273,82 @@ def _about_body(src):
     return "".join(p if p.startswith("<") else re.sub(r"(?<=\w)'(?=\w)", "’", p) for p in parts)
 
 
+# GTM-322: the page in layers (UXR-14, signed by Albert on 01-01-2027). The three drawings are copied as they are in
+# the UXR-14 sheet (B.1): the only icons on the public web, because they are the language of the report's map. They are
+# decorative; the meaning is in each block's title. In the source, <!-- about:drawing-N --> marks where each goes.
+ABOUT_DRAWINGS = [
+    '<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path d="M46 50C80 50 84 20 116 20" stroke="#C2381C" stroke-width="4" fill="none"/><path d="M46 50H116" stroke="#B07A00" stroke-width="2.5" fill="none"/><path d="M46 50C80 50 84 80 116 80" stroke="#8A867D" stroke-width="1.5" fill="none"/><rect x="12" y="33" width="34" height="34" rx="8" fill="#fff" stroke="#1B1A18" stroke-width="2.5"/><path d="M22 44l6 6-6 6M31 57h6" fill="none" stroke="#1B1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="20" r="6" fill="#fff" stroke="#C2381C" stroke-width="2.5"/><path d="M130 20h13v6M137 20v4" fill="none" stroke="#C2381C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 38h13l7 7v17h-20z" fill="#fff" stroke="#B07A00" stroke-width="2.5" stroke-linejoin="round"/><rect x="118" y="70" width="24" height="20" rx="5" fill="#fff" stroke="#8A867D" stroke-width="2.5"/></svg>',
+    '<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path d="M46 50H92" stroke="#2E8B57" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M98 36V64" stroke="#2E8B57" stroke-width="5"/><rect x="12" y="33" width="34" height="34" rx="8" fill="#fff" stroke="#1B1A18" stroke-width="2.5"/><path d="M22 44l6 6-6 6M31 57h6" fill="none" stroke="#1B1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 38h13l7 7v17h-20z" fill="#fff" stroke="#1B1A18" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+    '<svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="10" y="14" width="82" height="60" rx="7" fill="#F6F5F2" stroke="#1B1A18" stroke-width="4"/><path d="M44 76h14l3 11H41z" fill="#D9D5CC"/><path d="M34 89h34" stroke="#D9D5CC" stroke-width="4" stroke-linecap="round"/><path d="M58 44H84" stroke="#1B1A18" stroke-width="2.5"/><path d="M84 32V56" stroke="#1B1A18" stroke-width="5"/><path d="M102 44H118" stroke="#8A867D" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/><rect x="22" y="27" width="34" height="34" rx="8" fill="#fff" stroke="#1B1A18" stroke-width="2.5"/><path d="M32 38l6 6-6 6M41 51h6" fill="none" stroke="#1B1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="122" y="32" width="28" height="24" rx="6" fill="#fff" stroke="#8A867D" stroke-width="2.5"/></svg>',
+]
+ABOUT_CSS = """
+/* UXR-14: the page in layers. The two colours that change to the design system's: --muted and the link on hover. */
+:root{--brand:#2346B8;--muted:#4F4C46}a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+main .wrap{gap:48px;padding-top:32px}
+.min{display:flex;flex-direction:column;gap:20px}
+.min h1{max-width:900px;font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:16px 24px;border-radius:12px;background:var(--ink);color:#fff;font-size:17px;line-height:1;font-weight:600;text-decoration:none}
+.btn:hover{color:#fff}.btn:focus-visible{border-radius:12px}
+.sep{margin:0;border-top:1px solid var(--line);padding-top:16px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.bls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0;padding:0;list-style:none;font-size:inherit;line-height:inherit}
+.bl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.bl svg{display:block;width:192px;height:120px;margin:0 auto 8px}
+.bl b{font-size:18px;line-height:1.3;font-weight:700;color:var(--ink)}.bl .d{font-size:16px;line-height:1.55;color:var(--ink2)}
+.layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.toc{flex:0 0 200px;display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.4;position:sticky;top:16px}
+.toc p{margin:0 0 -8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tg ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}.tg .g{font-weight:700}
+.secs{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:48px}
+.gr{display:flex;flex-direction:column;gap:12px}
+.gt{margin:0 0 4px;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--ink);scroll-margin-top:16px}
+.sx{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.sx>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:16px;row-gap:4px;padding:20px 24px;cursor:pointer;list-style:none;border-radius:12px}
+.sx>summary::-webkit-details-marker{display:none}
+.sx h3,.sx .h{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+.sx .r{grid-column:1;font-size:16px;line-height:1.5;color:var(--ink2)}
+.sx>summary::after{content:"";grid-column:2;grid-row:1;align-self:center;justify-self:center;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.sx[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.sx>summary:hover h3,.sx>summary:hover .h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sx>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:12px}
+.sx .b{margin:0 24px;padding:20px 0 24px;border-top:1px solid var(--line);scroll-margin-top:120px}
+.tocm{display:none}
+@media (max-width:880px){
+main .wrap{gap:32px;padding-top:16px}.min{gap:16px}.lead{font-size:17px;line-height:1.5}.min h1{font-size:34px}
+.bls{grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+.bl{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:center;padding:8px 16px 8px 12px;border-radius:12px}
+.bl svg{width:96px;height:60px;margin:0}.bl b{font-size:17px}.bl .d{display:none}
+.toc{display:none}.tocm{display:block;width:100%}.tocm nav{display:flex;flex-direction:column;gap:0;padding:4px 16px 12px;font-size:16px}
+.tocm a{display:block;padding:10px 0;min-height:44px;line-height:1.5}.tocm .tg+.tg{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.tocm .tg ul{margin:0;gap:0;font-size:16px}
+.layout{gap:32px}.secs{flex:1 1 100%;gap:32px}.gt{margin:0;font-size:24px}
+.sx>summary{padding:16px;column-gap:12px}.sx h3,.sx .h{font-size:20px}.sx .b{margin:0 16px;padding:16px 0 20px}.sx .b.doc,.sx .b.doc ul{font-size:17px}
+}
+@media print{.sx::details-content{content-visibility:visible;block-size:auto}}
+/* UXR-14 H.1 (block 704): each block in the colour of its idea, a 4 px band and a soft background behind the drawing */
+.bl{position:relative;overflow:hidden;border:0;padding:25px}
+.bl::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c);z-index:1}
+.bl::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-top:0;border-radius:inherit;pointer-events:none}
+.bl:nth-child(1){--c:#C2381C;--t:#FDECE7}.bl:nth-child(2){--c:#2E8B57;--t:#E8F5EE}.bl:nth-child(3){--c:#2346B8;--t:#E6ECFB}
+.bl svg{box-sizing:content-box;width:192px;height:120px;margin:-25px -25px 8px;padding:25px calc((100% + 50px - 192px)/2) 0;background:var(--t)}
+@media (max-width:880px){.bl{padding:9px 17px 9px 13px}.bl svg{width:96px;height:60px;margin:-9px 0 -9px -13px;padding:9px 6px 9px 7px}}
+@media print{.bl,.bl::before,.bl svg{print-color-adjust:exact}}
+/* UXR-14 H.3: one accent, brand, on the group titles and on the group names of the index */
+.gt{position:relative}.gt::before{content:"";position:absolute;left:0;top:-12px;width:32px;height:4px;background:var(--brand)}
+.tg .g{position:relative}.tg .g::before{content:"";position:absolute;left:-12px;top:50%;width:4px;height:14px;margin-top:-7px;background:var(--brand)}
+"""
+
+
+def _about_drawings(src):
+    return re.sub(r"<!-- about:drawing-([123]) -->", lambda m: ABOUT_DRAWINGS[int(m.group(1)) - 1], src)
+
+
 def build_static_about():
     css = (SITE / "ca" / "privadesa" / "index.html").read_text(encoding="utf-8")
     style = css[css.index('<link rel="stylesheet"'):css.index("</head>")]
     out = SITE / "_static"
     out.mkdir(parents=True, exist_ok=True)
     for lang, (src, path, title, locale, alt, desc) in ABOUT_PAGES.items():
-        body = _about_body((ROOT / "wp" / "pages" / src).read_text(encoding="utf-8"))
+        body = _about_body(_about_drawings((ROOT / "wp" / "pages" / src).read_text(encoding="utf-8")))
         url = "https://rosmarops.com" + path
         nav, extra, home = ABOUT_NAV[lang]
         switch = "".join(f'<a href="{ABOUT_PAGES[o][1]}" hreflang="{o}" lang="{o}" aria-label="{ABOUT_SWITCH_LABEL[o]}">{o.upper()}</a>'
@@ -1309,7 +1378,7 @@ def build_static_about():
 <meta property="og:image:alt" content="{e(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
-{style}</head>
+{style.replace('</style>', ABOUT_CSS + '</style>', 1)}</head>
 <body>
 <header><div class="wrap">
 <a href="{home}"><img src="/assets/brand/rosmarops-logo.png?v=2" srcset="/assets/brand/rosmarops-logo.png?v=2 1x, /assets/brand/rosmarops-logo@2x.png?v=2 2x" width="542" height="90" alt="RosmarOps"></a>
@@ -1317,9 +1386,7 @@ def build_static_about():
 </div></header>
 
 <main><div class="wrap">
-<article class="doc"><h1>{title}</h1>
 {body}
-</article>
 </div></main>
 
 <footer><div class="wrap">
