@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "items": [
   {
    "id": "npm:@agentgates/cli",
@@ -13,6 +13,32 @@
     "period": "2026-12-21..2026-12-27"
    },
    "queued_on": "2026-12-29"
+  },
+  {
+   "id": "npm:@ardennguyen/zalo-agent-cli",
+   "name": "@ardennguyen/zalo-agent-cli",
+   "url": "https://registry.npmjs.org/@ardennguyen%2Fzalo-agent-cli",
+   "downloads": {
+    "package": "@ardennguyen/zalo-agent-cli",
+    "weekly": 4557,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@ardennguyen/zalo-agent-cli",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
+   },
+   "queued_on": "2027-01-01"
+  },
+  {
+   "id": "npm:@apex-inc/mcp-server",
+   "name": "@apex-inc/mcp-server",
+   "url": "https://registry.npmjs.org/@apex-inc%2Fmcp-server",
+   "downloads": {
+    "package": "@apex-inc/mcp-server",
+    "weekly": 4509,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@apex-inc/mcp-server",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
+   },
+   "queued_on": "2027-01-01"
   },
   {
    "id": "npm:@boxes-dev/dvb",
@@ -41,56 +67,17 @@
    "queued_on": "2026-12-30"
   },
   {
-   "id": "npm:@apex-inc/mcp-server",
-   "name": "@apex-inc/mcp-server",
-   "url": "https://registry.npmjs.org/@apex-inc%2Fmcp-server",
-   "downloads": {
-    "package": "@apex-inc/mcp-server",
-    "weekly": 4250,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@apex-inc/mcp-server",
-    "read_on": "2026-12-31",
-    "period": "2026-12-23..2026-12-29"
-   },
-   "queued_on": "2026-12-31"
-  },
-  {
-   "id": "npm:@ardennguyen/zalo-agent-cli",
-   "name": "@ardennguyen/zalo-agent-cli",
-   "url": "https://registry.npmjs.org/@ardennguyen%2Fzalo-agent-cli",
-   "downloads": {
-    "package": "@ardennguyen/zalo-agent-cli",
-    "weekly": 4224,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@ardennguyen/zalo-agent-cli",
-    "read_on": "2026-12-31",
-    "period": "2026-12-23..2026-12-29"
-   },
-   "queued_on": "2026-12-31"
-  },
-  {
-   "id": "npm:@caddis/cli",
-   "name": "@caddis/cli",
-   "url": "https://registry.npmjs.org/@caddis%2Fcli",
-   "downloads": {
-    "package": "@caddis/cli",
-    "weekly": 4203,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@caddis/cli",
-    "read_on": "2026-12-25",
-    "period": "2026-12-17..2026-12-23"
-   },
-   "queued_on": "2026-12-25"
-  },
-  {
    "id": "npm:@andocorp/cli",
    "name": "@andocorp/cli",
    "url": "https://registry.npmjs.org/@andocorp%2Fcli",
    "downloads": {
     "package": "@andocorp/cli",
-    "weekly": 3863,
+    "weekly": 3780,
     "url": "https://api.npmjs.org/downloads/point/last-week/@andocorp/cli",
-    "read_on": "2026-12-31",
-    "period": "2026-12-23..2026-12-29"
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
    },
-   "queued_on": "2026-12-31"
+   "queued_on": "2027-01-01"
   },
   {
    "id": "mcp:ai.atlaspad/atlaspad",
@@ -104,6 +91,19 @@
     "period": "2026-12-23..2026-12-29"
    },
    "queued_on": "2026-12-31"
+  },
+  {
+   "id": "mcp:ai.luw/mcp",
+   "name": "Luw.ai",
+   "url": "https://registry.modelcontextprotocol.io/v0/servers/ai.luw%2Fmcp/versions/latest",
+   "downloads": {
+    "package": "@luw-ai/mcp",
+    "weekly": 2886,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@luw-ai/mcp",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
+   },
+   "queued_on": "2027-01-01"
   },
   {
    "id": "npm:@ccpocket/bridge",
@@ -254,18 +254,33 @@
    }
   },
   {
+   "id": "npm:@askjo/camofox-browser",
+   "name": "@askjo/camofox-browser",
+   "url": "https://registry.npmjs.org/@askjo%2Fcamofox-browser",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2027-01-01",
+   "downloads": {
+    "package": "@askjo/camofox-browser",
+    "weekly": 16034,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@askjo/camofox-browser",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
+   }
+  },
+  {
    "id": "npm:@burdenoff/mcp-libs",
    "name": "@burdenoff/mcp-libs",
    "url": "https://registry.npmjs.org/@burdenoff%2Fmcp-libs",
    "condition": "d",
    "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-30",
+   "queued_on": "2027-01-01",
    "downloads": {
     "package": "@burdenoff/mcp-libs",
-    "weekly": 13940,
+    "weekly": 14485,
     "url": "https://api.npmjs.org/downloads/point/last-week/@burdenoff/mcp-libs",
-    "read_on": "2026-12-30",
-    "period": "2026-12-22..2026-12-28"
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
    }
   },
   {
@@ -284,21 +299,6 @@
    }
   },
   {
-   "id": "npm:@contextstream/mcp-server",
-   "name": "@contextstream/mcp-server",
-   "url": "https://registry.npmjs.org/@contextstream%2Fmcp-server",
-   "condition": "d",
-   "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-25",
-   "downloads": {
-    "package": "@contextstream/mcp-server",
-    "weekly": 11503,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@contextstream/mcp-server",
-    "read_on": "2026-12-25",
-    "period": "2026-12-17..2026-12-23"
-   }
-  },
-  {
    "id": "npm:@agimon-ai/po-artifact",
    "name": "@agimon-ai/po-artifact",
    "url": "https://registry.npmjs.org/@agimon-ai%2Fpo-artifact",
@@ -314,18 +314,18 @@
    }
   },
   {
-   "id": "npm:@chatpanel/gateway",
-   "name": "@chatpanel/gateway",
-   "url": "https://registry.npmjs.org/@chatpanel%2Fgateway",
+   "id": "npm:@aiiware/aii",
+   "name": "@aiiware/aii",
+   "url": "https://registry.npmjs.org/@aiiware%2Faii",
    "condition": "d",
-   "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-25",
+   "reason": "C5: duplicate of a file or a candidate",
+   "queued_on": "2027-01-01",
    "downloads": {
-    "package": "@chatpanel/gateway",
-    "weekly": 9848,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@chatpanel/gateway",
-    "read_on": "2026-12-25",
-    "period": "2026-12-17..2026-12-23"
+    "package": "@aiiware/aii",
+    "weekly": 8989,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
    }
   },
   {
@@ -419,18 +419,18 @@
    }
   },
   {
-   "id": "npm:@aiiware/aii",
-   "name": "@aiiware/aii",
-   "url": "https://registry.npmjs.org/@aiiware%2Faii",
+   "id": "npm:@caddis/cli",
+   "name": "@caddis/cli",
+   "url": "https://registry.npmjs.org/@caddis%2Fcli",
    "condition": "d",
-   "reason": "C5: duplicate of a file or a candidate",
-   "queued_on": "2026-12-30",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2027-01-01",
    "downloads": {
-    "package": "@aiiware/aii",
-    "weekly": 7654,
-    "url": "https://api.npmjs.org/downloads/point/last-week/@aiiware/aii",
-    "read_on": "2026-12-30",
-    "period": "2026-12-22..2026-12-28"
+    "package": "@caddis/cli",
+    "weekly": 7671,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@caddis/cli",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
    }
   },
   {
@@ -539,6 +539,21 @@
    }
   },
   {
+   "id": "npm:@askalf/dario",
+   "name": "@askalf/dario",
+   "url": "https://registry.npmjs.org/@askalf%2Fdario",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2027-01-01",
+   "downloads": {
+    "package": "@askalf/dario",
+    "weekly": 6581,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@askalf/dario",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
+   }
+  },
+  {
    "id": "npm:@agentgates/cli",
    "name": "@agentgates/cli",
    "url": "https://registry.npmjs.org/@agentgates%2Fcli",
@@ -569,20 +584,27 @@
    }
   },
   {
+   "id": "npm:@acedatacloud/skills",
+   "name": "@acedatacloud/skills",
+   "url": "https://registry.npmjs.org/@acedatacloud%2Fskills",
+   "condition": "d",
+   "reason": "E5: the engine only proposes (mode propose)",
+   "queued_on": "2027-01-01",
+   "downloads": {
+    "package": "@acedatacloud/skills",
+    "weekly": 5099,
+    "url": "https://api.npmjs.org/downloads/point/last-week/@acedatacloud/skills",
+    "read_on": "2027-01-01",
+    "period": "2026-12-24..2026-12-30"
+   }
+  },
+  {
    "id": "npm:@bytebase/dbhub",
    "name": "@bytebase/dbhub",
    "url": "https://registry.npmjs.org/@bytebase%2Fdbhub",
    "condition": "b",
    "reason": "E5: the engine only proposes (mode propose)",
    "queued_on": "2026-12-26"
-  },
-  {
-   "id": "npm:version-history",
-   "name": "version-history",
-   "url": "https://registry.npmjs.org/version-history",
-   "condition": "b",
-   "reason": "E5: the engine only proposes (mode propose)",
-   "queued_on": "2026-12-25"
   }
  ]
 }
