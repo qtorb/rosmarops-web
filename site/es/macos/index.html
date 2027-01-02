@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RosmarOps para macOS (vista previa)</title>
-<meta name="description" content="La versión de macOS es una vista previa. El informe lista lo que todavía no revisa en macOS; nada de eso cuenta como limpio. Aún no está firmada ni notarizada por Apple, así que la primera vez necesita dos órdenes en el Terminal.">
+<meta name="description" content="La versión de macOS es una vista previa. El informe lista lo que todavía no revisa en macOS; nada de eso cuenta como limpio. Está firmada y notarizada por Apple, así que macOS la abre sin aviso.">
 <link rel="canonical" href="https://rosmarops.com/es/macos/">
 <link rel="alternate" hreflang="en" href="https://rosmarops.com/macos/">
 <link rel="alternate" hreflang="es" href="https://rosmarops.com/es/macos/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RosmarOps">
 <meta property="og:title" content="RosmarOps para macOS (vista previa)">
-<meta property="og:description" content="La versión de macOS es una vista previa. El informe lista lo que todavía no revisa en macOS; nada de eso cuenta como limpio. Aún no está firmada ni notarizada por Apple, así que la primera vez necesita dos órdenes en el Terminal.">
+<meta property="og:description" content="La versión de macOS es una vista previa. El informe lista lo que todavía no revisa en macOS; nada de eso cuenta como limpio. Está firmada y notarizada por Apple, así que macOS la abre sin aviso.">
 <meta property="og:url" content="https://rosmarops.com/es/macos/">
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://rosmarops.com/assets/brand/rosmarops-social.png">
@@ -67,7 +67,7 @@ footer nav{gap:20px;font-size:15px}
 
 <main><div class="wrap">
 <article class="doc"><h1>RosmarOps para macOS (vista previa)</h1>
-<p class="lead">La versión de macOS es una vista previa. El informe lista lo que todavía no revisa en macOS; nada de eso cuenta como limpio. Aún no está firmada ni notarizada por Apple, así que la primera vez necesita dos órdenes en el Terminal.</p>
+<p class="lead">La versión de macOS es una vista previa. El informe lista lo que todavía no revisa en macOS; nada de eso cuenta como limpio. Está firmada y notarizada por Apple, así que macOS la abre sin aviso.</p>
 <h2>Con Homebrew</h2>
 <p>La forma más rápida. Homebrew compila RosmarOps en tu ordenador a partir del código fuente de la versión, así que macOS no muestra su aviso de programas descargados.</p>
 <div class="formula"><code>brew install qtorb/rosmarops/rosmarops</code><br>
@@ -80,7 +80,6 @@ footer nav{gap:20px;font-size:15px}
 <p>En el Terminal, en la carpeta donde lo guardaste. Para Intel, usa rosmarops-macos-intel:</p>
 <div class="formula"><code>cd ~/Downloads</code><br>
 <code>chmod +x rosmarops-macos-apple-silicon</code><br>
-<code>xattr -d com.apple.quarantine rosmarops-macos-apple-silicon</code><br>
 <code>./rosmarops-macos-apple-silicon</code></div>
 <p>El informe se abre en el navegador al terminar.</p>
 <p>Para comprobar la descarga, mira "<a href="https://github.com/qtorb/rosmarops#check-the-download" target="_blank" rel="noopener">Check the download</a>" en el README.</p>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RosmarOps for macOS (preview)</title>
-<meta name="description" content="The macOS version is a preview. The report lists what it does not check yet on macOS; none of that counts as clean. It is not signed or notarised by Apple yet, so the first time it needs two commands in Terminal.">
+<meta name="description" content="The macOS version is a preview. The report lists what it does not check yet on macOS; none of that counts as clean. It is signed and notarised by Apple, so macOS opens it without a warning.">
 <link rel="canonical" href="https://rosmarops.com/macos/">
 <link rel="alternate" hreflang="en" href="https://rosmarops.com/macos/">
 <link rel="alternate" hreflang="es" href="https://rosmarops.com/es/macos/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RosmarOps">
 <meta property="og:title" content="RosmarOps for macOS (preview)">
-<meta property="og:description" content="The macOS version is a preview. The report lists what it does not check yet on macOS; none of that counts as clean. It is not signed or notarised by Apple yet, so the first time it needs two commands in Terminal.">
+<meta property="og:description" content="The macOS version is a preview. The report lists what it does not check yet on macOS; none of that counts as clean. It is signed and notarised by Apple, so macOS opens it without a warning.">
 <meta property="og:url" content="https://rosmarops.com/macos/">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://rosmarops.com/assets/brand/rosmarops-social.png">
@@ -67,7 +67,7 @@ footer nav{gap:20px;font-size:15px}
 
 <main><div class="wrap">
 <article class="doc"><h1>RosmarOps for macOS (preview)</h1>
-<p class="lead">The macOS version is a preview. The report lists what it does not check yet on macOS; none of that counts as clean. It is not signed or notarised by Apple yet, so the first time it needs two commands in Terminal.</p>
+<p class="lead">The macOS version is a preview. The report lists what it does not check yet on macOS; none of that counts as clean. It is signed and notarised by Apple, so macOS opens it without a warning.</p>
 <h2>With Homebrew</h2>
 <p>The quickest way. Homebrew builds RosmarOps on your computer from the source code of the release, so macOS does not show its warning for downloaded programs.</p>
 <div class="formula"><code>brew install qtorb/rosmarops/rosmarops</code><br>
@@ -80,7 +80,6 @@ footer nav{gap:20px;font-size:15px}
 <p>In Terminal, in the folder where you saved it. For Intel, use rosmarops-macos-intel instead:</p>
 <div class="formula"><code>cd ~/Downloads</code><br>
 <code>chmod +x rosmarops-macos-apple-silicon</code><br>
-<code>xattr -d com.apple.quarantine rosmarops-macos-apple-silicon</code><br>
 <code>./rosmarops-macos-apple-silicon</code></div>
 <p>The report opens in your browser when it finishes.</p>
 <p>To check the download, see "<a href="https://github.com/qtorb/rosmarops#check-the-download" target="_blank" rel="noopener">Check the download</a>" in the README.</p>
