@@ -29,8 +29,9 @@ AUTH = {"en": "How to check it's authentic", "es": "Cómo comprobar que es auté
 SRC = ("home", "home-band")
 MACB = {"en": "Download for Mac", "es": "Descargar para Mac", "ca": "Descarregar per a Mac"}
 LINUXB = {"en": "Download for Linux", "es": "Descargar para Linux", "ca": "Descarregar per a Linux"}
-PREVIEW = {"en": "The Mac version is a preview.", "es": "La versión para Mac es una vista previa.",
-           "ca": "La versió per a Mac és una vista prèvia."}
+PREVIEW = {"en": "The Mac version is a preview, signed and notarised by Apple.",
+           "es": "La versión para Mac es una vista previa, firmada y notarizada por Apple.",
+           "ca": "La versió per a Mac és una vista prèvia, signada i notaritzada per Apple."}  # GTM-323, signed by Albert
 REPORT_T = {"en": "See a sample report", "es": "Ver un informe de ejemplo", "ca": "Veure un informe d'exemple"}
 REPORT = {"en": "/sample-report/sample-report.en.html", "es": "/sample-report/sample-report.es.html", "ca": "/sample-report/sample-report.es.html"}
 
