@@ -54,6 +54,60 @@ footer nav{gap:20px;font-size:15px}
 .doc .formula{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:16px;overflow-wrap:anywhere}
 .doc code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
 .faq h2{margin-top:24px}
+
+/* UXR-14: the page in layers. The two colours that change to the design system's: --muted and the link on hover. */
+:root{--brand:#2346B8;--muted:#4F4C46}a:hover{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+main .wrap{gap:48px;padding-top:32px}
+.min{display:flex;flex-direction:column;gap:20px}
+.min h1{max-width:900px;font-size:52px;line-height:1.08;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:16px 24px;border-radius:12px;background:var(--ink);color:#fff;font-size:17px;line-height:1;font-weight:600;text-decoration:none}
+.btn:hover{color:#fff}.btn:focus-visible{border-radius:12px}
+.sep{margin:0;border-top:1px solid var(--line);padding-top:16px;font-size:15px;line-height:1.5;color:var(--ink2)}
+.bls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:8px 0;padding:0;list-style:none;font-size:inherit;line-height:inherit}
+.bl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.bl svg{display:block;width:192px;height:120px;margin:0 auto 8px}
+.bl b{font-size:18px;line-height:1.3;font-weight:700;color:var(--ink)}.bl .d{font-size:16px;line-height:1.55;color:var(--ink2)}
+.layout{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.toc{flex:0 0 200px;display:flex;flex-direction:column;gap:20px;font-size:15px;line-height:1.4;position:sticky;top:16px}
+.toc p{margin:0 0 -8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tg ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}.tg .g{font-weight:700}
+.secs{flex:1 1 600px;min-width:0;display:flex;flex-direction:column;gap:48px}
+.gr{display:flex;flex-direction:column;gap:12px}
+.gt{margin:0 0 4px;font-size:30px;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-transform:none;color:var(--ink);scroll-margin-top:16px}
+.sx{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.sx>summary{display:grid;grid-template-columns:minmax(0,1fr) 20px;column-gap:16px;row-gap:4px;padding:20px 24px;cursor:pointer;list-style:none;border-radius:12px}
+.sx>summary::-webkit-details-marker{display:none}
+.sx h3,.sx .h{font-size:22px;line-height:1.25;font-weight:700;letter-spacing:0;text-transform:none;color:var(--ink);margin:0}
+.sx .r{grid-column:1;font-size:16px;line-height:1.5;color:var(--ink2)}
+.sx>summary::after{content:"";grid-column:2;grid-row:1;align-self:center;justify-self:center;width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+.sx[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.sx>summary:hover h3,.sx>summary:hover .h{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.sx>summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:12px}
+.sx .b{margin:0 24px;padding:20px 0 24px;border-top:1px solid var(--line);scroll-margin-top:120px}
+.tocm{display:none}
+@media (max-width:880px){
+main .wrap{gap:32px;padding-top:16px}.min{gap:16px}.lead{font-size:17px;line-height:1.5}.min h1{font-size:34px}
+.bls{grid-template-columns:minmax(0,1fr);gap:8px;margin:0}
+.bl{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;align-items:center;padding:8px 16px 8px 12px;border-radius:12px}
+.bl svg{width:96px;height:60px;margin:0}.bl b{font-size:17px}.bl .d{display:none}
+.toc{display:none}.tocm{display:block;width:100%}.tocm nav{display:flex;flex-direction:column;gap:0;padding:4px 16px 12px;font-size:16px}
+.tocm a{display:block;padding:10px 0;min-height:44px;line-height:1.5}.tocm .tg+.tg{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.tocm .tg ul{margin:0;gap:0;font-size:16px}
+.layout{gap:32px}.secs{flex:1 1 100%;gap:32px}.gt{margin:0;font-size:24px}
+.sx>summary{padding:16px;column-gap:12px}.sx h3,.sx .h{font-size:20px}.sx .b{margin:0 16px;padding:16px 0 20px}.sx .b.doc,.sx .b.doc ul{font-size:17px}
+}
+@media print{.sx::details-content{content-visibility:visible;block-size:auto}}
+/* UXR-14 H.1 (block 704): each block in the colour of its idea, a 4 px band and a soft background behind the drawing */
+.bl{position:relative;overflow:hidden;border:0;padding:25px}
+.bl::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--c);z-index:1}
+.bl::after{content:"";position:absolute;inset:0;border:1px solid var(--line);border-top:0;border-radius:inherit;pointer-events:none}
+.bl:nth-child(1){--c:#C2381C;--t:#FDECE7}.bl:nth-child(2){--c:#2E8B57;--t:#E8F5EE}.bl:nth-child(3){--c:#2346B8;--t:#E6ECFB}
+.bl svg{box-sizing:content-box;width:192px;height:120px;margin:-25px -25px 8px;padding:25px calc((100% + 50px - 192px)/2) 0;background:var(--t)}
+@media (max-width:880px){.bl{padding:9px 17px 9px 13px}.bl svg{width:96px;height:60px;margin:-9px 0 -9px -13px;padding:9px 6px 9px 7px}}
+@media print{.bl,.bl::before,.bl svg{print-color-adjust:exact}}
+/* UXR-14 H.3: one accent, brand, on the group titles and on the group names of the index */
+.gt{position:relative}.gt::before{content:"";position:absolute;left:0;top:-12px;width:32px;height:4px;background:var(--brand)}
+.tg .g{position:relative}.tg .g::before{content:"";position:absolute;left:-12px;top:50%;width:4px;height:14px;margin-top:-7px;background:var(--brand)}
 </style>
 </head>
 <body>
@@ -63,30 +117,59 @@ footer nav{gap:20px;font-size:15px}
 </div></header>
 
 <main><div class="wrap">
-<article class="doc"><h1>Qué es RosmarOps</h1>
+<section class="min">
+<h1>RosmarOps te muestra qué pueden hacer los agentes de IA de tu ordenador</h1>
+<p class="lead">Para quien trabaja con agentes de IA como Claude Code o Codex en su ordenador.</p>
+<ul class="bls">
+<li class="bl"><svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path d="M46 50C80 50 84 20 116 20" stroke="#C2381C" stroke-width="4" fill="none"/><path d="M46 50H116" stroke="#B07A00" stroke-width="2.5" fill="none"/><path d="M46 50C80 50 84 80 116 80" stroke="#8A867D" stroke-width="1.5" fill="none"/><rect x="12" y="33" width="34" height="34" rx="8" fill="#fff" stroke="#1B1A18" stroke-width="2.5"/><path d="M22 44l6 6-6 6M31 57h6" fill="none" stroke="#1B1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="124" cy="20" r="6" fill="#fff" stroke="#C2381C" stroke-width="2.5"/><path d="M130 20h13v6M137 20v4" fill="none" stroke="#C2381C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 38h13l7 7v17h-20z" fill="#fff" stroke="#B07A00" stroke-width="2.5" stroke-linejoin="round"/><rect x="118" y="70" width="24" height="20" rx="5" fill="#fff" stroke="#8A867D" stroke-width="2.5"/></svg><b>Ver qué pueden hacer tus agentes</b><span class="d">Qué puede leer y cambiar cada uno, y qué claves tiene al alcance.</span></li>
+<li class="bl"><svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><path d="M46 50H92" stroke="#2E8B57" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><path d="M98 36V64" stroke="#2E8B57" stroke-width="5"/><rect x="12" y="33" width="34" height="34" rx="8" fill="#fff" stroke="#1B1A18" stroke-width="2.5"/><path d="M22 44l6 6-6 6M31 57h6" fill="none" stroke="#1B1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M119 38h13l7 7v17h-20z" fill="#fff" stroke="#1B1A18" stroke-width="2.5" stroke-linejoin="round"/></svg><b>Arreglarlo desde tu Workspace</b><span class="d">Eliges qué arreglar y te enseña el cambio antes de hacerlo.</span></li>
+<li class="bl"><svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="10" y="14" width="82" height="60" rx="7" fill="#F6F5F2" stroke="#1B1A18" stroke-width="4"/><path d="M44 76h14l3 11H41z" fill="#D9D5CC"/><path d="M34 89h34" stroke="#D9D5CC" stroke-width="4" stroke-linecap="round"/><path d="M58 44H84" stroke="#1B1A18" stroke-width="2.5"/><path d="M84 32V56" stroke="#1B1A18" stroke-width="5"/><path d="M102 44H118" stroke="#8A867D" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/><rect x="22" y="27" width="34" height="34" rx="8" fill="#fff" stroke="#1B1A18" stroke-width="2.5"/><path d="M32 38l6 6-6 6M41 51h6" fill="none" stroke="#1B1A18" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="122" y="32" width="28" height="24" rx="6" fill="#fff" stroke="#8A867D" stroke-width="2.5"/></svg><b>Nada sale sin tu permiso</b><span class="d">Todo se calcula en tu ordenador y solo envía lo que tú apruebas.</span></li>
+</ul>
+<div><a class="btn" href="/es/">Descargar</a></div>
+<p class="sep">En público, medimos cuánto control te dan los productos que ponen agentes a trabajar: <a href="https://rosmarops.com/es/observatorio/minimo-de-control/">el mínimo de control</a>.</p>
+</section>
+<div class="layout">
+<nav class="toc" aria-label="En esta página"><p>En esta página</p><div class="tg"><a class="g" href="#el-programa">El programa</a><ul><li><a href="#que-revisa">Qué revisa</a></li><li><a href="#como-arregla">Cómo arregla</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#mi-casa">«Mi casa»</a></li></ul></div><div class="tg"><a class="g" href="#confianza">Confianza</a><ul><li><a href="#nunca">Lo que nunca hace</a></li><li><a href="#todavia">Lo que todavía no hace</a></li></ul></div><div class="tg"><a class="g" href="#quienes-somos">Quiénes somos</a><ul><li><a href="#publicamos">Qué publicamos</a></li><li><a href="#origen">De dónde venimos</a></li><li><a href="#quien">Quién hay detrás</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
+<details class="sx tocm"><summary><span class="h">En esta página</span></summary><nav aria-label="En esta página"><div class="tg"><a class="g" href="#el-programa">El programa</a><ul><li><a href="#que-revisa">Qué revisa</a></li><li><a href="#como-arregla">Cómo arregla</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#mi-casa">«Mi casa»</a></li></ul></div><div class="tg"><a class="g" href="#confianza">Confianza</a><ul><li><a href="#nunca">Lo que nunca hace</a></li><li><a href="#todavia">Lo que todavía no hace</a></li></ul></div><div class="tg"><a class="g" href="#quienes-somos">Quiénes somos</a><ul><li><a href="#publicamos">Qué publicamos</a></li><li><a href="#origen">De dónde venimos</a></li><li><a href="#quien">Quién hay detrás</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav></details>
+<div class="secs">
+<section class="gr" aria-labelledby="el-programa"><h2 class="gt" id="el-programa">El programa</h2>
+<details class="sx"><summary><h3>Qué revisa</h3><span class="r">Qué agentes evalúa, qué mira de cada uno y qué enseña el informe.</span></summary><div class="b doc" id="que-revisa">
 <p>RosmarOps hace dos cosas. En tu ordenador, te muestra qué pueden hacer tus agentes de IA: qué puede leer y cambiar cada uno, qué claves tiene a su alcance, adónde envían datos sus servidores MCP y si un agente puede cambiar la configuración o las instrucciones de otro. Cuando se lo pides, arregla algunas de esas cosas por ti, después de enseñarte el cambio. Todo se calcula en tu ordenador. En público, mide cuánto control te dan los productos que ponen agentes a trabajar, también los que funcionan en la nube, con siete criterios de sí o no y una fuente para cada respuesta. Lo hace Albert Garcia Pujadas.</p>
-<h2>Qué es hoy</h2>
 <p>Un programa gratuito de código abierto (AGPL-3.0) para Windows y Linux, y para macOS en vista previa. Se instala desde la Microsoft Store, con Homebrew en macOS y Linux, o descargándolo de GitHub (<a href="/es/">descargar</a>). Lee la configuración que tus agentes dejan en el disco y te da un informe que se abre con un mapa de tu ordenador: las claves y ficheros de tus proyectos, tus agentes y los servicios de fuera que usan, unidos por líneas con el color de lo urgente. Cada agente tiene una nota de 0 a 100 y una clase de la A a la D. El informe agrupa los avisos por problema y te dice lo primero que conviene cambiar, con el ajuste exacto, y quién decide lo que hace cada agente: tú, otro modelo de IA o nadie. En la siguiente revisión te dice qué has resuelto.</p>
-<p>Algunos avisos los puede arreglar RosmarOps. En Windows pulsas «Arreglarlo»; en macOS y Linux escribes la orden que te da el informe. Antes te enseña qué fichero cambia y qué añade o cambia, después cambia ese único ajuste, y lo puedes deshacer. Hoy lo hace con ajustes de Claude Code, Grok Build (ex Cursor) y Codex; el resto te lo explica para que lo cambies tú.</p>
-<p>Si no quieres ajustar los permisos uno a uno, le dices para qué usas tus agentes y te propone una <a href="/es/sandbox/">plantilla</a>, con un texto para pegarle al propio agente. El agente te enseña el cambio antes de guardarlo. Si quieres, conectas el programa a tu espacio en app.rosmarops.com y ves allí los resultados de todos tus ordenadores.</p>
 <p>Hoy evalúa Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot en VS Code, Cline en VS Code, Gemini CLI, Claude Desktop, Kilo Code, OpenCode, Muse Code, Shannon, Strix y ARTEX. Además, lee los <a href="https://rosmarops.com/es/orquestadores-de-agentes/">orquestadores</a> Paperclip, Paseo, Claude Squad y Orca, y los subagentes de Claude Code. Detecta Antigravity y n8n, pero todavía no les pone nota. También encuentra Continue y lee sus servidores MCP, pero no le pone nota, porque Continue ya no se mantiene. Más en la <a href="https://rosmarops.com/es/">portada</a>.</p>
+</div></details>
+<details class="sx"><summary><h3>Cómo arregla</h3><span class="r">Qué arregla por ti, qué te deja a ti y cómo se deshace.</span></summary><div class="b doc" id="como-arregla">
+<p>Algunos avisos los puede arreglar RosmarOps. En Windows pulsas «Arreglarlo»; en macOS y Linux escribes la orden que te da el informe. Antes te enseña qué fichero cambia y qué añade o cambia, después cambia ese único ajuste, y lo puedes deshacer. Hoy lo hace con ajustes de Claude Code, Grok Build (ex Cursor) y Codex; el resto te lo explica para que lo cambies tú.</p>
+<p>Si no quieres ajustar los permisos uno a uno, le dices para qué usas tus agentes y te propone una <a href="/es/sandbox/">plantilla</a>, con un texto para pegarle al propio agente. El agente te enseña el cambio antes de guardarlo.</p>
+</div></details>
+<details class="sx"><summary><h3>Workspace</h3><span class="r">Los resultados de tus ordenadores, y qué arreglar, en un solo sitio.</span></summary><div class="b doc" id="workspace">
+<p>Si quieres, conectas el programa a tu Workspace en app.rosmarops.com. Allí ves los resultados de todos tus ordenadores y decides qué arreglar. «Arreglar» abre RosmarOps en ese ordenador, que te enseña el cambio antes de hacerlo. «Arreglar con tu IA» copia un plan para tu agente, que te propone cada cambio y espera tu confirmación. «A mano» te enseña los pasos. Tus resultados llegan cifrados de extremo a extremo.</p>
+</div></details>
+<details class="sx"><summary><h3>«Mi casa»</h3><span class="r">Un mapa de los aparatos de tu red, solo cuando tú lo lanzas.</span></summary><div class="b doc" id="mi-casa">
 <p>Si se lo pides, también lista los aparatos de la red de tu casa y los dibuja en un segundo mapa, «Mi casa». Solo lo hace cuando tú lo lanzas, en una red que confirmas que es tuya, y lo que encuentra se queda en tu ordenador. En macOS todavía no está disponible.</p>
-<h2>Lo que nunca hace</h2>
+</div></details>
+</section>
+<section class="gr" aria-labelledby="confianza"><h2 class="gt" id="confianza">Confianza</h2>
+<details class="sx"><summary><h3>Lo que nunca hace</h3><span class="r">Lo que no hace nunca, y cómo puedes comprobarlo tú.</span></summary><div class="b doc" id="nunca">
 <ul>
-<li>No envía nada sin que tú lo apruebes antes. Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones. Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas: tus resultados cifrados a tu espacio; la lista de errores cuando algo falla (códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves); y estadísticas de uso, si las activas. Nunca tus claves.</li>
+<li>No envía nada sin que tú lo apruebes antes. Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones. Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas: tus resultados cifrados a tu Workspace; la lista de errores cuando algo falla (códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves); y estadísticas de uso, si las activas. Nunca tus claves.</li>
 <li>Nunca cambia tus ficheros, ajustes, claves ni agentes, salvo que pulses «Arreglarlo». El informe te dice qué cambiar; el cambio lo haces tú, o lo hace RosmarOps cuando pulsas «Arreglarlo», después de enseñártelo.</li>
 <li>Nunca muestra una clave entera: solo sus cuatro primeros y cuatro últimos caracteres.</li>
 <li>Solo escribe en su propia carpeta (~/.rosmarops/) y en la carpeta de informes que elijas; y, solo cuando pulsas «Arreglarlo», en el único fichero de ajustes del agente que te acaba de enseñar.</li>
 </ul>
 <p>No hace falta que te fíes de nuestra palabra. El <a href="https://github.com/qtorb/rosmarops/blob/master/docs/trust-model.md">modelo de confianza</a> lista cada afirmación y cómo comprobarla. Cada versión trae una atestación de GitHub del commit y el proceso que la compilaron, y compilar esa misma versión desde su código, con la versión de Go y la orden que documentamos, da el mismo programa.</p>
-<h2>Lo que todavía no hace</h2>
+</div></details>
+<details class="sx"><summary><h3>Lo que todavía no hace</h3><span class="r">Sus límites de hoy, dichos sin rodeos.</span></summary><div class="b doc" id="todavia">
 <ul>
-<li>Descargado de GitHub, el programa todavía no está firmado con un certificado de firma de código: Windows puede avisarte la primera vez que lo abras. Desde la Microsoft Store no pasa. En macOS no está notarizado por Apple: con Homebrew no hace falta nada más; si lo descargas de GitHub, la primera vez hacen falta dos órdenes en el Terminal.</li>
+<li>Descargado de GitHub, el programa todavía no está firmado con un certificado de firma de código: Windows puede avisarte la primera vez que lo abras. Desde la Microsoft Store no pasa.</li>
 <li>No se ha publicado ninguna revisión de seguridad independiente.</li>
 <li>Lee la configuración en reposo. No ve lo que hace un agente mientras trabaja, los ajustes que solo viven dentro de una aplicación o en los servidores del fabricante, ni lo que se configura solo en una sesión de terminal. Lo que no pudo leer aparece en el informe y nunca cuenta como limpio.</li>
 <li>En macOS es una vista previa: el informe lista lo que todavía no revisa en macOS, y nada de eso cuenta como limpio.</li>
 </ul>
-<h2>Qué publicamos</h2>
+</div></details>
+</section>
+<section class="gr" aria-labelledby="quienes-somos"><h2 class="gt" id="quienes-somos">Quiénes somos</h2>
+<details class="sx"><summary><h3>Qué publicamos</h3><span class="r">El Observatorio, el mínimo de control, las guías y este blog.</span></summary><div class="b doc" id="publicamos">
 <ul>
 <li><a href="https://rosmarops.com/es/observatorio/">El Observatorio</a>: qué puede hacer de serie cada agente de IA, empresa por empresa, qué protecciones trae (sandbox, modo solo lectura, si te pregunta antes y corte de red) y sus cambios de seguridad, cada dato con su fecha y su fuente. Con un criterio publicado, dice por qué agentes empezar.</li>
 <li><a href="https://rosmarops.com/es/observatorio/minimo-de-control/">El mínimo de control</a>: siete criterios públicos de sí o no, con fuente para cada respuesta, que medimos a productos que ponen agentes a trabajar. Avisamos a cada fabricante 14 días antes de publicar, y un resultado solo cambia con una fuente pública. Cada resultado se publica con su fecha, la fecha del aviso al fabricante y su respuesta, si la hay. Un producto que pasa todos los criterios que le aplican, comprobados uno a uno por nosotros, puede mostrar el sello <a href="https://rosmarops.com/es/observatorio/minimo-de-control/verificado/">«Verificado»</a>. Es gratis, lo revisamos cada día y no es una certificación.</li>
@@ -98,7 +181,9 @@ footer nav{gap:20px;font-size:15px}
 <li>Este blog, en castellano, <a href="https://rosmarops.com/blog/">inglés</a> y <a href="https://rosmarops.com/ca/blog/">catalán</a>: las novedades del producto y, cada semana, una crónica de qué ha cambiado y de dónde ha salido cada cambio.</li>
 </ul>
 <p>Nadie paga por aparecer, y a los fabricantes no les vendemos nada.</p>
-<h2>De dónde venimos</h2>
+<p>Este blog publica las novedades de RosmarOps, qué puede hacer tu agente y la metodología, en castellano, <a href="/blog/">inglés</a> y <a href="/ca/blog/">catalán</a>. El archivo anterior a octubre de 2026 se retiró en noviembre; los artículos sobre agentes que siguen vigentes se reescriben aquí.</p>
+</div></details>
+<details class="sx"><summary><h3>De dónde venimos</h3><span class="r">De blog de investigación sobre IA a producto, desde marzo de 2025.</span></summary><div class="b doc" id="origen">
 <p>RosmarOps empezó en marzo de 2025 como un blog de investigación alrededor de una pregunta: qué puede hacer un sistema de IA que no esperas, y quién decide lo que lee. Publicó más de cien artículos en cuatro líneas:</p>
 <ul>
 <li>SEO adversarial y AI SEO: cómo se manipula lo que buscadores y chatbots de IA leen, citan y recomiendan.</li>
@@ -112,17 +197,21 @@ footer nav{gap:20px;font-size:15px}
 <li><a href="https://rosmarops.com/es/blog/la-capa-de-inferencia-cuando-aprobar-ya-no-es-lo-mismo-que-decidir/">La capa de inferencia: cuando aprobar ya no es lo mismo que decidir</a></li>
 <li><a href="https://rosmarops.com/es/blog/mcp-seguridad-agentes-cadena-suministro-confianza/">MCP no es un plugin: la nueva cadena de suministro de confianza de los agentes</a></li>
 </ul>
-<h2>Quién hay detrás</h2>
+</div></details>
+<details class="sx"><summary><h3>Quién hay detrás</h3><span class="r">Quién lo hace y dónde encontrarlo.</span></summary><div class="b doc" id="quien">
 <p>RosmarOps lo hace Albert Garcia Pujadas, que lleva más de 30 años en digital, tecnología y marketing y construye con agentes de IA a diario. Escribe en <a href="https://www.qtorb.com/">qtorb.com</a> y está en <a href="https://www.linkedin.com/in/albertgpujadas/">LinkedIn</a>.</p>
+</div></details>
+<details class="sx"><summary><h3>Contacto</h3><span class="r">A quién escribir para cada cosa.</span></summary><div class="b doc" id="contacto">
 <ul>
 <li>Contacto general: <a href="mailto:info@rosmarops.com">info@rosmarops.com</a></li>
 <li>Para corregir un dato del Observatorio: <a href="mailto:legal@rosmarops.com">legal@rosmarops.com</a>, con la fuente.</li>
 <li>Para corregir un resultado del mínimo de control: una issue en <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, con la fuente pública que lo cambia.</li>
 <li>Para avisar de un problema de seguridad, o de algo que contradiga el modelo de confianza: en privado por GitHub, como explica la <a href="https://github.com/qtorb/rosmarops/blob/master/SECURITY.md">política de seguridad</a>.</li>
 </ul>
-<h2>Cómo leer este blog</h2>
-<p>Este blog publica las novedades de RosmarOps, qué puede hacer tu agente y la metodología, en castellano, <a href="/blog/">inglés</a> y <a href="/ca/blog/">catalán</a>. El archivo anterior a octubre de 2026 se retiró en noviembre; los artículos sobre agentes que siguen vigentes se reescriben aquí.</p>
-</article>
+</div></details>
+</section>
+</div>
+</div>
 </div></main>
 
 <footer><div class="wrap">

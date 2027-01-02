@@ -1,195 +1,95 @@
-<!-- wp:paragraph -->
+<section class="min">
+<h1>RosmarOps te muestra qué pueden hacer los agentes de IA de tu ordenador</h1>
+<p class="lead">Para quien trabaja con agentes de IA como Claude Code o Codex en su ordenador.</p>
+<ul class="bls">
+<li class="bl"><!-- about:drawing-1 --><b>Ver qué pueden hacer tus agentes</b><span class="d">Qué puede leer y cambiar cada uno, y qué claves tiene al alcance.</span></li>
+<li class="bl"><!-- about:drawing-2 --><b>Arreglarlo desde tu Workspace</b><span class="d">Eliges qué arreglar y te enseña el cambio antes de hacerlo.</span></li>
+<li class="bl"><!-- about:drawing-3 --><b>Nada sale sin tu permiso</b><span class="d">Todo se calcula en tu ordenador y solo envía lo que tú apruebas.</span></li>
+</ul>
+<div><a class="btn" href="/es/">Descargar</a></div>
+<p class="sep">En público, medimos cuánto control te dan los productos que ponen agentes a trabajar: <a href="https://rosmarops.com/es/observatorio/minimo-de-control/">el mínimo de control</a>.</p>
+</section>
+<div class="layout">
+<nav class="toc" aria-label="En esta página"><p>En esta página</p><div class="tg"><a class="g" href="#el-programa">El programa</a><ul><li><a href="#que-revisa">Qué revisa</a></li><li><a href="#como-arregla">Cómo arregla</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#mi-casa">«Mi casa»</a></li></ul></div><div class="tg"><a class="g" href="#confianza">Confianza</a><ul><li><a href="#nunca">Lo que nunca hace</a></li><li><a href="#todavia">Lo que todavía no hace</a></li></ul></div><div class="tg"><a class="g" href="#quienes-somos">Quiénes somos</a><ul><li><a href="#publicamos">Qué publicamos</a></li><li><a href="#origen">De dónde venimos</a></li><li><a href="#quien">Quién hay detrás</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav>
+<details class="sx tocm"><summary><span class="h">En esta página</span></summary><nav aria-label="En esta página"><div class="tg"><a class="g" href="#el-programa">El programa</a><ul><li><a href="#que-revisa">Qué revisa</a></li><li><a href="#como-arregla">Cómo arregla</a></li><li><a href="#workspace">Workspace</a></li><li><a href="#mi-casa">«Mi casa»</a></li></ul></div><div class="tg"><a class="g" href="#confianza">Confianza</a><ul><li><a href="#nunca">Lo que nunca hace</a></li><li><a href="#todavia">Lo que todavía no hace</a></li></ul></div><div class="tg"><a class="g" href="#quienes-somos">Quiénes somos</a><ul><li><a href="#publicamos">Qué publicamos</a></li><li><a href="#origen">De dónde venimos</a></li><li><a href="#quien">Quién hay detrás</a></li><li><a href="#contacto">Contacto</a></li></ul></div></nav></details>
+<div class="secs">
+<section class="gr" aria-labelledby="el-programa"><h2 class="gt" id="el-programa">El programa</h2>
+<details class="sx"><summary><h3>Qué revisa</h3><span class="r">Qué agentes evalúa, qué mira de cada uno y qué enseña el informe.</span></summary><div class="b doc" id="que-revisa">
 <p>RosmarOps hace dos cosas. En tu ordenador, te muestra qué pueden hacer tus agentes de IA: qué puede leer y cambiar cada uno, qué claves tiene a su alcance, adónde envían datos sus servidores MCP y si un agente puede cambiar la configuración o las instrucciones de otro. Cuando se lo pides, arregla algunas de esas cosas por ti, después de enseñarte el cambio. Todo se calcula en tu ordenador. En público, mide cuánto control te dan los productos que ponen agentes a trabajar, también los que funcionan en la nube, con siete criterios de sí o no y una fuente para cada respuesta. Lo hace Albert Garcia Pujadas.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Qué es hoy</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
 <p>Un programa gratuito de código abierto (AGPL-3.0) para Windows y Linux, y para macOS en vista previa. Se instala desde la Microsoft Store, con Homebrew en macOS y Linux, o descargándolo de GitHub (<a href="/es/">descargar</a>). Lee la configuración que tus agentes dejan en el disco y te da un informe que se abre con un mapa de tu ordenador: las claves y ficheros de tus proyectos, tus agentes y los servicios de fuera que usan, unidos por líneas con el color de lo urgente. Cada agente tiene una nota de 0 a 100 y una clase de la A a la D. El informe agrupa los avisos por problema y te dice lo primero que conviene cambiar, con el ajuste exacto, y quién decide lo que hace cada agente: tú, otro modelo de IA o nadie. En la siguiente revisión te dice qué has resuelto.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Algunos avisos los puede arreglar RosmarOps. En Windows pulsas «Arreglarlo»; en macOS y Linux escribes la orden que te da el informe. Antes te enseña qué fichero cambia y qué añade o cambia, después cambia ese único ajuste, y lo puedes deshacer. Hoy lo hace con ajustes de Claude Code, Grok Build (ex Cursor) y Codex; el resto te lo explica para que lo cambies tú.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Si no quieres ajustar los permisos uno a uno, le dices para qué usas tus agentes y te propone una <a href="/es/sandbox/">plantilla</a>, con un texto para pegarle al propio agente. El agente te enseña el cambio antes de guardarlo. Si quieres, conectas el programa a tu espacio en app.rosmarops.com y ves allí los resultados de todos tus ordenadores.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
 <p>Hoy evalúa <!-- agents:scored -->Claude Code, Grok Build (ex Cursor), Hermes Agent, Codex, Grok Build CLI, Antigravity CLI, GitHub Copilot en VS Code, Cline en VS Code, Gemini CLI, Claude Desktop, Kilo Code, OpenCode, Muse Code, Shannon, Strix y ARTEX<!-- /agents:scored -->. Además, lee los <a href="https://rosmarops.com/es/orquestadores-de-agentes/">orquestadores</a> Paperclip, Paseo, Claude Squad y Orca, y los subagentes de Claude Code. Detecta <!-- agents:detected -->Antigravity y n8n<!-- /agents:detected -->, pero todavía no les pone nota. También encuentra Continue y lee sus servidores MCP, pero no le pone nota, porque Continue ya no se mantiene. Más en la <a href="https://rosmarops.com/es/">portada</a>.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
+</div></details>
+<details class="sx"><summary><h3>Cómo arregla</h3><span class="r">Qué arregla por ti, qué te deja a ti y cómo se deshace.</span></summary><div class="b doc" id="como-arregla">
+<p>Algunos avisos los puede arreglar RosmarOps. En Windows pulsas «Arreglarlo»; en macOS y Linux escribes la orden que te da el informe. Antes te enseña qué fichero cambia y qué añade o cambia, después cambia ese único ajuste, y lo puedes deshacer. Hoy lo hace con ajustes de Claude Code, Grok Build (ex Cursor) y Codex; el resto te lo explica para que lo cambies tú.</p>
+<p>Si no quieres ajustar los permisos uno a uno, le dices para qué usas tus agentes y te propone una <a href="/es/sandbox/">plantilla</a>, con un texto para pegarle al propio agente. El agente te enseña el cambio antes de guardarlo.</p>
+</div></details>
+<details class="sx"><summary><h3>Workspace</h3><span class="r">Los resultados de tus ordenadores, y qué arreglar, en un solo sitio.</span></summary><div class="b doc" id="workspace">
+<p>Si quieres, conectas el programa a tu Workspace en app.rosmarops.com. Allí ves los resultados de todos tus ordenadores y decides qué arreglar. «Arreglar» abre RosmarOps en ese ordenador, que te enseña el cambio antes de hacerlo. «Arreglar con tu IA» copia un plan para tu agente, que te propone cada cambio y espera tu confirmación. «A mano» te enseña los pasos. Tus resultados llegan cifrados de extremo a extremo.</p>
+</div></details>
+<details class="sx"><summary><h3>«Mi casa»</h3><span class="r">Un mapa de los aparatos de tu red, solo cuando tú lo lanzas.</span></summary><div class="b doc" id="mi-casa">
 <p>Si se lo pides, también lista los aparatos de la red de tu casa y los dibuja en un segundo mapa, «Mi casa». Solo lo hace cuando tú lo lanzas, en una red que confirmas que es tuya, y lo que encuentra se queda en tu ordenador. En macOS todavía no está disponible.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Lo que nunca hace</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>No envía nada sin que tú lo apruebes antes. Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones. Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas: tus resultados cifrados a tu espacio; la lista de errores cuando algo falla (códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves); y estadísticas de uso, si las activas. Nunca tus claves.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
+</div></details>
+</section>
+<section class="gr" aria-labelledby="confianza"><h2 class="gt" id="confianza">Confianza</h2>
+<details class="sx"><summary><h3>Lo que nunca hace</h3><span class="r">Lo que no hace nunca, y cómo puedes comprobarlo tú.</span></summary><div class="b doc" id="nunca">
+<ul>
+<li>No envía nada sin que tú lo apruebes antes. Sin tu permiso no se conecta a nada, ni siquiera para buscar actualizaciones. Con tu permiso, y siempre solo a app.rosmarops.com, puede enviar tres cosas: tus resultados cifrados a tu Workspace; la lista de errores cuando algo falla (códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves); y estadísticas de uso, si las activas. Nunca tus claves.</li>
 <li>Nunca cambia tus ficheros, ajustes, claves ni agentes, salvo que pulses «Arreglarlo». El informe te dice qué cambiar; el cambio lo haces tú, o lo hace RosmarOps cuando pulsas «Arreglarlo», después de enseñártelo.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Nunca muestra una clave entera: solo sus cuatro primeros y cuatro últimos caracteres.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Solo escribe en su propia carpeta (~/.rosmarops/) y en la carpeta de informes que elijas; y, solo cuando pulsas «Arreglarlo», en el único fichero de ajustes del agente que te acaba de enseñar.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
+</ul>
 <p>No hace falta que te fíes de nuestra palabra. El <a href="https://github.com/qtorb/rosmarops/blob/master/docs/trust-model.md">modelo de confianza</a> lista cada afirmación y cómo comprobarla. Cada versión trae una atestación de GitHub del commit y el proceso que la compilaron, y compilar esa misma versión desde su código, con la versión de Go y la orden que documentamos, da el mismo programa.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Lo que todavía no hace</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>Descargado de GitHub, el programa todavía no está firmado con un certificado de firma de código: Windows puede avisarte la primera vez que lo abras. Desde la Microsoft Store no pasa. En macOS no está notarizado por Apple: con Homebrew no hace falta nada más; si lo descargas de GitHub, la primera vez hacen falta dos órdenes en el Terminal.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
+</div></details>
+<details class="sx"><summary><h3>Lo que todavía no hace</h3><span class="r">Sus límites de hoy, dichos sin rodeos.</span></summary><div class="b doc" id="todavia">
+<ul>
+<li>Descargado de GitHub, el programa todavía no está firmado con un certificado de firma de código: Windows puede avisarte la primera vez que lo abras. Desde la Microsoft Store no pasa.</li>
 <li>No se ha publicado ninguna revisión de seguridad independiente.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Lee la configuración en reposo. No ve lo que hace un agente mientras trabaja, los ajustes que solo viven dentro de una aplicación o en los servidores del fabricante, ni lo que se configura solo en una sesión de terminal. Lo que no pudo leer aparece en el informe y nunca cuenta como limpio.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>En macOS es una vista previa: el informe lista lo que todavía no revisa en macOS, y nada de eso cuenta como limpio.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Qué publicamos</h2>
-<!-- /wp:heading -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
+</ul>
+</div></details>
+</section>
+<section class="gr" aria-labelledby="quienes-somos"><h2 class="gt" id="quienes-somos">Quiénes somos</h2>
+<details class="sx"><summary><h3>Qué publicamos</h3><span class="r">El Observatorio, el mínimo de control, las guías y este blog.</span></summary><div class="b doc" id="publicamos">
+<ul>
 <li><a href="https://rosmarops.com/es/observatorio/">El Observatorio</a>: qué puede hacer de serie cada agente de IA, empresa por empresa, qué protecciones trae (sandbox, modo solo lectura, si te pregunta antes y corte de red) y sus cambios de seguridad, cada dato con su fecha y su fuente. Con un criterio publicado, dice por qué agentes empezar.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="https://rosmarops.com/es/observatorio/minimo-de-control/">El mínimo de control</a>: siete criterios públicos de sí o no, con fuente para cada respuesta, que medimos a productos que ponen agentes a trabajar. Avisamos a cada fabricante 14 días antes de publicar, y un resultado solo cambia con una fuente pública. Cada resultado se publica con su fecha, la fecha del aviso al fabricante y su respuesta, si la hay. Un producto que pasa todos los criterios que le aplican, comprobados uno a uno por nosotros, puede mostrar el sello <a href="https://rosmarops.com/es/observatorio/minimo-de-control/verificado/">«Verificado»</a>. Es gratis, lo revisamos cada día y no es una certificación.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Guías: <a href="/es/probar-un-agente-de-ia/">cómo probar un agente de IA en un entorno de pruebas</a>, <a href="https://rosmarops.com/es/blog/cuando-otro-programa-lanza-a-tus-agentes/">qué pasa cuando otro programa lanza a tus agentes</a> y <a href="https://rosmarops.com/es/blog/antes-de-instalar-openbot/">qué hace OpenBot sin preguntarte</a>, entre otras.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="/es/sandbox/">Sandbox</a>: qué es el sandbox de tu agente de IA, qué cambia en tu día a día y cómo encenderlo, con una plantilla para cada agente y sistema que lo tiene.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="/es/acceso-en-la-nube/">Qué apps y agentes de IA tienen acceso a tus cuentas</a>: los agentes que funcionan en la nube, y las apps que conectaste con «Iniciar sesión con Google» o similares, guardan su acceso en la cuenta de cada proveedor, donde RosmarOps no lo ve. Esta guía te lleva a la página de cada proveedor y te dice qué mirar.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="/es/videos/">Vídeos</a>: vídeos cortos sobre agentes de IA, una pregunta real cada uno, y qué hacer.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li><a href="https://rosmarops.com/es/metodologia/">La metodología</a>: cómo se calculan la nota y la clase, qué no miden y cómo recomendamos un agente.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
 <li>Este blog, en castellano, <a href="https://rosmarops.com/blog/">inglés</a> y <a href="https://rosmarops.com/ca/blog/">catalán</a>: las novedades del producto y, cada semana, una crónica de qué ha cambiado y de dónde ha salido cada cambio.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
+</ul>
 <p>Nadie paga por aparecer, y a los fabricantes no les vendemos nada.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">De dónde venimos</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>RosmarOps empezó en marzo de 2025 como un blog de investigación alrededor de una pregunta: qué puede hacer un sistema de IA que no esperas, y quién decide lo que lee. Publicó más de cien artículos en cuatro líneas:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>SEO adversarial y AI SEO: cómo se manipula lo que buscadores y chatbots de IA leen, citan y recomiendan.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Guerra de la información: cómo la IA abarata la desinformación y las operaciones de influencia.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Ciberseguridad en IA: ataques a modelos, envenenamiento de datos y prompt injection.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Agentes y autonomía: qué cambia cuando la IA deja de responder y empieza a actuar.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:paragraph -->
-<p>Desde marzo de 2026 el blog se fue centrando en los agentes, porque con los agentes de IA para programar esa pregunta llegó al ordenador de quien construye: un agente lee ficheros, ejecuta órdenes y edita código con tus permisos. De ahí salió el producto. Para ver cómo llegamos ahí:</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li><a href="https://rosmarops.com/es/blog/el-agente-que-no-sabe-con-quien-habla/">El agente que no sabe con quién habla</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="https://rosmarops.com/es/blog/la-capa-de-inferencia-cuando-aprobar-ya-no-es-lo-mismo-que-decidir/">La capa de inferencia: cuando aprobar ya no es lo mismo que decidir</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><a href="https://rosmarops.com/es/blog/mcp-seguridad-agentes-cadena-suministro-confianza/">MCP no es un plugin: la nueva cadena de suministro de confianza de los agentes</a></li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Quién hay detrás</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
-<p>RosmarOps lo hace Albert Garcia Pujadas, que lleva más de 30 años en digital, tecnología y marketing y construye con agentes de IA a diario. Escribe en <a href="https://www.qtorb.com/">qtorb.com</a> y está en <a href="https://www.linkedin.com/in/albertgpujadas/">LinkedIn</a>.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
-<li>Contacto general: <a href="mailto:info@rosmarops.com">info@rosmarops.com</a></li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Para corregir un dato del Observatorio: <a href="mailto:legal@rosmarops.com">legal@rosmarops.com</a>, con la fuente.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Para corregir un resultado del mínimo de control: una issue en <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, con la fuente pública que lo cambia.</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Para avisar de un problema de seguridad, o de algo que contradiga el modelo de confianza: en privado por GitHub, como explica la <a href="https://github.com/qtorb/rosmarops/blob/master/SECURITY.md">política de seguridad</a>.</li>
-<!-- /wp:list-item --></ul>
-<!-- /wp:list -->
-
-<!-- wp:heading -->
-<h2 class="wp-block-heading">Cómo leer este blog</h2>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph -->
 <p>Este blog publica las novedades de RosmarOps, qué puede hacer tu agente y la metodología, en castellano, <a href="/blog/">inglés</a> y <a href="/ca/blog/">catalán</a>. El archivo anterior a octubre de 2026 se retiró en noviembre; los artículos sobre agentes que siguen vigentes se reescriben aquí.</p>
-<!-- /wp:paragraph -->
+</div></details>
+<details class="sx"><summary><h3>De dónde venimos</h3><span class="r">De blog de investigación sobre IA a producto, desde marzo de 2025.</span></summary><div class="b doc" id="origen">
+<p>RosmarOps empezó en marzo de 2025 como un blog de investigación alrededor de una pregunta: qué puede hacer un sistema de IA que no esperas, y quién decide lo que lee. Publicó más de cien artículos en cuatro líneas:</p>
+<ul>
+<li>SEO adversarial y AI SEO: cómo se manipula lo que buscadores y chatbots de IA leen, citan y recomiendan.</li>
+<li>Guerra de la información: cómo la IA abarata la desinformación y las operaciones de influencia.</li>
+<li>Ciberseguridad en IA: ataques a modelos, envenenamiento de datos y prompt injection.</li>
+<li>Agentes y autonomía: qué cambia cuando la IA deja de responder y empieza a actuar.</li>
+</ul>
+<p>Desde marzo de 2026 el blog se fue centrando en los agentes, porque con los agentes de IA para programar esa pregunta llegó al ordenador de quien construye: un agente lee ficheros, ejecuta órdenes y edita código con tus permisos. De ahí salió el producto. Para ver cómo llegamos ahí:</p>
+<ul>
+<li><a href="https://rosmarops.com/es/blog/el-agente-que-no-sabe-con-quien-habla/">El agente que no sabe con quién habla</a></li>
+<li><a href="https://rosmarops.com/es/blog/la-capa-de-inferencia-cuando-aprobar-ya-no-es-lo-mismo-que-decidir/">La capa de inferencia: cuando aprobar ya no es lo mismo que decidir</a></li>
+<li><a href="https://rosmarops.com/es/blog/mcp-seguridad-agentes-cadena-suministro-confianza/">MCP no es un plugin: la nueva cadena de suministro de confianza de los agentes</a></li>
+</ul>
+</div></details>
+<details class="sx"><summary><h3>Quién hay detrás</h3><span class="r">Quién lo hace y dónde encontrarlo.</span></summary><div class="b doc" id="quien">
+<p>RosmarOps lo hace Albert Garcia Pujadas, que lleva más de 30 años en digital, tecnología y marketing y construye con agentes de IA a diario. Escribe en <a href="https://www.qtorb.com/">qtorb.com</a> y está en <a href="https://www.linkedin.com/in/albertgpujadas/">LinkedIn</a>.</p>
+</div></details>
+<details class="sx"><summary><h3>Contacto</h3><span class="r">A quién escribir para cada cosa.</span></summary><div class="b doc" id="contacto">
+<ul>
+<li>Contacto general: <a href="mailto:info@rosmarops.com">info@rosmarops.com</a></li>
+<li>Para corregir un dato del Observatorio: <a href="mailto:legal@rosmarops.com">legal@rosmarops.com</a>, con la fuente.</li>
+<li>Para corregir un resultado del mínimo de control: una issue en <a href="https://github.com/qtorb/rosmarops-web/issues">github.com/qtorb/rosmarops-web</a>, con la fuente pública que lo cambia.</li>
+<li>Para avisar de un problema de seguridad, o de algo que contradiga el modelo de confianza: en privado por GitHub, como explica la <a href="https://github.com/qtorb/rosmarops/blob/master/SECURITY.md">política de seguridad</a>.</li>
+</ul>
+</div></details>
+</section>
+</div>
+</div>
