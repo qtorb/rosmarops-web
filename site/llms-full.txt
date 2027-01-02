@@ -36,7 +36,7 @@ Goes online
 #### They search the internet without asking your permission
 Web search comes turned on by default. A search can send out part of what the agent has read.
 Gemini CLI · Grok Build CLI
-RosmarOps checks these sixteen: Claude Code · Grok Build (ex Cursor) · Hermes Agent · Codex · Grok Build CLI · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode · Muse Code · Shannon · Strix · ARTEX. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your space
+RosmarOps checks these sixteen: Claude Code · Grok Build (ex Cursor) · Hermes Agent · Codex · Grok Build CLI · Antigravity CLI · GitHub Copilot in VS Code · Cline in VS Code · Gemini CLI · Claude Desktop · Kilo Code · OpenCode · Muse Code · Shannon · Strix · ARTEX. It also reads the orchestrators Paperclip, Paseo, Claude Squad and Orca, and Claude Code subagents. Do you use ChatGPT, Claude or Gemini in the browser? This is for you too. Go to your Workspace
 See each agent in the Observatory
 And on my computer?
 ### What you see above is how they come. Yours may be different.
@@ -60,7 +60,7 @@ Can I trust it?
 #### It only changes what you approve
 It reads your settings and tells you what to change. If you ask, it makes the change for you: it shows you what it is first, and you can undo it.
 #### Nothing leaves without your permission
-Nothing it reads on your computer leaves without your permission, and your keys never do. With your permission it can send your results, encrypted, to your space, the problem list if something fails, and usage statistics. What exactly it sends
+Nothing it reads on your computer leaves without your permission, and your keys never do. With your permission it can send your results, encrypted, to your Workspace, the problem list if something fails, and usage statistics. What exactly it sends
 #### Open source
 You can read the code. Every version comes with its checksum and an attestation of how it was built, so you can check that it's ours.
 Every promise and how to check it
@@ -70,7 +70,7 @@ Mac (preview)
 Linux
 Want the latest version right away? Download it from GitHub. If Windows shows “Windows protected your PC”, click “More info” and then “Run anyway”. It appears because the program isn't signed yet.
 RosmarOps is open source. If it's useful, give it a star on GitHub.
-Then follow how your score changes across all your computers: create your free space.
+Then follow how your score changes across all your computers: create your free Workspace.
 How we calculate the score: methodology. What it doesn't look at: limits.
 
 ## How the Agent Posture Score is calculated
@@ -135,7 +135,7 @@ An agent only gets a score if RosmarOps could read everything it needs for that 
 - no file failed to read in a way that could hide a credential.
 If any of those fails, the report says "No score" and gives the reason. An agent RosmarOps doesn't know how to evaluate yet isn't scored at all: the report lists it as detected, not evaluated yet. With no agents on the machine, the report says "No score: no AI agents found", never 100.
 ### Your cloud accounts
-Agents that work in the cloud (Grok, Claude, ChatGPT, Codex, Gemini, GitHub Copilot and Comet) don't keep their settings on your computer, so RosmarOps can't read them. In your space you answer a few questions about each account, and the score comes from your answers with the same formula and the same bands. What each answer weighs:
+Agents that work in the cloud (Grok, Claude, ChatGPT, Codex, Gemini, GitHub Copilot and Comet) don't keep their settings on your computer, so RosmarOps can't read them. In your Workspace you answer a few questions about each account, and the score comes from your answers with the same formula and the same bands. What each answer weighs:
 - it can run commands or use apps on your computer without asking each time: red, 15;
 - it can send, post or change things for you without asking, and it has access to your email, calendar, documents or repositories: red, 15;
 - it can work in your GitHub repositories, where the instructions your other agents read live: yellow, 6;
@@ -172,7 +172,7 @@ Our recommendation doesn't make it harmless: it means that, as it ships, it give
 Source: https://rosmarops.com/faq/
 
 ### Does RosmarOps send my data anywhere?
-Only with your permission, and never your keys. It can send three things, always to app.rosmarops.com: your encrypted results, if you connect your space; the problem list, if something fails and you press «Send»; and usage statistics, if you say yes when it asks. It never sends your keys, files, paths or settings. What exactly it sends is in the program's privacy policy. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
+Only with your permission, and never your keys. It can send three things, always to app.rosmarops.com: your encrypted results, if you connect your Workspace; the problem list, if something fails and you press «Send»; and usage statistics, if you say yes when it asks. It never sends your keys, files, paths or settings. What exactly it sends is in the program's privacy policy. If you choose to paste its export into an AI in the cloud, that text leaves your computer because you paste it.
 ### Does it change anything on my machine?
 Only what you approve. It reads your settings and tells you what to change. If you ask, it makes the change for you: it shows you what it is first, and you can undo it. Besides that, it only writes its own reports and records to its own folder.
 ### Which agents does it evaluate?
@@ -1944,7 +1944,7 @@ As they are written in “What it never does”:
 - It only writes in its own folder (~/.rosmarops/) and in the reports folder you choose.
 #### What does leave your computer, with your permission
 With your permission, and always only to app.rosmarops.com, it can send three things. All three are data that leave your computer, and that's why each one needs you to say yes:
-- Your results, encrypted, to your space, if you connect this computer to your space. After each check. You can disconnect it whenever you want.
+- Your results, encrypted, to your Workspace, if you connect this computer to your Workspace. After each check. You can disconnect it whenever you want.
 - The list of errors when something fails, if you press “Send”: codes, version, system and day, never files, paths, names or keys. You can tick that it sends the next ones without asking, and untick it.
 - Usage statistics, if you turn them on: after each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with rosmarops usage off.
 Each send is recorded in a file on your computer, rosmarops-sends.log. Your keys never leave.
@@ -1969,7 +1969,7 @@ Do this, in order:
 - Read the second one, the writing one.
 - Promises: it only writes in its folder and in the reports one.
 - Watched by: a test that runs the real program in an isolated space, the programs it launches too, and fails if it writes anywhere else.
-- Doesn't cover: that test runs on Linux, not on Windows. And inside its own folder it does write: its state, its configuration and the file with your space's key.
+- Doesn't cover: that test runs on Linux, not on Windows. And inside its own folder it does write: its state, its configuration and the file with your Workspace's key.
 - Read the third one, the keys one.
 - Promises: it never shows a key in full.
 - Watched by: two tests that give it made-up keys shaped like real ones, and fail if the full value appears in the report, in its logs or in its state.

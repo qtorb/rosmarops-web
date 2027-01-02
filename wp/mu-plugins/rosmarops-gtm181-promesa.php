@@ -61,9 +61,9 @@ function rosmarops_gtm181_policy($lang) {
 			'intro' => ['Last updated: 18 November 2026.', 'Applies from version 0.15.0, on Windows, macOS and Linux.'],
 			'short' => ['In short', 'RosmarOps reads the settings of your AI agents on your computer and writes a report right there. Nothing it reads on your computer leaves without your permission, and your keys never do. It never changes your files, settings, repositories, keys or agents.'],
 			'sends' => ['What it sends, and only with your permission', 'Always over HTTPS and only to app.rosmarops.com. Every send is logged in rosmarops-sends.log, on your computer.', [
-				'Your results, to your space: only if you connect this computer to your space. They are encrypted with your key. You can disconnect it at any time.',
+				'Your results, to your Workspace: only if you connect this computer to your Workspace. They are encrypted with your key. You can disconnect it at any time.',
 				'The problem list: if something fails, it asks you, and it is only sent if you press «Send» or chose to send it without being asked. It carries error codes, version, system and day; a comment and your email only if you write them.',
-				'Usage statistics: it asks you once. If you say yes, after each review it sends a summary: version, system, how you installed it, which agents it finds, the score, the class, the finding codes, whether your space and the Claude Code plugin are connected, the day and a random install id. The last one sent is in data/rosmarops-usage-last.json. Turn it off with rosmarops usage off. We keep it 400 days, not linked to any account.',
+				'Usage statistics: it asks you once. If you say yes, after each review it sends a summary: version, system, how you installed it, which agents it finds, the score, the class, the finding codes, whether your Workspace and the Claude Code plugin are connected, the day and a random install id. The last one sent is in data/rosmarops-usage-last.json. Turn it off with rosmarops usage off. We keep it 400 days, not linked to any account.',
 			]],
 			'never' => ['What it never sends', 'Your keys, the content of your files or settings, paths, or the names of files, projects or computers.'],
 			'out'   => ['What you take out yourself', [
@@ -71,16 +71,16 @@ function rosmarops_gtm181_policy($lang) {
 				'the share card, if you publish it. It contains only the score, the band, the counts, the date and the method version.',
 			]],
 			'company' => ['If your company manages it', 'If your company installs RosmarOps with its own configuration, it can read a summary of each review on your computer with its management tool (Fleet). RosmarOps doesn\'t send it: the company reads it on your computer. The report says so in «Your company», and the company can\'t hide findings from you.'],
-			'space' => ['Your space', 'What your space keeps is in the app.rosmarops.com privacy policy: <a href="https://app.rosmarops.com/privacy">https://app.rosmarops.com/privacy</a>'],
+			'space' => ['Your Workspace', 'What your Workspace keeps is in the app.rosmarops.com privacy policy: <a href="https://app.rosmarops.com/privacy">https://app.rosmarops.com/privacy</a>'],
 		],
 		'es' => [
 			'title' => 'Política de privacidad del programa RosmarOps',
 			'intro' => ['Última actualización: 18 de noviembre de 2026.', 'Vale desde la versión 0.15.0, en Windows, macOS y Linux.'],
 			'short' => ['En resumen', 'RosmarOps lee la configuración de tus agentes de IA en tu ordenador y escribe un informe ahí mismo. Lo que lee de tu ordenador no sale sin tu permiso, y tus claves nunca. Nunca cambia tus ficheros, ajustes, repositorios, claves ni agentes.'],
 			'sends' => ['Qué envía, y solo con tu permiso', 'Siempre por HTTPS y solo a app.rosmarops.com. Cada envío queda anotado en rosmarops-sends.log, en tu ordenador.', [
-				'Tus resultados, a tu espacio: solo si conectas este ordenador a tu espacio. Van cifrados con tu llave. Puedes desconectarlo cuando quieras.',
+				'Tus resultados, a tu Workspace: solo si conectas este ordenador a tu Workspace. Van cifrados con tu llave. Puedes desconectarlo cuando quieras.',
 				'La lista de problemas: si algo falla, te pregunta, y solo se envía si pulsas «Enviar» o elegiste enviarla sin que te pregunte. Lleva códigos de error, versión, sistema y día; un comentario y tu correo, solo si los escribes tú.',
-				'Estadísticas de uso: te lo pregunta una vez. Si dices que sí, después de cada revisión envía un resumen: versión, sistema, cómo lo instalaste, qué agentes encuentra, la nota, la clase, los códigos de aviso, si tu espacio y el plugin de Claude Code están conectados, el día y un identificador aleatorio de instalación. Lo último enviado está en data/rosmarops-usage-last.json. Se apaga con rosmarops usage off. Lo guardamos 400 días, sin relación con ninguna cuenta.',
+				'Estadísticas de uso: te lo pregunta una vez. Si dices que sí, después de cada revisión envía un resumen: versión, sistema, cómo lo instalaste, qué agentes encuentra, la nota, la clase, los códigos de aviso, si tu Workspace y el plugin de Claude Code están conectados, el día y un identificador aleatorio de instalación. Lo último enviado está en data/rosmarops-usage-last.json. Se apaga con rosmarops usage off. Lo guardamos 400 días, sin relación con ninguna cuenta.',
 			]],
 			'never' => ['Qué no envía nunca', 'Tus claves, el contenido de tus ficheros o de tus ajustes, rutas, ni nombres de ficheros, proyectos u ordenadores.'],
 			'out'   => ['Lo que sacas tú', [
@@ -88,16 +88,16 @@ function rosmarops_gtm181_policy($lang) {
 				'la tarjeta para compartir, si la publicas. Solo contiene la nota, la banda, los recuentos, la fecha y la versión del método.',
 			]],
 			'company' => ['Si tu empresa lo gestiona', 'Si tu empresa instala RosmarOps con su propia configuración, puede leer en tu ordenador un resumen de cada revisión con su herramienta de gestión (Fleet). RosmarOps no se lo envía: lo lee la empresa en tu equipo. El informe lo dice en «Tu empresa», y la empresa no puede ocultarte avisos.'],
-			'space' => ['Tu espacio', 'Lo que guarda tu espacio está en la privacidad de app.rosmarops.com: <a href="https://app.rosmarops.com/privacy">https://app.rosmarops.com/privacy</a>'],
+			'space' => ['Tu Workspace', 'Lo que guarda tu Workspace está en la privacidad de app.rosmarops.com: <a href="https://app.rosmarops.com/privacy">https://app.rosmarops.com/privacy</a>'],
 		],
 		'ca' => [
 			'title' => 'Política de privadesa del programa RosmarOps',
 			'intro' => ['Darrera actualització: 18 de novembre de 2026.', 'Val des de la versió 0.15.0, a Windows, macOS i Linux.'],
 			'short' => ['En resum', 'RosmarOps llegeix la configuració dels teus agents d\'IA al teu ordinador i hi escriu un informe. El que llegeix del teu ordinador no surt sense el teu permís, i les teves claus mai. Mai no canvia els teus fitxers, ajustos, repositoris, claus ni agents.'],
 			'sends' => ['Què envia, i només amb el teu permís', 'Sempre per HTTPS i només a app.rosmarops.com. Cada enviament queda anotat a rosmarops-sends.log, al teu ordinador.', [
-				'Els teus resultats, al teu espai: només si connectes aquest ordinador al teu espai. Van xifrats amb la teva clau. El pots desconnectar quan vulguis.',
+				'Els teus resultats, al teu Workspace: només si connectes aquest ordinador al teu Workspace. Van xifrats amb la teva clau. El pots desconnectar quan vulguis.',
 				'La llista de problemes: si alguna cosa falla, t\'ho pregunta, i només s\'envia si prems «Enviar» o vas triar enviar-la sense que t\'ho pregunti. Porta codis d\'error, versió, sistema i dia; un comentari i el teu correu, només si els escrius tu.',
-				'Estadístiques d\'ús: t\'ho pregunta un cop. Si dius que sí, després de cada revisió envia un resum: versió, sistema, com el vas instal·lar, quins agents troba, la nota, la classe, els codis d\'avís, si el teu espai i el plugin de Claude Code estan connectats, el dia i un identificador aleatori d\'instal·lació. L\'últim enviat és a data/rosmarops-usage-last.json. S\'apaga amb rosmarops usage off. El guardem 400 dies, sense relació amb cap compte.',
+				'Estadístiques d\'ús: t\'ho pregunta un cop. Si dius que sí, després de cada revisió envia un resum: versió, sistema, com el vas instal·lar, quins agents troba, la nota, la classe, els codis d\'avís, si el teu Workspace i el plugin de Claude Code estan connectats, el dia i un identificador aleatori d\'instal·lació. L\'últim enviat és a data/rosmarops-usage-last.json. S\'apaga amb rosmarops usage off. El guardem 400 dies, sense relació amb cap compte.',
 			]],
 			'never' => ['Què no envia mai', 'Les teves claus, el contingut dels teus fitxers o ajustos, camins, ni noms de fitxers, projectes o ordinadors.'],
 			// Translated by GTM from the current ES text, for the advisor to review.
@@ -106,7 +106,7 @@ function rosmarops_gtm181_policy($lang) {
 				'la targeta per compartir, si la publiques. Només conté la nota, la banda, els recomptes, la data i la versió del mètode.',
 			]],
 			'company' => ['Si la teva empresa el gestiona', 'Si la teva empresa instal·la RosmarOps amb la seva pròpia configuració, pot llegir al teu ordinador un resum de cada revisió amb la seva eina de gestió (Fleet). RosmarOps no l\'hi envia: la llegeix l\'empresa al teu equip. L\'informe ho diu a «La teva empresa», i l\'empresa no et pot amagar avisos.'],
-			'space' => ['El teu espai', 'El que guarda el teu espai és a la privadesa d\'app.rosmarops.com: <a href="https://app.rosmarops.com/privacy">https://app.rosmarops.com/privacy</a>'],
+			'space' => ['El teu Workspace', 'El que guarda el teu Workspace és a la privadesa d\'app.rosmarops.com: <a href="https://app.rosmarops.com/privacy">https://app.rosmarops.com/privacy</a>'],
 		],
 	][$lang];
 	$p  = function ($s) { return "<!-- wp:paragraph -->\n<p>{$s}</p>\n<!-- /wp:paragraph -->\n\n"; };
