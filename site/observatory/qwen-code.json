@@ -397,6 +397,33 @@
         "how": "official_changelog"
       },
       "rosmarops_impact": "none"
+    },
+    {
+      "id": "chg-qwen-code-0-36-0-acp-reload",
+      "version": "v0.36.0",
+      "date": "2027-01-01",
+      "category": "permissions",
+      "before": {
+        "en": "Before v0.36.0, the Qwen Code release notes did not say that Web Shell's Reload runtime applies workspace permissions, approval mode and hooks to existing ACP sessions.",
+        "es": "Antes de v0.36.0, las notas de versión de Qwen Code no decían que Reload runtime de Web Shell aplicara los permisos, el modo de aprobación y los hooks del workspace a las sesiones ACP existentes.",
+        "ca": "Abans de v0.36.0, les notes de versió de Qwen Code no deien que Reload runtime de Web Shell apliqués els permisos, el mode d'aprovació i els hooks del workspace a les sessions ACP existents."
+      },
+      "after": {
+        "en": "From v0.36.0, Web Shell's Reload runtime applies workspace settings such as permissions, approval mode, tools, providers, hooks and skills to existing ACP sessions, according to the release notes.",
+        "es": "Desde v0.36.0, Reload runtime de Web Shell aplica a las sesiones ACP existentes los ajustes del workspace, como permisos, modo de aprobación, herramientas, proveedores, hooks y skills, según las notas de versión.",
+        "ca": "Des de v0.36.0, Reload runtime de Web Shell aplica a les sessions ACP existents els ajustos del workspace, com ara permisos, mode d'aprovació, eines, proveïdors, hooks i skills, segons les notes de versió."
+      },
+      "source": {
+        "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.36.0",
+        "official": true,
+        "accessed_at": "2027-01-02"
+      },
+      "verified": {
+        "by": "writer",
+        "at": "2027-01-02",
+        "how": "official_changelog"
+      },
+      "rosmarops_impact": "none"
     }
   ],
   "ratings": []
