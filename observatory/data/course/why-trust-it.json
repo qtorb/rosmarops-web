@@ -64,7 +64,7 @@
       },
       {
        "ul": [
-        "**Your results, encrypted, to your space**, if you connect this computer to your space. After each check. You can disconnect it whenever you want.",
+        "**Your results, encrypted, to your Workspace**, if you connect this computer to your Workspace. After each check. You can disconnect it whenever you want.",
         "**The list of errors when something fails**, if you press “Send”: codes, version, system and day, never files, paths, names or keys. You can tick that it sends the next ones without asking, and untick it.",
         "**Usage statistics, if you turn them on:** after each check, a summary with the version, the system, the agents it found, the score, the class and the finding codes. Never paths, names, keys or the content of your settings. They are turned off with `rosmarops usage off`."
        ]
@@ -132,7 +132,7 @@
      [
       "Promises: it only writes in its folder and in the reports one.",
       "Watched by: a test that runs the real program in an isolated space, the programs it launches too, and fails if it writes anywhere else.",
-      "Doesn't cover: that test runs on Linux, not on Windows. And inside its own folder it does write: its state, its configuration and the file with your space's key."
+      "Doesn't cover: that test runs on Linux, not on Windows. And inside its own folder it does write: its state, its configuration and the file with your Workspace's key."
      ]
     ],
     [
@@ -442,7 +442,7 @@
       },
       {
        "ul": [
-        "**Tus resultados, cifrados, a tu espacio**, si conectas este ordenador a tu espacio. Después de cada revisión. Puedes desconectarlo cuando quieras.",
+        "**Tus resultados, cifrados, a tu Workspace**, si conectas este ordenador a tu Workspace. Después de cada revisión. Puedes desconectarlo cuando quieras.",
         "**La lista de errores cuando algo falla**, si pulsas «Enviar»: códigos, versión, sistema y día, nunca ficheros, rutas, nombres ni claves. Puedes marcar que mande los siguientes sin preguntar, y desmarcarlo.",
         "**Estadísticas de uso, si las activas:** después de cada revisión, un resumen con la versión, el sistema, los agentes que encontró, la nota, la clase y los códigos de los avisos. Nunca rutas, nombres, claves ni el contenido de tus ajustes. Se apagan con `rosmarops usage off`."
        ]
@@ -510,7 +510,7 @@
      [
       "Promete: solo escribe en su carpeta y en la de informes.",
       "Lo vigila: una prueba que ejecuta el programa de verdad en un espacio aislado, también los programas que lanza, y falla si escribe en cualquier otro sitio.",
-      "No cubre: esa prueba se hace en Linux, no en Windows. Y dentro de su carpeta sí escribe: su estado, su configuración y el fichero de la clave de tu espacio."
+      "No cubre: esa prueba se hace en Linux, no en Windows. Y dentro de su carpeta sí escribe: su estado, su configuración y el fichero de la clave de tu Workspace."
      ]
     ],
     [
@@ -820,7 +820,7 @@
       },
       {
        "ul": [
-        "**Els teus resultats, xifrats, al teu espai**, si connectes aquest ordinador al teu espai. Després de cada revisió. El pots desconnectar quan vulguis.",
+        "**Els teus resultats, xifrats, al teu Workspace**, si connectes aquest ordinador al teu Workspace. Després de cada revisió. El pots desconnectar quan vulguis.",
         "**La llista d'errors quan alguna cosa falla**, si prems «Enviar»: codis, versió, sistema i dia, mai fitxers, camins, noms ni claus. Pots marcar que enviï les següents sense preguntar, i desmarcar-ho.",
         "**Estadístiques d'ús, si les actives:** després de cada revisió, un resum amb la versió, el sistema, els agents que va trobar, la nota, la classe i els codis dels avisos. Mai camins, noms, claus ni el contingut dels teus ajustos. S'apaguen amb `rosmarops usage off`."
        ]
@@ -888,7 +888,7 @@
      [
       "Promet: només escriu a la seva carpeta i a la d'informes.",
       "Ho vigila: una prova que executa el programa de debò en un espai aïllat, també els programes que llança, i falla si escriu a qualsevol altre lloc.",
-      "No cobreix: aquesta prova es fa a Linux, no a Windows. I dins de la seva carpeta sí que hi escriu: el seu estat, la seva configuració i el fitxer de la clau del teu espai."
+      "No cobreix: aquesta prova es fa a Linux, no a Windows. I dins de la seva carpeta sí que hi escriu: el seu estat, la seva configuració i el fitxer de la clau del teu Workspace."
      ]
     ],
     [

@@ -43,9 +43,9 @@ INNER_OPEN = {
     "ca": ["Bloc", "Quant a", "Observatori", "Sandbox", "Academy", "Metodologia", "EN", "ES"],
 }
 HOME = {
-    "en": ["Blog", "About", "Observatory", "Sandbox", "Your space", "ES", "CA"],
-    "es": ["Blog", "Acerca de", "Observatorio", "Sandbox", "Tu espacio", "EN", "CA"],
-    "ca": ["Bloc", "Quant a", "Observatori", "Sandbox", "El teu espai", "EN", "ES"],
+    "en": ["Blog", "About", "Observatory", "Sandbox", "Workspace", "ES", "CA"],
+    "es": ["Blog", "Acerca de", "Observatorio", "Sandbox", "Workspace", "EN", "CA"],
+    "ca": ["Bloc", "Quant a", "Observatori", "Sandbox", "Workspace", "EN", "ES"],
 }
 HOME_OPEN = {l: e[:4] + ["Academy"] + e[4:] for l, e in HOME.items()}
 HOMES = {"en": "index.html", "es": "es/index.html", "ca": "ca/index.html"}
