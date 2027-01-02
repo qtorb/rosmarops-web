@@ -4,6 +4,31 @@
     {
       "schema_version": 1,
       "agent": {
+        "id": "artex",
+        "name": "ARTEX",
+        "vendor": "Autumn-27",
+        "kinds": [
+          "cli"
+        ],
+        "platforms": [
+          "windows",
+          "macos",
+          "linux"
+        ],
+        "local_footprint": "yes",
+        "rosmarops": {
+          "status": "evaluated",
+          "since_version": "0.30.0"
+        },
+        "reviewed_at": "2027-01-02"
+      },
+      "versions": [],
+      "changes": [],
+      "ratings": []
+    },
+    {
+      "schema_version": 1,
+      "agent": {
         "id": "muse-code",
         "name": "Muse Code",
         "vendor": "Meta",

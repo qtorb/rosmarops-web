@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "agent": {
+    "id": "artex",
+    "name": "ARTEX",
+    "vendor": "Autumn-27",
+    "kinds": [
+      "cli"
+    ],
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ],
+    "local_footprint": "yes",
+    "rosmarops": {
+      "status": "evaluated",
+      "since_version": "0.30.0"
+    },
+    "reviewed_at": "2027-01-02",
+    "sources": [
+      {
+        "field": "name",
+        "source": {
+          "url": "https://github.com/BaaRai/ARTEX/blob/9ec6a655f6d9b90887e429a800475e20e8e02730/README.md#L1384",
+          "official": false,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "vendor",
+        "source": {
+          "url": "https://github.com/BaaRai/ARTEX/blob/9ec6a655f6d9b90887e429a800475e20e8e02730/go.mod#L1",
+          "official": false,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "kinds",
+        "source": {
+          "url": "https://github.com/BaaRai/ARTEX/blob/9ec6a655f6d9b90887e429a800475e20e8e02730/build.sh#L194",
+          "official": false,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "platforms",
+        "source": {
+          "url": "https://github.com/BaaRai/ARTEX/blob/9ec6a655f6d9b90887e429a800475e20e8e02730/.github/workflows/release.yml#L72-L76",
+          "official": false,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      },
+      {
+        "field": "local_footprint",
+        "source": {
+          "url": "https://github.com/BaaRai/ARTEX/blob/9ec6a655f6d9b90887e429a800475e20e8e02730/config/config.go#L108-L123",
+          "official": false,
+          "accessed_at": "2026-12-31"
+        },
+        "verified": {
+          "by": "advisor",
+          "at": "2026-12-31",
+          "how": "official_code"
+        }
+      }
+    ]
+  },
+  "versions": [],
+  "changes": [],
+  "ratings": [],
+  "surfaces": []
+}

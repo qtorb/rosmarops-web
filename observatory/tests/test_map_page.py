@@ -63,7 +63,7 @@ class PublishedPage(unittest.TestCase):
             html = f.read_text(encoding="utf-8")
             self.assertNotIn('name="robots"', html, lang)
             self.assertIn(f'{mp.DOWNLOAD[lang]}?from=observatory-map"', html, lang)
-            self.assertEqual(html.count('class="m-row"'), 15, lang)  # 15 agents with a factory score since 0.28.0 (+ Muse Code, Shannon, Strix)
+            self.assertEqual(html.count('class="m-row"'), 16, lang)  # 16 agents with a factory score since 0.30.0 (+ Muse Code, Shannon, Strix: 0.28.0; ARTEX: 0.30.0)
             title = json.loads(mp.MAP_TEXTS.read_text(encoding="utf-8"))["texts"][lang]["title"]
             self.assertIn(f"<title>{title}</title>", html.replace("&#x27;", "'"), lang)
             self.assertIn(f'<meta property="og:title" content="{title}">', html.replace("&#x27;", "'"), lang)

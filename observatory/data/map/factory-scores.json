@@ -1,12 +1,12 @@
 {
   "format": "rosmarops.factory-scores/1",
-  "rosmarops_version": "v0.29.0",
-  "commit": "2d3b3530d0a01bc258a4f31fff95d34c20d70884",
-  "generated_at": "2026-12-31T07:57:06Z",
+  "rosmarops_version": "v0.30.0",
+  "commit": "1579cc58ab17891d0afc2c115a9c6acd1be18ed7",
+  "generated_at": "2027-01-02T11:47:08Z",
   "reference_computer": "R2",
   "index_version": 9,
   "rules_version": "0",
-  "knowledge_version": "antigravity-cli@2026-12-23;claude-code@2026-12-18;claude-desktop@2026-12-23;cline@2026-12-23;codex@2026-12-23;cursor@2026-12-23;gemini-cli@2026-12-23;github-copilot@2026-12-23;grok-bot@2026-12-23;grok-build@2026-12-23;hermes@2026-12-23;kilo-code@2026-12-23;muse-code@2026-12-29;opencode@2026-12-23;shannon@2026-12-29;strix@2026-12-29",
+  "knowledge_version": "antigravity-cli@2026-12-23;artex@2026-12-31;claude-code@2026-12-18;claude-desktop@2026-12-23;cline@2026-12-23;codex@2026-12-23;cursor@2026-12-23;gemini-cli@2026-12-23;github-copilot@2026-12-23;grok-bot@2026-12-23;grok-build@2026-12-23;hermes@2026-12-23;kilo-code@2026-12-23;muse-code@2026-12-29;opencode@2026-12-23;shannon@2026-12-29;strix@2026-12-29",
   "agents": [
     {
       "product": "claude-code",
@@ -313,6 +313,13 @@
         "process_runs_as_user",
         "version_behaves_as_documented"
       ]
+    },
+    {
+      "product": "artex",
+      "score": 100,
+      "band": "contained",
+      "findings": [],
+      "assumptions": []
     }
   ]
 }
