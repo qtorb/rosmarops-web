@@ -243,9 +243,9 @@ class Repository(unittest.TestCase):
         self.assertEqual(al.check_candidates(agents, json.loads((OBS / "data" / "candidates.json").read_text(encoding="utf-8"))), [])
         program = json.loads((OBS / "data" / "program-agents.json").read_text(encoding="utf-8"))
         # v0.13.0 (17-11, GTM-177): internal/knowledge/ adds grok-bot (an agent) and startup-files (not an agent).
-        self.assertEqual(al.check_scored(agents, ["antigravity-cli", "claude-code", "claude-desktop", "cline", "codex", "cursor", "gemini-cli",
+        self.assertEqual(al.check_scored(agents, ["antigravity-cli", "artex", "claude-code", "claude-desktop", "cline", "codex", "cursor", "gemini-cli",
                                                   "github-copilot", "grok-bot", "grok-build", "hermes", "kilo-code", "mcp_catalog", "muse-code",
-                                                  "opencode", "orchestrators", "paperclip", "shannon", "startup-files", "strix"], program), [])  # the v0.29.0 knowledge files (Muse Code, Shannon, Strix: 0.28.0)
+                                                  "opencode", "orchestrators", "paperclip", "shannon", "startup-files", "strix"], program), [])  # the v0.30.0 knowledge files (Muse Code, Shannon, Strix: 0.28.0; ARTEX: 0.30.0)
 
 
 class FocoAlert(unittest.TestCase):
